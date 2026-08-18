@@ -133,6 +133,19 @@ const [gender, setGender] = React.useState('f');
   ```
 </Playground>
 
+## Состояние загрузки
+
+До получения опций используйте `SelectMimicry`: он сохраняет внешний вид и адаптивную высоту поля.
+
+{/* @example-description: Заглушка `NativeSelect` на основе адаптивного `SelectMimicry`. */}
+<Playground style={{ maxWidth: 280 }}>
+  ```jsx
+  <SelectMimicry disabled aria-busy>
+    <Skeleton width={120} />
+  </SelectMimicry>
+  ```
+</Playground>
+
 ## Доступность (a11y) [#a11y]
 
 `NativeSelect` использует HTML-элемент `select`. Свяжите заголовок со списком через `label`. Если видимого заголовка нет, задайте доступное имя через `aria-label` или `aria-labelledby`. Если у поля есть дополнительное описание, свяжите его со списком через `aria-describedby`.

@@ -295,6 +295,19 @@ import { OverlayButtonWrapper } from '@/components/wrappers';
   ```
 </Playground>
 
+## Состояние загрузки
+
+Используйте `Skeleton` внутри кнопки: так `Button` сам сохранит корректные высоту, радиус и внутренние отступы для выбранного `size`.
+
+{/* @example-description: Неактивная кнопка размера `m` с заглушкой вместо текста. */}
+<Playground>
+  ```jsx
+  <Button size="m" disabled aria-busy>
+    <Skeleton width={64} />
+  </Button>
+  ```
+</Playground>
+
 ## Доступность (a11y) [#a11y]
 
 Компонент использует нативный тег `button` для действия и `a` для ссылки.
