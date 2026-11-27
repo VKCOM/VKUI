@@ -1,19 +1,23 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { SITE_URL } from '../lib/metadata.ts';
-import { collectMdxFiles } from './common/collectMdxFiles.ts';
 import { componentNameFromSlug } from './common/componentNameFromSlug.ts';
+import {
+  collectWebsiteDocumentationPages,
+  CONTENT_DIRECTORY,
+  getWebsiteMarkdownPath,
+} from './common/documentationMarkdown.ts';
 import { parseFrontmatter } from './common/parseFrontmatter.ts';
 import { runIfMain } from './common/runIfMain.ts';
 
-const CONTENT_DIRECTORY = path.resolve('content');
-const PUBLIC_DIRECTORY = path.resolve('public');
+const PUBLIC_DIRECTORY = path.resolve(import.meta.dirname, '../public');
 
-export const SECTION_ORDER = ['overview', 'components', 'integrations', 'migrations'];
+export const SECTION_ORDER = ['overview', 'components', 'icons', 'integrations', 'migrations'];
 
 const SECTION_TITLES: Record<string, string> = {
   overview: 'Начало работы',
   components: 'Компоненты',
+  icons: 'Иконки',
   integrations: 'Интеграции',
   migrations: 'Миграции',
 };
@@ -33,6 +37,7 @@ export function renderLlmsTxt(
   contentDirectory: string,
   mdxFiles: readonly string[],
   getPageUrl: (relativePath: string) => string,
+  format: 'llms' | 'sitemap' = 'llms',
 ) {
   const sections: Record<string, PageMeta[]> = {};
   for (const filePath of mdxFiles) {
@@ -40,15 +45,15 @@ export function renderLlmsTxt(
     const [dirName] = relativePath.split('/');
     const fileName = path.basename(filePath);
 
-    if (!sections[dirName]) {
-      sections[dirName] = [];
-    }
-
     const content = fs.readFileSync(filePath, 'utf-8');
     const { data: frontmatter } = parseFrontmatter(content);
-    const title = frontmatter.title || getPageTitle(fileName);
+    if (format === 'sitemap' && frontmatter.other?.hidden) {
+      continue;
+    }
+    const title =
+      frontmatter.title || (relativePath === 'icons/index.mdx' ? 'Иконки' : getPageTitle(fileName));
 
-    sections[dirName].push({
+    (sections[dirName] ??= []).push({
       title,
       description: frontmatter.description || '',
       url: getPageUrl(relativePath),
@@ -62,13 +67,17 @@ export function renderLlmsTxt(
     }
   }
 
-  const lines = [
-    `# VKUI`,
-    '',
-    `VKUI — библиотека адаптивных React-компонентов для создания мобильных и веб-приложений.`,
-    `Документация содержит руководства по началу работы, описания компонентов, инструкции по интеграции и миграции.`,
-    '',
-  ];
+  const lines =
+    format === 'sitemap'
+      ? ['# Карта документации VKUI', '']
+      : [
+          '# VKUI',
+          '',
+          '> VKUI — библиотека адаптивных React-компонентов для создания мобильных и веб-приложений.',
+          '',
+          'Документация содержит руководства по началу работы, описания компонентов, инструкции по интеграции и миграции.',
+          '',
+        ];
 
   for (const sectionKey of orderedSections) {
     const pages = sections[sectionKey];
@@ -98,17 +107,26 @@ export function generateLlmsTxt() {
     return;
   }
 
-  const mdxFiles = collectMdxFiles(CONTENT_DIRECTORY).filter(
-    (filePath) => !filePath.endsWith('index.mdx'),
-  );
+  const mdxFiles = collectWebsiteDocumentationPages();
   const basePath = process.env.NEXT_PUBLIC_VKUI_DOCS_BASE_PATH || '';
-  const getPublicUrl = (relativePath: string) => {
-    const url = new URL(SITE_URL);
-    url.pathname = path.posix.join(basePath, relativePath);
-    return url.toString();
-  };
-  const index = renderLlmsTxt(CONTENT_DIRECTORY, mdxFiles, getPublicUrl);
-  const fullDocumentationLink = `- [Полная документация VKUI (llms-full.txt)](${getPublicUrl('llms-full.txt')})`;
+  const index = renderLlmsTxt(
+    CONTENT_DIRECTORY,
+    mdxFiles,
+    (relativePath) => new URL(`${basePath}/${getWebsiteMarkdownPath(relativePath)}`, SITE_URL).href,
+  );
+  const sitemap = renderLlmsTxt(
+    CONTENT_DIRECTORY,
+    mdxFiles,
+    (relativePath) =>
+      new URL(
+        `${basePath}/${getWebsiteMarkdownPath(relativePath).replace(/\.mdx$/, '/')}`,
+        SITE_URL,
+      ).href,
+    'sitemap',
+  );
+
+  const fullDocumentationUrl = new URL(`${basePath}/llms-full.txt`, SITE_URL).href;
+  const fullDocumentationLink = `- [Полная документация VKUI (llms-full.txt)](${fullDocumentationUrl})`;
 
   // BOM заставляет браузер распознавать кодировку UTF-8
   // независимо от Content-Type заголовка сервера
@@ -117,6 +135,7 @@ export function generateLlmsTxt() {
     `\uFEFF${index}\n## Optional\n\n${fullDocumentationLink}\n`,
     'utf-8',
   );
+  fs.writeFileSync(path.join(PUBLIC_DIRECTORY, 'sitemap.md'), sitemap, 'utf-8');
 
   // eslint-disable-next-line no-console
   console.log(`✅ Сгенерирован llms.txt (${mdxFiles.length} страниц)`);
