@@ -218,6 +218,16 @@
   transition-property: transform, background-color;
 }
 
+@media (--reduce-motion) {
+  .handle {
+    transition: none;
+  }
+
+  .handle::after {
+    transition: background-color var(--vkui_internal--Switch__handle_color_duration) linear;
+  }
+}
+
 .handleWithRipple::before {
   --vkui_internal--Switch__handleRipple_opacity: 0;
   --vkui_internal--Switch__handleRipple_opacity_duration: 15ms;

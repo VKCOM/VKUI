@@ -37,7 +37,7 @@ describe('Removable', () => {
   );
 
   it(
-    '[iOS] render prop isRemoving is true when toggle button is clicked ',
+    '[iOS] opens and closes the remove action with reduced motion',
     withFakeTimers(async () => {
       render(
         <ConfigProvider platform="ios">
@@ -52,22 +52,22 @@ describe('Removable', () => {
         </ConfigProvider>,
       );
 
-      const removeActionButton = screen.getAllByRole('button')[1];
-      if (!removeActionButton) {
-        throw new Error('Cannot find actionable remove button');
-      }
+      const removeActionButton = screen.getByTestId('removeButtonTestId');
       // set width of the removeButton which is used in the Removable state to
       // move content.
       Object.defineProperty(removeActionButton, 'offsetWidth', { value: 12 });
 
       expect(screen.queryByText(/сдвинут/)).toBeFalsy();
+      expect(removeActionButton).toBeDisabled();
 
       await userEvent.click(screen.getByTestId('toggleButtonTestId'));
 
       await screen.findByText(/сдвинут/);
+      expect(removeActionButton).toHaveFocus();
 
       await userEvent.click(screen.getByTestId('content'));
       expect(screen.queryByText(/сдвинут/)).toBeFalsy();
+      expect(removeActionButton).toBeDisabled();
     }),
   );
 

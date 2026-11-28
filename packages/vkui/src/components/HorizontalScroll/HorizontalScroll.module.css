@@ -61,6 +61,17 @@
   transform: translateX(calc(-8px * var(--vkui_internal--HorizontalScroll_shift_direction)));
 }
 
+@media (--reduce-motion) {
+  .inWrapper {
+    transition: none;
+  }
+
+  .arrowLeft:hover ~ .in .inWrapper,
+  .arrowRight:hover ~ .in .inWrapper {
+    transform: none;
+  }
+}
+
 /**
  * CMP:
  * Tabs

@@ -186,6 +186,13 @@
   transition: flex-grow 0.3s var(--vkui--animation_easing_platform);
 }
 
+@media (--reduce-motion) {
+  .controls,
+  .after {
+    transition: none;
+  }
+}
+
 .hasAfter.withPadding .after {
   min-inline-size: var(--vkui--size_base_padding_horizontal--regular);
 }

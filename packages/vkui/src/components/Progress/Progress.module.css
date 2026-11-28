@@ -21,6 +21,12 @@
   transition: width 0.2s ease;
 }
 
+@media (--reduce-motion) {
+  .host::after {
+    transition: none;
+  }
+}
+
 .appearanceAccent {
   --vkui_internal_Progress_background_color: var(--vkui--color_stroke_accent);
 }
