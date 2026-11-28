@@ -85,6 +85,22 @@
   transition: none;
 }
 
+@media (--reduce-motion) {
+  .spinner {
+    transition: opacity 220ms ease-out;
+  }
+
+  .ios.refreshing .spinnerSelf,
+  .spinnerOn .spinnerPath {
+    animation: none;
+  }
+
+  .spinnerPath,
+  .content {
+    transition: none;
+  }
+}
+
 /* Скрытая кнопка «Обновить»: невидима зрячим, доступна скринридеру.
    При клавиатурном фокусе раскрывается во всплывающую кнопку, чтобы зрячий
    пользователь, навигирующийся с клавиатуры, видел, где оказался. */
