@@ -162,17 +162,21 @@
   animation-name: animationSnackbarSlideIn;
 }
 
+.stateEntered .in {
+  transition-timing-function: var(--vkui--animation_easing_platform);
+  transition-duration: var(--vkui_internal--snackbar_animation_duration);
+  transition-property: transform;
+}
+
 @media (--reduce-motion) {
   .stateEnter .in,
   .stateEntering .in {
     animation-name: animationSnackbarFadeIn;
   }
-}
 
-.stateEntered .in {
-  transition-timing-function: var(--vkui--animation_easing_platform);
-  transition-duration: var(--vkui_internal--snackbar_animation_duration);
-  transition-property: transform;
+  .stateEntered .in {
+    transition-property: none;
+  }
 }
 
 .touched .in {
