@@ -5717,7 +5717,7 @@ __metadata:
     happy-css-modules: "npm:^5.0.2"
     happy-dom: "npm:^21.0.4"
     husky: "npm:^9.1.6"
-    lint-staged: "npm:^17.6.1"
+    lint-staged: "npm:^17.6.2"
     mini-css-extract-plugin: "npm:^2.10.2"
     postcss: "npm:^8.5.33"
     postcss-cli: "npm:^12.0.0"
@@ -11567,9 +11567,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lint-staged@npm:^17.6.1":
-  version: 17.6.1
-  resolution: "lint-staged@npm:17.6.1"
+"lint-staged@npm:^17.6.2":
+  version: 17.6.2
+  resolution: "lint-staged@npm:17.6.2"
   dependencies:
     picomatch: "npm:^4.0.7"
     string-argv: "npm:^0.4.0"
@@ -11580,7 +11580,7 @@ __metadata:
       optional: true
   bin:
     lint-staged: bin/lint-staged.js
-  checksum: 10/d449ca6c269e058feb796dd629dbe4393254f56d05d95101edd6baa4519d3cf098f3f9bb628eff15819f64fa76a0dbf8829218bfb2d4199b1089d8fb28e0247c
+  checksum: 10/51e75c0d1dadefd0a4769c9057acfe593e484d7c52e885a825e0aef298fa15d466b81ff1da0a20711bc8f5d282e7e5f14281c0d4790e3ec5b60a6c1e7df41bcc
   languageName: node
   linkType: hard
 
