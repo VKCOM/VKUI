@@ -72,7 +72,7 @@
     "postcss-import": "^17.0.1",
     "postcss-loader": "^8.2.1",
     "postcss-logical": "^9.0.2",
-    "postcss-modules": "^9.1.2",
+    "postcss-modules": "^9.1.4",
     "postcss-value-parser": "^4.2.0",
     "process": "^0.11.10",
     "react": "^19.3.1",
