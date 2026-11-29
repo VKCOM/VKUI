@@ -29,7 +29,7 @@
     "@vkontakte/icons": "^3.80.1",
     "@vkontakte/vkjs": "^2.0.2",
     "@vkontakte/vkui": "workspace:^",
-    "@vkontakte/vkui-tokens": "4.102.0",
+    "@vkontakte/vkui-tokens": "4.103.0",
     "scroll-into-view-if-needed": "^3.2.1"
   },
   "devDependencies": {
