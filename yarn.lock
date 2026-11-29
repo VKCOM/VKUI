@@ -5596,7 +5596,7 @@ __metadata:
     "@vkontakte/icons": "npm:^3.81.0"
     "@vkontakte/vkjs": "npm:^2.0.2"
     "@vkontakte/vkui": "workspace:^"
-    "@vkontakte/vkui-tokens": "npm:4.102.0"
+    "@vkontakte/vkui-tokens": "npm:4.103.0"
     next: "npm:^16.4.6"
     nextra: "npm:^4.6.1"
     react: "npm:^19.3.1"
@@ -5697,7 +5697,7 @@ __metadata:
     "@vitest/eslint-plugin": "npm:^1.6.28"
     "@vitest/utils": "npm:^5.1.1"
     "@vkontakte/stylelint-config": "npm:^4.2.0"
-    "@vkontakte/vkui-tokens": "npm:4.102.0"
+    "@vkontakte/vkui-tokens": "npm:4.103.0"
     autoprefixer: "npm:^10.6.2"
     concurrently: "npm:^10.0.7"
     cross-env: "npm:^10.1.0"
@@ -5757,13 +5757,13 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@vkontakte/vkui-tokens@npm:4.102.0":
-  version: 4.102.0
-  resolution: "@vkontakte/vkui-tokens@npm:4.102.0"
+"@vkontakte/vkui-tokens@npm:4.103.0":
+  version: 4.103.0
+  resolution: "@vkontakte/vkui-tokens@npm:4.103.0"
   dependencies:
     "@swc/helpers": "npm:^0.5.24"
     csstype: "npm:^3.1.1"
-  checksum: 10/9f0840ebb2b1df917f33c6867cfca949d854c7b9b00a8b2c90b3383339d59a83dad95d5b5f2fe0628bc1f43a8e7835f4f1f1a9b967b87c29732bf238812a58ac
+  checksum: 10/18db0bf4d81673a44699b3af8b1749c7d6e7a29439ed54950b15e1eabafca97ebc38b4f04d2f6bdd90969fc8bf7eef590b0b131e104ac2650936f5c51c077dcb
   languageName: node
   linkType: hard
 
