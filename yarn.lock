@@ -5734,7 +5734,7 @@ __metadata:
     postcss-import: "npm:^17.0.1"
     postcss-loader: "npm:^8.2.2"
     postcss-logical: "npm:^9.0.2"
-    postcss-modules: "npm:^9.1.2"
+    postcss-modules: "npm:^9.1.4"
     postcss-value-parser: "npm:^4.2.0"
     process: "npm:^0.11.10"
     react: "npm:^19.3.1"
@@ -14434,9 +14434,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss-modules@npm:^9.1.2":
-  version: 9.1.2
-  resolution: "postcss-modules@npm:9.1.2"
+"postcss-modules@npm:^9.1.4":
+  version: 9.1.4
+  resolution: "postcss-modules@npm:9.1.4"
   dependencies:
     generic-names: "npm:^4.0.0"
     icss-utils: "npm:^5.1.0"
@@ -14448,7 +14448,7 @@ __metadata:
     string-hash: "npm:^1.1.3"
   peerDependencies:
     postcss: ^8.0.0
-  checksum: 10/e62ab8359cad1b7eb6c23024a173df404af9b6a2f9bbc8b906f43351f540b0de61af4c6f7ec60eb1b666e534b6360dd8c28ea0f5ef29f5948da48bdd433086fa
+  checksum: 10/11be63ff37d8fe2c2898fa2e12b4e15228648575125e5e4c22add5b1e39e69b94fda2cd1686288a0660c1eb83603b58351b90beb4f776ebf6cadf609fe570ec8
   languageName: node
   linkType: hard
 
