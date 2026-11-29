@@ -5525,7 +5525,7 @@ __metadata:
   resolution: "@vkontakte/storybook-addons@workspace:packages/storybook-addons"
   dependencies:
     "@babel/standalone": "npm:^8.1.3"
-    monaco-editor: "npm:^0.57.0"
+    monaco-editor: "npm:^0.58.0"
     react: "npm:^19.3.1"
     typescript: "npm:^6.0.3"
   peerDependencies:
@@ -5802,6 +5802,13 @@ __metadata:
     react-dom: ^18.2.0 || ^19.0.0
   languageName: unknown
   linkType: soft
+
+"@vscode/diff@npm:0.0.2-145":
+  version: 0.0.2-145
+  resolution: "@vscode/diff@npm:0.0.2-145"
+  checksum: 10/bfb5d6a75b7e0392e452cf326fc3d5eef8afaa9cb0c9ef336a9a55b92b901245997445800e86376b6cc156f16f619a8a240ce20669e3dca57c51942e9ff9265d
+  languageName: node
+  linkType: hard
 
 "@webassemblyjs/ast@npm:1.14.1, @webassemblyjs/ast@npm:^1.14.1":
   version: 1.14.1
@@ -8387,7 +8394,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"dompurify@npm:^3.3.3, dompurify@npm:^3.4.16":
+"dompurify@npm:3.4.17, dompurify@npm:^3.3.3":
   version: 3.4.17
   resolution: "dompurify@npm:3.4.17"
   dependencies:
@@ -12940,13 +12947,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"monaco-editor@npm:^0.57.0":
-  version: 0.57.0
-  resolution: "monaco-editor@npm:0.57.0"
+"monaco-editor@npm:^0.58.0":
+  version: 0.58.0
+  resolution: "monaco-editor@npm:0.58.0"
   dependencies:
-    dompurify: "npm:3.4.15"
+    "@vscode/diff": "npm:0.0.2-145"
+    dompurify: "npm:3.4.17"
     marked: "npm:14.0.0"
-  checksum: 10/190a681cb01c8b862875803ca4fedcd6a945c90c09dad3c8c8932d37b9510ccb82991cab0177b8c98be7deb74d49e4727fb6d43c2fc6ed94f712beb9fb1ccec3
+  checksum: 10/71859a69faf76bb11777fdc043d250eadb013283ab31d1bcaa1e943ae7cec460e2186609e05bb9bbbd1193a578a61fb274b1913cfa00e99d05442d225fb0782c
   languageName: node
   linkType: hard
 
