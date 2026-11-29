@@ -9,14 +9,13 @@ const CONTENT_DIRECTORY = path.resolve('content');
 const PUBLIC_DIRECTORY = path.resolve('public');
 const SITE_URL = 'https://vkui.io';
 
-const SECTION_ORDER = ['overview', 'components', 'integrations', 'migrations', 'blog'];
+const SECTION_ORDER = ['overview', 'components', 'integrations', 'migrations'];
 
 const SECTION_TITLES: Record<string, string> = {
   overview: 'Начало работы',
   components: 'Компоненты',
   integrations: 'Интеграции',
   migrations: 'Миграции',
-  blog: 'Блог',
 };
 
 interface PageMeta {

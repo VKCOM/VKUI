@@ -46,19 +46,6 @@ const meta: MetaRecord = {
     title: 'Токены',
     href: 'https://vkcom.github.io/vkui-tokens/',
   },
-  blog: {
-    type: 'doc',
-    display: 'hidden',
-    title: 'Блог',
-    theme: {
-      breadcrumb: false,
-      toc: false,
-      sidebar: false,
-      pagination: false,
-      layout: 'full',
-      copyPage: false,
-    },
-  },
 };
 
 export default meta;
