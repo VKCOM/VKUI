@@ -96,7 +96,7 @@
     "@vkontakte/vkui-floating-ui": "^0.2.8"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
+    "@biomejs/biome": "^2.6.9",
     "@storybook/icons": "^2.2.0",
     "@storybook/react-vite": "10.6.7",
     "@types/node": "*",
