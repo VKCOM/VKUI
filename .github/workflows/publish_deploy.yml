@@ -163,6 +163,22 @@ jobs:
           clean: false
           force: false
 
+      - name: Prepare cleanup of retired blog pages
+        if: ${{ fromJSON(needs.payload.outputs.is_for_prerelease) != true && hashFiles('website/out/blog/index.html') == '' }}
+        id: prepare_blog_cleanup
+        run: mkdir -p website/empty-blog
+
+      - name: Remove retired blog pages from GitHub Pages
+        if: ${{ steps.prepare_blog_cleanup.outcome == 'success' }}
+        uses: JamesIves/github-pages-deploy-action@d92aa235d04922e8f08b40ce78cc5442fcfbfa2f # v4.8.0
+        with:
+          token: ${{ secrets.DEVTOOLS_GITHUB_TOKEN }}
+          branch: gh-pages
+          folder: website/empty-blog
+          target-folder: blog
+          clean: true
+          force: false
+
       - name: Latest doc • Delete old data
         if: ${{ fromJSON(needs.payload.outputs.is_for_prerelease) != true }}
         uses: VKCOM/gh-actions/VKUI/s3@main
