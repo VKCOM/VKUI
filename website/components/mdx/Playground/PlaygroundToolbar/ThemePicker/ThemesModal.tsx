@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Icon20MoonOutline, Icon20SunOutline, Icon28ErrorCircleOutline } from '@vkontakte/icons';
 import {
-  Div,
+  Box,
   Flex,
   FormStatus,
   Link,
@@ -88,7 +88,7 @@ function ThemesModalInner({ setOpen }: Pick<ThemesModalProps, 'setOpen'>) {
   return (
     <>
       {snackbar}
-      <Div>
+      <Box padding="system">
         Ниже представлены все темы из{' '}
         <Link href="https://github.com/VKCOM/vkui-tokens" target="_blank" rel="noreferrer">
           @vkontakte/vkui-tokens&nbsp;↗
@@ -103,11 +103,11 @@ function ThemesModalInner({ setOpen }: Pick<ThemesModalProps, 'setOpen'>) {
             .
           </span>
         </Callout>
-      </Div>
+      </Box>
       {error && (
-        <Div>
+        <Box padding="system">
           <FormStatus mode="error">Произошла ошибка</FormStatus>
-        </Div>
+        </Box>
       )}
       {isLoading && <PanelSpinner visibilityDelay={500} />}
       {themeNames.map(([themeName, { colorSchemeOptions, baseForPlatform }]) => (

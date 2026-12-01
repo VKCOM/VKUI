@@ -6,9 +6,9 @@ import { getAvatarUrl } from '../../testing/mock';
 import { createFieldWithPresets } from '../../testing/presets';
 import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
 import { Avatar } from '../Avatar/Avatar';
+import { Box } from '../Box/Box';
 import { Button } from '../Button/Button';
 import { ButtonGroup } from '../ButtonGroup/ButtonGroup';
-import { Div } from '../Div/Div';
 import { Group } from '../Group/Group';
 import { Image } from '../Image/Image';
 import { Banner, type BannerProps } from './Banner';
@@ -103,9 +103,9 @@ type Story = StoryFn<BannerProps>;
 
 export const Playground: Story = (props: BannerProps) => (
   <Group>
-    <Div>
+    <Box padding="system">
       <Banner {...props} />
-    </Div>
+    </Box>
   </Group>
 );
 

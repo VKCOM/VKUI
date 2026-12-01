@@ -3,7 +3,7 @@
 import * as React from 'react';
 import { Icon24Cancel, Icon24Done } from '@vkontakte/icons';
 import { noop } from '@vkontakte/vkjs';
-import { Div, ModalPageHeader, PanelHeaderButton, usePlatform } from '../../../src';
+import { Box, ModalPageHeader, PanelHeaderButton, usePlatform } from '../../../src';
 import { ModalPageBase } from '../../../src/components/ModalPage/ModalPageBase';
 
 const HeaderButton = ({ children }: { children: React.ReactNode }) => {
@@ -49,7 +49,9 @@ export const ModalPageHeaderPreview = () => {
           </ModalPageHeader>
         }
       >
-        <Div style={{ height: 50 }}>Example</Div>
+        <Box padding="system" style={{ height: 50 }}>
+          Example
+        </Box>
       </ModalPageBase>
     </div>
   );

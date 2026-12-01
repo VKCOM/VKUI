@@ -9,8 +9,8 @@ import {
 } from '@vkontakte/icons';
 import { noop } from '@vkontakte/vkjs';
 import {
+  Box,
   Cell,
-  Div,
   Panel,
   PanelHeader,
   PanelHeaderBack,
@@ -65,7 +65,7 @@ export const PanelHeaderContextPreview = () => {
               Managed Communities
             </Cell>
           </PanelHeaderContext>
-          <Div>PanelHeaderContext</Div>
+          <Box padding="system">PanelHeaderContext</Box>
         </Panel>
       </View>
     </ElementScrollController>
