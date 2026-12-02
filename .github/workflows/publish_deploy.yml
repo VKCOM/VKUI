@@ -113,8 +113,6 @@ jobs:
     if: ${{ success() && needs.payload.outputs.package_name == '@vkontakte/vkui' && needs.payload.outputs.next_version }}
     runs-on: ubuntu-latest
     name: Deploy @vkontakte/vkui docs
-    permissions:
-      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -141,9 +139,6 @@ jobs:
           cp -R website/tmp/playground website/tmp/latest/
           cp -R website/out/. website/tmp/latest/
 
-          mkdir -p website/out/playground
-          cp -R website/tmp/playground/* website/out/playground/
-
       - name: Creating docs for pre-release OR release (version basePath)
         env:
           DOCS_VERSION: ${{ needs.payload.outputs.next_version }}
@@ -153,15 +148,6 @@ jobs:
           node --run docs:website:build
           mkdir -p "website/out/${DOCS_VERSION}/playground"
           cp -R website/tmp/playground/* "website/out/${DOCS_VERSION}/playground/"
-
-      - name: Publishing doc
-        uses: JamesIves/github-pages-deploy-action@d92aa235d04922e8f08b40ce78cc5442fcfbfa2f # v4.8.0
-        with:
-          token: ${{ secrets.DEVTOOLS_GITHUB_TOKEN }}
-          branch: gh-pages
-          folder: website/out
-          clean: false
-          force: false
 
       - name: Install Brotli
         run: sudo apt-get update && sudo apt-get install -y brotli
