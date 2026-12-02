@@ -333,6 +333,7 @@ export const CarouselBase = ({
     slidesManager.current = {
       ...slidesManager.current,
       layerWidth,
+      contentSize: layerWidth,
       containerWidth,
       viewportOffsetWidth,
       slides: localSlides,
@@ -369,13 +370,7 @@ export const CarouselBase = ({
       }),
     );
 
-    let contentSize = Math.abs(snaps[snaps.length - 1]) + localSlides[localSlides.length - 1].width;
-    if (align === 'center') {
-      contentSize += revertRtlValue(snaps[0], isRtl);
-    }
-
     slidesManager.current.snaps = snaps;
-    slidesManager.current.contentSize = contentSize;
     // Если галерея не зациклена и слайд всего один, то рассчитывать loopPoints тоже не надо
     if (looped && !onlyOneSlide && !isFullyVisible) {
       slidesManager.current.loopPoints = getLoopPoints(
