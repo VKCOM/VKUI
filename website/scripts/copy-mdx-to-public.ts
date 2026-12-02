@@ -73,9 +73,9 @@ async function renderFullDocumentationPage(
   return stringifyMarkdown(markdown).trimEnd();
 }
 
-function getLastUpdated(filePath: string) {
+function getLastUpdated(sourcePaths: ReadonlySet<string>) {
   // Git treats the boundary commit of a shallow checkout as a root commit.
-  return spawnSync('git', ['log', '-1', '--min-parents=1', '--format=%cs', '--', filePath], {
+  return spawnSync('git', ['log', '-1', '--min-parents=1', '--format=%cs', '--', ...sourcePaths], {
     cwd: CONTENT_DIRECTORY,
     encoding: 'utf8',
   }).stdout?.trim();
@@ -114,7 +114,7 @@ export async function copyMdxToPublic() {
 
   for (const { sourcePath, markdownPath, pathname } of pages) {
     const destinationPath = path.join(PUBLIC_DIRECTORY, markdownPath);
-    const markdown = await readDocumentationMarkdown(sourcePath, docgen);
+    const { markdown, sourcePaths } = await readDocumentationMarkdown(sourcePath, docgen);
     const pageUrl = new URL(`${pathname.slice(1)}/`, siteUrl);
     fullDocumentation.push(
       await renderFullDocumentationPage(
@@ -146,7 +146,7 @@ export async function copyMdxToPublic() {
       path.basename(markdownPath, '.mdx');
     const description = data.description || markdownText(introduction) || SITE_DESCRIPTION;
     const lastUpdated =
-      data.last_updated || getLastUpdated(sourcePath) || data.date?.replace(/\//g, '-');
+      data.last_updated || getLastUpdated(sourcePaths) || data.date?.replace(/\//g, '-');
 
     // Hidden component pages are included in their parent page in HTML.
     const parentSlug =

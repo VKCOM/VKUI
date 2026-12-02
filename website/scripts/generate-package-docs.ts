@@ -54,7 +54,7 @@ async function generatePackageDocs() {
   const pages = new Map<string, string>();
 
   for (const [route, absoluteMdxPath] of filesByRoute) {
-    const markdown = await readDocumentationMarkdown(absoluteMdxPath, docgen);
+    const { markdown } = await readDocumentationMarkdown(absoluteMdxPath, docgen);
     await addHeadingAnchors(markdown);
 
     const pageUrl = new URL(`${route}/`, SITE_URL);
