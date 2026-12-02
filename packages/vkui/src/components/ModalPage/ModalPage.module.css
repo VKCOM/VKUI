@@ -103,6 +103,14 @@
   transform: translate3d(0, 100%, 0);
 }
 
+@media (--reduce-motion) {
+  .documentMobile,
+  .documentMobile.documentStateEntering,
+  .documentMobile.documentStateExiting {
+    transition: none;
+  }
+}
+
 /* Desktop */
 .documentDesktop {
   position: relative;
