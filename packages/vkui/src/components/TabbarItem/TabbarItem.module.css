@@ -87,3 +87,13 @@
 .ios .tappableActive + .in {
   transform: scale(0.96);
 }
+
+@media (--reduce-motion) {
+  .ios .in {
+    transition: none;
+  }
+
+  .ios .tappableActive + .in {
+    transform: none;
+  }
+}

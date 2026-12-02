@@ -15,6 +15,12 @@
   transition: transform 0.15s var(--vkui--animation_easing_platform);
 }
 
+@media (--reduce-motion) {
+  .icon .pin {
+    transition: none;
+  }
+}
+
 .input:checked ~ .icon .pin {
   transform: none;
 }

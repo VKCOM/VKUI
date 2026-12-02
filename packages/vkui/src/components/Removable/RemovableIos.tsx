@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { classNames } from '@vkontakte/vkjs';
 import { useConfigDirection } from '../../hooks/useConfigDirection';
+import { useReducedMotion } from '../../lib/animation/useReducedMotion';
 import { useDOM } from '../../lib/dom';
 import type { CSSCustomProperties } from '../../types';
 import { IconButton } from '../IconButton/IconButton';
@@ -36,6 +37,7 @@ const RemovableIosWithRemove = ({
   const direction = useConfigDirection();
   const isRtl = direction === 'rtl';
   const { window } = useDOM();
+  const reducedMotion = useReducedMotion();
 
   const removeButtonRef = React.useRef<HTMLElement>(null);
   const [removeButtonDisabled, setRemoveButtonDisabled] = React.useState(true);
@@ -53,14 +55,20 @@ const RemovableIosWithRemove = ({
     return () => window!.removeEventListener('click', listener, { capture: true });
   }, [removeOffset, window]);
 
-  const onRemoveTransitionEnd = () => {
+  const finishRemoveTransition = React.useCallback(() => {
     if (removeOffset > 0) {
       removeButtonRef?.current?.focus();
       return;
     }
 
     setRemoveButtonDisabled(true);
-  };
+  }, [removeOffset]);
+
+  React.useEffect(() => {
+    if (reducedMotion) {
+      finishRemoveTransition();
+    }
+  }, [reducedMotion, finishRemoveTransition]);
 
   const onRemoveActivateClick = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -85,7 +93,7 @@ const RemovableIosWithRemove = ({
         isRtl && styles.rtl,
       )}
       style={style}
-      onTransitionEnd={onRemoveTransitionEnd}
+      onTransitionEnd={finishRemoveTransition}
     >
       <IconButton
         hasActive={false}
