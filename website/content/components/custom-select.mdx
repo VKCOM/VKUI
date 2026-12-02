@@ -333,7 +333,7 @@ return (
 
 В примере запрос отправляется после паузы во вводе. При изменении запроса предыдущий таймер сбрасывается. `remoteQuery` хранит поисковый запрос, а `fetching` обозначает загрузку. Если в запросе меньше трёх символов, вместо вариантов в списке появляется подсказка.
 
-Свойство `fetching` подходит, когда поле уже можно показать пользователю, а список опций загружается при открытии или вводе запроса.
+Используйте `fetching`, если список опций загружается при открытии поля или вводе запроса.
 
 {/* @example-description: Асинхронная подгрузка опций `CustomSelect` с поиском, дебаунсом и состоянием загрузки. */}
 <Playground style={{ maxWidth: 600 }}>
@@ -478,19 +478,17 @@ return (
 
 </Playground>
 
-### Альтернатива: заглушка всего поля
+### Заглушка всего поля
 
-Если до завершения первоначальной загрузки поле ещё нельзя использовать, временно замените его на `SelectMimicry` со `Skeleton` внутри. `SelectMimicry` сохранит внешний вид и адаптивную высоту будущего `CustomSelect`.
+Если поле станет доступно только после загрузки, покажите на его месте `SelectMimicry` со `Skeleton`. Так поле сохранит внешний вид и высоту при смене плотности интерфейса.
 
-{/* @example-description: Заглушка всего поля `CustomSelect` на основе адаптивного `SelectMimicry`. */}
+{/* @example-description: Заглушка поля `CustomSelect` на основе `SelectMimicry`. */}
 <Playground style={{ maxWidth: 270 }}>
-
-```jsx
-<SelectMimicry aria-busy>
-  <Skeleton width={120} />
-</SelectMimicry>
-```
-
+  ```jsx
+  <SelectMimicry aria-busy>
+    <Skeleton width={120} />
+  </SelectMimicry>
+  ```
 </Playground>
 
 ## CustomSelectOption [#custom-select-option]

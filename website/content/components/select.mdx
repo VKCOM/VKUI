@@ -154,9 +154,9 @@ const [color, setColor] = React.useState('red');
 
 ## Состояние загрузки
 
-До получения опций используйте `SelectMimicry`: он сохраняет внешний вид и адаптивную высоту поля.
+Пока варианты загружаются, покажите `SelectMimicry` со `Skeleton`. Так поле сохранит внешний вид и высоту при смене плотности интерфейса.
 
-{/* @example-description: Заглушка `Select` на основе адаптивного `SelectMimicry`. */}
+{/* @example-description: Заглушка поля `Select` на основе `SelectMimicry`. */}
 <Playground style={{ width: 270 }}>
   ```jsx
   <SelectMimicry aria-busy>

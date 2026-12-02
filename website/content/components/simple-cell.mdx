@@ -97,7 +97,7 @@ import { BlockWrapper } from '@/components/wrappers';
 
 ## Состояние загрузки
 
-Сохраняйте структуру ячейки во время загрузки: отдельно обозначайте аватар, заголовок и подзаголовок.
+Передайте отдельные заглушки для аватара в `before`, для заголовка в `children` и для подзаголовка в `subtitle`.
 
 {/* @example-description: Заглушка `SimpleCell` с аватаром и двумя строками текста. */}
 <Playground Wrapper={BlockWrapper} style={{ maxWidth: 320 }}>

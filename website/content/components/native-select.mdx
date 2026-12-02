@@ -135,9 +135,9 @@ const [gender, setGender] = React.useState('f');
 
 ## Состояние загрузки
 
-До получения опций используйте `SelectMimicry`: он сохраняет внешний вид и адаптивную высоту поля.
+Пока варианты загружаются, покажите `SelectMimicry` со `Skeleton`. Так поле сохранит внешний вид и высоту при смене плотности интерфейса.
 
-{/* @example-description: Заглушка `NativeSelect` на основе адаптивного `SelectMimicry`. */}
+{/* @example-description: Заглушка поля `NativeSelect` на основе `SelectMimicry`. */}
 <Playground style={{ maxWidth: 280 }}>
   ```jsx
   <SelectMimicry aria-busy>
