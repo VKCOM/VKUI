@@ -98,6 +98,53 @@ const [text, setText] = React.useState('Текст');
 
 Компонент поддерживает стандартные HTML-атрибуты поля ввода. Чтобы добавить заголовок и описание, используйте [`FormItem`](/components/form-item).
 
+### Открытие редактора
+
+Если нажатие на текущее значение открывает редактор, покажите значение в [`Button`](/components/button). Кнопка открывает редактор по Enter и пробелу. `Input` с `readOnly` остаётся полем ввода, в котором можно установить каретку и выделить текст.
+
+{/* @example-description: Кнопка с текущим названием открывает модальную карточку для редактирования. */}
+<Playground style={{ maxWidth: 320 }}>
+  ```jsx
+  const [name, setName] = React.useState('Новый проект');
+  const [open, setOpen] = React.useState(false);
+
+  return (
+    <>
+      <FormItem top="Название">
+        <Button
+          type="button"
+          size="l"
+          mode="secondary"
+          stretched
+          after={<Icon24PenOutline aria-hidden />}
+          aria-label={`Изменить название: ${name}`}
+          aria-haspopup="dialog"
+          onClick={() => setOpen(true)}
+        >
+          {name}
+        </Button>
+      </FormItem>
+      <ModalCard title="Изменить название" open={open} onClose={() => setOpen(false)}>
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            setName(String(new FormData(event.currentTarget).get('name')));
+            setOpen(false);
+          }}
+        >
+          <Flex direction="column" gap="s">
+            <Input name="name" aria-label="Название" defaultValue={name} required />
+            <Button type="submit" size="l" stretched>
+              Сохранить
+            </Button>
+          </Flex>
+        </form>
+      </ModalCard>
+    </>
+  );
+  ```
+</Playground>
+
 ## Свойства и методы [#api]
 
 <PropsTable name="Input" />

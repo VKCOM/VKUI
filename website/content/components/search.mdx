@@ -20,6 +20,35 @@ tags: search, forms
   ```
 </Playground>
 
+## Использование
+
+Используйте `Search` как отдельную строку поиска, например в шапке экрана. Высота поля в теме `vkBase` зависит от плотности интерфейса: 36 px в режиме `regular` и 32 px в режиме `compact`. Если отступы задаёт внешний контейнер, передайте `noPadding`. Высота самого поля при этом сохранится.
+
+Для фильтра внутри контента, где нужно выровнять поле по высоте с соседними полями или `Button size="l"`, используйте [`Input`](/components/input) с `type="search"`. В теме `vkBase` минимальная высота такого поля и кнопки составляет 44 px в режиме `regular` и 36 px в режиме `compact`.
+
+{/* @example-description: Поисковое поле в контенте с кнопкой сброса. */}
+<Playground style={{ maxWidth: 320 }}>
+  ```jsx
+  const [query, setQuery] = React.useState('');
+
+  return (
+    <Flex direction="column" gap="s">
+      <Input
+        type="search"
+        aria-label="Поиск по названию"
+        placeholder="Поиск по названию"
+        before={<Icon20Search aria-hidden />}
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+      />
+      <Button size="l" mode="secondary" onClick={() => setQuery('')} disabled={!query}>
+        Сбросить
+      </Button>
+    </Flex>
+  );
+  ```
+</Playground>
+
 ## Режим работы
 
 - В неконтролируемом режиме компонент хранит значение сам. Чтобы задать начальное значение, передайте `defaultValue`.
