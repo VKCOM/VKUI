@@ -49,7 +49,7 @@ on:
 
 jobs:
   publish:
-    concurrency: ci-gh-pages
+    concurrency: publish-release
     permissions:
       id-token: write
     runs-on: ubuntu-latest
