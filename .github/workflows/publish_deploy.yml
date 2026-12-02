@@ -133,18 +133,18 @@ jobs:
 
       - name: Creating docs for release (default basePath)
         if: ${{ fromJSON(needs.payload.outputs.is_for_prerelease) != true }}
-        # [Latest doc] В S3 будет выгружать с префиксом latest (cм. 86 строчку)
         run: |
           node --run docs:website:build
           yarn workspace @project-docs/website run next-sitemap
 
-          cp -R website/out/. website/tmp/
+          mkdir -p website/tmp/latest
+          cp -R website/tmp/playground website/tmp/latest/
+          cp -R website/out/. website/tmp/latest/
 
           mkdir -p website/out/playground
           cp -R website/tmp/playground/* website/out/playground/
 
       - name: Creating docs for pre-release OR release (version basePath)
-        # [Version doc] В S3 будет выгружать с префиксом <version>
         env:
           DOCS_VERSION: ${{ needs.payload.outputs.next_version }}
           NEXT_PUBLIC_VKUI_DOCS_BASE_PATH: /${{ needs.payload.outputs.next_version }}
@@ -163,19 +163,25 @@ jobs:
           clean: false
           force: false
 
-      - name: Latest doc • Delete old data
-        if: ${{ fromJSON(needs.payload.outputs.is_for_prerelease) != true }}
-        uses: VKCOM/gh-actions/VKUI/s3@main
-        with:
-          awsAccessKeyId: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          awsSecretAccessKey: ${{ secrets.AWS_SECRET_KEY }}
-          awsBucket: ${{ vars.AWS_BUCKET_WEBSITE }}
-          awsEndpoint: https://${{ vars.AWS_ENDPOINT }}
-          command: delete
-          commandDeletePrefix: latest/
+      - name: Install Brotli
+        run: sudo apt-get update && sudo apt-get install -y brotli
 
-      - name: Latest doc • Upload new data
-        if: ${{ fromJSON(needs.payload.outputs.is_for_prerelease) != true }}
+      - name: Create website archive
+        shell: bash
+        env:
+          DOCS_VERSION: ${{ needs.payload.outputs.next_version }}
+          IS_PRERELEASE: ${{ needs.payload.outputs.is_for_prerelease }}
+        run: |
+          archive="$(date -u +%s%N).tar.br"
+          paths=(-C "$PWD/website/out" "$DOCS_VERSION")
+          if [[ "$IS_PRERELEASE" != true ]]; then
+            paths+=(-C "$PWD/website/tmp" latest)
+          fi
+
+          mkdir -p website/tmp/archives
+          tar -cf - "${paths[@]}" | brotli -q 5 -c > "website/tmp/archives/$archive"
+
+      - name: Upload website archive to S3
         uses: VKCOM/gh-actions/VKUI/s3@main
         with:
           awsAccessKeyId: ${{ secrets.AWS_ACCESS_KEY_ID }}
@@ -183,19 +189,8 @@ jobs:
           awsBucket: ${{ vars.AWS_BUCKET_WEBSITE }}
           awsEndpoint: https://${{ vars.AWS_ENDPOINT }}
           command: upload
-          commandUploadSrc: website/tmp/
-          commandUploadDist: latest
-
-      - name: Version doc • Upload
-        uses: VKCOM/gh-actions/VKUI/s3@main
-        with:
-          awsAccessKeyId: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          awsSecretAccessKey: ${{ secrets.AWS_SECRET_KEY }}
-          awsBucket: ${{ vars.AWS_BUCKET_WEBSITE }}
-          awsEndpoint: https://${{ vars.AWS_ENDPOINT }}
-          command: upload
-          commandUploadSrc: website/out/${{ needs.payload.outputs.next_version }}/
-          commandUploadDist: ${{ needs.payload.outputs.next_version }}
+          commandUploadSrc: website/tmp/archives/
+          commandUploadDist: website
 
   deploy_mcp_data:
     needs: [payload]
