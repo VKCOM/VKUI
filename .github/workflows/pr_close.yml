@@ -27,15 +27,15 @@ jobs:
       action: upload
       override_pr_number: ${{ inputs.pr_number_by_workflow_dispatch }}
 
-  v7:
-    if: github.event.pull_request.merged == true && contains(github.event.pull_request.labels.*.name, 'ci:cherry-pick:v7')
+  v8:
+    if: github.event.pull_request.merged == true && contains(github.event.pull_request.labels.*.name, 'ci:cherry-pick:v8')
     concurrency:
       group: ci-stable
       cancel-in-progress: false
       # Сохраняем ожидающие cherry-pick при мерже стека PR.
       queue: max
     runs-on: ubuntu-slim
-    name: v7 Patch
+    name: v8 Patch
     steps:
       - name: Checkout (for forked PR)
         if: github.event.pull_request.base.repo.id != github.event.pull_request.head.repo.id
@@ -66,7 +66,7 @@ jobs:
         with:
           token: ${{ secrets.DEVTOOLS_GITHUB_TOKEN }}
           directory: packages/vkui/
-          targetBranch: v7
+          targetBranch: v8
           needScreenshots: true
 
   patch:
@@ -109,15 +109,15 @@ jobs:
           token: ${{ secrets.DEVTOOLS_GITHUB_TOKEN }}
           directory: packages/vkui/
 
-  v7-patch:
-    if: github.event.pull_request.merged == true && contains(github.event.pull_request.labels.*.name, 'ci:cherry-pick:v7-patch')
+  v8-patch:
+    if: github.event.pull_request.merged == true && contains(github.event.pull_request.labels.*.name, 'ci:cherry-pick:v8-patch')
     concurrency:
       group: ci-stable
       cancel-in-progress: false
       # Сохраняем ожидающие cherry-pick при мерже стека PR.
       queue: max
     runs-on: ubuntu-slim
-    name: v7 Stable Patch
+    name: v8 Stable Patch
     steps:
       - name: Checkout (for forked PR)
         if: github.event.pull_request.base.repo.id != github.event.pull_request.head.repo.id
@@ -129,15 +129,15 @@ jobs:
         with:
           token: ${{ secrets.DEVTOOLS_GITHUB_TOKEN }}
 
-      - name: Fetch v7 branch
-        run: git fetch origin v7
+      - name: Fetch v8 branch
+        run: git fetch origin v8
 
-      - name: Get minor version from v7
+      - name: Get minor version from v8
         id: get_minor_version
         run: |
-          MINOR_VERSION=$(git show origin/v7:packages/vkui/package.json | jq -r '.version|split(".")[1]')
+          MINOR_VERSION=$(git show origin/v8:packages/vkui/package.json | jq -r '.version|split(".")[1]')
           echo "minor=${MINOR_VERSION}" >> "$GITHUB_OUTPUT"
-          echo "target_branch=7.${MINOR_VERSION}-stable" >> "$GITHUB_OUTPUT"
+          echo "target_branch=8.${MINOR_VERSION}-stable" >> "$GITHUB_OUTPUT"
 
       - name: Enable Corepack
         run: corepack enable
