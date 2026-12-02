@@ -18,9 +18,9 @@ import { runIfMain } from './common/runIfMain.ts';
 
 const PUBLIC_DIRECTORY = path.resolve(import.meta.dirname, '../public');
 
-function getLastUpdated(filePath: string) {
+function getLastUpdated(sourcePaths: ReadonlySet<string>) {
   // Git treats the boundary commit of a shallow checkout as a root commit.
-  return spawnSync('git', ['log', '-1', '--min-parents=1', '--format=%cs', '--', filePath], {
+  return spawnSync('git', ['log', '-1', '--min-parents=1', '--format=%cs', '--', ...sourcePaths], {
     cwd: CONTENT_DIRECTORY,
     encoding: 'utf8',
   }).stdout?.trim();
@@ -49,7 +49,7 @@ export async function copyMdxToPublic() {
       .join('/');
     const markdownPath = getWebsiteMarkdownPath(relativeMdxPath);
     const destinationPath = path.join(PUBLIC_DIRECTORY, markdownPath);
-    const markdown = await readDocumentationMarkdown(absoluteMdxPath, docgen);
+    const { markdown, sourcePaths } = await readDocumentationMarkdown(absoluteMdxPath, docgen);
     const frontmatter = markdown.children[0];
     const data = frontmatter?.type === 'yaml' ? parseFrontmatterData(frontmatter.value) : {};
     if (frontmatter?.type === 'yaml') {
@@ -63,7 +63,7 @@ export async function copyMdxToPublic() {
       path.basename(markdownPath, '.mdx');
     const description = data.description || markdownText(introduction) || SITE_DESCRIPTION;
     const lastUpdated =
-      data.last_updated || getLastUpdated(absoluteMdxPath) || data.date?.replace(/\//g, '-');
+      data.last_updated || getLastUpdated(sourcePaths) || data.date?.replace(/\//g, '-');
 
     // Hidden component pages are included in their parent page in HTML.
     const parentSlug =
