@@ -1,4 +1,4 @@
-import * as React from 'react';
+import type * as React from 'react';
 import { SvgIcon } from './SvgIcon';
 
 export function Icon16Spinner({ children }: React.PropsWithChildren) {

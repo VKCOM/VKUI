@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef } from 'react';
-import * as React from 'react';
+import type * as React from 'react';
 import { classNames } from '@vkontakte/vkjs';
 import { Keys, pressedKey } from '../../lib/accessibility';
 import { setHours, setMinutes } from '../../lib/date';

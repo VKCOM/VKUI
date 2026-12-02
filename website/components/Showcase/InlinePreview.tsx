@@ -1,6 +1,6 @@
 'use client';
 
-import * as React from 'react';
+import type * as React from 'react';
 import { Flex } from '@vkontakte/vkui';
 import { CompiledPreview } from '@/components/mdx/Playground/CompiledPreview';
 
