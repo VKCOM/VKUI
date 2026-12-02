@@ -78,7 +78,7 @@ const setup = ({
 }: {
   defaultSlideIndex: number;
   looped: boolean;
-  slideWidth: number;
+  slideWidth: number | number[];
   isCustomSlideWidth?: boolean | undefined;
   containerWidth: number;
   viewPortWidth: number;
@@ -99,6 +99,10 @@ const setup = ({
   let viewPort: HTMLDivElement;
   let containerWidth = defaultContainerWidth;
   let viewPortWidth = defaultViewPortWidth;
+  const slideWidths =
+    typeof slideWidth === 'number'
+      ? Array.from({ length: numberOfSlides }, () => slideWidth)
+      : slideWidth;
 
   const mockContainerData = (element: HTMLDivElement) => {
     if (!element) {
@@ -130,9 +134,11 @@ const setup = ({
     if (!element) {
       return;
     }
-    vi.spyOn(element.parentElement!, 'offsetWidth', 'get').mockReturnValue(slideWidth);
-    vi.spyOn(element.parentElement!, 'offsetLeft', 'get').mockReturnValue(
-      revertRtlValue(slideWidth * index, isRtl),
+    const width = slideWidths[index];
+    const offset = slideWidths.slice(0, index).reduce((sum, width) => sum + width, 0);
+    vi.spyOn(element.parentElement!, 'offsetWidth', 'get').mockReturnValue(width);
+    vi.spyOn(element.parentElement!, 'offsetLeft', 'get').mockImplementation(() =>
+      isRtl ? viewPortWidth - offset - width : offset,
     );
 
     const slide = element.parentElement!;
@@ -169,8 +175,8 @@ const setup = ({
         arrowPrevLabel="prev-label"
         arrowNextLabel="next-label"
       >
-        {Array.from({ length: numberOfSlides }).map((_v, index) => (
-          <Slide key={index} getRef={(e: HTMLDivElement) => mockSlideData(e, index)}>
+        {slideWidths.map((width, index) => (
+          <Slide key={index} width={width} getRef={(e: HTMLDivElement) => mockSlideData(e, index)}>
             {index + 1}
           </Slide>
         ))}
@@ -716,6 +722,48 @@ describe('Gallery', () => {
         gallery.rerender({ slideIndex: secondIndex });
         vi.runAllTimers();
         checkTransformX(gallery.layerTransform, revertRtlValue(-secondIndex * 200, isRtl));
+      }),
+    );
+
+    it.each([false, true])(
+      'keeps the end slides adjacent when a second swipe crosses the center-aligned loop seam (RTL: %s)',
+      withFakeTimers((isRtl) => {
+        const onChange = vi.fn();
+        const gallery = setup({
+          looped: true,
+          defaultSlideIndex: 4,
+          slideWidth: [120, 200, 200, 200, 160],
+          isCustomSlideWidth: true,
+          containerWidth: 200,
+          viewPortWidth: 200,
+          align: 'center',
+          animationDuration: 1000,
+          onChange,
+          isRtl,
+        });
+        const inDirection = (shift: number) => revertRtlValue(shift, isRtl);
+        const firstSlide = gallery.getSlideMockData(0);
+        const lastSlide = gallery.getSlideMockData(4);
+        vi.runAllTimers();
+
+        simulateDrag(gallery.viewPort, [100, 100 + inDirection(-80)]);
+        expect(onChange).toHaveBeenNthCalledWith(1, 0);
+        gallery.rerender({ slideIndex: 0 });
+        vi.advanceTimersByTime(200);
+        checkTransformX(firstSlide.transform, inDirection(880));
+        checkTransformX(lastSlide.transform, 0);
+
+        fireEvent.mouseDown(gallery.viewPort, { clientX: 100 });
+        fireEvent.mouseMove(gallery.viewPort, { clientX: 100 + inDirection(-85) });
+        vi.advanceTimersByTime(32);
+        checkTransformX(firstSlide.transform, 0);
+        checkTransformX(lastSlide.transform, inDirection(-880));
+
+        fireEvent.mouseUp(gallery.viewPort);
+        expect(onChange).toHaveBeenNthCalledWith(2, 1);
+        gallery.rerender({ slideIndex: 1 });
+        vi.runAllTimers();
+        checkTransformX(gallery.layerTransform, inDirection(-120));
       }),
     );
 
