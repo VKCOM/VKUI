@@ -84,9 +84,11 @@ import { BlockWrapper } from '@/components/wrappers';
 
 ### Блокировка
 
-Свойство `disabled` блокирует действие самой ячейки и приглушает всю строку. Интерактивные элементы в `before` и `after` сохраняют своё состояние. Чтобы заблокировать всю строку, передайте `disabled` также каждому вложенному контролу.
+Свойство `disabled` блокирует нажатие на ячейку и уменьшает её непрозрачность.
 
-{/* @example-description: Заблокированная `SimpleCell` с отключённым переключателем в `after`. */}
+> Чтобы также заблокировать интерактивные элементы в `before` и `after`, передайте `disabled` каждому из них.
+
+{/* @example-description: `SimpleCell` и переключатель `Switch` в состоянии `disabled`. */}
 <Playground Wrapper={BlockWrapper}>
   ```jsx
   <SimpleCell Component="label" disabled after={<Switch defaultChecked disabled />}>
