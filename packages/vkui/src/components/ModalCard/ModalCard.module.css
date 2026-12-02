@@ -59,6 +59,14 @@
   transition: none;
 }
 
+@media (--reduce-motion) {
+  .hostMobile,
+  .hostMobile.hostStateEntering,
+  .hostMobile.hostStateExiting {
+    transition: none;
+  }
+}
+
 /* Desktop */
 .hostDesktop {
   box-sizing: content-box;
