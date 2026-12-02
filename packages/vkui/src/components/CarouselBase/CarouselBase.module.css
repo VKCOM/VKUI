@@ -17,12 +17,12 @@
   block-size: 100%;
   min-block-size: 100px;
   backface-visibility: hidden;
-  transition-property: none;
+  transition: var(--vkui_internal--CarouselBase_transition, none);
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (--reduce-motion) {
   .layer {
-    transition: var(--vkui_internal--CarouselBase_transition, none);
+    transition: none;
   }
 }
 
