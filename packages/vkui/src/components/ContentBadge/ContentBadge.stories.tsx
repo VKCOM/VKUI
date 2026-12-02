@@ -1,4 +1,4 @@
-import * as React from 'react';
+import type * as React from 'react';
 import type { Meta, StoryFn } from '@storybook/react';
 import { Icon12Services, Icon16Services, Icon20ServicesFilled } from '@vkontakte/icons';
 import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
