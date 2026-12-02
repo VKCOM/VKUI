@@ -97,6 +97,12 @@ https://github.com/VKCOM/VKUI/pull/3641
   animation: animationWave 0.3s var(--vkui--animation_easing_platform);
 }
 
+@media (--reduce-motion) {
+  .wave {
+    animation: none;
+  }
+}
+
 /**
  * Animations
  */
