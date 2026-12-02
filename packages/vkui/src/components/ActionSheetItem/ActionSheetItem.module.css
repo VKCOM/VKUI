@@ -121,10 +121,7 @@
   inline-size: 100%;
   block-size: 100%;
   content: '';
-  background-color: var(--vkui--color_background_modal);
-  transition:
-    opacity 0.15s ease-out,
-    background-color 0.15s ease-out;
+  transition: background-color 0.15s ease-out;
 }
 
 .ios::after {
@@ -155,7 +152,6 @@
 
 .ios.active::before {
   background-color: var(--vkui--color_transparent--active);
-  opacity: 1;
   transition: none;
 }
 
