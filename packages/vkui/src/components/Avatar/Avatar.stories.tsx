@@ -8,6 +8,7 @@ import {
 } from '../../testing/icons';
 import { getAvatarUrl } from '../../testing/mock';
 import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
+import { Group } from '../Group/Group';
 import { imageBaseSizes } from '../ImageBase/types';
 import { Skeleton } from '../Skeleton/Skeleton';
 import { Avatar, type AvatarProps } from './Avatar';
@@ -112,5 +113,7 @@ WithOverlay.args = {
 };
 
 export const SkeletonExample: StoryFn = () => (
-  <Skeleton width={48} height={48} borderRadius="50%" aria-label="Аватар загружается" />
+  <Group layoutMode="card" separator="hide">
+    <Skeleton width={48} height={48} borderRadius="50%" aria-label="Аватар загружается" />
+  </Group>
 );

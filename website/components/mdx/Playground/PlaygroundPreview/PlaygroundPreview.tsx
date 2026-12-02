@@ -40,7 +40,6 @@ export interface PlaygroundPreviewProps
   extends Pick<FlexProps, 'direction' | 'align' | 'justify'>,
     Pick<AppRootProps, 'scroll'> {
   className?: string | undefined;
-  contrastBackground?: boolean | undefined;
   Wrapper?:
     | React.ComponentType<
         React.PropsWithChildren<Pick<FlexProps, 'direction' | 'align' | 'justify'>>
@@ -51,7 +50,6 @@ export interface PlaygroundPreviewProps
 
 export function PlaygroundPreview({
   className,
-  contrastBackground = false,
   Wrapper = DefaultWrapper,
   scroll = 'contain',
   children,
@@ -67,7 +65,6 @@ export function PlaygroundPreview({
         styles.root,
         styles.previewBackground,
         colorScheme === 'dark' && styles.previewBackgroundDark,
-        contrastBackground && styles.contrastBackground,
         className,
       )}
     >

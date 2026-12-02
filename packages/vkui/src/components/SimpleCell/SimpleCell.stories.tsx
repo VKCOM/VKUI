@@ -97,7 +97,7 @@ Playground.args = {
 Playground.decorators = [withSinglePanel, withVKUILayout];
 
 export const SkeletonExample: StoryFn = () => (
-  <Group aria-busy>
+  <Group layoutMode="card" separator="hide" aria-busy>
     <SimpleCell
       before={<Skeleton width={48} height={48} borderRadius="50%" />}
       subtitle={<Skeleton width={90} />}

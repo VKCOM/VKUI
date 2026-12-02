@@ -78,7 +78,7 @@ Multiple.args = {
 };
 
 export const SkeletonExample: Story = () => (
-  <Group aria-busy>
+  <Group layoutMode="card" separator="hide" aria-busy>
     <Cell
       before={<Skeleton width={48} height={48} borderRadius="50%" />}
       subtitle={<Skeleton width={90} />}

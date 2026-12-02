@@ -49,7 +49,9 @@ export const Example: Story = (props: InfoRowProps) => (
 Example.decorators = [withSinglePanel, withVKUILayout];
 
 export const SkeletonExample: Story = () => (
-  <InfoRow header={<Skeleton width={80} />} aria-busy>
-    <Skeleton width={120} />
-  </InfoRow>
+  <Group layoutMode="card" separator="hide">
+    <InfoRow header={<Skeleton width={80} />} aria-busy>
+      <Skeleton width={120} />
+    </InfoRow>
+  </Group>
 );

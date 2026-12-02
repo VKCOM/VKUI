@@ -125,14 +125,16 @@ tags: media
 Размер и радиус заглушки должны совпадать с ожидаемым изображением.
 
 {/* @example-description: Заглушка для квадратного изображения размером 96px. */}
-<Playground contrastBackground>
+<Playground>
   ```jsx
-  <Skeleton
-    width={96}
-    height={96}
-    borderRadius="var(--vkui--size_border_radius--regular)"
-    aria-label="Изображение загружается"
-  />
+  <Group layoutMode="card" separator="hide">
+    <Skeleton
+      width={96}
+      height={96}
+      borderRadius="var(--vkui--size_border_radius--regular)"
+      aria-label="Изображение загружается"
+    />
+  </Group>
   ```
 </Playground>
 

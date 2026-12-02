@@ -134,7 +134,7 @@ Playground.args = {
 Playground.decorators = [withSinglePanel, withVKUILayout];
 
 export const SkeletonExample: Story = () => (
-  <Group aria-busy>
+  <Group layoutMode="card" separator="hide" aria-busy>
     <RichCell
       before={<Skeleton width={72} height={72} borderRadius="50%" />}
       overTitle={<Skeleton width={80} />}

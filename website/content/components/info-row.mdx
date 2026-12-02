@@ -78,11 +78,13 @@ tags: list
 Используйте отдельные заглушки для заголовка и значения, чтобы сохранить структуру пары данных.
 
 {/* @example-description: Заглушка `InfoRow` для заголовка и значения. */}
-<Playground contrastBackground>
+<Playground>
   ```jsx
-  <InfoRow header={<Skeleton width={80} />} aria-busy>
-    <Skeleton width={120} />
-  </InfoRow>
+  <Group layoutMode="card" separator="hide">
+    <InfoRow header={<Skeleton width={80} />} aria-busy>
+      <Skeleton width={120} />
+    </InfoRow>
+  </Group>
   ```
 </Playground>
 

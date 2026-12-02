@@ -5,6 +5,7 @@ import { getAvatarUrl } from '../../testing/mock';
 import { createFieldWithPresets } from '../../testing/presets';
 import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
 import { Avatar } from '../Avatar/Avatar';
+import { Group } from '../Group/Group';
 import { Skeleton } from '../Skeleton/Skeleton';
 import { UsersStack } from '../UsersStack/UsersStack';
 import { MiniInfoCell, type MiniInfoCellProps } from './MiniInfoCell';
@@ -49,7 +50,9 @@ Playground.args = {
 };
 
 export const SkeletonExample: Story = () => (
-  <MiniInfoCell before={<Skeleton width={20} height={20} borderRadius="50%" />} aria-busy>
-    <Skeleton width={220} />
-  </MiniInfoCell>
+  <Group layoutMode="card" separator="hide">
+    <MiniInfoCell before={<Skeleton width={20} height={20} borderRadius="50%" />} aria-busy>
+      <Skeleton width={220} />
+    </MiniInfoCell>
+  </Group>
 );

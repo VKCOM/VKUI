@@ -131,11 +131,13 @@ tags: list
 Сохраняйте место для иконки и ожидаемую ширину текста.
 
 {/* @example-description: Заглушка `MiniInfoCell` с иконкой и текстовой строкой. */}
-<Playground contrastBackground>
+<Playground>
   ```jsx
-  <MiniInfoCell before={<Skeleton width={20} height={20} borderRadius="50%" />} aria-busy>
-    <Skeleton width={220} />
-  </MiniInfoCell>
+  <Group layoutMode="card" separator="hide">
+    <MiniInfoCell before={<Skeleton width={20} height={20} borderRadius="50%" />} aria-busy>
+      <Skeleton width={220} />
+    </MiniInfoCell>
+  </Group>
   ```
 </Playground>
 

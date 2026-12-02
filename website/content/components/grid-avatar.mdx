@@ -93,9 +93,11 @@ tags: media
 Используйте тот же размер, что и у будущего `GridAvatar`, и круглое скругление. Делить заглушку на сегменты необязательно: во время загрузки состав группы может быть ещё неизвестен.
 
 {/* @example-description: Круглая заглушка для `GridAvatar` размером 48px. */}
-<Playground contrastBackground>
+<Playground>
   ```jsx
-  <Skeleton width={48} height={48} borderRadius="50%" aria-label="Аватары загружаются" />
+  <Group layoutMode="card" separator="hide">
+    <Skeleton width={48} height={48} borderRadius="50%" aria-label="Аватары загружаются" />
+  </Group>
   ```
 </Playground>
 

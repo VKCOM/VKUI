@@ -78,7 +78,7 @@ Playground.args = {
 Playground.decorators = [withSinglePanel, withVKUILayout];
 
 export const SkeletonExample: Story = () => (
-  <Group aria-busy>
+  <Group layoutMode="card" separator="hide" aria-busy>
     <Flex>
       {[1, 2, 3, 4].map((item) => (
         <HorizontalCell key={item} title={<Skeleton width={48} />}>

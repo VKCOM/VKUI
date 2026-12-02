@@ -35,7 +35,7 @@ Playground.args = {
 };
 
 export const SkeletonExample: Story = () => (
-  <Group aria-busy>
+  <Group layoutMode="card" separator="hide" aria-busy>
     <Accordion expanded>
       <Accordion.Summary>
         <Skeleton width={180} />

@@ -2,6 +2,7 @@ import type { Meta, StoryFn } from '@storybook/react';
 import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
 import { getAvatarUrl } from '../../testing/mock';
 import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
+import { Group } from '../Group/Group';
 import { Skeleton } from '../Skeleton/Skeleton';
 import { Image, type ImageProps } from './Image';
 
@@ -35,10 +36,12 @@ Playground.args = {
 };
 
 export const SkeletonExample: StoryFn = () => (
-  <Skeleton
-    width={96}
-    height={96}
-    borderRadius="var(--vkui--size_border_radius--regular)"
-    aria-label="Изображение загружается"
-  />
+  <Group layoutMode="card" separator="hide">
+    <Skeleton
+      width={96}
+      height={96}
+      borderRadius="var(--vkui--size_border_radius--regular)"
+      aria-label="Изображение загружается"
+    />
+  </Group>
 );
