@@ -20,6 +20,7 @@ export async function copyMdxToPublic() {
   const mdxFiles = collectMdxFiles(CONTENT_DIRECTORY).filter(
     (filePath) => filePath === iconsPage || !filePath.endsWith('index.mdx'),
   );
+  const generatedPaths = new Set<string>();
 
   // eslint-disable-next-line no-console
   console.log('🔄 Преобразование MDX-файлов документации в Markdown...');
@@ -36,6 +37,13 @@ export async function copyMdxToPublic() {
     // BOM (U+FEFF) заставляет браузер распознавать кодировку UTF-8
     // независимо от Content-Type заголовка сервера
     fs.writeFileSync(destinationPath, '\uFEFF' + stringifyMarkdown(markdown), 'utf-8');
+    generatedPaths.add(destinationPath);
+  }
+
+  for (const publicMdxPath of collectMdxFiles(PUBLIC_DIRECTORY)) {
+    if (!generatedPaths.has(publicMdxPath)) {
+      fs.rmSync(publicMdxPath, { force: true });
+    }
   }
 
   // eslint-disable-next-line no-console

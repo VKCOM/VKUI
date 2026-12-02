@@ -27,10 +27,6 @@ export function OverviewHeaderLinks({
   } = useConfig();
   const fsRoute = useFSRoute();
 
-  if (fsRoute === '/blog') {
-    return null;
-  }
-
   const pageUrl = createPageUrl(fsRoute);
   const mdxUrl = createMdxUrl(fsRoute);
 
