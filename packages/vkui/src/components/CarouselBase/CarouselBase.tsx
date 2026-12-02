@@ -305,6 +305,9 @@ export const CarouselBase = ({
     const containerWidth = rootRef.current.offsetWidth;
     const viewportOffsetWidth = viewportRef.current.offsetWidth;
     const layerWidth = localSlides.reduce((val, slide) => slide.width + val, 0);
+    const lastSlide = localSlides[localSlides.length - 1];
+    // Use the laid-out edges because summing rounded slide widths can accumulate error.
+    const contentSize = lastSlide.coordX + lastSlide.width - localSlides[0].coordX;
 
     if (process.env.NODE_ENV === 'development' && looped) {
       let remainingWidth = containerWidth;
@@ -333,7 +336,7 @@ export const CarouselBase = ({
     slidesManager.current = {
       ...slidesManager.current,
       layerWidth,
-      contentSize: layerWidth,
+      contentSize,
       containerWidth,
       viewportOffsetWidth,
       slides: localSlides,

@@ -136,9 +136,9 @@ const setup = ({
     }
     const width = slideWidths[index];
     const offset = slideWidths.slice(0, index).reduce((sum, width) => sum + width, 0);
-    vi.spyOn(element.parentElement!, 'offsetWidth', 'get').mockReturnValue(width);
+    vi.spyOn(element.parentElement!, 'offsetWidth', 'get').mockReturnValue(Math.round(width));
     vi.spyOn(element.parentElement!, 'offsetLeft', 'get').mockImplementation(() =>
-      isRtl ? viewPortWidth - offset - width : offset,
+      Math.round(isRtl ? viewPortWidth - offset - width : offset),
     );
 
     const slide = element.parentElement!;
@@ -732,7 +732,7 @@ describe('Gallery', () => {
         const gallery = setup({
           looped: true,
           defaultSlideIndex: 4,
-          slideWidth: [120, 200, 200, 200, 160],
+          slideWidth: [120, 199.6, 199.6, 199.6, 160],
           isCustomSlideWidth: true,
           containerWidth: 200,
           viewPortWidth: 200,
@@ -742,6 +742,8 @@ describe('Gallery', () => {
           isRtl,
         });
         const inDirection = (shift: number) => revertRtlValue(shift, isRtl);
+        // The last slide starts at 719px even though the rounded widths before it add up to 720px.
+        const trackWidth = 879;
         const firstSlide = gallery.getSlideMockData(0);
         const lastSlide = gallery.getSlideMockData(4);
         vi.runAllTimers();
@@ -750,14 +752,14 @@ describe('Gallery', () => {
         expect(onChange).toHaveBeenNthCalledWith(1, 0);
         gallery.rerender({ slideIndex: 0 });
         vi.advanceTimersByTime(200);
-        checkTransformX(firstSlide.transform, inDirection(880));
+        checkTransformX(firstSlide.transform, inDirection(trackWidth));
         checkTransformX(lastSlide.transform, 0);
 
         fireEvent.mouseDown(gallery.viewPort, { clientX: 100 });
         fireEvent.mouseMove(gallery.viewPort, { clientX: 100 + inDirection(-85) });
         vi.advanceTimersByTime(32);
         checkTransformX(firstSlide.transform, 0);
-        checkTransformX(lastSlide.transform, inDirection(-880));
+        checkTransformX(lastSlide.transform, inDirection(-trackWidth));
 
         fireEvent.mouseUp(gallery.viewPort);
         expect(onChange).toHaveBeenNthCalledWith(2, 1);
