@@ -24,8 +24,7 @@ export function FooterLinks() {
   return (
     <>
       <LogoIcon width={44} height={23} viewBox="0 0 73 36" />
-      <LogoIconUwu />•<FooterLink href="/blog">Блог</FooterLink>•
-      <FooterLink href="/icons/">Иконки</FooterLink>•
+      <LogoIconUwu />•<FooterLink href="/icons/">Иконки</FooterLink>•
       <FooterLink href="https://vkcom.github.io/vkui-tokens/">Токены</FooterLink>•
       <UwuModeSwitcher />
     </>

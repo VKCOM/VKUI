@@ -4,7 +4,7 @@ export const SITE_URL = 'https://vkui.io';
 export const SITE_TITLE = 'VKUI – React UI Kit';
 export const SITE_DESCRIPTION =
   'VKUI — библиотека адаптивных React-компонентов для создания мобильных и веб-приложений.';
-export const SITE_IMAGE = '/blog/new-docs-2025.png';
+export const SITE_IMAGE = '/og-image.png';
 
 type PageMetadata = Metadata & { image?: string };
 
