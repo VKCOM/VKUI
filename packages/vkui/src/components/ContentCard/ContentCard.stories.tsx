@@ -34,7 +34,7 @@ Playground.args = {
 };
 
 export const SkeletonExample: StoryFn = () => (
-  <Card style={{ width: 300, overflow: 'hidden' }} aria-busy>
+  <Card Component="div" mode="outline" style={{ width: 300, overflow: 'hidden' }} aria-busy>
     <Skeleton width="100%" height={150} borderRadius={0} />
     <Box padding="system">
       <Skeleton width={80} />

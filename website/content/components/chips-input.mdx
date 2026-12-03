@@ -179,6 +179,19 @@ const [colors, setColors] = React.useState([]);
   ```
 </Playground>
 
+## Состояние загрузки
+
+Пока поле недоступно, покажите `SelectMimicry` с заглушкой выбранных значений. Передайте `after={null}`, чтобы скрыть стрелку.
+
+{/* @example-description: Заглушка поля `ChipsInput` на основе `SelectMimicry`. */}
+<Playground style={{ maxWidth: 270 }}>
+  ```jsx
+  <SelectMimicry after={null} aria-busy>
+    <Skeleton width={60} /> <Skeleton width={60} />
+  </SelectMimicry>
+  ```
+</Playground>
+
 ## Доступность (a11y) [#a11y]
 
 Компонент обеспечивает базовую доступность через стандартные `HTML`-атрибуты и `ARIA`-роли.

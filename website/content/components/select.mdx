@@ -159,7 +159,7 @@ const [color, setColor] = React.useState('red');
 {/* @example-description: Заглушка поля `Select` на основе `SelectMimicry`. */}
 <Playground style={{ width: 270 }}>
   ```jsx
-  <SelectMimicry aria-busy>
+  <SelectMimicry after={<Skeleton width={16} />} aria-busy>
     <Skeleton width={120} />
   </SelectMimicry>
   ```

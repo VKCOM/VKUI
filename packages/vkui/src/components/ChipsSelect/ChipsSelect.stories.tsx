@@ -6,6 +6,8 @@ import { getFormFieldIconsPresets } from '../../testing/presets/getFormFieldIcon
 import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
 import type { ChipOption } from '../ChipsInputBase/types';
 import { FormItem } from '../FormItem/FormItem';
+import { SelectMimicry } from '../SelectMimicry/SelectMimicry';
+import { Skeleton } from '../Skeleton/Skeleton';
 import { ChipsSelect, type ChipsSelectProps } from './ChipsSelect';
 
 const iconsPresets = getFormFieldIconsPresets();
@@ -65,3 +67,9 @@ Playground.args = {
     },
   ],
 };
+
+export const SkeletonExample: StoryFn = () => (
+  <SelectMimicry style={{ width: 300 }} after={<Skeleton width={16} />} aria-busy>
+    <Skeleton width={60} /> <Skeleton width={60} />
+  </SelectMimicry>
+);

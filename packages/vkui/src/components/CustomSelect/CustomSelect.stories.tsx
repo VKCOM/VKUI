@@ -59,7 +59,7 @@ Playground.args = {
 };
 
 export const SkeletonExample: StoryFn = () => (
-  <SelectMimicry style={{ width: 300 }} aria-busy>
+  <SelectMimicry style={{ width: 300 }} after={<Skeleton width={16} />} aria-busy>
     <Skeleton width={120} />
   </SelectMimicry>
 );

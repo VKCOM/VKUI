@@ -140,7 +140,7 @@ const [gender, setGender] = React.useState('f');
 {/* @example-description: Заглушка поля `NativeSelect` на основе `SelectMimicry`. */}
 <Playground style={{ maxWidth: 280 }}>
   ```jsx
-  <SelectMimicry aria-busy>
+  <SelectMimicry after={<Skeleton width={16} />} aria-busy>
     <Skeleton width={120} />
   </SelectMimicry>
   ```
