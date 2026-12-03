@@ -17,17 +17,15 @@ export function PlatformPicker({ className }: { className?: string }) {
       const { updateThemeData, updatePlatform, updatePlaygroundLoading, themeName } =
         store.getState();
 
-      if (DEFAULT_THEME_NAMES.includes(themeName as 'vkBase' | 'vkIOS' | 'vkCom')) {
+      if (DEFAULT_THEME_NAMES.includes(themeName)) {
         updatePlaygroundLoading(true);
 
-        let newThemeName = DEFAULT_THEME_FOR_PLATFORM[newPlatform];
-        let newColorSchemeOptions = getDefaultByThemesPresets(newThemeName).colorSchemeOptions;
+        const newThemeName = DEFAULT_THEME_FOR_PLATFORM[newPlatform];
+        const { colorSchemeOptions } = getDefaultByThemesPresets(newThemeName);
 
         try {
-          if (newThemeName !== 'vkBase') {
-            await loadTheme(newThemeName, newColorSchemeOptions);
-          }
-          updateThemeData(newThemeName, newColorSchemeOptions);
+          await loadTheme(newThemeName, colorSchemeOptions);
+          updateThemeData(newThemeName, colorSchemeOptions);
           updatePlatform(newPlatform);
         } catch (error) {
           // eslint-disable-next-line no-console
