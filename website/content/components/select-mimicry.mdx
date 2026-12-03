@@ -47,6 +47,19 @@ tags: selection
   ```
 </Playground>
 
+## Состояние загрузки
+
+Передайте `Skeleton` в `children` и `after`, чтобы заменить выбранное значение и стрелку.
+
+{/* @example-description: `SelectMimicry` с заглушкой вместо выбранного значения. */}
+<Playground style={{ width: 270 }}>
+  ```jsx
+  <SelectMimicry after={<Skeleton width={16} />} aria-busy>
+    <Skeleton width={120} />
+  </SelectMimicry>
+  ```
+</Playground>
+
 ## Доступность (a11y) [#a11y]
 
 Компонент принимает стандартные атрибуты `aria-*`.

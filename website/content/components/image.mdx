@@ -120,6 +120,24 @@ tags: media
   ```
 </Playground>
 
+## Состояние загрузки
+
+Задайте заглушке те же размеры и радиус скругления, что и у изображения.
+
+{/* @example-description: Заглушка для квадратного изображения размером `96px`. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" separator="hide">
+    <Skeleton
+      width={96}
+      height={96}
+      borderRadius="var(--vkui--size_border_radius--regular)"
+      aria-label="Изображение загружается"
+    />
+  </Group>
+  ```
+</Playground>
+
 ## Свойства и методы [#api]
 
 <PropsTable name="Image">

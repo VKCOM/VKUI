@@ -152,6 +152,19 @@ const [color, setColor] = React.useState('red');
 </View>
 ```
 
+## Состояние загрузки
+
+Пока варианты загружаются, покажите `SelectMimicry` со `Skeleton`. Так поле сохранит внешний вид и высоту при смене плотности интерфейса.
+
+{/* @example-description: Заглушка поля `Select` на основе `SelectMimicry`. */}
+<Playground style={{ width: 270 }}>
+  ```jsx
+  <SelectMimicry after={<Skeleton width={16} />} aria-busy>
+    <Skeleton width={120} />
+  </SelectMimicry>
+  ```
+</Playground>
+
 ## Доступность (a11y) [#a11y]
 
 Свяжите список с текстовой меткой, чтобы скринридер объявлял его назначение.

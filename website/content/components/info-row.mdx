@@ -73,6 +73,21 @@ tags: list
 </InfoRow>
 ```
 
+## Состояние загрузки
+
+Передайте отдельные заглушки для заголовка в `header` и для значения в `children`.
+
+{/* @example-description: Заглушка `InfoRow` для заголовка и значения. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" separator="hide">
+    <InfoRow header={<Skeleton width={80} />} aria-busy>
+      <Skeleton width={120} />
+    </InfoRow>
+  </Group>
+  ```
+</Playground>
+
 ## Свойства и методы [#api]
 
 <PropsTable name="InfoRow" />

@@ -139,6 +139,23 @@ tags: notification
   ```
 </Playground>
 
+## Состояние загрузки
+
+Чтобы сохранить расположение элементов `Banner` во время загрузки, передайте заглушки в `before`, `title`, `subtitle` и `actions`.
+
+{/* @example-description: Заглушка `Banner` с изображением, текстом и действием. */}
+<Playground>
+  ```jsx
+  <Banner
+    before={<Skeleton width={48} height={48} borderRadius="50%" />}
+    title={<Skeleton width={140} />}
+    subtitle={<Skeleton width={200} />}
+    actions={<Skeleton width={96} height={28} />}
+    aria-busy
+  />
+  ```
+</Playground>
+
 ## Свойства и методы [#api]
 
 <PropsTable name="Banner" />

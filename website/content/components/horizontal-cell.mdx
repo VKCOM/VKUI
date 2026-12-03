@@ -37,6 +37,31 @@ tags: list
 | `auto`            | Контент произвольной ширины    | не ограничена |
 | Числовое значение | Любые пользовательские размеры | задаётся явно |
 
+## Состояние загрузки
+
+Покажите несколько `HorizontalCell` с заглушками изображения и заголовка, чтобы сохранить размеры элементов списка.
+
+{/* @example-description: Горизонтальный список `HorizontalCell` с заглушками. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" separator="hide" style={{ width: '100%' }}>
+    <HorizontalScroll>
+      <Flex>
+        {[1, 2, 3, 4].map((item) => (
+          <HorizontalCell key={item} title={<Skeleton width={48} />}>
+            <Skeleton
+              width={56}
+              height={56}
+              borderRadius="var(--vkui--size_border_radius--regular)"
+            />
+          </HorizontalCell>
+        ))}
+      </Flex>
+    </HorizontalScroll>
+  </Group>
+  ```
+</Playground>
+
 ## Свойства и методы [#api]
 
 <PropsTable name="HorizontalCell" />

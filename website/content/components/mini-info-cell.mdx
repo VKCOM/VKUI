@@ -126,6 +126,21 @@ tags: list
 - В режиме `nowrap` используйте короткий текст;
 - Для связанных строк используйте общий `Group` с отступами.
 
+## Состояние загрузки
+
+Передайте заглушку иконки размером `20px` в `before`, а заглушку текста — в `children`.
+
+{/* @example-description: Заглушка `MiniInfoCell` с иконкой и текстовой строкой. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" separator="hide">
+    <MiniInfoCell before={<Skeleton width={20} height={20} borderRadius="50%" />} aria-busy>
+      <Skeleton width={220} />
+    </MiniInfoCell>
+  </Group>
+  ```
+</Playground>
+
 ## Доступность (a11y) [#a11y]
 
 - Для кликабельных элементов добавляйте `aria-label`.

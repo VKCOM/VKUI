@@ -88,6 +88,19 @@ tags: media
 
 В `src` передавайте от одного до четырёх изображений. Компонент игнорирует остальные.
 
+## Состояние загрузки
+
+Если число изображений ещё неизвестно, используйте одну круглую заглушку того же размера, что и `GridAvatar`.
+
+{/* @example-description: Круглая заглушка для `GridAvatar` размером `48px`. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" separator="hide">
+    <Skeleton width={48} height={48} borderRadius="50%" aria-label="Аватары загружаются" />
+  </Group>
+  ```
+</Playground>
+
 ## Свойства и методы [#api]
 
 <PropsTable name="GridAvatar">

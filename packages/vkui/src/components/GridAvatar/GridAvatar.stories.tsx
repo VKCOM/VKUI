@@ -4,7 +4,9 @@ import { CanvasFullLayout } from '../../storybook/constants';
 import { IconExampleForBadgeBasedOnImageBaseSize } from '../../testing/icons';
 import { getAvatarUrl } from '../../testing/mock';
 import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
+import { Group } from '../Group/Group';
 import { imageBaseSizes } from '../ImageBase/types';
+import { Skeleton } from '../Skeleton/Skeleton';
 import { GridAvatar, type GridAvatarProps } from './GridAvatar';
 
 type StoryGridAvatarProps = GridAvatarProps & { badged: boolean };
@@ -52,3 +54,9 @@ Playground.args = {
   src: [getAvatarUrl(), getAvatarUrl(), getAvatarUrl(), getAvatarUrl()],
   badged: false,
 };
+
+export const SkeletonExample: StoryFn = () => (
+  <Group layoutMode="card" separator="hide">
+    <Skeleton width={48} height={48} borderRadius="50%" aria-label="Аватары загружаются" />
+  </Group>
+);

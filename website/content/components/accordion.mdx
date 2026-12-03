@@ -213,6 +213,30 @@ return(
 <Accordion unmountOnCollapsed />
 ```
 
+## Состояние загрузки
+
+В раскрытом `Accordion` поместите заглушку заголовка в `Accordion.Summary`, а заглушки строк — в `Accordion.Content`.
+
+{/* @example-description: Раскрытый `Accordion` с заглушками заголовка и содержимого. */}
+<Playground Wrapper={BlockWrapper} style={{ height: 180 }}>
+  ```jsx
+  <Group layoutMode="card" separator="hide">
+    <Accordion expanded>
+      <Accordion.Summary>
+        <Skeleton width={180} />
+      </Accordion.Summary>
+      <Accordion.Content>
+        <Box padding="system">
+          <Skeleton width="100%" />
+          <Skeleton width="100%" />
+          <Skeleton width="75%" />
+        </Box>
+      </Accordion.Content>
+    </Accordion>
+  </Group>
+  ```
+</Playground>
+
 ## Доступность (a11y) [#a11y]
 
 Компонент следует рекомендациям [WAI-ARIA для аккордеона](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/).

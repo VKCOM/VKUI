@@ -93,6 +93,24 @@ import ListContent from './_partials/list-content.mdx';
 
 <ListContent />
 
+## Состояние загрузки
+
+Сохраните размер аватара и количество строк текста. Передайте заглушки в `before`, `subtitle` и `children`.
+
+{/* @example-description: Заглушка `Cell` с аватаром и двумя строками текста. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" separator="hide">
+    <Cell
+      before={<Skeleton width={48} height={48} borderRadius="50%" />}
+      subtitle={<Skeleton width={90} />}
+    >
+      <Skeleton width={140} />
+    </Cell>
+  </Group>
+  ```
+</Playground>
+
 ## Свойства и методы [#api]
 
 <PropsTable name={["Cell", "List"]}>

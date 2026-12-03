@@ -153,6 +153,19 @@ import { calcInitialsAvatarColor } from '@vkontakte/vkui';
 - поддержка всех стандартных HTML-атрибутов `<img>`;
 - сохранение пропорций изображения при изменении размеров.
 
+## Состояние загрузки
+
+Задайте заглушке тот же размер, что и у `Avatar`, и укажите `borderRadius="50%"`.
+
+{/* @example-description: Круглая заглушка для `Avatar` размером `48px`. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" separator="hide">
+    <Skeleton width={48} height={48} borderRadius="50%" aria-label="Аватар загружается" />
+  </Group>
+  ```
+</Playground>
+
 ## Свойства и методы [#api]
 
 <PropsTable name="Avatar">

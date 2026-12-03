@@ -97,6 +97,24 @@ import { BlockWrapper } from '@/components/wrappers';
   ```
 </Playground>
 
+## Состояние загрузки
+
+Передайте отдельные заглушки для аватара в `before`, для заголовка в `children` и для подзаголовка в `subtitle`.
+
+{/* @example-description: Заглушка `SimpleCell` с аватаром и двумя строками текста. */}
+<Playground Wrapper={BlockWrapper} style={{ maxWidth: 320 }}>
+  ```jsx
+  <Group layoutMode="card" separator="hide">
+    <SimpleCell
+      before={<Skeleton width={48} height={48} borderRadius="50%" />}
+      subtitle={<Skeleton width={90} />}
+    >
+      <Skeleton width={140} />
+    </SimpleCell>
+  </Group>
+  ```
+</Playground>
+
 ## Доступность (a11y) [#a11y]
 
 ### Поведение как кнопка

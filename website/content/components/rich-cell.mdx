@@ -111,6 +111,26 @@ tags: list
   ```
 </Playground>
 
+## Состояние загрузки
+
+Сохраните размер аватара в `before` и используйте отдельную заглушку для каждой строки текста.
+
+{/* @example-description: `RichCell` с заглушками аватара и нескольких строк текста. */}
+<Playground>
+  ```jsx
+  <Group layoutMode="card" separator="hide">
+    <RichCell
+      before={<Skeleton width={72} height={72} borderRadius="50%" />}
+      overTitle={<Skeleton width={80} />}
+      subtitle={<Skeleton width={160} />}
+      extraSubtitle={<Skeleton width={120} />}
+    >
+      <Skeleton width={140} />
+    </RichCell>
+  </Group>
+  ```
+</Playground>
+
 ## Свойства и методы [#api]
 
 <PropsTable name="RichCell" />
