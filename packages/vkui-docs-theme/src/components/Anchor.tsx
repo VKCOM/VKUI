@@ -38,6 +38,15 @@ export function Anchor({ href = '', as, children, ...props }: AnchorProps) {
       );
     }
 
+    if (href.startsWith('/') && !href.startsWith('//') && href.endsWith('.txt')) {
+      const basePath = process.env.NEXT_PUBLIC_VKUI_DOCS_BASE_PATH || '';
+      return (
+        <Link href={`${basePath}${href}`} {...props}>
+          {children}
+        </Link>
+      );
+    }
+
     return (
       <Link href={href} Component={NextLink} as={as} {...props}>
         {children}
