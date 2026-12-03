@@ -1,5 +1,9 @@
-import type { ColorSchemeType } from '@vkontakte/vkui';
-import { VKUI_TOKENS_THEMES_BASE_URL } from './constants';
+import { type ColorSchemeType, Platform } from '@vkontakte/vkui';
+import {
+  DEFAULT_THEME_FOR_PLATFORM,
+  type DefaultThemeName,
+  VKUI_TOKENS_THEMES_BASE_URL,
+} from './constants';
 import type { ColorSchemeOptionProps, ThemeDefinitionProps } from './types';
 
 export function getThemeCSSUrl(themeName: string) {
@@ -26,7 +30,7 @@ export async function loadCSS(url: string) {
 }
 
 export async function loadTheme(themeName: string, colorSchemeOptions: ColorSchemeOptionProps[]) {
-  if (themeName === 'vkBase') {
+  if (themeName === DEFAULT_THEME_FOR_PLATFORM[Platform.ANDROID]) {
     return Promise.resolve();
   }
 
@@ -40,7 +44,7 @@ export const makeTokenClassName = (themeName: string, colorScheme: ColorSchemeTy
 };
 
 export const getDefaultByThemesPresets = (
-  themeName: 'vkBase' | 'vkIOS' | 'vkCom' = 'vkBase',
+  themeName: DefaultThemeName = DEFAULT_THEME_FOR_PLATFORM[Platform.ANDROID],
 ): ThemeDefinitionProps => {
   return {
     themeName: themeName,

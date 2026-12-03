@@ -6,8 +6,8 @@ import type { PlatformType } from '../platform';
  * @example
  * ```ts
  * const tokensClassNames = {
- *  light: 'vkui--vkBase-light',
- *  dark: 'vkui--vkBase-dark',
+ *  light: 'vkui--legoAndroid--light',
+ *  dark: 'vkui--legoAndroid--dark',
  * }
  * ```
  */
@@ -21,8 +21,8 @@ export type TokensClassNamesByAppearances = {
  * ```ts
  * const tokensClassNames = {
  *  android: {
- *   light: 'vkui--vkBase-light',
- *   dark: 'vkui--vkBase-dark',
+ *   light: 'vkui--legoAndroid--light',
+ *   dark: 'vkui--legoAndroid--dark',
  *  },
  *  // ...
  * };

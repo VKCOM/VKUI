@@ -2,7 +2,10 @@
   --vkui_internal--snackbar-body_layout_vertical_action_shift: calc(
     -1 *
     (
-      var(--vkui--size_button_small_height--compact) -
+      var(
+        --vkui--size_button_small_height--compact,
+        var(--vkui--size_button_small_height--regular)
+      ) -
       var(--vkui--font_subhead--line_height--compact)
     ) /
     2
