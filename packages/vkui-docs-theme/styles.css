@@ -1,10 +1,10 @@
 /* vkui-tokens */
-@import '@vkontakte/vkui-tokens/themes/vkBase/cssVars/declarations/onlyVariables.css'
+@import '@vkontakte/vkui-tokens/themes/legoAndroid/cssVars/declarations/onlyVariables.css'
   (prefers-color-scheme: light);
-@import '@vkontakte/vkui-tokens/themes/vkBaseDark/cssVars/declarations/onlyVariables.css'
+@import '@vkontakte/vkui-tokens/themes/legoAndroidDark/cssVars/declarations/onlyVariables.css'
   (prefers-color-scheme: dark);
-@import '@vkontakte/vkui-tokens/themes/vkBase/cssVars/declarations/onlyVariablesLocal.css';
-@import '@vkontakte/vkui-tokens/themes/vkBaseDark/cssVars/declarations/onlyVariablesLocal.css';
+@import '@vkontakte/vkui-tokens/themes/legoAndroid/cssVars/declarations/onlyVariablesLocal.css';
+@import '@vkontakte/vkui-tokens/themes/legoAndroidDark/cssVars/declarations/onlyVariablesLocal.css';
 
 /* VKUI styles */
 @import '../vkui/src/styles/constants.css';

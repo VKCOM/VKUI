@@ -32,7 +32,7 @@ export const PlaygroundStoreProvider = ({ children }: PlaygroundStoreProviderPro
         await loadTheme(themeName, colorSchemeOptions);
       } catch (error) {
         const { themeName: defaultThemeName, colorSchemeOptions: defaultColorSchemeOptions } =
-          getDefaultByThemesPresets('vkBase');
+          getDefaultByThemesPresets();
         updateThemeData(defaultThemeName, defaultColorSchemeOptions);
       } finally {
         updatePlaygroundLoading(false);

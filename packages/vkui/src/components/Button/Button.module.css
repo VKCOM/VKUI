@@ -4,7 +4,10 @@
   display: inline-block;
   min-inline-size: var(--vkui--size_button_minimum_width--regular);
   max-inline-size: 100%;
-  min-block-size: var(--vkui--size_button_small_height--compact);
+  min-block-size: var(
+    --vkui--size_button_small_height--compact,
+    var(--vkui--size_button_small_height--regular)
+  );
   padding: 0;
   margin: 0;
   border: 0;
@@ -24,7 +27,10 @@
 }
 
 .singleIcon {
-  inline-size: var(--vkui--size_button_small_height--compact);
+  inline-size: var(
+    --vkui--size_button_small_height--compact,
+    var(--vkui--size_button_small_height--regular)
+  );
   min-inline-size: initial;
 }
 
@@ -561,7 +567,10 @@
 
 /* Sizes */
 .sizeM {
-  min-block-size: var(--vkui--size_button_medium_height--compact);
+  min-block-size: var(
+    --vkui--size_button_medium_height--compact,
+    var(--vkui--size_button_medium_height--regular)
+  );
 }
 
 .densityRegular.sizeM {
@@ -575,7 +584,10 @@
 }
 
 .sizeM.singleIcon {
-  inline-size: var(--vkui--size_button_medium_height--compact);
+  inline-size: var(
+    --vkui--size_button_medium_height--compact,
+    var(--vkui--size_button_medium_height--regular)
+  );
 }
 
 .densityRegular.sizeM.singleIcon {
@@ -589,7 +601,10 @@
 }
 
 .sizeL {
-  min-block-size: var(--vkui--size_button_large_height--compact);
+  min-block-size: var(
+    --vkui--size_button_large_height--compact,
+    var(--vkui--size_button_large_height--regular)
+  );
 }
 
 .densityRegular.sizeL {
@@ -603,7 +618,10 @@
 }
 
 .sizeL.singleIcon {
-  inline-size: var(--vkui--size_button_large_height--compact);
+  inline-size: var(
+    --vkui--size_button_large_height--compact,
+    var(--vkui--size_button_large_height--regular)
+  );
 }
 
 .densityRegular.sizeL.singleIcon {
