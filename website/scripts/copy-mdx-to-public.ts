@@ -24,7 +24,8 @@ async function renderFullDocumentationPage(
   await slugifyHeadings()(markdown);
   markdown.children = markdown.children.filter((node) => node.type !== 'yaml');
   const titleIndex = markdown.children.findIndex((node) => node.type === 'heading');
-  markdown.children.splice(titleIndex + 1, 0, {
+  const title = titleIndex === -1 ? [] : markdown.children.splice(titleIndex, 1);
+  markdown.children.unshift(...title, {
     type: 'paragraph',
     children: [
       { type: 'link', url: pageUrl.href, children: [{ type: 'text', value: 'Источник' }] },
