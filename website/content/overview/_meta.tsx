@@ -6,11 +6,8 @@ const meta: MetaRecord = {
   'install': 'Установка',
   'usage': 'Использование',
   'components-showcase': 'Витрина компонентов',
-  'mcp': 'MCP-сервер',
-  'llms': {
-    title: 'llms.txt',
-    href: '/llms.txt',
-  },
+  'agents': 'Для AI-агентов',
+  'mcp': { display: 'hidden' },
   '#': {
     type: 'separator',
     title: 'Погружение',
