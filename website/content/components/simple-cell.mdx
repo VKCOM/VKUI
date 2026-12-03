@@ -84,13 +84,15 @@ import { BlockWrapper } from '@/components/wrappers';
 
 ### Блокировка
 
-Передайте `disabled`, чтобы заблокировать взаимодействие с ячейкой.
+При `disabled` ячейка становится полупрозрачной, а её обработчик `onClick` перестаёт срабатывать.
 
-{/* @example-description: Заблокированная `SimpleCell` в состоянии `disabled`. */}
+> Чтобы также заблокировать интерактивные элементы в `before` и `after`, передайте `disabled` каждому из них.
+
+{/* @example-description: `SimpleCell` и переключатель `Switch` в состоянии `disabled`. */}
 <Playground Wrapper={BlockWrapper}>
   ```jsx
-  <SimpleCell disabled subtitle="Недоступно для взаимодействия">
-    Заблокированный элемент
+  <SimpleCell Component="label" disabled after={<Switch defaultChecked disabled />}>
+    Уведомления
   </SimpleCell>
   ```
 </Playground>
