@@ -85,7 +85,7 @@ const config = {
           path.join(import.meta.dirname, 'packages/vkui/src/styles/missedThemeTokens.css'),
           path.join(
             import.meta.dirname,
-            'node_modules/@vkontakte/vkui-tokens/themes/vkBase/cssVars/declarations/index.css',
+            'node_modules/@vkontakte/vkui-tokens/themes/legoAndroid/cssVars/declarations/index.css',
           ),
           path.join(import.meta.dirname, 'packages/vkui-docs-theme/styles/constants.css'),
           path.join(import.meta.dirname, 'packages/vkui-docs-theme/styles/colors.css'),

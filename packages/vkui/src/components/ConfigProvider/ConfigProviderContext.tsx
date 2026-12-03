@@ -56,16 +56,16 @@ export interface ConfigProviderContextInterface {
    * @default
    * {
    *   android: {
-   *     light: 'vkui--vkBase--light',
-   *     dark: 'vkui--vkBase--dark',
+   *     light: 'vkui--legoAndroid--light',
+   *     dark: 'vkui--legoAndroid--dark',
    *   },
    *   ios: {
-   *     light: 'vkui--vkIOS--light',
-   *     dark: 'vkui--vkIOS--dark',
+   *     light: 'vkui--legoIOS--light',
+   *     dark: 'vkui--legoIOS--dark',
    *   },
    *   vkcom: {
-   *     light: 'vkui--vkCom--light',
-   *     dark: 'vkui--vkCom--dark',
+   *     light: 'vkui--legoWeb--light',
+   *     dark: 'vkui--legoWeb--dark',
    *   }
    * }
    */

@@ -28,8 +28,8 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 function script(storageKey: string, defaultColorScheme: ColorSchemeExtendedType) {
-  const LIGHT_CLASS_NAME = 'vkui--vkBase--light';
-  const DARK_CLASS_NAME = 'vkui--vkBase--dark';
+  const LIGHT_CLASS_NAME = 'vkui--legoAndroid--light';
+  const DARK_CLASS_NAME = 'vkui--legoAndroid--dark';
 
   let colorScheme = defaultColorScheme;
   try {
