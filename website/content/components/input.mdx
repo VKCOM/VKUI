@@ -94,62 +94,6 @@ const [text, setText] = React.useState('Текст');
   ```
 </Playground>
 
-## Поле только для чтения
-
-Передайте `readOnly`, чтобы запретить изменение значения. Пользователь по-прежнему может сфокусировать поле, выделить и скопировать текст.
-
-Если на странице настроек нужно показать название проекта и открывать диалог редактирования по нажатию на него, используйте [`Button`](/components/button) с текущим значением и иконкой редактирования. Свойство `mode="outline"` добавляет обводку, а `stretched` растягивает кнопку на ширину поля. Кнопка открывает диалог по нажатию `Enter` или пробела и не ставит текстовый курсор.
-
-{/* @example-description: Редактирование названия в `ModalCard`, которая открывается по нажатию на `Button`. */}
-<Playground style={{ maxWidth: 320 }}>
-  ```jsx
-  const [name, setName] = React.useState('Новый проект');
-  const [open, setOpen] = React.useState(false);
-
-  return (
-    <>
-      <FormItem top="Название">
-        <Button
-          type="button"
-          size="l"
-          mode="outline"
-          appearance="neutral"
-          align="left"
-          stretched
-          after={<Icon24PenOutline aria-hidden />}
-          aria-label={`Изменить название: ${name}`}
-          aria-haspopup="dialog"
-          onClick={() => setOpen(true)}
-        >
-          {name}
-        </Button>
-      </FormItem>
-      <ModalCard title="Изменить название" open={open} onClose={() => setOpen(false)}>
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            setName(String(new FormData(event.currentTarget).get('name')));
-            setOpen(false);
-          }}
-        >
-          <Flex direction="column" gap="s">
-            <Input
-              name="name"
-              defaultValue={name}
-              required
-              slotProps={{ input: { 'aria-label': 'Название' } }}
-            />
-            <Button type="submit" size="l" stretched>
-              Сохранить
-            </Button>
-          </Flex>
-        </form>
-      </ModalCard>
-    </>
-  );
-  ```
-</Playground>
-
 ## Доступность (a11y) [#a11y]
 
 Компонент поддерживает стандартные HTML-атрибуты поля ввода. Чтобы добавить заголовок и описание, используйте [`FormItem`](/components/form-item).
