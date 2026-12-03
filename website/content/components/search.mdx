@@ -29,7 +29,7 @@ tags: search, forms
 Размеры в теме `vkBase` зависят от [плотности интерфейса](/overview/adaptivity#density).
 
 - `Search` — высота поля `36px` при `density="regular"` и `32px` при `density="compact"`.
-- `Input` и `Button size="l"` — минимальная высота `44px` при `density="regular"` и `36px` при `density="compact"`.
+- Высота `Input` и минимальная высота `Button size="l"` — `44px` при `density="regular"` и `36px` при `density="compact"`.
 
 {/* @example-description: Поисковое поле в контенте с кнопкой сброса. */}
 <Playground style={{ maxWidth: 320 }}>
@@ -40,11 +40,11 @@ tags: search, forms
     <Flex direction="column" gap="s">
       <Input
         type="search"
-        aria-label="Поиск по названию"
         placeholder="Поиск по названию"
         before={<Icon20Search aria-hidden />}
         value={query}
         onChange={(event) => setQuery(event.target.value)}
+        slotProps={{ input: { 'aria-label': 'Поиск по названию' } }}
       />
       <Button size="l" mode="secondary" onClick={() => setQuery('')} disabled={!query}>
         Сбросить

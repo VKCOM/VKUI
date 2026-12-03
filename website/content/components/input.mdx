@@ -94,13 +94,11 @@ const [text, setText] = React.useState('Текст');
   ```
 </Playground>
 
-## Доступность (a11y) [#a11y]
+## Поле только для чтения
 
-Компонент поддерживает стандартные HTML-атрибуты поля ввода. Чтобы добавить заголовок и описание, используйте [`FormItem`](/components/form-item).
+Передайте `readOnly`, чтобы запретить изменение значения. Пользователь по-прежнему может сфокусировать поле, выделить и скопировать текст.
 
-### Открытие редактора
-
-Чтобы открыть редактор по нажатию на текущее значение, покажите его в [`Button`](/components/button). Редактор можно открыть с клавиатуры нажатием `Enter` или пробела. Поле с `readOnly` по-прежнему получает фокус и позволяет выделять текст.
+Если на странице настроек нужно показать название проекта и открывать диалог редактирования по нажатию на него, используйте [`Button`](/components/button) с текущим значением и иконкой редактирования. Свойство `mode="outline"` добавляет обводку, а `stretched` растягивает кнопку на ширину поля. Кнопка открывает диалог по нажатию `Enter` или пробела и не ставит текстовый курсор.
 
 {/* @example-description: Редактирование названия в `ModalCard`, которая открывается по нажатию на `Button`. */}
 <Playground style={{ maxWidth: 320 }}>
@@ -114,7 +112,9 @@ const [text, setText] = React.useState('Текст');
         <Button
           type="button"
           size="l"
-          mode="secondary"
+          mode="outline"
+          appearance="neutral"
+          align="left"
           stretched
           after={<Icon24PenOutline aria-hidden />}
           aria-label={`Изменить название: ${name}`}
@@ -133,7 +133,12 @@ const [text, setText] = React.useState('Текст');
           }}
         >
           <Flex direction="column" gap="s">
-            <Input name="name" aria-label="Название" defaultValue={name} required />
+            <Input
+              name="name"
+              defaultValue={name}
+              required
+              slotProps={{ input: { 'aria-label': 'Название' } }}
+            />
             <Button type="submit" size="l" stretched>
               Сохранить
             </Button>
@@ -144,6 +149,10 @@ const [text, setText] = React.useState('Текст');
   );
   ```
 </Playground>
+
+## Доступность (a11y) [#a11y]
+
+Компонент поддерживает стандартные HTML-атрибуты поля ввода. Чтобы добавить заголовок и описание, используйте [`FormItem`](/components/form-item).
 
 ## Свойства и методы [#api]
 
