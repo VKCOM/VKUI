@@ -2,23 +2,19 @@ export function transformer() {
   return async (tree) => {
     const visit = await import('unist-util-visit').then((module) => module.visit);
 
-    const promises = [];
-
     visit(tree, 'heading', (jsxNode) => {
       if (jsxNode.depth !== 1 && jsxNode.depth !== 2) {
         return;
       }
 
-      promises.push(async () => transformCode(jsxNode));
+      stripHeadingTag(jsxNode);
     });
-
-    await Promise.all(promises.map((p) => p()));
   };
 }
 
 const CUSTOM_ANCHOR_REG_EXP = /\s*\[(tag:[^]+?)]\s*$/;
 
-async function transformCode(jsxNode) {
+export function stripHeadingTag(jsxNode) {
   const lastChild = jsxNode.children.at(-1);
   if (!lastChild || lastChild.type !== 'text') {
     return;

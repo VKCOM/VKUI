@@ -1,6 +1,13 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import type { Heading, PhrasingContent } from 'mdast';
+import remarkGfm from 'remark-gfm';
+import remarkMdx from 'remark-mdx';
+import remarkParse from 'remark-parse';
+import { unified } from 'unified';
+import { EXIT, visit } from 'unist-util-visit';
 import { SITE_URL } from '../lib/metadata.ts';
+import { stripHeadingTag } from '../remark-plugins/remarkHeading.mjs';
 import { componentNameFromSlug } from './common/componentNameFromSlug.ts';
 import {
   collectWebsiteDocumentationPages,
@@ -11,6 +18,7 @@ import { parseFrontmatter } from './common/parseFrontmatter.ts';
 import { runIfMain } from './common/runIfMain.ts';
 
 const PUBLIC_DIRECTORY = path.resolve(import.meta.dirname, '../public');
+const mdxParser = unified().use(remarkParse).use(remarkMdx).use(remarkGfm);
 
 export const SECTION_ORDER = ['overview', 'components', 'icons', 'integrations', 'migrations'];
 
@@ -33,6 +41,27 @@ function getPageTitle(fileName: string): string {
   return componentNameFromSlug(slug);
 }
 
+function getHeadingText(node: Heading | PhrasingContent): string {
+  if ('children' in node) {
+    return node.children.map(getHeadingText).join('');
+  }
+  return 'value' in node ? node.value : '';
+}
+
+function getMdxTitle(body: string): string {
+  let title = '';
+  visit(mdxParser.parse(body), { type: 'heading', depth: 1 }, (heading) => {
+    stripHeadingTag(heading);
+    const lastChild = heading.children[heading.children.length - 1];
+    if (lastChild?.type === 'text') {
+      lastChild.value = lastChild.value.replace(/\s*\[#[^]+?]\s*$/, '');
+    }
+    title = getHeadingText(heading).trim();
+    return EXIT;
+  });
+  return title;
+}
+
 export function renderLlmsTxt(
   contentDirectory: string,
   mdxFiles: readonly string[],
@@ -46,12 +75,14 @@ export function renderLlmsTxt(
     const fileName = path.basename(filePath);
 
     const content = fs.readFileSync(filePath, 'utf-8');
-    const { data: frontmatter } = parseFrontmatter(content);
+    const { data: frontmatter, body } = parseFrontmatter(content);
     if (format === 'sitemap' && frontmatter.other?.hidden) {
       continue;
     }
     const title =
-      frontmatter.title || (relativePath === 'icons/index.mdx' ? 'Иконки' : getPageTitle(fileName));
+      frontmatter.title ||
+      (format === 'sitemap' ? getMdxTitle(body) : '') ||
+      (relativePath === 'icons/index.mdx' ? 'Иконки' : getPageTitle(fileName));
 
     (sections[dirName] ??= []).push({
       title,
@@ -91,7 +122,9 @@ export function renderLlmsTxt(
 
     for (const page of pages) {
       const description = page.description ? `: ${page.description}` : '';
-      lines.push(`- [${page.title}](${page.url})${description}`);
+      const label =
+        format === 'sitemap' ? page.title.replace(/[\\`*_[\]<>~&]/g, '\\$&') : page.title;
+      lines.push(`- [${label}](${page.url})${description}`);
     }
 
     lines.push('');
