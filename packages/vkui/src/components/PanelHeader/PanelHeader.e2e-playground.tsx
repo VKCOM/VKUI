@@ -1,6 +1,6 @@
 import { ComponentPlayground, type ComponentPlaygroundProps } from '@vkui-e2e/playground-helpers';
 import { Avatar } from '../Avatar/Avatar';
-import { Div } from '../Div/Div';
+import { Box } from '../Box/Box';
 import { PanelHeaderButton } from '../PanelHeaderButton/PanelHeaderButton';
 import { PanelHeader, type PanelHeaderProps } from './PanelHeader';
 
@@ -53,7 +53,7 @@ export const PanelHeaderPlayground = (props: ComponentPlaygroundProps) => {
             }}
           >
             <PanelHeader {...props} />
-            <Div>Panel</Div>
+            <Box padding="system">Panel</Box>
           </div>
         </>
       )}

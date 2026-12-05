@@ -3,7 +3,7 @@
 import { noop } from '@vkontakte/vkjs';
 import {
   Avatar,
-  Div,
+  Box,
   Panel,
   PanelHeader,
   PanelHeaderBack,
@@ -27,7 +27,7 @@ export const PanelHeaderContentPreview = () => {
             Влад Анесов
           </PanelHeaderContent>
         </PanelHeader>
-        <Div>PanelHeaderContent</Div>
+        <Box padding="system">PanelHeaderContent</Box>
       </Panel>
     </View>
   );

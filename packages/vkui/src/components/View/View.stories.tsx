@@ -5,9 +5,9 @@ import { getRandomUsers } from '../../testing/mock';
 import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
 import { Alert } from '../Alert/Alert';
 import { Avatar } from '../Avatar/Avatar';
+import { Box } from '../Box/Box';
 import { CellButton } from '../CellButton/CellButton';
 import { ConfigProviderOverride } from '../ConfigProvider/ConfigProviderOverride';
-import { Div } from '../Div/Div';
 import { FormItem } from '../FormItem/FormItem';
 import { Gallery } from '../Gallery/Gallery';
 import { Group } from '../Group/Group';
@@ -63,9 +63,13 @@ function ProfilePanelContent({
       <PanelHeader before={<PanelHeaderBack onClick={onBack} />}>Профиль</PanelHeader>
       <Group>
         <Placeholder>Теперь свайпните от левого края направо, чтобы вернуться</Placeholder>
-        <Div style={{ height: 50, background: '#eee' }} data-vkui-swipe-back={false}>
+        <Box
+          padding="system"
+          style={{ height: 50, background: '#eee' }}
+          data-vkui-swipe-back={false}
+        >
           Здесь свайпбек отключен
-        </Div>
+        </Box>
       </Group>
       <Group>
         <CellButton onClick={onSettingsClick}>Настройки</CellButton>

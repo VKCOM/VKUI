@@ -5,7 +5,7 @@ import { withVKUILayout } from '../../storybook/VKUIDecorators';
 import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
 import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
 import { Avatar } from '../Avatar/Avatar';
-import { Div } from '../Div/Div';
+import { Box } from '../Box/Box';
 import { Panel } from '../Panel/Panel';
 import { PanelHeader } from '../PanelHeader/PanelHeader';
 import { PanelHeaderBack } from '../PanelHeaderBack/PanelHeaderBack';
@@ -43,7 +43,7 @@ export const Playground: StoryFn<PanelHeaderContentProps> = () => {
             Влад Анесов
           </PanelHeaderContent>
         </PanelHeader>
-        <Div>PanelHeaderContent</Div>
+        <Box padding="system">PanelHeaderContent</Box>
       </Panel>
     </View>
   );

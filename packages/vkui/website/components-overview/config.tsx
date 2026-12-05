@@ -47,7 +47,6 @@ import {
   DateInput,
   DateRangeInput,
   DisplayTitle,
-  Div,
   DropZone,
   EllipsisText,
   File,
@@ -146,7 +145,6 @@ import { Playground as CounterPlayground } from '../../src/components/Counter/Co
 import { Playground as CustomScrollViewPlayground } from '../../src/components/CustomScrollView/CustomScrollView.stories';
 import { Playground as DateInputPlayground } from '../../src/components/DateInput/DateInput.stories';
 import { Playground as DateRangeInputPlayground } from '../../src/components/DateRangeInput/DateRangeInput.stories';
-import { Playground as DivPlayground } from '../../src/components/Div/Div.stories';
 import { Playground as DropZonePlayground } from '../../src/components/DropZone/DropZone.stories';
 import { Playground as FilePlayground } from '../../src/components/File/File.stories';
 import { Playground as FlexPlayground } from '../../src/components/Flex/Flex.stories';
@@ -284,13 +282,6 @@ export const COMPONENTS_DATA: Record<string, ComponentConfigData> = {
       children: <Icon20GiftCircleFillRed width={32} height={32} />,
     },
     decorator: ImageDecorator,
-  },
-  Div: {
-    component: Div,
-    playgroundRender: DivPlayground,
-    args: DivPlayground.args,
-    decorator: Group,
-    minWidth: 150,
   },
   Spacing: {
     component: Spacing,
@@ -1126,7 +1117,6 @@ export const CONFIG: Array<{ title: string; displayTitle: string; components: st
       'CardGrid',
       'CardScroll',
       'CellButtonGroup',
-      'Div',
       'Flex',
       'FormLayoutGroup',
       'Footer',
