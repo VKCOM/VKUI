@@ -5670,7 +5670,7 @@ __metadata:
     "@types/prompts": "npm:^2.4.9"
     chalk: "npm:^6.0.1"
     commander: "npm:^15.1.0"
-    cross-spawn: "npm:^7.1.0"
+    cross-spawn: "npm:^8.0.0"
     jscodeshift: "npm:^17.4.0"
     prompts: "npm:^2.4.2"
     typescript: "npm:^6.0.3"
@@ -7601,14 +7601,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cross-spawn@npm:^7.1.0":
-  version: 7.1.0
-  resolution: "cross-spawn@npm:7.1.0"
+"cross-spawn@npm:^8.0.0":
+  version: 8.0.0
+  resolution: "cross-spawn@npm:8.0.0"
   dependencies:
-    path-key: "npm:^3.1.0"
+    path-key: "npm:^4.0.0"
     shebang-command: "npm:^2.0.0"
-    which: "npm:^2.0.1"
-  checksum: 10/9a280f57b04820f42be1bc14092181e4e6395b2e5f980c97ca3ef45d149e35ddeaedc9ccca5febefc1730c51911ff231b03374852f9f022ed544448e240fc8c5
+  checksum: 10/2dd382a9a2894a87225be4bd652e7e06bb3e70e8807814bd38e6ca9ba05c56e956752a6c897062a6f2f75ed570f9ab284ee3bee6b27b4ddc0a8403b931648f93
   languageName: node
   linkType: hard
 
