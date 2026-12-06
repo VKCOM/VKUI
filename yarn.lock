@@ -5739,15 +5739,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vkontakte/icons@npm:^3.81.0":
-  version: 3.81.0
-  resolution: "@vkontakte/icons@npm:3.81.0"
+"@vkontakte/icons@npm:^3.82.0":
+  version: 3.82.0
+  resolution: "@vkontakte/icons@npm:3.82.0"
   dependencies:
     "@swc/helpers": "npm:^0.5.24"
     "@vkontakte/icons-sprite": "npm:^3.3.0"
   peerDependencies:
     react: ^18 || ^19
-  checksum: 10/54811d3bf1952c3a587d31432da093afcd4d73495f7623adbacb75a08c88b8aa1941eb324c30c57fa4f91fc25b728d7d634624c9268ecf2a785285f4aada6f06
+  checksum: 10/57b9d83c21cfdbafd46394b0ea0bfa33df22223dd580d305e66caebbfd689a24d7a9500dd628de40cb385ed19a5324b647b9ddb3114c74bd56d6619909218d37
   languageName: node
   linkType: hard
 
@@ -5833,7 +5833,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@vkontakte/vkui-docs-theme@workspace:packages/vkui-docs-theme"
   dependencies:
-    "@vkontakte/icons": "npm:^3.81.0"
+    "@vkontakte/icons": "npm:^3.82.0"
     "@vkontakte/vkjs": "npm:^2.0.2"
     "@vkontakte/vkui": "workspace:^"
     "@vkontakte/vkui-tokens": "npm:4.103.0"
@@ -6017,7 +6017,7 @@ __metadata:
     "@swc/helpers": "npm:^0.5.24"
     "@types/node": "npm:*"
     "@types/postcss-import": "npm:^14.0.3"
-    "@vkontakte/icons": "npm:^3.81.0"
+    "@vkontakte/icons": "npm:^3.82.0"
     "@vkontakte/storybook-addons": "workspace:^"
     "@vkontakte/vkjs": "npm:^2.0.2"
     "@vkontakte/vkui-date-fns-tz": "npm:^0.0.6"
