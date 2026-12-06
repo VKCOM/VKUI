@@ -44,7 +44,7 @@
     "@vitest/eslint-plugin": "^1.6.28",
     "@vitest/utils": "^5.1.2",
     "@vkontakte/stylelint-config": "^4.2.0",
-    "@vkontakte/vkui-tokens": "4.103.0",
+    "@vkontakte/vkui-tokens": "4.104.0",
     "autoprefixer": "^10.7.0",
     "concurrently": "^10.1.0",
     "cross-env": "^10.1.0",

@@ -5799,7 +5799,7 @@ __metadata:
     "@vkontakte/icons": "npm:^3.82.0"
     "@vkontakte/vkjs": "npm:^2.0.2"
     "@vkontakte/vkui": "workspace:^"
-    "@vkontakte/vkui-tokens": "npm:4.103.0"
+    "@vkontakte/vkui-tokens": "npm:4.104.0"
     next: "npm:^16.5.0"
     nextra: "npm:^4.6.1"
     react: "npm:^19.3.1"
@@ -5900,7 +5900,7 @@ __metadata:
     "@vitest/eslint-plugin": "npm:^1.6.28"
     "@vitest/utils": "npm:^5.1.2"
     "@vkontakte/stylelint-config": "npm:^4.2.0"
-    "@vkontakte/vkui-tokens": "npm:4.103.0"
+    "@vkontakte/vkui-tokens": "npm:4.104.0"
     autoprefixer: "npm:^10.7.0"
     concurrently: "npm:^10.1.0"
     cross-env: "npm:^10.1.0"
@@ -5960,13 +5960,13 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@vkontakte/vkui-tokens@npm:4.103.0":
-  version: 4.103.0
-  resolution: "@vkontakte/vkui-tokens@npm:4.103.0"
+"@vkontakte/vkui-tokens@npm:4.104.0":
+  version: 4.104.0
+  resolution: "@vkontakte/vkui-tokens@npm:4.104.0"
   dependencies:
     "@swc/helpers": "npm:^0.5.24"
-    csstype: "npm:^3.1.1"
-  checksum: 10/18db0bf4d81673a44699b3af8b1749c7d6e7a29439ed54950b15e1eabafca97ebc38b4f04d2f6bdd90969fc8bf7eef590b0b131e104ac2650936f5c51c077dcb
+    csstype: "npm:^3.2.4"
+  checksum: 10/f6db17a0d0576029cb22c613635a467e07b2449609493e3a1bed0352290220dca9b9107dedd4c3783ea92aa1377104ed07cd6648680577b2eaab7cbdbe256bef
   languageName: node
   linkType: hard
 
@@ -7916,10 +7916,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"csstype@npm:^3.1.1, csstype@npm:^3.2.2":
+"csstype@npm:^3.2.2":
   version: 3.2.3
   resolution: "csstype@npm:3.2.3"
   checksum: 10/ad41baf7e2ffac65ab544d79107bf7cd1a4bb9bab9ac3302f59ab4ba655d5e30942a8ae46e10ba160c6f4ecea464cc95b975ca2fefbdeeacd6ac63f12f99fe1f
+  languageName: node
+  linkType: hard
+
+"csstype@npm:^3.2.4":
+  version: 3.2.4
+  resolution: "csstype@npm:3.2.4"
+  checksum: 10/e4d214eacb6607738c2e3f7bb5298358be5c06e2a8370c939c0287103ad8f649f40711c02011d8bcf9ff5512c1af10ccaa32bd87b68f4ff281e2b0429248bda7
   languageName: node
   linkType: hard
 
