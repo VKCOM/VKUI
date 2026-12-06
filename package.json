@@ -46,7 +46,7 @@
     "@vkontakte/stylelint-config": "^4.2.0",
     "@vkontakte/vkui-tokens": "4.103.0",
     "autoprefixer": "^10.7.0",
-    "concurrently": "^10.0.7",
+    "concurrently": "^10.1.0",
     "cross-env": "^10.1.0",
     "css-loader": "^7.1.5",
     "css-minimizer-webpack-plugin": "^8.0.0",
