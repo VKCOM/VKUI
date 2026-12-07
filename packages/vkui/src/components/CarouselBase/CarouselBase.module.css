@@ -17,6 +17,13 @@
   block-size: 100%;
   min-block-size: 100px;
   backface-visibility: hidden;
+  transition: var(--vkui_internal--CarouselBase_transition, none);
+}
+
+@media (--reduce-motion) {
+  .layer {
+    transition: none;
+  }
 }
 
 .draggable .layer {
