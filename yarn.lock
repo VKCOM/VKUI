@@ -5922,7 +5922,7 @@ __metadata:
     husky: "npm:^9.1.6"
     lint-staged: "npm:^17.6.3"
     mini-css-extract-plugin: "npm:^2.10.2"
-    postcss: "npm:^8.5.33"
+    postcss: "npm:^8.5.34"
     postcss-cli: "npm:^12.0.0"
     postcss-custom-media: "npm:^12.0.4"
     postcss-import: "npm:^17.0.1"
@@ -7126,14 +7126,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"caniuse-lite@npm:^1.0.30001826":
-  version: 1.0.30001828
-  resolution: "caniuse-lite@npm:1.0.30001828"
-  checksum: 10/c5f7c046700a3ad0cbb56231e5a8cede0a91333674707b28843b7b0f12f2dd3a2b5a6f33fed5094281f7e8105b8fa797331bcbe33f89bcac0eb78f6ba0b2e7ef
-  languageName: node
-  linkType: hard
-
-"caniuse-lite@npm:^1.0.30001828, caniuse-lite@npm:^1.0.30001829":
+"caniuse-lite@npm:^1.0.30001826, caniuse-lite@npm:^1.0.30001828, caniuse-lite@npm:^1.0.30001829":
   version: 1.0.30001829
   resolution: "caniuse-lite@npm:1.0.30001829"
   checksum: 10/102183cc412ca790397dcd929f11c37b4b16d51dbaffee5e8d918dd72d6f3837146bbdb3835e249ff0f27c846cd986e37ad08d3fe8a61f3aa935bda165b9900d
