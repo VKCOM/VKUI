@@ -11,19 +11,18 @@
   ],
   "engines": {
     "yarn": "^1.21.1",
-    "node": ">16.0.0"
+    "node": ">=22.13.0"
   },
   "dependencies": {
     "chalk": "^6.0.1",
     "commander": "^15.1.0",
-    "cross-spawn": "^7.1.1",
+    "cross-spawn": "^8.0.0",
     "jscodeshift": "^17.4.0",
     "prompts": "^2.4.2",
     "typescript": "^6.0.3"
   },
   "devDependencies": {
     "@swc/core": "^1.16.22",
-    "@types/cross-spawn": "^6.0.6",
     "@types/jscodeshift": "^17.3.0",
     "@types/node": "^26.6.11",
     "@types/prompts": "^2.4.9"
