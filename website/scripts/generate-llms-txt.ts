@@ -1,5 +1,6 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { SITE_URL } from '../lib/metadata.ts';
 import { collectMdxFiles } from './common/collectMdxFiles.ts';
 import { componentNameFromSlug } from './common/componentNameFromSlug.ts';
 import { parseFrontmatter } from './common/parseFrontmatter.ts';
@@ -7,9 +8,8 @@ import { runIfMain } from './common/runIfMain.ts';
 
 const CONTENT_DIRECTORY = path.resolve('content');
 const PUBLIC_DIRECTORY = path.resolve('public');
-const SITE_URL = 'https://vkui.io';
 
-const SECTION_ORDER = ['overview', 'components', 'integrations', 'migrations'];
+export const SECTION_ORDER = ['overview', 'components', 'integrations', 'migrations'];
 
 const SECTION_TITLES: Record<string, string> = {
   overview: 'Начало работы',
@@ -102,15 +102,21 @@ export function generateLlmsTxt() {
     (filePath) => !filePath.endsWith('index.mdx'),
   );
   const basePath = process.env.NEXT_PUBLIC_VKUI_DOCS_BASE_PATH || '';
-  const index = renderLlmsTxt(CONTENT_DIRECTORY, mdxFiles, (relativePath) => {
+  const getPublicUrl = (relativePath: string) => {
     const url = new URL(SITE_URL);
     url.pathname = path.posix.join(basePath, relativePath);
     return url.toString();
-  });
+  };
+  const index = renderLlmsTxt(CONTENT_DIRECTORY, mdxFiles, getPublicUrl);
+  const fullDocumentationLink = `- [Полная документация VKUI (llms-full.txt)](${getPublicUrl('llms-full.txt')})`;
 
   // BOM заставляет браузер распознавать кодировку UTF-8
   // независимо от Content-Type заголовка сервера
-  fs.writeFileSync(path.join(PUBLIC_DIRECTORY, 'llms.txt'), '\uFEFF' + index, 'utf-8');
+  fs.writeFileSync(
+    path.join(PUBLIC_DIRECTORY, 'llms.txt'),
+    `\uFEFF${index}\n## Optional\n\n${fullDocumentationLink}\n`,
+    'utf-8',
+  );
 
   // eslint-disable-next-line no-console
   console.log(`✅ Сгенерирован llms.txt (${mdxFiles.length} страниц)`);
