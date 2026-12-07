@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { withCartesian } from '@project-tools/storybook-addon-cartesian';
+import { createCartesianDecorator } from '@project-tools/storybook-addon-cartesian';
 import type { Meta, StoryFn } from '@storybook/react';
 import { withSinglePanel, withVKUILayout } from '../../storybook/VKUIDecorators';
 import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
@@ -28,7 +28,7 @@ const story: Meta<HorizontalScrollProps> = {
       control: { type: 'inline-radio' },
     },
   },
-  decorators: [withCartesian, withSinglePanel, withVKUILayout],
+  decorators: [createCartesianDecorator(() => story.argTypes), withSinglePanel, withVKUILayout],
   tags: ['Отображение данных'],
 };
 

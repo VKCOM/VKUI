@@ -1,4 +1,4 @@
-import { withCartesian } from '@project-tools/storybook-addon-cartesian';
+import { createCartesianDecorator } from '@project-tools/storybook-addon-cartesian';
 import type { Meta, StoryFn } from '@storybook/react';
 import { Icon16Delete } from '@vkontakte/icons';
 import { noop } from '@vkontakte/vkjs';
@@ -23,7 +23,7 @@ const story: Meta<FileProps> = {
   title: 'Forms/File',
   component: File,
   parameters: createStoryParameters('File', CanvasFullLayout),
-  decorators: [withCartesian],
+  decorators: [createCartesianDecorator(() => story.argTypes)],
   argTypes: {
     before: iconsPresets,
     after: iconsPresets,

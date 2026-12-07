@@ -1,5 +1,5 @@
 import type * as React from 'react';
-import { withCartesian } from '@project-tools/storybook-addon-cartesian';
+import { createCartesianDecorator } from '@project-tools/storybook-addon-cartesian';
 import type { Meta, StoryFn } from '@storybook/react';
 import { CanvasFullLayout } from '../../storybook/constants';
 import {
@@ -70,7 +70,7 @@ const story: Meta<AvatarStoryProps> = {
       control: { type: 'inline-radio' },
     },
   },
-  decorators: [withCartesian],
+  decorators: [createCartesianDecorator(() => story.argTypes)],
   tags: ['Отображение данных'],
 };
 

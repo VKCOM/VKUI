@@ -1,3 +1,4 @@
+/** @jsxRuntime automatic */
 import type * as React from 'react';
 import type { OptionNamesProp, OptionsProp } from './types';
 

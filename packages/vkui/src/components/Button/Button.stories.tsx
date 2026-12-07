@@ -1,4 +1,4 @@
-import { withCartesian } from '@project-tools/storybook-addon-cartesian';
+import { createCartesianDecorator } from '@project-tools/storybook-addon-cartesian';
 import type { Meta, StoryFn } from '@storybook/react';
 import { CanvasFullLayout } from '../../storybook/constants';
 import { createFieldWithPresets } from '../../testing/presets';
@@ -21,7 +21,7 @@ const story: Meta<ButtonProps> = {
     before: iconsPresets,
     after: iconsPresets,
   },
-  decorators: [withCartesian],
+  decorators: [createCartesianDecorator(() => story.argTypes)],
   tags: ['Кнопки'],
 };
 

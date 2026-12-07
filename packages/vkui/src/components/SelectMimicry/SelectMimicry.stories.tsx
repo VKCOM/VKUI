@@ -21,7 +21,6 @@ const story: Meta<StorySelectMimicryProps> = {
           summary: 'string',
         },
       },
-      defaultValue: 'Россия',
       control: { type: 'select' },
       options: ['Россия', 'Италия', 'Англия'],
     },

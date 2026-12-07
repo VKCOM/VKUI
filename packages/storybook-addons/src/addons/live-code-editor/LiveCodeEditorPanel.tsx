@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Loader } from 'storybook/internal/components';
 import { type API, useParameter } from 'storybook/manager-api';
-import { useTheme } from 'storybook/theming';
+import { useTheme } from 'storybook/theming/emotion';
 import { type LiveCodeEditorParameters, LiveEditor, PARAM_ID } from '../../liveCodeEditor';
 import { normalizeStoryName } from '../../liveCodeEditor/utils';
 import { getLiveCodeEditorConfig } from './config';

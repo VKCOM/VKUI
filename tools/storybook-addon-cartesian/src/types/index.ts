@@ -3,6 +3,6 @@ export interface CartesianConfigParameter {
   disable?: boolean | undefined;
 }
 
-export type OptionsProp = Record<string, unknown>;
+export type OptionsProp = Record<string, readonly unknown[]>;
 
 export type OptionNamesProp = string[];

@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { GridIcon } from '@storybook/icons';
-import { ToggleButton, WithTooltip } from 'storybook/internal/components';
+import { PopoverProvider, ToggleButton } from 'storybook/internal/components';
 import type { ArgTypes } from 'storybook/internal/types';
 import { useArgs, useArgTypes, useParameter } from 'storybook/manager-api';
 import { OptionsContainer } from './OptionsContainer';
@@ -15,10 +15,10 @@ const getOptionsFromArgTypes = (argTypes: ArgTypes) =>
         : typeof argValue.control === 'object'
           ? argValue.control.type
           : undefined;
-    const hasOptions = argValue.options && argValue.options.length > 0;
+    const controlOptions: readonly unknown[] = argValue.options ?? [];
 
-    if ('boolean' === controlType || hasOptions) {
-      options[argName] = controlType === 'boolean' ? BooleanOpts : argValue.options;
+    if (controlType === 'boolean' || controlOptions.length > 0) {
+      options[argName] = controlType === 'boolean' ? BooleanOpts : controlOptions;
     }
     return options;
   }, {});
@@ -35,7 +35,6 @@ export const Tool = () => {
   const argTypes = useArgTypes();
   const [, updateArgs] = useArgs();
   const fileName = useParameter('fileName');
-  const [isVisible, setIsVisible] = React.useState(false);
   const [checkedOptions, setCheckedOptions] = React.useState<OptionNamesProp>([]);
   const cartesianConfig = useParameter<CartesianConfigParameter>('cartesian');
 
@@ -58,13 +57,10 @@ export const Tool = () => {
   }
 
   return (
-    <WithTooltip
-      trigger="click"
+    <PopoverProvider
+      ariaLabel="Choose component properties"
       placement="bottom"
-      visible={isVisible}
-      closeOnOutsideClick
-      onVisibleChange={setIsVisible}
-      tooltip={() => (
+      popover={() => (
         <OptionsContainer
           options={options}
           checkedOptions={checkedOptions}
@@ -81,6 +77,6 @@ export const Tool = () => {
         <GridIcon />
         &nbsp;cartesian
       </ToggleButton>
-    </WithTooltip>
+    </PopoverProvider>
   );
 };

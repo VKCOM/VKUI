@@ -1,4 +1,4 @@
-import { withCartesian } from '@project-tools/storybook-addon-cartesian';
+import { createCartesianDecorator } from '@project-tools/storybook-addon-cartesian';
 import type { Meta, StoryFn } from '@storybook/react';
 import { CanvasFullLayout } from '../../storybook/constants';
 import { getAvatarUrl } from '../../testing/mock';
@@ -14,7 +14,7 @@ const story: Meta<MiniInfoCellProps> = {
   title: 'Data Display/MiniInfoCell',
   component: MiniInfoCell,
   parameters: createStoryParameters('MiniInfoCell', CanvasFullLayout),
-  decorators: [withCartesian],
+  decorators: [createCartesianDecorator(() => story.argTypes)],
   argTypes: {
     before: createFieldWithPresets({
       iconSizes: ['20'],

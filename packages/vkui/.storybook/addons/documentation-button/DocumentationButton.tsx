@@ -1,4 +1,4 @@
-import { Button, Link } from 'storybook/internal/components';
+import { Button } from 'storybook/internal/components';
 import { useStorybookState, useGlobals } from 'storybook/manager-api';
 import { DocumentIcon } from '@storybook/icons';
 import * as React from 'react';
