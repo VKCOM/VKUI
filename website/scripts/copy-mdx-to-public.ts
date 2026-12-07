@@ -97,7 +97,10 @@ export async function copyMdxToPublic() {
   const pages = collectWebsiteDocumentationPages()
     .sort((a, b) => getSectionOrder(a) - getSectionOrder(b) || a.localeCompare(b, 'en'))
     .map((sourcePath) => {
-      const relativeMdxPath = path.relative(CONTENT_DIRECTORY, sourcePath).split(path.sep).join('/');
+      const relativeMdxPath = path
+        .relative(CONTENT_DIRECTORY, sourcePath)
+        .split(path.sep)
+        .join('/');
       const markdownPath = getWebsiteMarkdownPath(relativeMdxPath);
       const route = markdownPath.replace(/\.mdx$/, '');
       return { sourcePath, markdownPath, pathname: new URL(`/${route}`, SITE_URL).pathname };

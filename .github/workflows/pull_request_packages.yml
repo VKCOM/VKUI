@@ -332,7 +332,7 @@ jobs:
   check_dependencies:
     if: ${{ needs.changed_files.outputs.dependencies == 'true' }}
     needs: changed_files
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-latest
     name: Check dependencies
     steps:
       - name: Checkout
