@@ -5,6 +5,7 @@ import marginTrim from '@project-tools/postcss-margin-trim';
 import restructureVariable from '@project-tools/postcss-restructure-variable';
 import autoprefixer from 'autoprefixer';
 import cssnano from 'cssnano';
+import defaultPreset from 'cssnano/presets/default';
 import type { AcceptedPlugin } from 'postcss';
 import postcssCustomMedia from 'postcss-custom-media';
 import cssImport from 'postcss-import';
@@ -14,30 +15,19 @@ import cssModules from 'postcss-modules';
 const rootDirectory = path.join(import.meta.dirname, '../../..');
 
 interface MinimizerOptions {
-  preset: [
-    'default',
-    {
-      calc: boolean;
-      discardEmpty: boolean;
-    },
-  ];
+  preset: typeof defaultPreset;
+  disable: ('calc' | 'discardEmpty')[];
 }
 
 function getMinimizerOptions(isVKUIPackageBuild = false): MinimizerOptions {
   return {
-    preset: [
-      'default',
-      {
-        // Отключаем из-за того, что `postcss-calc` меняет порядок операндов при умножении -1 на переменную
-        // Подробности здесь https://github.com/VKCOM/VKUI/issues/2963
-        calc: false,
-        // Включаем если собираем пакет @vkontakte/vkui.
-        // В остальных кейсах пустые CSS блоки удаляются раньше, чем их обработает
-        // `css-loader` с настройками для CSS Modules.
-        // Подробности здесь https://github.com/webpack-contrib/css-loader/issues/266
-        discardEmpty: isVKUIPackageBuild,
-      },
-    ],
+    preset: defaultPreset,
+    // Отключаем, потому что `postcss-calc` меняет порядок операндов при умножении -1 на переменную.
+    // Подробности здесь https://github.com/VKCOM/VKUI/issues/2963
+    // `discardEmpty` нужен только при сборке пакета @vkontakte/vkui:
+    // иначе его обрабатывает `css-loader` с настройками для CSS Modules.
+    // Подробности здесь https://github.com/webpack-contrib/css-loader/issues/266
+    disable: isVKUIPackageBuild ? ['calc'] : ['calc', 'discardEmpty'],
   };
 }
 
