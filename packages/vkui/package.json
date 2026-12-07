@@ -108,7 +108,7 @@
     "size-limit": "^14.3.0",
     "storybook": "11.0.2",
     "typescript": "^6.0.3",
-    "vite": "^8.3.8"
+    "vite": "^8.4.1"
   },
   "size-limit": [
     {
