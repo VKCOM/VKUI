@@ -16,7 +16,7 @@ const rootDirectory = path.join(import.meta.dirname, '../../..');
 
 interface MinimizerOptions {
   preset: typeof defaultPreset;
-  disable: ('calc' | 'discardEmpty')[];
+  disable: Array<'calc' | 'discardEmpty'>;
 }
 
 function getMinimizerOptions(isVKUIPackageBuild = false): MinimizerOptions {
