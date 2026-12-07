@@ -5901,7 +5901,7 @@ __metadata:
     "@vitest/utils": "npm:^5.1.2"
     "@vkontakte/stylelint-config": "npm:^4.2.0"
     "@vkontakte/vkui-tokens": "npm:4.104.0"
-    autoprefixer: "npm:^10.7.0"
+    autoprefixer: "npm:^10.7.1"
     concurrently: "npm:^10.1.0"
     cross-env: "npm:^10.1.0"
     css-loader: "npm:^7.1.5"
@@ -6688,12 +6688,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"autoprefixer@npm:^10.7.0":
-  version: 10.7.0
-  resolution: "autoprefixer@npm:10.7.0"
+"autoprefixer@npm:^10.7.1":
+  version: 10.7.1
+  resolution: "autoprefixer@npm:10.7.1"
   dependencies:
     browserslist: "npm:^4.29.6"
-    caniuse-lite: "npm:^1.0.30001826"
+    caniuse-lite: "npm:^1.0.30001828"
     fraction.js: "npm:^5.3.4"
     picocolors: "npm:^1.1.1"
     postcss-value-parser: "npm:^4.2.0"
@@ -6701,7 +6701,7 @@ __metadata:
     postcss: ^8.1.0
   bin:
     autoprefixer: bin/autoprefixer
-  checksum: 10/6f905ae90380bd4a2d8eaa587b2b7fbe0c179398bbf353cb25e69b8fa1b1e57efce303ae5d7050b0a732b840d698dfa5c701420e447577faf2b8b02441f5d5dd
+  checksum: 10/b9a84ea0a9a3fd10beca28834ced9980b8911c407bacfb7c4fa7945916d4b7e62eb24924ae323981c42d62084df8083d665c37b6c12eb5df388b451fa352c36b
   languageName: node
   linkType: hard
 
@@ -7140,6 +7140,13 @@ __metadata:
   version: 1.0.30001828
   resolution: "caniuse-lite@npm:1.0.30001828"
   checksum: 10/c5f7c046700a3ad0cbb56231e5a8cede0a91333674707b28843b7b0f12f2dd3a2b5a6f33fed5094281f7e8105b8fa797331bcbe33f89bcac0eb78f6ba0b2e7ef
+  languageName: node
+  linkType: hard
+
+"caniuse-lite@npm:^1.0.30001828":
+  version: 1.0.30001829
+  resolution: "caniuse-lite@npm:1.0.30001829"
+  checksum: 10/102183cc412ca790397dcd929f11c37b4b16d51dbaffee5e8d918dd72d6f3837146bbdb3835e249ff0f27c846cd986e37ad08d3fe8a61f3aa935bda165b9900d
   languageName: node
   linkType: hard
 
