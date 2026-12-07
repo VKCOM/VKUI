@@ -1,4 +1,4 @@
-import { withCartesian } from '@project-tools/storybook-addon-cartesian';
+import { createCartesianDecorator } from '@project-tools/storybook-addon-cartesian';
 import type { Meta, StoryFn } from '@storybook/react';
 import { withSinglePanel, withVKUILayout } from '../../storybook/VKUIDecorators';
 import { CanvasFullLayout } from '../../storybook/constants';
@@ -99,6 +99,8 @@ const story: Meta<BannerProps> = {
 };
 
 export default story;
+
+const withCartesian = createCartesianDecorator(() => story.argTypes);
 
 type Story = StoryFn<BannerProps>;
 

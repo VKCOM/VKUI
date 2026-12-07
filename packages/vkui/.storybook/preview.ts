@@ -41,25 +41,6 @@ const customViewports = Object.entries(BREAKPOINTS).reduce<Record<string, Custom
 
 const preview: Preview = {
   parameters: {
-    options: {
-      storySort: {
-        order: [
-          'Introduction',
-          'Layout',
-          ['Group', ['*', 'Header']],
-          'Forms',
-          'Dates',
-          'Buttons',
-          'Navigation',
-          'Feedback',
-          'Modals',
-          'Data Display',
-          'Typography',
-          'Configuration',
-          'Utils',
-        ],
-      },
-    },
     docs: {
       source: {
         type: 'dynamic',
@@ -90,6 +71,7 @@ const preview: Preview = {
   },
   initialGlobals: {
     docsBaseUrl: __DOCS_BASE_URL__,
+    platform: 'android',
     colorScheme: 'light',
     storybookTheme: 'light',
     hasPointer: true,
@@ -101,7 +83,6 @@ const preview: Preview = {
     platform: {
       name: 'Platform',
       description: 'Platform for components',
-      defaultValue: 'android',
       toolbar: {
         icon: 'mobile',
         items: ['android', 'ios', 'vkcom'],

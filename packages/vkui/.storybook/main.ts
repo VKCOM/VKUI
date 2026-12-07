@@ -16,6 +16,25 @@ const getLocalAddonPath = (addonName: string) => fileURLToPath(import.meta.resol
 
 const config: StorybookConfig = {
   stories: ['../website/**/*.mdx', '../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|ts|tsx)'],
+  storySorts: [
+    {
+      order: [
+        'Introduction',
+        'Layout',
+        ['Group', ['*', 'Header']],
+        'Forms',
+        'Dates',
+        'Buttons',
+        'Navigation',
+        'Feedback',
+        'Modals',
+        'Data Display',
+        'Typography',
+        'Configuration',
+        'Utils',
+      ],
+    },
+  ],
   staticDirs: [
     // нужно для подключения воркеров monaco-editor (live-code-editor addon)
     {
@@ -52,6 +71,10 @@ const config: StorybookConfig = {
         ),
       },
     });
+  },
+  features: {
+    // Storybook 11.0 needs builder docgen for snippets to update when args change.
+    docgenServer: false,
   },
   typescript: {
     reactDocgen: 'react-docgen-typescript',

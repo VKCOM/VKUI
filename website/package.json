@@ -26,6 +26,7 @@
     "nextra": "^4.6.1",
     "pagefind": "^1.6.0",
     "react": "^19.3.1",
+    "react-docgen-typescript": "^2.4.0",
     "react-dom": "^19.3.1",
     "react-live": "^5.0.1",
     "remark-frontmatter": "^5.0.0",
