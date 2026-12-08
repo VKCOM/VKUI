@@ -1802,19 +1802,19 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@joshwooding/vite-plugin-react-docgen-typescript@npm:^0.7.0":
-  version: 0.7.0
-  resolution: "@joshwooding/vite-plugin-react-docgen-typescript@npm:0.7.0"
+"@joshwooding/vite-plugin-react-docgen-typescript@npm:^0.9.1":
+  version: 0.9.1
+  resolution: "@joshwooding/vite-plugin-react-docgen-typescript@npm:0.9.1"
   dependencies:
-    glob: "npm:^13.0.1"
     react-docgen-typescript: "npm:^2.2.2"
+    tinyglobby: "npm:^0.2.16"
   peerDependencies:
-    typescript: ">= 4.3.x"
+    typescript: ">=4.3.0 <7 || >=7.1.0-0 <8"
     vite: ^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10/399c106f653c11ddc44ea9a61a52547e3856f028a9deda58aef6ee4bb00c7a1ffb5a755b9681a1439818b154868414b71cebde8876de225e63579d76c4742580
+  checksum: 10/0cac3057e0bdfc980a323df14db3ea3e37b6924e617e3db0d14c7f068f1c96d7870ef6c23aaf034f639c8d00cd5eeb7c1d5456ff2897501f9a23410a8685a754
   languageName: node
   linkType: hard
 
@@ -5637,7 +5637,7 @@ __metadata:
     "@biomejs/biome": "npm:2.6.10"
     "@csstools/postcss-global-data": "npm:4.0.0"
     "@eslint/compat": "npm:^2.1.1"
-    "@joshwooding/vite-plugin-react-docgen-typescript": "npm:^0.7.0"
+    "@joshwooding/vite-plugin-react-docgen-typescript": "npm:^0.9.1"
     "@jridgewell/trace-mapping": "npm:^0.3.31"
     "@morev/stylelint-testing-library": "npm:^1.2.0"
     "@playwright/test": "npm:1.65.2"
@@ -17044,7 +17044,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tinyglobby@npm:^0.2.11, tinyglobby@npm:^0.2.12, tinyglobby@npm:^0.2.13, tinyglobby@npm:^0.2.14, tinyglobby@npm:^0.2.15, tinyglobby@npm:^0.2.17":
+"tinyglobby@npm:^0.2.11, tinyglobby@npm:^0.2.12, tinyglobby@npm:^0.2.13, tinyglobby@npm:^0.2.14, tinyglobby@npm:^0.2.15, tinyglobby@npm:^0.2.16, tinyglobby@npm:^0.2.17":
   version: 0.2.17
   resolution: "tinyglobby@npm:0.2.17"
   dependencies:
