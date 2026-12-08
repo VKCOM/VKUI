@@ -99,7 +99,7 @@
     "@biomejs/biome": "^2.6.10",
     "@storybook/icons": "^2.2.0",
     "@storybook/react-vite": "11.0.2",
-    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@types/node": "*",
     "@types/postcss-import": "^14.0.3",
     "@vkontakte/storybook-addons": "workspace:^",
