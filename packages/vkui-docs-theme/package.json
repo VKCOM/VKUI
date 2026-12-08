@@ -26,7 +26,7 @@
     "*.css"
   ],
   "dependencies": {
-    "@vkontakte/icons": "^3.82.0",
+    "@vkontakte/icons": "^3.83.0",
     "@vkontakte/vkjs": "^2.0.2",
     "@vkontakte/vkui": "workspace:^",
     "@vkontakte/vkui-tokens": "4.104.0",
