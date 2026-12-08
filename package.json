@@ -105,8 +105,14 @@
     "yargs": "^18.2.0"
   },
   "resolutions": {
+    "@swc/cli/minimatch": "npm:^11.0.10",
+    "@ts-morph/common/minimatch": "npm:^11.0.10",
     "@types/mdx@npm:^2.0.0": "patch:@types/mdx@npm%3A2.0.13#~/.yarn/patches/@types-mdx-npm-2.0.13-52981f86f6.patch",
-    "dompurify@npm:3.4.15": "npm:^3.4.16",
+    "dompurify@npm:3.4.17": "npm:^3.5.0",
+    "glob@npm:^13.0.0": "npm:^14.0.8",
+    "glob@npm:^13.0.1": "npm:^14.0.8",
+    "katex": "npm:^0.18.2",
+    "node-gyp/tar": "npm:^8.0.2",
     "postcss@npm:8.4.31": "npm:^8.5.16"
   },
   "scripts": {
