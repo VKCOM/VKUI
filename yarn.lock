@@ -2939,6 +2939,7 @@ __metadata:
     "@vkontakte/vkui-docs-theme": "workspace:^"
     browserslist-vscode: "github:browserslist/browserslist-vscode"
     lz-string: "npm:^1.5.0"
+    mdast-util-to-string: "npm:^4.0.0"
     next: "npm:^16.4.5"
     next-sitemap: "npm:^4.2.3"
     nextra: "npm:^4.6.1"
@@ -2956,6 +2957,7 @@ __metadata:
     swr: "npm:^2.5.1"
     typescript: "npm:*"
     unified: "npm:^11.0.5"
+    yaml: "npm:^2.9.1"
     zustand: "npm:^5.0.16"
   languageName: unknown
   linkType: soft

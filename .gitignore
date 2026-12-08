@@ -13,6 +13,7 @@ website/public/**/*.mdx
 packages/vkui/docs/
 website/public/llms.txt
 website/public/llms-full.txt
+website/public/sitemap.md
 
 # Next
 .next/
