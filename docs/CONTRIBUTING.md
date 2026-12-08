@@ -6,13 +6,13 @@
 
 ### Быстрый старт
 
-1. Склонируйте репозиторий и перейти в созданную директорию.
-2. [Установите](https://nodejs.org/en/download) последнюю LTS версию Node.js. Если у вас есть [nvm](https://github.com/nvm-sh/nvm), запустите `nvm install && nvm use` в корневой папке репозитория.
-3. Включите [corepack](https://nodejs.org/api/corepack.html): `corepack enable`
+1. Склонируйте репозиторий и перейдите в созданную директорию.
+2. [Установите](https://nodejs.org/en/download) версию Node.js из [.nvmrc](../.nvmrc). Если у вас есть [nvm](https://github.com/nvm-sh/nvm), запустите `nvm install && nvm use` в корневой папке репозитория.
+3. Если Corepack ещё не установлен, установите его командой `npm install -g corepack`. Включите его командой `corepack enable`.
 4. Установите зависимости: `yarn install`.
-5. Поднимите локально документацию с лайврелоадом: `yarn docs:storybook`.
+5. Для работы с документацией запустите `yarn docs:website`. Для работы со Storybook создайте `packages/vkui/.env`, если его ещё нет (`touch packages/vkui/.env`), и запустите `yarn docs:storybook`.
 
-Storybook будет доступен на `http://localhost:6006`. В ней ведётся вся разработка.
+По умолчанию Storybook доступен на `http://localhost:6006`.
 
 ### Дополнительные настройки по желанию
 
@@ -31,7 +31,7 @@ git config blame.ignoreRevsFile .git-blame-ignore-revs
 - Один PR — одна фича/багфикс (рефакторинги выносим в отдельный PR)
 - Дизайн компонента описан в [Figma](https://www.figma.com/@vk)
 - Компонент находится в своей папке в `src/components` и не делит её с другими публичными компонентами (один файл — один компонент)
-- У компонента есть понятная документация, описанная в директории компонента в файле `website/content/components`. Файл подключается в `website/content/components/_meta.tsx` и в `website/components/mdx/Playground/scope.ts`.
+- Добавьте MDX-страницу в `website/content/components` и подключите её к навигации в `website/content/components/_meta.tsx`. Чтобы компонент был доступен в примерах, добавьте его в `website/components/mdx/Playground/scope.ts`.
 - Вся документация и предупреждения в коде компонента (`warnOnce`) написаны на русском языке
 
 ### Требования к Storybook
@@ -65,12 +65,18 @@ git config blame.ignoreRevsFile .git-blame-ignore-revs
 - Свойства, не используемые в коде компонента, навешиваются на **главный** элемент компонента. По умолчанию главным является корневой элемент:
 
   ```jsx
-  const Component = (props) => <div {...props} className={styles.Component} />;
+  import { classNames } from '@vkontakte/vkjs';
+  import styles from './Component.module.css';
+
+  const Component = ({ className, ...restProps }) => (
+    <div {...restProps} className={classNames(styles.host, className)} />
+  );
   ```
 
   Бывают случаи, например, поле ввода, когда главным является именно `input`, а не обёртка:
 
   ```jsx
+  import { classNames } from '@vkontakte/vkjs';
   import styles from './Input.module.css';
 
   const Input = ({ mode, style, className, ...restProps }) => {
@@ -85,9 +91,10 @@ git config blame.ignoreRevsFile .git-blame-ignore-revs
   };
   ```
 
-- Компонент корректно отрисовывается, если не передавать никаких свойств. Вместо `defaultProps`, [deprecated для функциональных компонентов](https://github.com/facebook/react/pull/16210), используем спред:
+- Компонент корректно отрисовывается, если не передавать никаких свойств. Вместо `defaultProps`, [deprecated для функциональных компонентов](https://github.com/facebook/react/pull/16210), задаём значения по умолчанию при деструктуризации:
 
   ```jsx
+  import { classNames } from '@vkontakte/vkjs';
   import styles from './Component.module.css';
 
   const Component = ({ mode = 'default', className, ...restProps }) => (

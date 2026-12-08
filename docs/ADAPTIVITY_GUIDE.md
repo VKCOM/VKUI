@@ -20,7 +20,7 @@
 
 ```tsx
 <AdaptivityProvider density="compact">
-  <Component>lorem ipsum</Component>
+  <Component />
 </AdaptivityProvider>
 ```
 
@@ -32,8 +32,8 @@ import { useAdaptivity } from '../../hooks/useAdaptivity';
 import styles from './Component.module.css';
 
 const densityClassNames = {
-  none: styles.hostdensityNone, // означает, что `density` не определён в `AdaptivityProvider` – используем `@media`
-  compact: styles.hostdensityCompact,
+  none: styles.densityNone, // означает, что `density` не определён в `AdaptivityProvider` – используем `@media`
+  compact: styles.densityCompact,
 };
 
 const Component = () => {
@@ -78,7 +78,7 @@ _Component.module.css_
 
 ```tsx
 <AdaptivityProvider viewWidth={ViewWidth.TABLET}>
-  <Component>lorem ipsum</Component>
+  <Component />
 </AdaptivityProvider>
 ```
 
@@ -87,7 +87,7 @@ _Component.tsx_
 ```tsx
 import { classNames } from '@vkontakte/vkjs';
 import { useAdaptivity } from '../../hooks/useAdaptivity';
-import { ViewWidth, viewWidthToClassName } from '../../../lib/adaptivity';
+import { viewWidthToClassName } from '../../lib/adaptivity';
 import styles from './Component.module.css';
 
 const viewWidthClassNames = {
@@ -101,7 +101,7 @@ const Component = () => {
 
   return (
     <div
-      className={classNames(styles.Component, viewWidthToClassName(viewWidthClassNames, viewWidth))}
+      className={classNames(styles.host, viewWidthToClassName(viewWidthClassNames, viewWidth))}
     />
   );
 };
@@ -150,27 +150,12 @@ _Component.module.css_
 
 - `.modeNone`
 
-  В компоненте [Group](../packages/vkui/src/components/Group/Group.tsx) появился класс `.modeNone`. Он означает, что у `Group`
-  не передан `mode` и не удалось вычислить его автоматически. `.modeNone` должен вести себя как
-  `.modeCard` при `viewWidth={ViewWidth.SMALL_TABLET}` и как `.modePlain` при `viewWidth={ViewWidth.MOBILE}`. Пример использования:
-
-  ```css
-  .modeCard .сomponent {
-    padding-inline: 8px;
-  }
-
-  @media (--viewWidth-smallTabletPlus) {
-    /* Применяем стили `.modeCard`, если не задан `mode` и `viewWidth={ViewWidth.SMALL_TABLET}` */
-    .modeNone .in {
-      padding-inline: 8px;
-    }
-  }
-  ```
+  [GroupContainer](../packages/vkui/src/components/Group/GroupContainer.tsx) добавляет класс `.modeNone`, когда режим `layoutMode` не задан и его не удалось определить из контекста. В этом случае ширину учитывают [стили Group](../packages/vkui/src/components/Group/Group.module.css): начиная с `--viewWidth-smallTabletPlus` группа выглядит как карточка, на более узком экране — как `plain`.
 
 ## JS Media Queries
 
 **JS Media Queries** мы используем только для компонентов, которые гарантировано будут показаны после **первого**
-рендера страницы. Иначе пользователи, которые используют SSR, получат ошибку при гидратации. На стороне сервера нет
+рендера страницы. Если разметка зависит от размера экрана, при SSR возможна ошибка гидратации. На стороне сервера нет
 доступа к клиентским API, которые используются для реализации **JS Media Queries**.
 
 Зачастую это _всплывающие окна_: **модалки**, **тултипы**, **дропдауны** и др.
@@ -183,35 +168,19 @@ _Component.module.css_
 их программно, либо после вызова их пользователем, то есть рендериться на сервере они не будут. Поэтому для _всплывающих
 окон_ мы используем адаптивность через JS. Для этого создан хук [`useAdaptivityWithJSMediaQueries()`](../packages/vkui/src/hooks/useAdaptivityWithJSMediaQueries.ts).
 
-При этом мы помним про показ компонента только после **первого** рендера. Пример:
+Например, [ModalPageInternal](../packages/vkui/src/components/ModalPage/ModalPageInternal.tsx) использует `useAdaptivityWithJSMediaQueries()`. Если окно должно открываться по нажатию, начните с закрытого состояния:
 
 ```tsx
-// ❌ bad for SSR
 const App = () => {
+  const [open, setOpen] = React.useState(false);
+
   return (
-    <ModalRoot activeModal="main">
-      <ModalPage id="main">Hello World!</ModalPage>
-    </ModalRoot>
+    <>
+      <Button onClick={() => setOpen(true)}>Открыть окно</Button>
+      <ModalPage open={open} onClose={() => setOpen(false)}>
+        Содержимое окна
+      </ModalPage>
+    </>
   );
 };
-
-// ✅ good for SSR
-const App = () => {
-  const [mounted, setMounted] = React.useState(false);
-
-  React.useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  return mounted ? (
-    <ModalRoot activeModal="main">
-      <ModalPage id="main">Hello World!</ModalPage>
-    </ModalRoot>
-  ) : null;
-};
 ```
-
-В нашем примере внутри `<ModalRoot />` и `<ModalPage />` используется `useAdaptivityWithJSMediaQueries()` для
-переключения компонентов на мобильный или десктопный виды.
-
-В библиотеке логику с состоянием `mounted` инкапсулирует в себе компонент [AppRootPortal](../packages/vkui/src/components/AppRoot/AppRootPortal.tsx).

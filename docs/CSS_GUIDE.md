@@ -74,7 +74,7 @@ const Component = ({ className, children }) => {
 import { classNames } from '@vkontakte/vkjs';
 import styles from './Component.module.css';
 
-const Component = ({ objectFit, children }) => {
+const Component = ({ className, objectFit, children }) => {
   return (
     <div
       className={classNames(className, styles.host)}
@@ -200,8 +200,8 @@ Button мы тоже наделяем возможностью рендерит�
 
 #### Решение
 
-В данном случае мы можем только порекомендовать разработчикам оборачивать кнопку
-в условный `div` или передавать `style={{ display: block }}`.
+В данном случае мы можем только порекомендовать разработчикам скрыть обёртку кнопки
+или передать самой кнопке `style={{ display: 'none' }}`.
 
 ### Обращения к элементам другого блока
 

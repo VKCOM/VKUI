@@ -17,7 +17,7 @@
 Описываем в файлах:
 
 - Если это обычная функция, то `moduleName.test.ts`, (например, [`packages/vkui/src/lib/adaptivity/functions.test.ts`](../packages/vkui/src/lib/adaptivity/functions.test.ts))
-- Если это React-компонент, то `ComponentName.test.ts` (например, [`Checkbox.test.tsx`](../packages/vkui/src/components/Checkbox/Checkbox.test.tsx))
+- Если это React-компонент, то `ComponentName.test.tsx` (например, [`Checkbox.test.tsx`](../packages/vkui/src/components/Checkbox/Checkbox.test.tsx))
 
 ### Скриншотные тесты
 
@@ -30,13 +30,9 @@
 Описываем в файлах:
 
 - Тест-кейсы и вызов API Playwright в `ComponentName.e2e.tsx` (например, [Accordion.e2e.tsx](../packages/vkui/src/components/Accordion/Accordion.e2e.tsx))
-- Примеры компонента в `ComponentName.e2e-playground.tsx` (например, [Accordion.e2e-playground.tsx](../packages/vkui/src/components/Accordion/Accordion.e2e-playgrgound.tsx))
-  > Выносим в отдельный файл из-за особенностей Playwright.
-  >
-  > Ссылки по теме:
-  >
-  > - [Why can't I pass a variable to mount?](https://playwright.dev/docs/test-components#q-why-cant-i-pass-a-variable-to-mount)
-  > - [playwright issue #18481](https://github.com/microsoft/playwright/issues/18481)
+- Примеры компонента в `ComponentName.e2e-playground.tsx` (например, [Accordion.e2e-playground.tsx](../packages/vkui/src/components/Accordion/Accordion.e2e-playground.tsx))
+
+[Галерея](../packages/vkui/playwright/gallery/main.tsx) загружает файлы `*.e2e-playground.tsx` в браузере. В тесте передаём в `mount()` имя экспорта и свойства компонента.
 
 Настраиваем:
 
@@ -47,18 +43,18 @@
     > Напрямую её использовать не придётся. Она используется в `expectScreenshotClippedToContent()`, которая доступна через аргументы `test`.
     >
     > ```ts
-    > test("base", ({ expectScreenshotClippedToContent }) => {
+    > test("base", async ({ expectScreenshotClippedToContent }) => {
     >   // ...
     >   await expectScreenshotClippedToContent();
     > });
     > ```
 - В папке [packages/vkui/playwright](../packages/vkui/playwright) подключаем шрифты, CSS и gallery для компонентных тестов.
-- В файле [packages/vkui/playwright-сt.config.ts](../packages/vkui/playwright-сt.config.ts) конфигурируем Playwright.
-- В файле `env.development.local` определяем переменные окружения для удобства локального тестирования.
+- В файле [packages/vkui/playwright-ct.config.ts](../packages/vkui/playwright-ct.config.ts) конфигурируем Playwright.
+- Примеры переменных для локального запуска приведены в [packages/vkui/.env.development.local](../packages/vkui/.env.development.local).
 
 #### Как формируются названия скриншотов?
 
-За это отвечает функцию [generateCustomScreenshotName](../packages/vkui/src/testing/e2e/utils.ts), которая используется внутри `expectScreenshotClippedToContent()`.
+За это отвечает функция [generateCustomScreenshotName](../packages/vkui/src/testing/e2e/utils.tsx), которая используется внутри `expectScreenshotClippedToContent()`.
 
 Далее примеры того как отработает функция. Как входные данные возьмём:
 
@@ -78,43 +74,35 @@ test.describe("Example", () => {
     expectScreenshotClippedToContent,
   }) => {
     // ...
-    await expectScreenshotClippedToContent(); // => мы получим скриншот с названием 'example-android-chromium-light-my-awesome-case-description-1-snap.webp'
+    await expectScreenshotClippedToContent(); // => мы получим скриншот с названием 'example-my-awesome-case-description-android-chromium-light-1-snap.webp'
   });
 });
 ```
 
 #### Запускаем тесты только для конкретных платформ
 
-1. Используем `test.use({ onlyForPlatforms: [] })`, которая через `test.skip` будет пропускать тест если платформа `platform` не удовлетворяет условию.
-2. Если в тестовом файле есть другие тесты, то оборачиваем в `test.describe`, иначе `test.use` будет применять и на них.
+1. Перечисляем нужные платформы в `onlyForPlatforms`. Например, `test.use({ onlyForPlatforms: ['vkcom'] })` пропустит тесты на Android и iOS.
+2. Если в тестовом файле есть другие тесты, то оборачиваем в `test.describe`, иначе `test.use` будет действовать и на них.
 
 Пример
 
 ```tsx
 // Accordion.e2e.tsx
 import { test } from '@vkui-e2e/test';
-import { AccordionPlayground } from './Accordion.e2e-playground';
 
 test.describe(() => {
-  // Будет применяться для всех тестов внутри `test.describe('Accordion')`
   test.use({ onlyForPlatforms: ['vkcom'] });
-  test('Accordion', async ({ mount expectScreenshotClippedToContent componentPlaygroundProps }) => {
-    await mount(<AccordionPlayground {...componentPlaygroundProps} />);
+  test('Accordion', async ({ mount, expectScreenshotClippedToContent, componentPlaygroundProps }) => {
+    await mount('AccordionPlayground', componentPlaygroundProps);
     await expectScreenshotClippedToContent();
   });
-});
-
-// На эти тесты не влияет
-test('Accordion', () => {});
-test.describe(() => {
-  test('Accordion', () => {});
 });
 ```
 
 #### Зашиваем параметры адаптивности
 
 1. Используем `test.use({ adaptivityProviderProps: {} })`;
-2. Если в тестовом файле есть другие тесты, то оборачиваем в `test.describe`, иначе `test.use` будет применять и на них.
+2. Если в тестовом файле есть другие тесты, то оборачиваем в `test.describe`, иначе `test.use` будет действовать и на них.
 
 Пример
 
@@ -122,21 +110,13 @@ test.describe(() => {
 // Accordion.e2e.tsx
 import { test } from '@vkui-e2e/test';
 import { ViewWidth } from '../../lib/adaptivity';
-import { AccordionPlayground } from './Accordion.e2e-playground';
 
 test.describe(() => {
-  // Будет применяться для всех тестов внутри `test.describe('Accordion')`
   test.use({ adaptivityProviderProps: { viewWidth: ViewWidth.TABLET } });
-  test('Accordion', async ({ mount expectScreenshotClippedToContent componentPlaygroundProps }) => {
-    await mount(<AccordionPlayground {...componentPlaygroundProps} />);
+  test('Accordion', async ({ mount, expectScreenshotClippedToContent, componentPlaygroundProps }) => {
+    await mount('AccordionPlayground', componentPlaygroundProps);
     await expectScreenshotClippedToContent();
   });
-});
-
-// На эти тесты не влияет
-test('Accordion', () => {});
-test.describe(() => {
-  test('Accordion', () => {});
 });
 ```
 
@@ -148,58 +128,34 @@ test.describe(() => {
 node --run playwright:install
 ```
 
-Далее копируем `.env.development.local` файл:
+Если `packages/vkui/.env` ещё нет, скопируйте файл с примерами настроек:
 
 ```sh
 cp packages/vkui/.env.development.local packages/vkui/.env
 ```
 
-И читаем комментарии к константам в файле `.env`. Там будут сразу примеры.
+Чтобы ограничить запуск, укажите проекты в `PLAYWRIGHT_FORCE_PROJECTS` и шаблоны путей к тестам в `PLAYWRIGHT_TEST_MATCH`. Формат значений приведён в `.env.development.local`.
 
 ##### Live Debugging
 
-1. В `.env` задаём желаемый проект и тест файл.
-2. Запускаем команду
+1. Запускаем команду
 
    ```
    node --run test:e2e:ci -- --debug
    ```
 
-3. Запустится Playwright DevTools и указанный браузер.
+2. Запустится Playwright Inspector и указанный браузер.
    > Подробнее см. https://playwright.dev/docs/debug#live-debugging
 
 #### Troubleshooting
 
-##### Q) Почему при запуске `test:e2e`/`test:e2e-update` падает команда `playwright test --config ...`?
+##### Ошибка `Unknown story` при вызове `mount()`
 
-В первую очередь смотрим лог ошибки. Если команда падает не успев пройтись по тест файлу, то скорей всего дело может быть в кэше Playwright.
-
-Например, был вот такой кейс, что в файле `Accordion.e2e-playground.tsx` переименовали экспортируемый компонент с `AccordionE2EPlayground` на `AccordionPlayground` и команда упала со следующей ошибкой:
-
-```sh
-vkui-package_vkui-1  | $ playwright test --config playwright-ct.config.ts -u
-vkui-package_vkui-1  |
-vkui-package_vkui-1  | Running 10 tests using 2 workers
-vkui-package_vkui-1  |
-vkui-package_vkui-1  | vite v4.2.1 building for production...
-vkui-package_vkui-1  | transforming...
-vkui-package_vkui-1  | Error when using sourcemap for reporting an error: Can't resolve original location of error.
-vkui-package_vkui-1  | ✓ 2616 modules transformed.
-vkui-package_vkui-1  | ✓ built in 3.67s
-vkui-package_vkui-1  | "AccordionE2EPlayground" is not exported by "src/components/Accordion/Accordion.e2e-playground.tsx", imported by "playwright/gallery/main.tsx".
-```
-
-Очистили кэш, запустили заново тесты и ошибка пропала.
-
-Чтобы очистить кэш выполните:
-
-```sh
-yarn workspace @vkontakte/vkui run docker:clear-playwright-cache
-```
+Проверьте, что имя в `mount()` совпадает с именем экспорта в файле `*.e2e-playground.tsx`. Например, тест [Accordion](../packages/vkui/src/components/Accordion/Accordion.e2e.tsx) передаёт строку `'AccordionPlayground'`.
 
 ## Покрытие
 
-Чтобы сгенерировать карту покрытия для `coverage/lcov/index.html`:
+Чтобы сгенерировать отчёт о покрытии unit-тестами в каталоге `coverage/`:
 
 > Note: карта покрытия будет создана только для пакета `@vkontakte/vkui`
 
