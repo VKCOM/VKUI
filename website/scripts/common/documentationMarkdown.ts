@@ -28,9 +28,12 @@ export function getWebsiteMarkdownPath(relativePath: string) {
 
 export async function readDocumentationMarkdown(filePath: string, docgen: DocgenProps) {
   const source = fs.readFileSync(filePath, 'utf-8');
+  const sourcePaths = new Set([filePath]);
   // Преобразуем partial отдельно: импорты кода разрешаются относительно его пути.
-  const resolvedContent = await resolvePartials(source, filePath, async (partial, partialPath) =>
-    stringifyMarkdown(await parseMdxToMarkdown(partial, partialPath, docgen)),
-  );
-  return parseMdxToMarkdown(resolvedContent, filePath, docgen);
+  const resolvedContent = await resolvePartials(source, filePath, async (partial, partialPath) => {
+    sourcePaths.add(partialPath);
+    return stringifyMarkdown(await parseMdxToMarkdown(partial, partialPath, docgen));
+  });
+  const markdown = await parseMdxToMarkdown(resolvedContent, filePath, docgen);
+  return { markdown, sourcePaths };
 }
