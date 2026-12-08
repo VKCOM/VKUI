@@ -41,10 +41,11 @@ async function renderFullDocumentationPage(
     }
 
     const isAbsolute = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(node.url);
-    const url =
-      !isAbsolute && node.url.startsWith('/')
-        ? URL.parse(node.url.slice(1), siteUrl)
-        : URL.parse(node.url, pageUrl);
+    const needsBasePath =
+      !isAbsolute && node.url.startsWith('/') && !node.url.startsWith(siteUrl.pathname);
+    const url = needsBasePath
+      ? URL.parse(node.url.slice(1), siteUrl)
+      : URL.parse(node.url, pageUrl);
     if (!url) {
       return;
     }
@@ -102,6 +103,12 @@ export async function copyMdxToPublic() {
   for (const { sourcePath, relativeMdxPath, pathname } of pages) {
     const destinationPath = path.join(PUBLIC_DIRECTORY, relativeMdxPath);
     const markdown = await readDocumentationMarkdown(sourcePath, docgen);
+    visit(markdown, 'link', (link) => {
+      if (link.url === '/llms.txt') {
+        link.url = `${basePath}${link.url}`;
+      }
+    });
+
     fs.mkdirSync(path.dirname(destinationPath), { recursive: true });
     // BOM (U+FEFF) заставляет браузер распознавать кодировку UTF-8
     // независимо от Content-Type заголовка сервера
@@ -113,6 +120,10 @@ export async function copyMdxToPublic() {
       await renderFullDocumentationPage(markdown, pageUrl, siteUrl, documentationRoutes),
     );
   }
+
+  const legacyMcpPath = path.join(PUBLIC_DIRECTORY, 'overview/mcp.mdx');
+  fs.copyFileSync(path.join(PUBLIC_DIRECTORY, 'overview/agents.mdx'), legacyMcpPath);
+  generatedPaths.add(legacyMcpPath);
 
   for (const publicMdxPath of collectMdxFiles(PUBLIC_DIRECTORY)) {
     if (!generatedPaths.has(publicMdxPath)) {
