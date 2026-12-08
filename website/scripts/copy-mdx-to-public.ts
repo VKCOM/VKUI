@@ -43,7 +43,9 @@ async function renderFullDocumentationPage(
     const isAbsolute = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(node.url);
     const needsBasePath =
       !isAbsolute && node.url.startsWith('/') && !node.url.startsWith(siteUrl.pathname);
-    const url = needsBasePath ? URL.parse(node.url.slice(1), siteUrl) : URL.parse(node.url, pageUrl);
+    const url = needsBasePath
+      ? URL.parse(node.url.slice(1), siteUrl)
+      : URL.parse(node.url, pageUrl);
     if (!url) {
       return;
     }
