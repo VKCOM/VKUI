@@ -118,9 +118,14 @@ function getPredefinedSearchResults(pageMap: PageMapItem[]) {
     .filter((item) => 'children' in item && item.name === 'overview')
     .reduce<NonNullable<SearchProps['predefinedResults']>>((prev, curr) => {
       if ('children' in curr) {
+        const meta = curr.children.find((item) => 'data' in item)?.data;
         prev.push(
           ...curr.children.reduce<NonNullable<SearchProps['predefinedResults']>>((nn, item) => {
             if ('route' in item) {
+              const pageMeta = meta?.[item.name];
+              if (typeof pageMeta === 'object' && pageMeta.display === 'hidden') {
+                return nn;
+              }
               nn.push({
                 excerpt: '',
                 meta: {

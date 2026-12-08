@@ -50,10 +50,11 @@ async function renderFullDocumentationPage(
     }
 
     const isAbsolute = /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(node.url);
-    const url =
-      !isAbsolute && node.url.startsWith('/')
-        ? URL.parse(node.url.slice(1), siteUrl)
-        : URL.parse(node.url, pageUrl);
+    const needsBasePath =
+      !isAbsolute && node.url.startsWith('/') && !node.url.startsWith(siteUrl.pathname);
+    const url = needsBasePath
+      ? URL.parse(node.url.slice(1), siteUrl)
+      : URL.parse(node.url, pageUrl);
     if (!url) {
       return;
     }
@@ -187,6 +188,10 @@ export async function copyMdxToPublic() {
     fs.writeFileSync(destinationPath, '\uFEFF' + stringifyMarkdown(markdown), 'utf-8');
     generatedPaths.add(destinationPath);
   }
+
+  const legacyMcpPath = path.join(PUBLIC_DIRECTORY, 'overview/mcp.mdx');
+  fs.copyFileSync(path.join(PUBLIC_DIRECTORY, 'overview/agents.mdx'), legacyMcpPath);
+  generatedPaths.add(legacyMcpPath);
 
   for (const publicMdxPath of collectMdxFiles(PUBLIC_DIRECTORY)) {
     if (!generatedPaths.has(publicMdxPath)) {
