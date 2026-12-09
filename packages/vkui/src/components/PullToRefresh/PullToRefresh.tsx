@@ -205,7 +205,7 @@ export const PullToRefresh = ({
   const onTouchMove = (event: CustomTouchEvent) => {
     const { isY, shiftY } = event;
     const { start, max } = initParams;
-    const pageYOffset = scroll?.getScroll().y;
+    const pageYOffset = scroll?.getScroll({ compensateKeyboardHeight: false }).y;
 
     if (watching && touchDown) {
       cancelEvent(event);
