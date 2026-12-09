@@ -129,10 +129,10 @@
       "import": "*"
     },
     {
-      "name": "JS import Div (tree shaking)",
+      "name": "JS import Box (tree shaking)",
       "path": "dist/index.js",
       "brotli": false,
-      "import": "{ Div }"
+      "import": "{ Box }"
     },
     {
       "name": "CSS",

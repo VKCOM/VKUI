@@ -2,8 +2,8 @@ import * as React from 'react';
 import type { Meta, StoryFn } from '@storybook/react';
 import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
 import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
+import { Box } from '../Box/Box';
 import { Button } from '../Button/Button';
-import { Div } from '../Div/Div';
 import { Popper, type PopperProps } from './Popper';
 
 const story: Meta<PopperProps> = {
@@ -26,7 +26,7 @@ export const Playground: StoryFn<PopperProps> = (args: PopperProps) => {
       </Button>
       {shown && (
         <Popper usePortal={false} offsetByMainAxis={8} {...args} targetRef={buttonRef}>
-          <Div>Привет</Div>
+          <Box padding="system">Привет</Box>
         </Popper>
       )}
     </React.Fragment>

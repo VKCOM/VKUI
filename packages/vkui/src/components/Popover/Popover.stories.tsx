@@ -5,10 +5,10 @@ import { DisableCartesianParam } from '../../storybook/constants';
 import { getAvatarUrl } from '../../testing/mock';
 import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
 import { Avatar } from '../Avatar/Avatar';
+import { Box } from '../Box/Box';
 import { Button } from '../Button/Button';
 import { CellButton } from '../CellButton/CellButton';
 import { Checkbox } from '../Checkbox/Checkbox';
-import { Div } from '../Div/Div';
 import { Flex } from '../Flex/Flex';
 import { FormItem } from '../FormItem/FormItem';
 import { FormLayoutGroup } from '../FormLayoutGroup/FormLayoutGroup';
@@ -36,9 +36,9 @@ export const Playground: Story = (args: PopoverProps) => (
     role="tooltip"
     aria-describedby="tooltip-1"
     content={
-      <Div>
+      <Box padding="system">
         <Text>Привет</Text>
-      </Div>
+      </Box>
     }
     {...args}
   >
@@ -56,9 +56,9 @@ function PopoverWithTriggerHover() {
       role="tooltip"
       aria-describedby="tooltip-1"
       content={
-        <Div>
+        <Box padding="system">
           <Text>Привет</Text>
-        </Div>
+        </Box>
       }
     >
       <Button id="tooltip-1" mode="outline">
@@ -137,9 +137,9 @@ function PopoverWithAllTriggers() {
       role="tooltip"
       aria-describedby="tooltip-3"
       content={
-        <Div>
+        <Box padding="system">
           <Avatar src={getAvatarUrl('app_promokot')} alt="Cat" />
-        </Div>
+        </Box>
       }
     >
       <Button id="tooltip-3" mode="outline">

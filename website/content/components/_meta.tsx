@@ -10,7 +10,6 @@ const meta: MetaRecord = {
   'card-grid': 'CardGrid',
   'card-scroll': 'CardScroll',
   'cell-button-group': 'CellButtonGroup',
-  'div': 'Div',
   'fixed-layout': 'FixedLayout',
   'flex': 'Flex',
   'form-layout-group': 'FormLayoutGroup',

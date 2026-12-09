@@ -1,7 +1,7 @@
 'use client';
 
 import { noop } from '@vkontakte/vkjs';
-import { Avatar, Div, Panel, PanelHeader, PanelHeaderClose, View } from '../../../src';
+import { Avatar, Box, Panel, PanelHeader, PanelHeaderClose, View } from '../../../src';
 
 export const PanelHeaderPreview = () => {
   return (
@@ -17,7 +17,7 @@ export const PanelHeaderPreview = () => {
         <PanelHeader before={<PanelHeaderClose onClick={noop} />} after={<Avatar size={36} />}>
           Стартовый экран
         </PanelHeader>
-        <Div>PanelHeader c before PanelHeaderClose и after Avatar</Div>
+        <Box padding="system">PanelHeader c before PanelHeaderClose и after Avatar</Box>
       </Panel>
     </View>
   );
