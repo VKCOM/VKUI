@@ -2,8 +2,10 @@
 
 import * as React from 'react';
 import { classNames } from '@vkontakte/vkjs';
+import { useRootRef } from '../../hooks/useExternRef';
 import { usePlatform } from '../../hooks/usePlatform';
 import type { HTMLAttributesWithRootRef } from '../../types';
+import { EpicTabbarRefContext } from '../Epic/EpicContext';
 import { RootComponent } from '../RootComponent/RootComponent';
 import styles from './Tabbar.module.css';
 import stylesGlobal from '../TabbarItem/TabbarItem.global.module.css';
@@ -38,8 +40,17 @@ const getItemsLayoutClassName = (
 /**
  * @see https://vkui.io/components/epic#tabbar
  */
-export const Tabbar = ({ plain = false, mode, ...restProps }: TabbarProps): React.ReactNode => {
+export const Tabbar = ({
+  plain = false,
+  mode,
+  getRootRef,
+  ref,
+  ...restProps
+}: TabbarProps): React.ReactNode => {
   const platform = usePlatform();
+  const epicTabbarRef = React.useContext(EpicTabbarRefContext);
+  const externalRootRef = useRootRef(getRootRef, ref);
+  const rootRef = useRootRef(externalRootRef, epicTabbarRef);
 
   return (
     <RootComponent
@@ -51,6 +62,7 @@ export const Tabbar = ({ plain = false, mode, ...restProps }: TabbarProps): Reac
         !plain && styles.shadow,
       )}
       {...restProps}
+      ref={rootRef}
     />
   );
 };

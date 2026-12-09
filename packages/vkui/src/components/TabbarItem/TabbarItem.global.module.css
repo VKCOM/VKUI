@@ -6,6 +6,11 @@
   max-inline-size: 100%;
 }
 
+.tabbarItemAndroid:has(+ .tabbarBackdrop) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
 .vkuiInternalTabbarLayoutVertical .tabbarItemIn {
   flex-direction: column;
 }

@@ -191,6 +191,7 @@ export const PanelHeader = ({
   return (
     <RootComponent
       {...restProps}
+      data-vkui-panel-header=""
       baseClassName={classNames(
         styles.host,
         stylesGlobal.vkuiInternalPanelHeader,

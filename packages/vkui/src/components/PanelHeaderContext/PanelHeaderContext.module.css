@@ -1,28 +1,35 @@
+.anchor {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 0;
+  pointer-events: none;
+}
+
 .host {
   --vkui_internal--PanelHeaderContext__fade_display: none;
+}
 
-  z-index: var(--vkui_internal--z_index_panel_header_context);
-  inline-size: 100%;
-  block-size: auto;
+.menu {
+  /* Отступы safe area привязаны к физическим сторонам экрана. */
+  /* stylelint-disable csstools/use-logical */
+  padding-right: var(--vkui_internal--safe_area_inset_right);
+  padding-left: var(--vkui_internal--safe_area_inset_left);
+  /* stylelint-enable csstools/use-logical */
 }
 
 .viewWidthSmallTabletMinus {
   --vkui_internal--PanelHeaderContext__fade_display: block;
-
-  block-size: 100%;
 }
 
 @media (--viewWidth-smallTabletMinus) {
   .viewWidthNone {
     --vkui_internal--PanelHeaderContext__fade_display: block;
-
-    block-size: 100%;
   }
 }
 
 .in {
-  position: absolute;
-  inset-inline-start: 0;
+  position: relative;
   z-index: 1;
   box-sizing: border-box;
   inline-size: 100%;
@@ -36,8 +43,21 @@
   z-index: 0;
   display: var(--vkui_internal--PanelHeaderContext__fade_display);
   inline-size: 100%;
-  block-size: 100%;
+  block-size: 100vh;
   background: rgb(0, 0, 0, 0.4);
+}
+
+.tabbarBackdrop {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  z-index: var(--vkui_internal--z_index_panel_header_context);
+  pointer-events: none;
+}
+
+.tabbarBackdrop .fade {
+  block-size: 100%;
+  pointer-events: auto;
 }
 
 .opened .fade {
