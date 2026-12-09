@@ -194,6 +194,61 @@ return (
 
 </Playground>
 
+## Модальный режим
+
+По умолчанию `Popover` работает в немодальном режиме: пользователь может взаимодействовать с остальной страницей. Чтобы отобразить подложку и заблокировать взаимодействие с содержимым страницы и её прокрутку, передайте свойство `modal`.
+
+Для модального режима используйте `trigger="click"` или `trigger="manual"`. Блокировка прокрутки работает при наличии `AppRoot`.
+
+Для настройки подложки используйте `slotProps.backdrop`. Нажатие на подложку закрывает `Popover`, если закрытие по нажатию снаружи не отключено свойством `disableCloseOnClickOutside`.
+
+{/* @example-description: `Popover` с подложкой, которая блокирует взаимодействие с содержимым страницы. */}
+<Playground scroll="global">
+  ```jsx
+  <Popover
+    modal
+    trigger="click"
+    placement="bottom"
+    role="dialog"
+    aria-labelledby="popover-with-backdrop-trigger"
+    content={<Box padding="m">Содержимое Popover</Box>}
+  >
+    <Button id="popover-with-backdrop-trigger">Открыть Popover с подложкой</Button>
+  </Popover>
+  ```
+</Playground>
+
+### Вложенные Popover
+
+Внутри `Popover` можно открыть другой `Popover`. Нажатие на подложку вложенного окна закроет только его; родительское окно останется открытым.
+
+{/* @example-description: Вложенные модальные окна Popover. */}
+<Playground scroll="global">
+  ```jsx
+  <Popover
+    modal
+    placement="bottom"
+    role="dialog"
+    aria-labelledby="parent-popover-trigger"
+    content={
+      <Box padding="m">
+        <Popover
+          modal
+          placement="bottom"
+          role="dialog"
+          aria-labelledby="nested-popover-trigger"
+          content={<Box padding="m">Содержимое вложенного Popover</Box>}
+        >
+          <Button id="nested-popover-trigger">Открыть вложенный Popover</Button>
+        </Popover>
+      </Box>
+    }
+  >
+    <Button id="parent-popover-trigger">Открыть Popover</Button>
+  </Popover>
+  ```
+</Playground>
+
 ## Хук usePopover [#use-popover]
 
 Хук `usePopover` позволяет задать якорный элемент отдельно от `children`.

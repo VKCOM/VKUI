@@ -21,6 +21,7 @@ export type FloatingComponentProps<FloatingElement extends HTMLElement = HTMLEle
   | 'floatingProps'
   | 'middlewareData'
   | 'onClose'
+  | 'onClickOutside'
   | 'onRestoreFocus'
   | 'placement'
 > & {
@@ -80,6 +81,7 @@ export const useFloatingElement = <
   disableInteractive,
   disableCloseOnClickOutside,
   disableCloseOnEscKey,
+  ignoreClickOutside,
   defaultShown,
   shown: shownProp,
   onShownChange,
@@ -123,6 +125,7 @@ export const useFloatingElement = <
     floatingProps,
     middlewareData,
     onClose,
+    onClickOutside,
     onRestoreFocus,
     onEscapeKeyDown,
   } = useFloatingWithInteractions({
@@ -136,6 +139,7 @@ export const useFloatingElement = <
     disableInteractive,
     disableCloseOnClickOutside,
     disableCloseOnEscKey,
+    ignoreClickOutside,
     defaultShown,
     shown: shownProp,
     onShownChange,
@@ -156,6 +160,7 @@ export const useFloatingElement = <
     middlewareData,
     placement: resolvedPlacement,
     onClose,
+    onClickOutside,
     onRestoreFocus,
     setArrowRef,
   });

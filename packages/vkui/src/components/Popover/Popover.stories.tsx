@@ -5,6 +5,7 @@ import { DisableCartesianParam } from '../../storybook/constants';
 import { getAvatarUrl } from '../../testing/mock';
 import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
 import { Avatar } from '../Avatar/Avatar';
+import { Box } from '../Box/Box';
 import { Button } from '../Button/Button';
 import { CellButton } from '../CellButton/CellButton';
 import { Checkbox } from '../Checkbox/Checkbox';
@@ -45,6 +46,20 @@ export const Playground: Story = (args: PopoverProps) => (
     <Button id="tooltip-1" mode="outline">
       Наведи на меня
     </Button>
+  </Popover>
+);
+
+export const Modal: Story = (args: PopoverProps) => (
+  <Popover
+    {...args}
+    modal
+    trigger="click"
+    placement="bottom"
+    role="dialog"
+    aria-labelledby="popover-with-backdrop-trigger"
+    content={<Box padding="m">Содержимое Popover</Box>}
+  >
+    <Button id="popover-with-backdrop-trigger">Открыть Popover с подложкой</Button>
   </Popover>
 );
 

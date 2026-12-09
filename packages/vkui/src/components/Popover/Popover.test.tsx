@@ -2,6 +2,11 @@ import * as React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { baselineComponent, waitForFloatingPosition } from '../../testing/utils';
+import {
+  GlobalScrollController,
+  ScrollContext,
+  type ScrollContextInterface,
+} from '../AppRoot/ScrollContext';
 import { Button } from '../Button/Button';
 import { Popover, type PopoverProps } from './Popover';
 import { usePopover } from './usePopover';
@@ -355,6 +360,268 @@ describe(Popover, () => {
     await waitForFloatingPosition();
 
     expect(result.getByTestId('popover').parentElement).toHaveStyle('position: absolute');
+  });
+
+  it('renders backdrop only in modal mode and passes slot props', async () => {
+    const onBackdropClick = vi.fn();
+    const onShownChange = vi.fn();
+    const backdropRef = React.createRef<HTMLDivElement>();
+    const result = render(
+      <Popover
+        defaultShown
+        content="Some popover"
+        data-testid="popover"
+        onShownChange={onShownChange}
+        slotProps={{
+          backdrop: {
+            'data-testid': 'backdrop',
+            'className': 'custom-backdrop',
+            'getRootRef': backdropRef,
+            'onClick': onBackdropClick,
+          },
+        }}
+      >
+        <div>Target</div>
+      </Popover>,
+    );
+    await waitForFloatingPosition();
+
+    expect(result.queryByTestId('backdrop')).not.toBeInTheDocument();
+    expect(result.getByTestId('popover')).not.toHaveAttribute('aria-modal');
+
+    result.rerender(
+      <Popover
+        defaultShown
+        content="Some popover"
+        data-testid="popover"
+        modal
+        onShownChange={onShownChange}
+        slotProps={{
+          backdrop: {
+            'data-testid': 'backdrop',
+            'className': 'custom-backdrop',
+            'getRootRef': backdropRef,
+            'onClick': onBackdropClick,
+          },
+        }}
+      >
+        <div>Target</div>
+      </Popover>,
+    );
+    await waitForFloatingPosition();
+
+    const backdrop = result.getByTestId('backdrop');
+    expect(backdrop).toHaveClass(styles.backdrop, 'custom-backdrop');
+    expect(backdropRef.current).toBe(backdrop);
+    expect(backdrop.nextElementSibling).toBe(result.getByTestId('popover').parentElement);
+    expect(result.getByTestId('popover')).toHaveAttribute('aria-modal', 'true');
+
+    fireEvent.click(backdrop);
+
+    expect(onBackdropClick).toHaveBeenCalledOnce();
+    expect(onShownChange).toHaveBeenCalledExactlyOnceWith(false, 'click-outside');
+  });
+
+  it('locks scroll in modal mode', async () => {
+    const incrementScrollLockCounter = vi.fn();
+    const decrementScrollLockCounter = vi.fn();
+    const scrollContext: ScrollContextInterface = {
+      getScroll: () => ({ x: 0, y: 0 }),
+      scrollTo: vi.fn(),
+      incrementScrollLockCounter,
+      decrementScrollLockCounter,
+    };
+    const Fixture = ({ modal = false }) => (
+      <ScrollContext.Provider value={scrollContext}>
+        <Popover defaultShown content="Some popover" modal={modal}>
+          <div>Target</div>
+        </Popover>
+      </ScrollContext.Provider>
+    );
+
+    const result = render(<Fixture />);
+    await waitForFloatingPosition();
+    expect(incrementScrollLockCounter).not.toHaveBeenCalled();
+
+    result.rerender(<Fixture modal />);
+    expect(incrementScrollLockCounter).toHaveBeenCalledOnce();
+
+    result.rerender(<Fixture />);
+    expect(incrementScrollLockCounter).toHaveBeenCalledOnce();
+    expect(decrementScrollLockCounter).toHaveBeenCalledOnce();
+  });
+
+  it('keeps scroll locked until all modal popovers are closed', async () => {
+    const Fixture = ({
+      parentShown,
+      childShown,
+    }: {
+      parentShown: boolean;
+      childShown: boolean;
+    }) => (
+      <GlobalScrollController elRef={React.createRef()}>
+        <Popover
+          modal
+          shown={parentShown}
+          disableFocusTrap
+          content={
+            <Popover modal shown={childShown} disableFocusTrap content="Child">
+              <button>Child target</button>
+            </Popover>
+          }
+        >
+          <button>Parent target</button>
+        </Popover>
+      </GlobalScrollController>
+    );
+
+    const result = render(<Fixture parentShown childShown />);
+    await waitForFloatingPosition();
+    expect(document.documentElement).toHaveStyle({ position: 'fixed' });
+
+    result.rerender(<Fixture parentShown childShown={false} />);
+    await waitForFloatingPosition();
+    expect(document.documentElement).toHaveStyle({ position: 'fixed' });
+
+    result.rerender(<Fixture parentShown={false} childShown={false} />);
+    await waitForFloatingPosition();
+    expect(document.documentElement.style.position).toBe('');
+  });
+
+  it('respects disableCloseOnClickOutside in modal mode', async () => {
+    const onBackdropClick = vi.fn();
+    const onShownChange = vi.fn();
+    const result = render(
+      <Popover
+        defaultShown
+        modal
+        disableCloseOnClickOutside
+        content="Some popover"
+        onShownChange={onShownChange}
+        slotProps={{
+          backdrop: {
+            'data-testid': 'backdrop',
+            'onClick': onBackdropClick,
+          },
+        }}
+      >
+        <div>Target</div>
+      </Popover>,
+    );
+    await waitForFloatingPosition();
+
+    fireEvent.click(result.getByTestId('backdrop'));
+
+    expect(onBackdropClick).toHaveBeenCalledOnce();
+    expect(onShownChange).not.toHaveBeenCalled();
+  });
+
+  it('supports modal mode with a manual trigger', async () => {
+    const onShownChange = vi.fn();
+    const result = render(
+      <Popover
+        modal
+        trigger="manual"
+        shown
+        onShownChange={onShownChange}
+        content="Some popover"
+        data-testid="popover"
+        slotProps={{ backdrop: { 'data-testid': 'backdrop' } }}
+      >
+        <div>Target</div>
+      </Popover>,
+    );
+    await waitForFloatingPosition();
+
+    expect(result.getByTestId('popover')).toHaveAttribute('aria-modal', 'true');
+    fireEvent.click(result.getByTestId('backdrop'));
+    expect(onShownChange).toHaveBeenCalledExactlyOnceWith(false, 'click-outside');
+  });
+
+  it('does not close a disabled modal popover on backdrop click', async () => {
+    const onShownChange = vi.fn();
+    const result = render(
+      <Popover
+        shown
+        disabled
+        modal
+        onShownChange={onShownChange}
+        content="Content"
+        slotProps={{ backdrop: { 'data-testid': 'backdrop' } }}
+      >
+        <button>Target</button>
+      </Popover>,
+    );
+    await waitForFloatingPosition();
+    fireEvent.click(result.getByTestId('backdrop'));
+    expect(onShownChange).not.toHaveBeenCalled();
+  });
+
+  it('keeps a non-modal parent open when clicking a nested modal backdrop', async () => {
+    const onParentShownChange = vi.fn();
+    const onNestedShownChange = vi.fn();
+    const result = render(
+      <Popover
+        defaultShown
+        disableFocusTrap
+        onShownChange={onParentShownChange}
+        content={
+          <Popover
+            defaultShown
+            modal
+            disableFocusTrap
+            onShownChange={onNestedShownChange}
+            slotProps={{ backdrop: { 'data-testid': 'nested-backdrop' } }}
+            content="Nested"
+          >
+            <button>Nested target</button>
+          </Popover>
+        }
+      >
+        <button>Parent target</button>
+      </Popover>,
+    );
+    await waitForFloatingPosition();
+    fireEvent.click(result.getByTestId('nested-backdrop'));
+    expect(onNestedShownChange).toHaveBeenCalledExactlyOnceWith(false, 'click-outside');
+    expect(onParentShownChange).not.toHaveBeenCalled();
+  });
+
+  it('closes only nested popover by its backdrop', async () => {
+    const onParentShownChange = vi.fn();
+    const onNestedShownChange = vi.fn();
+    const result = render(
+      <Popover
+        defaultShown
+        modal
+        disableFocusTrap
+        onShownChange={onParentShownChange}
+        slotProps={{ backdrop: { 'data-testid': 'parent-backdrop' } }}
+        content={
+          <Popover
+            defaultShown
+            modal
+            disableFocusTrap
+            onShownChange={onNestedShownChange}
+            slotProps={{ backdrop: { 'data-testid': 'nested-backdrop' } }}
+            content="Nested popover"
+          >
+            <button>Nested target</button>
+          </Popover>
+        }
+      >
+        <button>Parent target</button>
+      </Popover>,
+    );
+    await waitForFloatingPosition();
+
+    expect(result.getByTestId('nested-backdrop').style.zIndex).toBe(
+      'calc(var(--vkui--z_index_popout) + 1)',
+    );
+    fireEvent.click(result.getByTestId('nested-backdrop'));
+
+    expect(onNestedShownChange).toHaveBeenCalledExactlyOnceWith(false, 'click-outside');
+    expect(onParentShownChange).not.toHaveBeenCalled();
   });
 
   it('check working with usePopover hook', async () => {
