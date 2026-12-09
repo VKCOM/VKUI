@@ -47,6 +47,7 @@ export type UseFloatingElementProps<
     renderFloatingComponent: RenderFloatingComponentFn<FloatingElement>;
     remapReferenceProps?: RemapReferencePropsFn<ReferenceElement> | undefined;
     externalFloatingElementRef?: React.Ref<FloatingElement> | undefined;
+    ignoreEscapeKeyDown?: (() => boolean) | undefined;
   };
 
 export type UseFloatingResult<ReferenceElement extends HTMLElement = HTMLElement> = {
@@ -94,6 +95,7 @@ export const useFloatingElement = <
   renderFloatingComponent,
   externalFloatingElementRef,
   remapReferenceProps,
+  ignoreEscapeKeyDown,
 }: UseFloatingElementProps<
   FloatingElement,
   ReferenceElement
@@ -165,7 +167,12 @@ export const useFloatingElement = <
     setArrowRef,
   });
 
-  useGlobalEscKeyDown(shown, onEscapeKeyDown);
+  const handleEscapeKeyDown = React.useCallback(() => {
+    if (!ignoreEscapeKeyDown?.()) {
+      onEscapeKeyDown?.();
+    }
+  }, [ignoreEscapeKeyDown, onEscapeKeyDown]);
+  useGlobalEscKeyDown(shown, onEscapeKeyDown ? handleEscapeKeyDown : undefined);
 
   const remappedReferenceProps = useMemo(
     () =>

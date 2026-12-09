@@ -6,6 +6,7 @@ import { useFloatingElement, type UseFloatingElementProps } from '../../hooks/us
 import { injectAriaExpandedPropByRole } from '../../lib/accessibility';
 import { animationFadeClassNames, transformOriginClassNames } from '../../lib/animation';
 import type { ReferenceProps } from '../../lib/floating/useFloatingWithInteractions/types';
+import { useIsomorphicLayoutEffect } from '../../lib/useIsomorphicLayoutEffect';
 import { AppRootPortal } from '../AppRoot/AppRootPortal';
 import { useScrollLock } from '../AppRoot/ScrollContext';
 import {
@@ -19,6 +20,7 @@ import type { PopoverProps } from './Popover';
 import styles from './Popover.module.css';
 
 const PopoverBackdropsContext = React.createContext<Array<Set<HTMLElement>>>([]);
+const PopoverDescendantsContext = React.createContext<Array<Set<object>>>([]);
 
 /* eslint-disable jsdoc/require-jsdoc */
 interface PopoverPortalProps {
@@ -30,6 +32,7 @@ interface PopoverPortalProps {
   usePortal: PopoverProps['usePortal'];
   zIndex: React.CSSProperties['zIndex'];
   descendantBackdrops: Set<HTMLElement>;
+  descendantPopovers: Set<object>;
 }
 /* eslint-enable jsdoc/require-jsdoc */
 
@@ -42,9 +45,23 @@ const PopoverPortal = ({
   usePortal,
   zIndex,
   descendantBackdrops,
+  descendantPopovers,
 }: PopoverPortalProps) => {
   useScrollLock(modal && !hidden);
   const ancestors = React.useContext(PopoverBackdropsContext);
+  const popoverAncestors = React.useContext(PopoverDescendantsContext);
+  const popoverId = React.useRef(null);
+  useIsomorphicLayoutEffect(() => {
+    if (hidden) {
+      return;
+    }
+    popoverAncestors.forEach((popovers) => popovers.add(popoverId));
+    return () => popoverAncestors.forEach((popovers) => popovers.delete(popoverId));
+  }, [hidden, popoverAncestors, popoverId]);
+  const popoverDescendants = React.useMemo(
+    () => [...popoverAncestors, descendantPopovers],
+    [popoverAncestors, descendantPopovers],
+  );
   const backdropRef = React.useRef<HTMLDivElement>(null);
   React.useEffect(() => {
     const backdrop = backdropRef.current;
@@ -84,7 +101,9 @@ const PopoverPortal = ({
         />
       )}
       <PopoverBackdropsContext.Provider value={descendants}>
-        {children}
+        <PopoverDescendantsContext.Provider value={popoverDescendants}>
+          {children}
+        </PopoverDescendantsContext.Provider>
       </PopoverBackdropsContext.Provider>
     </AppRootPortal>
   );
@@ -171,6 +190,11 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
       ? `calc(${zIndex} + ${parentPopovers.length})`
       : zIndex;
   const descendantBackdrops = React.useRef(new Set<HTMLElement>()).current;
+  const descendantPopovers = React.useRef(new Set<object>()).current;
+  const ignoreEscapeKeyDown = React.useCallback(
+    () => descendantPopovers.size > 0,
+    [descendantPopovers],
+  );
   const ignoreClickOutside = React.useCallback(
     (event: MouseEvent) =>
       event.target instanceof Node &&
@@ -218,6 +242,7 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
           <PopoverPortal
             backdropProps={slotProps?.backdrop}
             descendantBackdrops={descendantBackdrops}
+            descendantPopovers={descendantPopovers}
             hidden={hidden}
             modal={isModal}
             onBackdropClick={
@@ -271,6 +296,7 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
         className,
         content,
         descendantBackdrops,
+        descendantPopovers,
         disableCloseOnClickOutside,
         disableFocusTrap,
         disableInteractive,
@@ -318,6 +344,7 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
     disableCloseOnClickOutside: disableGlobalCloseOnClickOutside,
     ignoreClickOutside,
     disableCloseOnEscKey,
+    ignoreEscapeKeyDown,
     defaultShown,
     shown: shownProp,
     onShownChange,

@@ -18,6 +18,7 @@ import { IconButton } from '../IconButton/IconButton';
 import { Input } from '../Input/Input';
 import { Text } from '../Typography/Text/Text';
 import { Popover, type PopoverOnShownChange, type PopoverProps } from './Popover';
+import { usePopover } from './usePopover';
 
 const story: Meta<PopoverProps> = {
   title: 'Modals/Popover',
@@ -63,6 +64,82 @@ export const Modal: Story = (args: PopoverProps) => (
   </Popover>
 );
 
+export const NestedModal: Story = () => (
+  <Popover
+    modal
+    placement="bottom"
+    role="dialog"
+    aria-labelledby="parent-popover-trigger"
+    content={
+      <Box padding="m">
+        <Popover
+          modal
+          placement="bottom"
+          role="dialog"
+          aria-labelledby="nested-popover-trigger"
+          content={<Box padding="m">Содержимое вложенного Popover</Box>}
+        >
+          <Button id="nested-popover-trigger">Открыть вложенный Popover</Button>
+        </Popover>
+      </Box>
+    }
+  >
+    <Button id="parent-popover-trigger">Открыть Popover</Button>
+  </Popover>
+);
+
+export const ModalWithUsePopover: Story = () => {
+  const { anchorRef, anchorProps, popover } = usePopover<HTMLButtonElement>({
+    'modal': true,
+    'placement': 'bottom',
+    'role': 'dialog',
+    'aria-labelledby': 'hook-modal-trigger',
+    'content': <Box padding="m">Содержимое Popover</Box>,
+  });
+
+  return (
+    <>
+      <Button id="hook-modal-trigger" getRootRef={anchorRef} {...anchorProps}>
+        Открыть Popover с подложкой
+      </Button>
+      {popover}
+    </>
+  );
+};
+
+export const NestedModalWithUsePopover: Story = () => {
+  const nested = usePopover<HTMLButtonElement>({
+    'modal': true,
+    'placement': 'bottom',
+    'role': 'dialog',
+    'aria-labelledby': 'hook-nested-trigger',
+    'content': <Box padding="m">Содержимое вложенного Popover</Box>,
+  });
+  const parent = usePopover<HTMLButtonElement>({
+    'modal': true,
+    'placement': 'bottom',
+    'role': 'dialog',
+    'aria-labelledby': 'hook-parent-trigger',
+    'content': (
+      <Box padding="m">
+        <Button id="hook-nested-trigger" getRootRef={nested.anchorRef} {...nested.anchorProps}>
+          Открыть вложенный Popover
+        </Button>
+        {nested.popover}
+      </Box>
+    ),
+  });
+
+  return (
+    <>
+      <Button id="hook-parent-trigger" getRootRef={parent.anchorRef} {...parent.anchorProps}>
+        Открыть Popover
+      </Button>
+      {parent.popover}
+    </>
+  );
+};
+
 function PopoverWithTriggerHover() {
   return (
     <Popover
@@ -92,7 +169,7 @@ function PopoverWithTriggerClick() {
       role="dialog"
       aria-labelledby="menubutton"
       content={({ onClose }) => (
-        <Group>
+        <Group mode="card">
           <CellButton role="menuitem" before={<Icon28AddOutline />} onClick={onClose}>
             Добавить
           </CellButton>

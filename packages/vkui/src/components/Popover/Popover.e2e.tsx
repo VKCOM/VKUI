@@ -11,6 +11,12 @@ test('modal Popover keeps nested content above the backdrop and locks scroll', a
   await page.getByRole('button', { name: 'Open nested' }).click();
   await expect(page.getByRole('button', { name: 'Nested content' })).toBeVisible();
   await page.getByRole('button', { name: 'Nested content' }).click();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Nested content' })).toBeHidden();
+  await expect(page.getByRole('button', { name: 'Open nested' })).toBeVisible();
+  await expect(page.locator('html')).toHaveCSS('position', 'fixed');
+  await page.getByRole('button', { name: 'Open nested' }).click();
+  await expect(page.getByRole('button', { name: 'Nested content' })).toBeVisible();
   await page.mouse.click(5, 5);
   await expect(page.getByRole('button', { name: 'Nested content' })).toBeHidden();
   await expect(page.getByRole('button', { name: 'Open nested' })).toBeVisible();

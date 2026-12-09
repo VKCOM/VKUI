@@ -587,6 +587,74 @@ describe(Popover, () => {
     expect(onParentShownChange).not.toHaveBeenCalled();
   });
 
+  it.each([false, true])(
+    'closes nested popovers one at a time on Escape (modal=%s)',
+    async (modal) => {
+      const onParentShownChange = vi.fn();
+      const onNestedShownChange = vi.fn();
+      render(
+        <Popover
+          defaultShown
+          modal={modal}
+          disableFocusTrap
+          onShownChange={onParentShownChange}
+          content={
+            <Popover
+              defaultShown
+              modal={modal}
+              keepMounted
+              disableFocusTrap
+              onShownChange={onNestedShownChange}
+              content="Nested"
+            >
+              <button>Nested target</button>
+            </Popover>
+          }
+        >
+          <button>Parent target</button>
+        </Popover>,
+      );
+      await waitForFloatingPosition();
+
+      fireEvent.keyDown(document, { key: 'Escape' });
+      expect(onNestedShownChange).toHaveBeenCalledExactlyOnceWith(false, 'escape-key');
+      expect(onParentShownChange).not.toHaveBeenCalled();
+      await waitForFloatingPosition();
+
+      fireEvent.keyDown(document, { key: 'Escape' });
+      expect(onParentShownChange).toHaveBeenCalledExactlyOnceWith(false, 'escape-key');
+    },
+  );
+
+  it('keeps the parent open when Escape is disabled on the nested popover', async () => {
+    const onParentShownChange = vi.fn();
+    const onNestedShownChange = vi.fn();
+    render(
+      <Popover
+        defaultShown
+        disableFocusTrap
+        onShownChange={onParentShownChange}
+        content={
+          <Popover
+            defaultShown
+            disableFocusTrap
+            disableCloseOnEscKey
+            onShownChange={onNestedShownChange}
+            content="Nested"
+          >
+            <button>Nested target</button>
+          </Popover>
+        }
+      >
+        <button>Parent target</button>
+      </Popover>,
+    );
+    await waitForFloatingPosition();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(onNestedShownChange).not.toHaveBeenCalled();
+    expect(onParentShownChange).not.toHaveBeenCalled();
+  });
+
   it('closes only nested popover by its backdrop', async () => {
     const onParentShownChange = vi.fn();
     const onNestedShownChange = vi.fn();
@@ -622,6 +690,49 @@ describe(Popover, () => {
 
     expect(onNestedShownChange).toHaveBeenCalledExactlyOnceWith(false, 'click-outside');
     expect(onParentShownChange).not.toHaveBeenCalled();
+  });
+
+  it('closes nested windows created with usePopover one at a time on Escape', async () => {
+    const onParentShownChange = vi.fn();
+    const onNestedShownChange = vi.fn();
+    const Fixture = () => {
+      const nested = usePopover<HTMLButtonElement>({
+        defaultShown: true,
+        disableFocusTrap: true,
+        content: 'Nested content',
+        onShownChange: onNestedShownChange,
+      });
+      const parent = usePopover<HTMLButtonElement>({
+        defaultShown: true,
+        disableFocusTrap: true,
+        onShownChange: onParentShownChange,
+        content: (
+          <>
+            <button ref={nested.anchorRef} {...nested.anchorProps}>
+              Nested target
+            </button>
+            {nested.popover}
+          </>
+        ),
+      });
+      return (
+        <>
+          <button ref={parent.anchorRef} {...parent.anchorProps}>
+            Parent target
+          </button>
+          {parent.popover}
+        </>
+      );
+    };
+
+    render(<Fixture />);
+    await waitForFloatingPosition();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(onNestedShownChange).toHaveBeenCalledExactlyOnceWith(false, 'escape-key');
+    expect(onParentShownChange).not.toHaveBeenCalled();
+    await waitForFloatingPosition();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(onParentShownChange).toHaveBeenCalledExactlyOnceWith(false, 'escape-key');
   });
 
   it('check working with usePopover hook', async () => {

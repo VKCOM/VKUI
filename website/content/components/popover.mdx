@@ -280,6 +280,78 @@ return (
 ```
 
 </Playground>
+
+### Модальный режим с usePopover
+
+Передайте `modal` в `usePopover`, чтобы отобразить подложку и заблокировать прокрутку.
+
+{/* @example-description: Модальный Popover с использованием хука usePopover. */}
+<Playground scroll="global">
+
+```jsx
+const { anchorRef, anchorProps, popover } = usePopover({
+  'modal': true,
+  'placement': 'bottom',
+  'role': 'dialog',
+  'aria-labelledby': 'hook-modal-trigger',
+  'content': <Box padding="m">Содержимое Popover</Box>,
+});
+
+return (
+  <>
+    <Button id="hook-modal-trigger" getRootRef={anchorRef} {...anchorProps}>
+      Открыть Popover с подложкой
+    </Button>
+    {popover}
+  </>
+);
+```
+
+</Playground>
+
+### Вложенные usePopover
+
+Разместите якорный элемент и `popover` вложенного окна в содержимом родительского.
+
+{/* @example-description: Вложенные модальные окна с использованием хука usePopover. */}
+<Playground scroll="global">
+
+```jsx
+const nested = usePopover({
+  'modal': true,
+  'placement': 'bottom',
+  'role': 'dialog',
+  'aria-labelledby': 'hook-nested-trigger',
+  'content': <Box padding="m">Содержимое вложенного Popover</Box>,
+});
+
+const parent = usePopover({
+  'modal': true,
+  'placement': 'bottom',
+  'role': 'dialog',
+  'aria-labelledby': 'hook-parent-trigger',
+  'content': (
+    <Box padding="m">
+      <Button id="hook-nested-trigger" getRootRef={nested.anchorRef} {...nested.anchorProps}>
+        Открыть вложенный Popover
+      </Button>
+      {nested.popover}
+    </Box>
+  ),
+});
+
+return (
+  <>
+    <Button id="hook-parent-trigger" getRootRef={parent.anchorRef} {...parent.anchorProps}>
+      Открыть Popover
+    </Button>
+    {parent.popover}
+  </>
+);
+```
+
+</Playground>
+
 ## Доступность (a11y) [#a11y]
 
 ### Текстовые метки
