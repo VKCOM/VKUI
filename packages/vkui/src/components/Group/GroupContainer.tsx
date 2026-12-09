@@ -182,6 +182,7 @@ export const GroupContainer = ({
           noBlockStartRounding === undefined &&
             stylesPanelHeaderGlobal.groupNoBlockStartRoundingUndefined,
           styles.host,
+          blockSize !== undefined && styles.hasBlockSize,
           getViewWidthClassName(viewWidth, legacySizeX),
           mode === 'plain' && isInsideModal && styles.modePlainInsideModal,
           stylesMode[mode],
