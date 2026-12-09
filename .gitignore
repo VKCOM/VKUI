@@ -77,7 +77,11 @@ __diff_output__
 *.css.d.ts
 *.d.ts.map
 
+# Локальные файлы Claude; команды и skills хранятся в репозитории
 .claude/*
-!.claude/commands
+!.claude/commands/
+!.claude/skills/
 
+# Общие проектные skills хранятся в репозитории
 .agents/*
+!.agents/skills/
