@@ -5,7 +5,7 @@ import { noop } from '@vkontakte/vkjs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Platform, type PlatformType } from '../../lib/platform';
 import { baselineComponent, fakeTimersForScope, withFakeTimers } from '../../testing/utils';
-import { ScrollContext } from '../AppRoot/ScrollContext';
+import { GlobalScrollController, ScrollContext } from '../AppRoot/ScrollContext';
 import { ConfigProvider } from '../ConfigProvider/ConfigProvider';
 import { PullToRefresh } from './PullToRefresh';
 import pullToRefreshStyles from './PullToRefresh.module.css';
@@ -49,6 +49,28 @@ function renderRefresher(
 
 describe(PullToRefresh, () => {
   baselineComponent(PullToRefresh);
+
+  it('intercepts an iOS pull at the top when viewport heights differ', () => {
+    using clientHeight = vi.spyOn(document.documentElement, 'clientHeight', 'get');
+    using innerHeight = vi.spyOn(window, 'innerHeight', 'get');
+    using pageYOffset = vi.spyOn(window, 'pageYOffset', 'get');
+    clientHeight.mockReturnValue(812);
+    innerHeight.mockReturnValue(874);
+    pageYOffset.mockReturnValue(0);
+
+    render(
+      <ConfigProvider platform="ios">
+        <GlobalScrollController elRef={React.createRef<HTMLElement>()}>
+          <PullToRefresh onRefresh={noop} data-testid="xxx" />
+        </GlobalScrollController>
+      </ConfigProvider>,
+    );
+
+    const target = screen.getByTestId('xxx');
+    fireEvent.mouseDown(target, { clientY: 0 });
+    expect(fireEvent.mouseMove(target, { clientY: 20 })).toBe(false);
+    fireEvent.mouseUp(target, { clientY: 20 });
+  });
 
   describe('calls onRefresh', () => {
     fakeTimersForScope();
