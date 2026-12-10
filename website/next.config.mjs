@@ -1,6 +1,7 @@
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import analyzer from '@next/bundle-analyzer';
+import { compileHintsPlugin } from '@project-tools/webpack-plugin-compile-hints';
 import { transformerNotationDiff } from '@shikijs/transformers';
 import browserslistGrammar from 'browserslist-vscode/syntaxes/browserslist.tmLanguage.json' with {
   type: 'json',
@@ -19,6 +20,22 @@ await generatePreviews();
 const basePath =
   process.env.NODE_ENV === 'production' ? process.env.NEXT_PUBLIC_VKUI_DOCS_BASE_PATH : undefined;
 const distDir = process.env.NEXT_PUBLIC_VKUI_DOCS_DIST_DIR || 'out';
+
+const compileHintTargets = [
+  { name: 'webpack', chunkName: 'webpack' },
+  { name: 'vkui', modulePath: /\/packages\/vkui\/src\/components\/Tappable\/Tappable\.tsx$/ },
+  { name: 'next', modulePath: /\/next\/dist\/(?:esm\/)?client\/components\/layout-router\.js$/ },
+  {
+    name: 'theme',
+    modulePath: /\/packages\/vkui-docs-theme\/src\/components\/Search\/Search\.tsx$/,
+  },
+  {
+    name: 'react-dom',
+    modulePath: /\/react-dom(?:-experimental)?\/cjs\/react-dom-client\.production\.js$/,
+    // Next can emit another copy of React DOM outside the App Router entrypoint.
+    entrypoint: 'main-app',
+  },
+];
 
 const withBundleAnalyzer = analyzer({
   enabled: process.env.ANALYZE === 'true',
@@ -90,6 +107,9 @@ export default withBundleAnalyzer(
       };
 
       if (!isServer) {
+        if (!dev) {
+          config.plugins.push(compileHintsPlugin(compileHintTargets));
+        }
         config.resolve = {
           ...config.resolve,
           fallback: {
