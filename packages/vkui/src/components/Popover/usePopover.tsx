@@ -18,6 +18,7 @@ import type { PopoverProps } from './Popover';
 import styles from './Popover.module.css';
 
 export type UsePopoverProps = Omit<PopoverProps, 'children'> & {
+  /** Отключает дополнительную область наведения вокруг всплывающего элемента. */
   disableSafeZone?: boolean;
   [key: `data-${string}`]: string | number | boolean;
 };
