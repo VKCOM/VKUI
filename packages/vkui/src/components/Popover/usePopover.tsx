@@ -18,6 +18,7 @@ import type { PopoverProps } from './Popover';
 import styles from './Popover.module.css';
 
 export type UsePopoverProps = Omit<PopoverProps, 'children'> & {
+  disableSafeZone?: boolean;
   [key: `data-${string}`]: string | number | boolean;
 };
 
@@ -84,6 +85,7 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
   noStyling = false,
   zIndex = 'var(--vkui--z_index_popout)',
   disableFocusTrap,
+  disableSafeZone = false,
   // a11y
   role = 'dialog',
   ...restPopoverProps
@@ -125,7 +127,11 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
           <AppRootPortal usePortal={usePortal}>
             <div
               ref={floatingRef}
-              className={classNames(styles.host, hidden && styles.hidden)}
+              className={classNames(
+                styles.host,
+                !disableSafeZone && styles.withSafeZone,
+                hidden && styles.hidden,
+              )}
               {...floatingProps}
               style={{
                 zIndex: !hidden ? zIndex : undefined,
@@ -168,6 +174,7 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
         content,
         disableFocusTrap,
         disableInteractive,
+        disableSafeZone,
         focusTrapRootRef,
         keepMounted,
         noStyling,

@@ -115,3 +115,19 @@ export const PanelHeaderContextInEpic = () => {
     </ConfigProvider>
   );
 };
+
+export const PanelHeaderContextInScrollContainer = () => (
+  <AppRoot>
+    <div
+      data-testid="scroll-container"
+      style={{ width: '100%', overflow: 'auto', transform: 'translate(0)' }}
+    >
+      <Panel>
+        <PanelHeader>Header</PanelHeader>
+        <PanelHeaderContext opened onClose={noop}>
+          <SimpleCell>Menu item</SimpleCell>
+        </PanelHeaderContext>
+      </Panel>
+    </div>
+  </AppRoot>
+);

@@ -14,6 +14,15 @@ test('PanelHeaderContext', async ({
   await expectScreenshotClippedToContent();
 });
 
+test('does not cause horizontal scrolling in a scroll container', async ({ mount, page }) => {
+  await mount('PanelHeaderContextInScrollContainer');
+  const container = page.getByTestId('scroll-container');
+  await expect(container.getByText('Menu item')).toBeVisible();
+  await expect
+    .poll(() => container.evaluate((element) => element.scrollWidth - element.clientWidth))
+    .toBe(0);
+});
+
 test.describe('PanelHeaderContext in Epic', () => {
   test.beforeEach(async ({ mount, page }) => {
     await mount('PanelHeaderContextInEpic');

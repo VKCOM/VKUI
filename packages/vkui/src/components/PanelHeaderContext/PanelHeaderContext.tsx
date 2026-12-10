@@ -125,6 +125,7 @@ export const PanelHeaderContext = ({
     disableCloseOnClickOutside: true,
     disableCloseOnEscKey: true,
     disableFocusTrap: true,
+    disableSafeZone: true,
     noStyling: true,
     usePortal: false,
     role: 'presentation',
