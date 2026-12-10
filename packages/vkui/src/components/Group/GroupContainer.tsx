@@ -5,6 +5,8 @@ import { classNames } from '@vkontakte/vkjs';
 import { useModalContext } from '../../context/ModalContext';
 import { useAdaptivity } from '../../hooks/useAdaptivity';
 import { type SizeTypeValues, ViewWidth, type ViewWidthType } from '../../lib/adaptivity';
+import { resolveLayoutProps } from '../../lib/layouts';
+import type { LayoutProps } from '../../lib/layouts/types';
 import { warnOnce } from '../../lib/warnOnce';
 import type { HasComponent, HasRender, HTMLAttributesWithRootRef } from '../../types';
 import { AppRootContext } from '../AppRoot/AppRootContext';
@@ -81,7 +83,8 @@ function useGroupMode(
 
 export type GroupContainerProps = HTMLAttributesWithRootRef<HTMLElement> &
   HasComponent &
-  HasRender<HTMLElement> & {
+  HasRender<HTMLElement> &
+  Pick<LayoutProps, 'blockSize'> & {
     /**
     `show` (только для `layoutMode="plain"`) - разделитель всегда показывается
     `hide` - разделитель всегда спрятан,
@@ -121,6 +124,7 @@ export const GroupContainer = ({
   layoutMode: layoutModeProp,
   mode: modeProp,
   padding = 'm',
+  blockSize,
   tabIndex: tabIndexProp,
   noBlockStartRounding,
   noBlockEndRounding,
@@ -130,6 +134,7 @@ export const GroupContainer = ({
   const { sizeX: legacySizeX, viewWidth = 'none' } = useAdaptivity();
 
   const mode = useGroupMode(layoutModeProp ?? modeProp, viewWidth, legacySizeX, isInsideModal);
+  const resolvedLayoutProps = resolveLayoutProps({ blockSize });
 
   const isTabPanel = restProps.role === 'tabpanel';
 
@@ -169,12 +174,15 @@ export const GroupContainer = ({
         Component="section"
         {...restProps}
         tabIndex={tabIndex}
+        baseStyle={resolvedLayoutProps.style}
         baseClassName={classNames(
+          resolvedLayoutProps.className,
           stylesGlobal.vkuiInternalGroup,
           stylesPanelHeaderGlobal.groupHost,
           noBlockStartRounding === undefined &&
             stylesPanelHeaderGlobal.groupNoBlockStartRoundingUndefined,
           styles.host,
+          blockSize !== undefined && styles.hasBlockSize,
           getViewWidthClassName(viewWidth, legacySizeX),
           mode === 'plain' && isInsideModal && styles.modePlainInsideModal,
           stylesMode[mode],
