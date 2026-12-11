@@ -8,7 +8,7 @@ import {
 } from '@vkontakte/icons';
 import { noop } from '@vkontakte/vkjs';
 import { ComponentPlayground, type ComponentPlaygroundProps } from '@vkui-e2e/playground-helpers';
-import { ViewWidth } from '../../lib/adaptivity';
+import { ViewWidth, type ViewWidthType } from '../../lib/adaptivity';
 import { AdaptivityProvider } from '../AdaptivityProvider/AdaptivityProvider';
 import { AppRoot } from '../AppRoot/AppRoot';
 import { ConfigProvider } from '../ConfigProvider/ConfigProvider';
@@ -82,12 +82,16 @@ export const PanelHeaderContextPlayground = (props: ComponentPlaygroundProps) =>
   );
 };
 
-export const PanelHeaderContextInEpic = () => {
+export const PanelHeaderContextInEpic = ({
+  viewWidth = ViewWidth.MOBILE,
+}: {
+  viewWidth?: ViewWidthType;
+} = {}) => {
   const [opened, setOpened] = useState(true);
 
   return (
     <ConfigProvider platform="ios">
-      <AdaptivityProvider viewWidth={ViewWidth.MOBILE}>
+      <AdaptivityProvider viewWidth={viewWidth}>
         <AppRoot safeAreaInsets={{ left: 32, right: 16 }} dir="rtl">
           <Epic
             activeStory="main"
@@ -117,17 +121,44 @@ export const PanelHeaderContextInEpic = () => {
 };
 
 export const PanelHeaderContextInScrollContainer = () => (
-  <AppRoot>
-    <div
-      data-testid="scroll-container"
-      style={{ width: '100%', overflow: 'auto', transform: 'translate(0)' }}
-    >
-      <Panel>
-        <PanelHeader>Header</PanelHeader>
-        <PanelHeaderContext opened onClose={noop}>
-          <SimpleCell>Menu item</SimpleCell>
-        </PanelHeaderContext>
-      </Panel>
-    </div>
-  </AppRoot>
+  <ConfigProvider platform="ios">
+    <AdaptivityProvider viewWidth={ViewWidth.MOBILE}>
+      <AppRoot>
+        <div
+          data-testid="scroll-container"
+          style={{ width: '100%', height: 240, overflow: 'auto', transform: 'translate(0)' }}
+        >
+          <Panel>
+            <PanelHeader data-testid="scroll-container-header">Header</PanelHeader>
+            <PanelHeaderContext data-testid="scroll-container-menu" opened onClose={noop}>
+              <SimpleCell>Menu item</SimpleCell>
+            </PanelHeaderContext>
+          </Panel>
+        </div>
+      </AppRoot>
+    </AdaptivityProvider>
+  </ConfigProvider>
 );
+
+export const PanelHeaderContextOnDesktop = () => {
+  const [opened, setOpened] = useState(true);
+
+  return (
+    <ConfigProvider platform="vkcom">
+      <AdaptivityProvider viewWidth={ViewWidth.DESKTOP}>
+        <AppRoot>
+          <Panel>
+            <PanelHeader>Header</PanelHeader>
+            <PanelHeaderContext opened={opened} onClose={() => setOpened(false)}>
+              <SimpleCell>Menu item</SimpleCell>
+            </PanelHeaderContext>
+            <div style={{ height: '200vh' }} />
+          </Panel>
+          <a href="#outside-destination" style={{ position: 'fixed', insetBlockEnd: 0 }}>
+            Outside link
+          </a>
+        </AppRoot>
+      </AdaptivityProvider>
+    </ConfigProvider>
+  );
+};

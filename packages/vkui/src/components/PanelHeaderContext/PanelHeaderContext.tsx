@@ -9,7 +9,8 @@ import { usePlatform } from '../../hooks/usePlatform';
 import { type SizeTypeValues, ViewWidth, type ViewWidthType } from '../../lib/adaptivity';
 import { useCSSKeyframesAnimationController } from '../../lib/animation';
 import { createPortal } from '../../lib/createPortal';
-import { isHTMLElement } from '../../lib/dom';
+import { isElement, isHTMLElement } from '../../lib/dom';
+import { sizeMiddleware, type UseFloatingMiddleware } from '../../lib/floating';
 import { useIsomorphicLayoutEffect } from '../../lib/useIsomorphicLayoutEffect';
 import { setRef, stopPropagation } from '../../lib/utils';
 import type { HTMLAttributesWithRootRef } from '../../types';
@@ -20,6 +21,31 @@ import { usePopover } from '../Popover/usePopover';
 import styles from './PanelHeaderContext.module.css';
 import stylesGroupGlobal from '../Group/Group.global.module.css';
 import stylesTabbarItemGlobal from '../TabbarItem/TabbarItem.global.module.css';
+
+const panelHeaderContextMiddlewares: UseFloatingMiddleware[] = [
+  {
+    name: 'panelHeaderContextPosition',
+    fn({ elements, rects }) {
+      const { reference } = elements;
+      if (
+        isHTMLElement(reference) &&
+        reference.parentElement?.dataset.vkuiPanelHeader === 'static'
+      ) {
+        // Сохраняем вертикальную позицию меню при прокрутке нефиксированной шапки.
+        return { y: rects.reference.height };
+      }
+      return {};
+    },
+  },
+  sizeMiddleware({
+    apply({ availableHeight, elements }) {
+      elements.floating.style.setProperty(
+        '--vkui_internal--PanelHeaderContext__fade_height',
+        `${Math.max(0, availableHeight)}px`,
+      );
+    },
+  }),
+];
 
 function findPanelHeaderAnchor(element: HTMLElement): HTMLElement | null {
   // eslint-disable-next-line no-restricted-properties -- поиск по внутреннему data-атрибуту
@@ -105,12 +131,14 @@ export const PanelHeaderContext = ({
   const handleGlobalOnClickOutside = React.useCallback(
     (event: MouseEvent) => {
       if (opened) {
-        event.preventDefault();
+        if (isElement(event.target) && tabbarBackdropContainer?.contains(event.target)) {
+          event.preventDefault();
+        }
         event.stopPropagation();
         onClose();
       }
     },
-    [opened, onClose],
+    [opened, onClose, tabbarBackdropContainer],
   );
 
   useGlobalOnClickOutside(handleGlobalOnClickOutside, contentElement ? elementRef : null);
@@ -122,6 +150,7 @@ export const PanelHeaderContext = ({
     offsetByMainAxis: 0,
     disableFlipMiddleware: true,
     disableShiftMiddleware: true,
+    customMiddlewares: panelHeaderContextMiddlewares,
     disableCloseOnClickOutside: true,
     disableCloseOnEscKey: true,
     disableFocusTrap: true,

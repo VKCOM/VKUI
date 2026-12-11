@@ -1,4 +1,6 @@
 import { expect, test } from '@vkui-e2e/test';
+import { ViewWidth } from '../../lib/adaptivity';
+
 test.use({
   contextOptions: {
     reducedMotion: 'reduce',
@@ -14,13 +16,63 @@ test('PanelHeaderContext', async ({
   await expectScreenshotClippedToContent();
 });
 
-test('does not cause horizontal scrolling in a scroll container', async ({ mount, page }) => {
+test('does not add scrollable overflow in a scroll container', async ({ mount, page }) => {
   await mount('PanelHeaderContextInScrollContainer');
   const container = page.getByTestId('scroll-container');
-  await expect(container.getByText('Menu item')).toBeVisible();
+  const header = page.getByTestId('scroll-container-header');
+  const menu = page.getByTestId('scroll-container-menu');
+  await expect(menu).toBeVisible();
   await expect
-    .poll(() => container.evaluate((element) => element.scrollWidth - element.clientWidth))
-    .toBe(0);
+    .poll(async () => {
+      const headerBox = (await header.boundingBox())!;
+      const menuBox = (await menu.boundingBox())!;
+      return Math.abs(menuBox.y - headerBox.y - headerBox.height);
+    })
+    .toBeLessThanOrEqual(1);
+  expect(
+    await container.evaluate((element) => ({
+      horizontal: element.scrollWidth - element.clientWidth,
+      vertical: element.scrollHeight - element.clientHeight,
+    })),
+  ).toEqual({ horizontal: 0, vertical: 0 });
+});
+
+test('keeps the desktop menu visible when the non-fixed header scrolls away', async ({
+  mount,
+  page,
+}) => {
+  await mount('PanelHeaderContextOnDesktop');
+  const menuItem = page.getByText('Menu item');
+  await expect(menuItem).toBeInViewport();
+  await page.evaluate(() => window.scrollTo(0, 200));
+  await expect(page.getByText('Header', { exact: true })).not.toBeInViewport();
+  await expect(menuItem).toBeInViewport();
+});
+
+test('preserves native navigation on links outside Tabbar', async ({ mount, page }) => {
+  await mount('PanelHeaderContextOnDesktop');
+  await page.evaluate(() =>
+    document.documentElement.setAttribute('data-playwright-enable-motion', ''),
+  );
+  await expect(page.getByText('Menu item')).toBeVisible();
+  await page.getByRole('link', { name: 'Outside link' }).click();
+  await expect(page).toHaveURL(/#outside-destination$/);
+  await expect(page.getByText('Menu item')).toBeHidden();
+});
+
+test('dims Tabbar at ViewWidth.SMALL_TABLET', async ({ mount, page }) => {
+  await mount('PanelHeaderContextInEpic', { viewWidth: ViewWidth.SMALL_TABLET });
+  const tab = page.getByRole('link', { name: 'Other section' });
+  await expect(tab).toBeVisible();
+  const box = (await tab.boundingBox())!;
+  await expect
+    .poll(() =>
+      page.evaluate(
+        ({ x, y }) => getComputedStyle(document.elementFromPoint(x, y)!).backgroundColor,
+        { x: box.x + box.width / 2, y: box.y + box.height / 2 },
+      ),
+    )
+    .toBe('rgba(0, 0, 0, 0.4)');
 });
 
 test.describe('PanelHeaderContext in Epic', () => {

@@ -43,7 +43,7 @@
   z-index: 0;
   display: var(--vkui_internal--PanelHeaderContext__fade_display);
   inline-size: 100%;
-  block-size: 100vh;
+  block-size: var(--vkui_internal--PanelHeaderContext__fade_height, 0);
   background: rgb(0, 0, 0, 0.4);
 }
 
@@ -56,6 +56,7 @@
 }
 
 .tabbarBackdrop .fade {
+  display: block;
   block-size: 100%;
   pointer-events: auto;
 }
