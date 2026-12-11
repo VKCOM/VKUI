@@ -28,7 +28,7 @@ export const useGlobalOnEventOutside = <
       }
     };
     document.addEventListener(event, handleClick, {
-      passive: true,
+      passive: event !== 'click',
       capture: true,
     });
     return () => {
