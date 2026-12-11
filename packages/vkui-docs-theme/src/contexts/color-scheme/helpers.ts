@@ -35,8 +35,8 @@ export function getSystemColorScheme(e?: MediaQueryList | MediaQueryListEvent) {
   return systemColorScheme;
 }
 
-const LIGHT_CLASS_NAME = 'vkui--vkBase--light';
-const DARK_CLASS_NAME = 'vkui--vkBase--dark';
+const LIGHT_CLASS_NAME = 'vkui--legoAndroid--light';
+const DARK_CLASS_NAME = 'vkui--legoAndroid--dark';
 
 export function updateDOM(colorScheme?: ColorSchemeExtendedType) {
   if (!colorScheme) {

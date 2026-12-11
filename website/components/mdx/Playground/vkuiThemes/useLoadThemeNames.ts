@@ -51,7 +51,7 @@ export const useLoadThemeNames = () => {
     const filteredData = themesNames.filter(
       (themeNameRaw) =>
         !IGNORE_TOKENS_WITH_PREFIX.some((i) => themeNameRaw.startsWith(i)) ||
-        !DEFAULT_THEME_NAMES.includes(themeNameRaw as 'vkBase' | 'vkIOS' | 'vkCom'),
+        !DEFAULT_THEME_NAMES.includes(themeNameRaw),
     );
 
     filteredData.unshift(...DEFAULT_THEME_NAMES);

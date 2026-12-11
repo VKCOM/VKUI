@@ -50,12 +50,12 @@ function runScript(
   );
   const source = markup.slice(markup.indexOf('>') + 1, markup.lastIndexOf('</script>'));
   const root = document.createElement('html');
-  root.classList.add('other', 'vkui--vkBase--light', 'vkui--vkBase--dark');
+  root.classList.add('other', 'vkui--legoAndroid--light', 'vkui--legoAndroid--dark');
   runInNewContext(source, {
     localStorage: { getItem },
     window: { matchMedia: () => ({ matches: dark }) },
     document: { documentElement: root },
   });
   expect(root.style.colorScheme).toBe(expected);
-  expect(root.className).toBe(`other vkui--vkBase--${expected}`);
+  expect(root.className).toBe(`other vkui--legoAndroid--${expected}`);
 }
