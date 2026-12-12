@@ -3,6 +3,9 @@ import {
   addDays,
   addMonths,
   addWeeks,
+  convertDateFromTimeZone,
+  convertDateToTimeZone,
+  createDateInTimeZone,
   eachDayOfInterval,
   endOfDay,
   endOfMonth,
@@ -26,6 +29,42 @@ import {
   subMonths,
   subWeeks,
 } from './date';
+
+describe('time zones', () => {
+  it('displays the next year in Kathmandu without changing the instant', () => {
+    const date = new Date('2024-12-31T18:30:00.123Z');
+    const local = convertDateToTimeZone(date, 'Asia/Kathmandu')!;
+    expect([local.getFullYear(), local.getMonth(), local.getDate(), local.getDay()]).toEqual([
+      2025, 0, 1, 3,
+    ]);
+    expect([local.getHours(), local.getMinutes()]).toEqual([0, 15]);
+    expect(local.getTime()).toBe(date.getTime());
+    expect(convertDateFromTimeZone(local, 'Asia/Kathmandu')).toEqual(date);
+  });
+
+  it('returns invalid dates for an unknown time zone', () => {
+    const date = new Date();
+    expect(convertDateToTimeZone(date, 'Unknown/Zone')?.getTime()).toBeNaN();
+    expect(createDateInTimeZone(date, 'Unknown/Zone').getTime()).toBeNaN();
+  });
+
+  it.each(['+05:30', 'UTC+05:30'])('preserves seconds and milliseconds for %s', (timezone) => {
+    const date = new Date(2024, 0, 1, 2, 15, 42, 123);
+    expect(createDateInTimeZone(date, timezone, { minutes: 45 }).toISOString()).toBe(
+      '2023-12-31T21:15:42.123Z',
+    );
+  });
+
+  it.each([
+    [2, 10, 2, '2024-03-10T07:30:00.000Z'],
+    [2, 10, 3, '2024-03-10T07:30:00.000Z'],
+    [10, 3, 1, '2024-11-03T05:30:00.000Z'],
+    [10, 3, 2, '2024-11-03T07:30:00.000Z'],
+  ])('handles New York DST transitions at %i/%i %i:30', (month, day, hours, expected) => {
+    const date = new Date(2024, month, day, 12, 30);
+    expect(createDateInTimeZone(date, 'America/New_York', { hours }).toISOString()).toBe(expected);
+  });
+});
 
 describe(parse, () => {
   it('Parses valid date', () => {

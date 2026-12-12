@@ -1,5 +1,5 @@
 import { isSameDate } from '@vkontakte/vkjs';
-import { TZDateMini } from '@vkontakte/vkui-date-fns-tz';
+import { fromWallTime, TimeZoneDate } from './timeZone';
 
 export function parse(input: string, format: string, referenceDate: Date = new Date()): Date {
   const match2 = /^\d\d/; // 00 - 99
@@ -117,27 +117,11 @@ export const convertDateToTimeZone = (
   date?: Date | null | undefined,
   timezone?: string | undefined,
 ): Date | undefined | null => {
-  if (!timezone) {
-    return date;
-  }
-  if (date === null) {
-    return null;
-  }
-  return date ? TZDateMini.tz(timezone, date) : undefined;
+  return timezone && date ? new TimeZoneDate(date, timezone) : date;
 };
 
-const formatter = /*#__PURE__*/ new Intl.DateTimeFormat();
-
 export const convertDateFromTimeZone = (date: Date | null, timezone?: string): Date | null => {
-  if (!timezone) {
-    return date;
-  }
-  if (date === null) {
-    return null;
-  }
-  // eslint-disable-next-line new-cap
-  const systemTimezone = formatter.resolvedOptions().timeZone;
-  return TZDateMini.tz(systemTimezone, date);
+  return timezone && date ? new Date(date.getTime()) : date;
 };
 
 export type CreateDateInTimeZoneOverrides = {
@@ -166,7 +150,7 @@ export function createDateInTimeZone(
   if (!timezone) {
     return new Date(year, month, date, hours, minutes, seconds, milliseconds);
   }
-  return TZDateMini.tz(timezone, year, month, date, hours, minutes, seconds, milliseconds);
+  return fromWallTime(Date.UTC(year, month, date, hours, minutes, seconds, milliseconds), timezone);
 }
 
 const dateOptions: Intl.DateTimeFormatOptions = {
