@@ -5513,13 +5513,6 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@vkontakte/vkui-date-fns-tz@npm:^0.0.6":
-  version: 0.0.6
-  resolution: "@vkontakte/vkui-date-fns-tz@npm:0.0.6"
-  checksum: 10/35a0bd4f90fe1df0e13487bafe1d41d4d89db4f2f80ec7b1a52c75e7fef3c0a09ac2ba04213c7aa618fe8cef3c0f5ebb631fa2db62d8844b51647bd9dfafb9bb
-  languageName: node
-  linkType: hard
-
 "@vkontakte/vkui-date-fns-tz@workspace:packages/vkui-date-fns-tz":
   version: 0.0.0-use.local
   resolution: "@vkontakte/vkui-date-fns-tz@workspace:packages/vkui-date-fns-tz"
@@ -5726,7 +5719,6 @@ __metadata:
     "@vkontakte/icons": "npm:^3.83.0"
     "@vkontakte/storybook-addons": "workspace:^"
     "@vkontakte/vkjs": "npm:^2.0.2"
-    "@vkontakte/vkui-date-fns-tz": "npm:^0.0.6"
     "@vkontakte/vkui-floating-ui": "npm:^0.2.8"
     react: "npm:^19.3.1"
     react-dom: "npm:^19.3.1"
