@@ -32,14 +32,22 @@ import {
 
 describe('time zones', () => {
   it('displays the next year in Kathmandu without changing the instant', () => {
-    const date = new Date('2024-12-31T18:30:00.123Z');
+    const date = new Date('2024-12-31T18:30:42.123Z');
     const local = convertDateToTimeZone(date, 'Asia/Kathmandu')!;
     expect([local.getFullYear(), local.getMonth(), local.getDate(), local.getDay()]).toEqual([
       2025, 0, 1, 3,
     ]);
-    expect([local.getHours(), local.getMinutes()]).toEqual([0, 15]);
+    expect([local.getHours(), local.getMinutes(), local.getSeconds()]).toEqual([0, 15, 42]);
+    expect(local.getTimezoneOffset()).toBe(-345);
     expect(local.getTime()).toBe(date.getTime());
     expect(convertDateFromTimeZone(local, 'Asia/Kathmandu')).toEqual(date);
+  });
+
+  it('displays the previous day for a negative whole-hour offset', () => {
+    const date = new Date('2025-01-01T02:15:00Z');
+    const local = convertDateToTimeZone(date, '-04')!;
+    expect([local.getDate(), local.getHours(), local.getMinutes()]).toEqual([31, 22, 15]);
+    expect(local.getTimezoneOffset()).toBe(240);
   });
 
   it('returns invalid dates for an unknown time zone', () => {
