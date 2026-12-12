@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "name": "@project-tools/webpack-plugin-compile-hints",
+  "version": "1.0.0",
+  "exports": "./index.mjs"
+}

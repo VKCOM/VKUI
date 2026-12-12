@@ -17,6 +17,7 @@
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^16.5.0",
+    "@project-tools/webpack-plugin-compile-hints": "workspace:1.0.0",
     "@shikijs/transformers": "^4.6.0",
     "@vkontakte/vkui": "workspace:^",
     "@vkontakte/vkui-docs-theme": "workspace:^",
