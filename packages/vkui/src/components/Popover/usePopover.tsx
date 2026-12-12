@@ -6,7 +6,9 @@ import { useFloatingElement, type UseFloatingElementProps } from '../../hooks/us
 import { injectAriaExpandedPropByRole } from '../../lib/accessibility';
 import { animationFadeClassNames, transformOriginClassNames } from '../../lib/animation';
 import type { ReferenceProps } from '../../lib/floating/useFloatingWithInteractions/types';
+import { useIsomorphicLayoutEffect } from '../../lib/useIsomorphicLayoutEffect';
 import { AppRootPortal } from '../AppRoot/AppRootPortal';
+import { useScrollLock } from '../AppRoot/ScrollContext';
 import {
   DEFAULT_ARROW_HEIGHT,
   DEFAULT_ARROW_PADDING,
@@ -16,6 +18,96 @@ import { FloatingArrow } from '../FloatingArrow/FloatingArrow';
 import { FocusTrapInternal } from '../FocusTrap/FocusTrap';
 import type { PopoverProps } from './Popover';
 import styles from './Popover.module.css';
+
+const PopoverBackdropsContext = React.createContext<Array<Set<HTMLElement>>>([]);
+const PopoverDescendantsContext = React.createContext<Array<Set<object>>>([]);
+
+/* eslint-disable jsdoc/require-jsdoc */
+interface PopoverPortalProps {
+  backdropProps: NonNullable<PopoverProps['slotProps']>['backdrop'];
+  children: React.ReactNode;
+  hidden: boolean;
+  modal: boolean;
+  onBackdropClick?: VoidFunction | undefined;
+  usePortal: PopoverProps['usePortal'];
+  zIndex: React.CSSProperties['zIndex'];
+  descendantBackdrops: Set<HTMLElement>;
+  descendantPopovers: Set<object>;
+}
+/* eslint-enable jsdoc/require-jsdoc */
+
+const PopoverPortal = ({
+  backdropProps,
+  children,
+  hidden,
+  modal,
+  onBackdropClick,
+  usePortal,
+  zIndex,
+  descendantBackdrops,
+  descendantPopovers,
+}: PopoverPortalProps) => {
+  useScrollLock(modal && !hidden);
+  const ancestors = React.useContext(PopoverBackdropsContext);
+  const popoverAncestors = React.useContext(PopoverDescendantsContext);
+  const popoverId = React.useRef(null);
+  useIsomorphicLayoutEffect(() => {
+    if (hidden) {
+      return;
+    }
+    popoverAncestors.forEach((popovers) => popovers.add(popoverId));
+    return () => popoverAncestors.forEach((popovers) => popovers.delete(popoverId));
+  }, [hidden, popoverAncestors, popoverId]);
+  const popoverDescendants = React.useMemo(
+    () => [...popoverAncestors, descendantPopovers],
+    [popoverAncestors, descendantPopovers],
+  );
+  const backdropRef = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const backdrop = backdropRef.current;
+    if (!backdrop) {
+      return;
+    }
+    ancestors.forEach((backdrops) => backdrops.add(backdrop));
+    return () => ancestors.forEach((backdrops) => backdrops.delete(backdrop));
+  }, [ancestors, modal]);
+  const descendants = React.useMemo(
+    () => [...ancestors, descendantBackdrops],
+    [ancestors, descendantBackdrops],
+  );
+
+  const {
+    getRootRef: getBackdropRootRef,
+    className: backdropClassName,
+    onClick: onBackdropClickProp,
+    style: backdropStyle,
+    ...restBackdropProps
+  } = backdropProps ?? {};
+  const mergedBackdropRef = useExternRef(backdropRef, getBackdropRootRef);
+
+  return (
+    <AppRootPortal usePortal={usePortal}>
+      {modal && (
+        <div
+          {...restBackdropProps}
+          ref={mergedBackdropRef}
+          aria-hidden="true"
+          className={classNames(styles.backdrop, hidden && styles.hidden, backdropClassName)}
+          style={{ zIndex: !hidden ? zIndex : undefined, ...backdropStyle }}
+          onClick={(event) => {
+            onBackdropClickProp?.(event);
+            onBackdropClick?.();
+          }}
+        />
+      )}
+      <PopoverBackdropsContext.Provider value={descendants}>
+        <PopoverDescendantsContext.Provider value={popoverDescendants}>
+          {children}
+        </PopoverDescendantsContext.Provider>
+      </PopoverBackdropsContext.Provider>
+    </AppRootPortal>
+  );
+};
 
 export type UsePopoverProps = Omit<PopoverProps, 'children'> & {
   [key: `data-${string}`]: string | number | boolean;
@@ -84,10 +176,34 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
   noStyling = false,
   zIndex = 'var(--vkui--z_index_popout)',
   disableFocusTrap,
+  slotProps,
+  modal = false,
   // a11y
   role = 'dialog',
   ...restPopoverProps
 }: UsePopoverProps): UsePopoverResult<ElementType> => {
+  const isModal = modal;
+  const parentPopovers = React.useContext(PopoverBackdropsContext);
+  const resolvedZIndex =
+    parentPopovers.length &&
+    !/^(auto|inherit|initial|unset|revert|revert-layer)$/.test(String(zIndex))
+      ? `calc(${zIndex} + ${parentPopovers.length})`
+      : zIndex;
+  const descendantBackdrops = React.useRef(new Set<HTMLElement>()).current;
+  const descendantPopovers = React.useRef(new Set<object>()).current;
+  const ignoreEscapeKeyDown = React.useCallback(
+    () => descendantPopovers.size > 0,
+    [descendantPopovers],
+  );
+  const ignoreClickOutside = React.useCallback(
+    (event: MouseEvent) =>
+      event.target instanceof Node &&
+      Array.from(descendantBackdrops).some((backdrop) => backdrop.contains(event.target as Node)),
+    [descendantBackdrops],
+  );
+  // В модальном режиме закрытие обрабатывает backdrop. Глобальный обработчик вызвал бы закрытие
+  // повторно и передал бы событие родительскому Popover.
+  const disableGlobalCloseOnClickOutside = isModal || disableCloseOnClickOutside;
   const focusTrapRootRef = useExternRef(getRootRef, refProp);
   const renderFloatingComponent: UseFloatingElementProps<HTMLDivElement>['renderFloatingComponent'] =
     React.useCallback(
@@ -101,6 +217,7 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
         willBeHide,
         onRestoreFocus,
         onClose,
+        onClickOutside,
       }) => {
         if (!shown && !keepMounted) {
           return null;
@@ -122,13 +239,24 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
           );
         }
         return (
-          <AppRootPortal usePortal={usePortal}>
+          <PopoverPortal
+            backdropProps={slotProps?.backdrop}
+            descendantBackdrops={descendantBackdrops}
+            descendantPopovers={descendantPopovers}
+            hidden={hidden}
+            modal={isModal}
+            onBackdropClick={
+              disabled || disableCloseOnClickOutside || willBeHide ? undefined : onClickOutside
+            }
+            usePortal={usePortal}
+            zIndex={resolvedZIndex}
+          >
             <div
               ref={floatingRef}
               className={classNames(styles.host, hidden && styles.hidden)}
               {...floatingProps}
               style={{
-                zIndex: !hidden ? zIndex : undefined,
+                zIndex: !hidden ? resolvedZIndex : undefined,
                 ...floatingProps.style,
               }}
             >
@@ -144,6 +272,7 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
                   tabIndex={-1}
                   ref={focusTrapRootRef}
                   role={role}
+                  aria-modal={isModal || undefined}
                   className={classNames(
                     styles.in,
                     noStyling ? undefined : styles.inWithStyling,
@@ -157,7 +286,7 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
                 </div>
               </FocusTrapInternal>
             </div>
-          </AppRootPortal>
+          </PopoverPortal>
         );
       },
       [
@@ -166,17 +295,23 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
         autoFocus,
         className,
         content,
+        descendantBackdrops,
+        descendantPopovers,
+        disableCloseOnClickOutside,
         disableFocusTrap,
         disableInteractive,
+        disabled,
         focusTrapRootRef,
         keepMounted,
+        isModal,
         noStyling,
         restPopoverProps,
         restoreFocus,
         role,
+        slotProps?.backdrop,
         usePortal,
         withArrow,
-        zIndex,
+        resolvedZIndex,
       ],
     );
 
@@ -206,8 +341,10 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
     closeAfterClick,
     disabled,
     disableInteractive,
-    disableCloseOnClickOutside,
+    disableCloseOnClickOutside: disableGlobalCloseOnClickOutside,
+    ignoreClickOutside,
     disableCloseOnEscKey,
+    ignoreEscapeKeyDown,
     defaultShown,
     shown: shownProp,
     onShownChange,
