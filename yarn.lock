@@ -5505,7 +5505,7 @@ __metadata:
     chalk: "npm:^6.0.1"
     commander: "npm:^15.1.0"
     cross-spawn: "npm:^8.0.0"
-    jscodeshift: "npm:^17.4.0"
+    jscodeshift: "npm:^17.4.1"
     prompts: "npm:^2.4.2"
     typescript: "npm:^6.0.3"
   bin:
@@ -11234,9 +11234,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jscodeshift@npm:^17.4.0":
-  version: 17.4.0
-  resolution: "jscodeshift@npm:17.4.0"
+"jscodeshift@npm:^17.4.1":
+  version: 17.4.1
+  resolution: "jscodeshift@npm:17.4.1"
   dependencies:
     "@babel/core": "npm:^7.24.7"
     "@babel/parser": "npm:^7.24.7"
@@ -11263,7 +11263,7 @@ __metadata:
       optional: true
   bin:
     jscodeshift: bin/jscodeshift.js
-  checksum: 10/098d733003f54e66e93ab4ae92dd29f5d3212e82285a60a17c1398aaaa1cbb38651f19b4587328c9ba42919fc87357aec0f59d084dd5115c9a01789661986c2b
+  checksum: 10/da883660f742a210734f167c73addb827113b7872c4d91cafed0c97fcee9eea80ae2e96f7e294055fbc5a6ecd20d4396e3ffccb8294cb385226d78713292c4ae
   languageName: node
   linkType: hard
 
