@@ -5647,7 +5647,7 @@ __metadata:
     cross-env: "npm:^10.1.0"
     css-loader: "npm:^7.1.5"
     css-minimizer-webpack-plugin: "npm:^8.0.0"
-    cssnano: "npm:^10.0.1"
+    cssnano: "npm:^10.1.0"
     diff2html-cli: "npm:^5.2.15"
     dotenv: "npm:^18.0.10"
     eslint: "npm:^10.16.0"
@@ -6853,10 +6853,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"caniuse-lite@npm:^1.0.30001826, caniuse-lite@npm:^1.0.30001828, caniuse-lite@npm:^1.0.30001829":
+"caniuse-lite@npm:^1.0.30001826, caniuse-lite@npm:^1.0.30001828":
   version: 1.0.30001829
   resolution: "caniuse-lite@npm:1.0.30001829"
   checksum: 10/102183cc412ca790397dcd929f11c37b4b16d51dbaffee5e8d918dd72d6f3837146bbdb3835e249ff0f27c846cd986e37ad08d3fe8a61f3aa935bda165b9900d
+  languageName: node
+  linkType: hard
+
+"caniuse-lite@npm:^1.0.30001832":
+  version: 1.0.30001832
+  resolution: "caniuse-lite@npm:1.0.30001832"
+  checksum: 10/076944aa5a800842028be5c54540be4825d083807e1a5c8d2b8f6adc4c1cc6d9e1b382c582148bba3d5e75de447cd4f694276b77653332577d2306ff8a9066e2
   languageName: node
   linkType: hard
 
@@ -7569,18 +7576,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cssnano@npm:^10.0.1":
-  version: 10.0.1
-  resolution: "cssnano@npm:10.0.1"
+"cssnano@npm:^10.1.0":
+  version: 10.1.0
+  resolution: "cssnano@npm:10.1.0"
   dependencies:
     "@colordx/core": "npm:^7.5.0"
     "@csstools/css-tokenizer": "npm:^4.0.3"
     browserslist: "npm:^4.29.6"
-    caniuse-lite: "npm:^1.0.30001829"
+    caniuse-lite: "npm:^1.0.30001832"
     postcss-calc: "npm:^11.3.0"
   peerDependencies:
     postcss: ^8.5.34
-  checksum: 10/ce4ed8dc54d86e647ca5ac53ad8fe962ff78fed9975d1af103fe7b3e3cfac7c2f8c9094c0d95dcb5b894b0d9d7940f78aec1b250b8c7fb4007287b9396f89dcc
+  checksum: 10/87e466b4e6eb7f9548aa62348d874a6e87fdce6840443fc9916861861f8c5e320e6bebb3e0b37473bd0b55bfe83a751452d421102ec9a297468a1a52e84dd6d2
   languageName: node
   linkType: hard
 
