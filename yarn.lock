@@ -354,6 +354,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@babel/parser@npm:^8.1.6":
+  version: 8.1.6
+  resolution: "@babel/parser@npm:8.1.6"
+  dependencies:
+    "@babel/types": "npm:^8.1.6"
+  bin:
+    parser: bin/babel-parser.js
+  checksum: 10/996589afe80d3ed76271fe4d88928f820c7e1a9499461e572c7c126edcb6d811f43ce17e41be14aa6fab107a0be146670b0e24f2a24050cab560189269a18cbc
+  languageName: node
+  linkType: hard
+
 "@babel/plugin-syntax-flow@npm:^7.27.1":
   version: 7.28.6
   resolution: "@babel/plugin-syntax-flow@npm:7.28.6"
@@ -523,14 +534,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/standalone@npm:^8.1.5":
-  version: 8.1.5
-  resolution: "@babel/standalone@npm:8.1.5"
+"@babel/standalone@npm:^8.1.6":
+  version: 8.1.6
+  resolution: "@babel/standalone@npm:8.1.6"
   dependencies:
     "@babel/core": "npm:^8.1.5"
     "@babel/generator": "npm:^8.1.5"
-    "@babel/parser": "npm:^8.1.5"
-  checksum: 10/49e5064cabe35e357e42d24782d458743f5c0f47e6c3560f928f70903c1d84f11fe1ca0b2d823d5e298b422d1c9714d6e84403ae3cdbc544ab1f670f3a1237d1
+    "@babel/parser": "npm:^8.1.6"
+  checksum: 10/42167ba2c6a39e4530f3f4559a7e689d87742832b776c6512b756930cc12b498a163b4d5abba583c439af149c27b1b26acf61d65a1ea967f45a9ec0e6936f110
   languageName: node
   linkType: hard
 
@@ -603,6 +614,16 @@ __metadata:
     "@babel/helper-string-parser": "npm:^8.1.5"
     "@babel/helper-validator-identifier": "npm:^8.1.5"
   checksum: 10/0f793563bf13d019c04ac8443a1ea9234a533b5361a6f14f42ea1febf721615835cd3158aaea1c1a6882eb92f8ed67d3eafbb684e10726543523edd984baa5cf
+  languageName: node
+  linkType: hard
+
+"@babel/types@npm:^8.1.6":
+  version: 8.1.6
+  resolution: "@babel/types@npm:8.1.6"
+  dependencies:
+    "@babel/helper-string-parser": "npm:^8.1.5"
+    "@babel/helper-validator-identifier": "npm:^8.1.5"
+  checksum: 10/dd6ecb76ee22125249521b0344f934c9e1275661b04fe2c5fb12e2f70f300701761482ddc3ad09f82eedcc601b6ece65560e56447c842820242cff2dc98198a1
   languageName: node
   linkType: hard
 
@@ -5459,7 +5480,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@vkontakte/storybook-addons@workspace:packages/storybook-addons"
   dependencies:
-    "@babel/standalone": "npm:^8.1.5"
+    "@babel/standalone": "npm:^8.1.6"
     monaco-editor: "npm:^0.58.0"
     react: "npm:^19.3.1"
     typescript: "npm:^6.0.3"
