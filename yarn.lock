@@ -2984,7 +2984,7 @@ __metadata:
   resolution: "@project-docs/website@workspace:website"
   dependencies:
     "@next/bundle-analyzer": "npm:^16.5.0"
-    "@shikijs/transformers": "npm:^4.6.0"
+    "@shikijs/transformers": "npm:^4.6.1"
     "@stackblitz/sdk": "npm:^1.11.1"
     "@vkontakte/vkui": "workspace:^"
     "@vkontakte/vkui-docs-theme": "workspace:^"
@@ -3473,16 +3473,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@shikijs/core@npm:4.6.0":
-  version: 4.6.0
-  resolution: "@shikijs/core@npm:4.6.0"
+"@shikijs/core@npm:4.6.1":
+  version: 4.6.1
+  resolution: "@shikijs/core@npm:4.6.1"
   dependencies:
-    "@shikijs/primitive": "npm:4.6.0"
-    "@shikijs/types": "npm:4.6.0"
+    "@shikijs/primitive": "npm:4.6.1"
+    "@shikijs/types": "npm:4.6.1"
     "@shikijs/vscode-textmate": "npm:^10.1.0"
     "@types/hast": "npm:^3.0.5"
     hast-util-to-html: "npm:^9.0.6"
-  checksum: 10/2d8988090e6062b70831bab5ecc7d1b07f380022f80c54db897be04497dccf4a89cf639428da8e6c0759558809c0644a92a03668d14cb8597c88edf8cf3b4330
+  checksum: 10/b9a5b564845d7c2496f41f0e4ef2dfbc60b8858dde84937bcc3ddfc9d58926dddc00f6c1c1902a81c7cdf272cf7c0420b2b8b808a7cb99b244d2caaf45462868
   languageName: node
   linkType: hard
 
@@ -3516,14 +3516,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@shikijs/primitive@npm:4.6.0":
-  version: 4.6.0
-  resolution: "@shikijs/primitive@npm:4.6.0"
+"@shikijs/primitive@npm:4.6.1":
+  version: 4.6.1
+  resolution: "@shikijs/primitive@npm:4.6.1"
   dependencies:
-    "@shikijs/types": "npm:4.6.0"
+    "@shikijs/types": "npm:4.6.1"
     "@shikijs/vscode-textmate": "npm:^10.1.0"
     "@types/hast": "npm:^3.0.5"
-  checksum: 10/c596fb58a3c9952b6d191e4ac9cab6d1fa8ea7db406257fc9a7bfcf4a0f993f0c00aa3ca6b9164fecf6ad27ec36d2e2cf519d3c89294245115acd64cf44337c7
+  checksum: 10/209328e0132ee2993d1e2555966d1f053b93314245c15e489d87559ce3e07793f57114f737c57256e33211987640ace58d69f4e499f1b0ba133f7191f6f8447c
   languageName: node
   linkType: hard
 
@@ -3536,13 +3536,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@shikijs/transformers@npm:^4.6.0":
-  version: 4.6.0
-  resolution: "@shikijs/transformers@npm:4.6.0"
+"@shikijs/transformers@npm:^4.6.1":
+  version: 4.6.1
+  resolution: "@shikijs/transformers@npm:4.6.1"
   dependencies:
-    "@shikijs/core": "npm:4.6.0"
-    "@shikijs/types": "npm:4.6.0"
-  checksum: 10/f456509ea0ab49a3725b846e0ef3dc47e181a396eddb51b562e4ef1892bedfa8ae981c82d6ff24c5ef762f34453ee8497a9e0ba073ac5dc6f8b58af17ba3c6f3
+    "@shikijs/core": "npm:4.6.1"
+    "@shikijs/types": "npm:4.6.1"
+  checksum: 10/f5c39a5af51689ddb7e16443dd73c06b875ceecb2bdddb0af2471b26807d8a265b6f396df59887f71288ca5993e78f9654c0faf56fbb702047ed5639c261ef3a
   languageName: node
   linkType: hard
 
@@ -3569,13 +3569,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@shikijs/types@npm:4.6.0":
-  version: 4.6.0
-  resolution: "@shikijs/types@npm:4.6.0"
+"@shikijs/types@npm:4.6.1":
+  version: 4.6.1
+  resolution: "@shikijs/types@npm:4.6.1"
   dependencies:
     "@shikijs/vscode-textmate": "npm:^10.1.0"
     "@types/hast": "npm:^3.0.5"
-  checksum: 10/b9e59180ce80fad7d9ed6eac710e2b0d844e6574d857af3a3212a64856b7467da3511cbd04639558daaafa441a4444bccaaa53fab87d2a9ddf813a3167a1fc56
+  checksum: 10/0313cfa27b43874eed840f8bd8d30fc336be2febc76473d8cec7e9235445fc40fea5d9bbe7afe59149f35b7ccd8977f5fec534c8b9efd895105f958106115b1a
   languageName: node
   linkType: hard
 
