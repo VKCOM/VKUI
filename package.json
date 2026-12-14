@@ -15,7 +15,7 @@
     "@biomejs/biome": "2.6.10",
     "@csstools/postcss-global-data": "4.0.0",
     "@eslint/compat": "^2.1.1",
-    "@joshwooding/vite-plugin-react-docgen-typescript": "^0.7.0",
+    "@joshwooding/vite-plugin-react-docgen-typescript": "^0.9.1",
     "@jridgewell/trace-mapping": "^0.3.31",
     "@morev/stylelint-testing-library": "^1.2.0",
     "@playwright/test": "1.65.2",
