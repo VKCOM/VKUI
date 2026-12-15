@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { debounce, throttle } from '@vkontakte/vkjs';
 import {
   getVisualViewport,
+  isElement,
   isHTMLContentEditableElement,
   useDOM,
   type VisualViewport,
@@ -54,21 +55,25 @@ export function useVirtualKeyboardState(enabled = true): VirtualKeyboardState {
       const handleFocus = (event: FocusEvent | true) => {
         const activeElement = event === true ? document.activeElement : (event.target as Element);
 
-        if (isHTMLContentEditableElement(activeElement)) {
-          const patchedEvent = event === true ? { type: 'focusin' } : event;
-          switch (patchedEvent.type) {
-            case 'focusin':
-              prevVisualViewportRef.current = getVisualViewport(window);
-              setFocusedEl(activeElement);
-              break;
-            case 'focusout':
-              prevVisualViewportRef.current = null;
-              keyboardScrollYRef.current = null;
-              setKeyboardOpened(false);
-              setFocusedEl(null);
-              break;
-          }
+        if (!isHTMLContentEditableElement(activeElement)) {
+          return;
         }
+
+        if (event === true || event.type === 'focusin') {
+          prevVisualViewportRef.current = getVisualViewport(window);
+          setFocusedEl(activeElement);
+          return;
+        }
+
+        // При переходе между полями клавиатура может остаться открытой без события resize.
+        if (isElement(event.relatedTarget) && isHTMLContentEditableElement(event.relatedTarget)) {
+          return;
+        }
+
+        prevVisualViewportRef.current = null;
+        keyboardScrollYRef.current = null;
+        setKeyboardOpened(false);
+        setFocusedEl(null);
       };
 
       /**

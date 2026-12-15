@@ -122,6 +122,51 @@ describe(useVirtualKeyboardState, () => {
     clearViewportMeasuresMock();
   });
 
+  it('preserves scroll across editable fields until focus leaves them', async () => {
+    const input = document.createElement('input');
+    const textarea = document.createElement('textarea');
+    const button = document.createElement('button');
+    document.body.append(input, textarea, button);
+    const scrollY = vi.spyOn(window, 'scrollY', 'get').mockReturnValue(396);
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(noop);
+    const { result, unmount } = renderHook(useVirtualKeyboardState);
+    const clearViewportHeightMock = mockViewportHeight(window, 800);
+
+    try {
+      act(() => input.focus());
+      mockViewportHeight(window, 400);
+      fireEvent.resize(window);
+      await act(vi.runOnlyPendingTimers);
+      expect(result.current.opened).toBe(true);
+
+      act(() => textarea.focus());
+      expect(result.current.opened).toBe(true);
+
+      scrollY.mockReturnValue(420);
+      mockViewportHeight(window, 350);
+      fireEvent.resize(window);
+      await act(vi.runOnlyPendingTimers);
+      fireEvent.scroll(window);
+      await act(vi.runOnlyPendingTimers);
+      expect(scrollTo).toHaveBeenCalledWith(0, 396);
+
+      act(() => button.focus());
+      expect(result.current.opened).toBe(false);
+      scrollTo.mockClear();
+      fireEvent.scroll(window);
+      await act(vi.runOnlyPendingTimers);
+      expect(scrollTo).not.toHaveBeenCalled();
+    } finally {
+      unmount();
+      input.remove();
+      textarea.remove();
+      button.remove();
+      scrollY.mockRestore();
+      scrollTo.mockRestore();
+      clearViewportHeightMock();
+    }
+  });
+
   it('restores document scroll when the keyboard layout changes', async () => {
     const clearVisualViewportMock = visualViewportMock();
     const viewport = window.visualViewport!;
