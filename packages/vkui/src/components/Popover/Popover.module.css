@@ -2,6 +2,13 @@
   position: relative;
 }
 
+.backdrop {
+  position: fixed;
+  inset: 0;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* Создаём "Safe Zone" */
 .host::before {
   position: absolute;
