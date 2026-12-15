@@ -45,6 +45,7 @@ export const useFloatingWithInteractions = <T extends HTMLElement = HTMLElement>
   disableCloseOnClickOutside = false,
   disableCloseOnEscKey = false,
   ignoreClickOutside,
+  ignoreIframeClickOutside,
 
   // uncontrolled
   defaultShown = false,
@@ -305,7 +306,7 @@ export const useFloatingWithInteractions = <T extends HTMLElement = HTMLElement>
           !contains(floating, activeElement) &&
           !(reference && contains(reference, activeElement))
         ) {
-          if (!closeOutsideIframe) {
+          if (!closeOutsideIframe || ignoreIframeClickOutside?.()) {
             return;
           }
 
@@ -350,6 +351,7 @@ export const useFloatingWithInteractions = <T extends HTMLElement = HTMLElement>
       blurTimeoutRef,
       disabled,
       disableCloseOnClickOutside,
+      ignoreIframeClickOutside,
       refs.reference,
       refs.floating,
       commitShownLocalState,

@@ -21,11 +21,15 @@ import styles from './Popover.module.css';
 
 const PopoverBackdropsContext = React.createContext<Array<Set<HTMLElement>>>([]);
 const PopoverDescendantsContext = React.createContext<Array<Set<object>>>([]);
+const PopoverParentContext = React.createContext<{
+  hidden: boolean;
+  zIndex: React.CSSProperties['zIndex'];
+} | null>(null);
 
 /* eslint-disable jsdoc/require-jsdoc */
 interface PopoverPortalProps {
   backdropProps: NonNullable<PopoverProps['slotProps']>['backdrop'];
-  children: React.ReactNode;
+  children: (hidden: boolean, zIndex: React.CSSProperties['zIndex']) => React.ReactNode;
   hidden: boolean;
   modal: boolean;
   onBackdropClick?: VoidFunction | undefined;
@@ -33,20 +37,44 @@ interface PopoverPortalProps {
   zIndex: React.CSSProperties['zIndex'];
   descendantBackdrops: Set<HTMLElement>;
   descendantPopovers: Set<object>;
+  visibilityRef: React.RefObject<boolean>;
 }
 /* eslint-enable jsdoc/require-jsdoc */
 
 const PopoverPortal = ({
   backdropProps,
   children,
-  hidden,
+  hidden: hiddenProp,
   modal,
   onBackdropClick,
   usePortal,
   zIndex,
   descendantBackdrops,
   descendantPopovers,
+  visibilityRef,
 }: PopoverPortalProps) => {
+  const parent = React.useContext(PopoverParentContext);
+  const hidden = hiddenProp || Boolean(parent?.hidden);
+  const parentZIndex = parent?.zIndex;
+  const isKeyword = (value: React.CSSProperties['zIndex']) =>
+    /^(auto|inherit|initial|unset|revert|revert-layer)$/i.test(String(value).trim());
+  const baseZIndex = zIndex ?? 'var(--vkui--z_index_popout)';
+  const resolvedZIndex =
+    parentZIndex !== undefined && !isKeyword(parentZIndex) && !isKeyword(baseZIndex)
+      ? zIndex === undefined
+        ? `calc(${parentZIndex} + 1)`
+        : `max(calc(${parentZIndex} + 1), ${baseZIndex})`
+      : baseZIndex;
+  const parentContext = React.useMemo(
+    () => ({ hidden, zIndex: resolvedZIndex }),
+    [hidden, resolvedZIndex],
+  );
+  useIsomorphicLayoutEffect(() => {
+    visibilityRef.current = !hidden;
+    return () => {
+      visibilityRef.current = false;
+    };
+  }, [hidden, visibilityRef]);
   useScrollLock(modal && !hidden);
   const ancestors = React.useContext(PopoverBackdropsContext);
   const popoverAncestors = React.useContext(PopoverDescendantsContext);
@@ -78,12 +106,13 @@ const PopoverPortal = ({
 
   const {
     getRootRef: getBackdropRootRef,
+    ref: backdropRefProp,
     className: backdropClassName,
     onClick: onBackdropClickProp,
     style: backdropStyle,
     ...restBackdropProps
   } = backdropProps ?? {};
-  const mergedBackdropRef = useExternRef(backdropRef, getBackdropRootRef);
+  const mergedBackdropRef = useExternRef(backdropRef, getBackdropRootRef, backdropRefProp);
 
   return (
     <AppRootPortal usePortal={usePortal}>
@@ -93,7 +122,7 @@ const PopoverPortal = ({
           ref={mergedBackdropRef}
           aria-hidden="true"
           className={classNames(styles.backdrop, hidden && styles.hidden, backdropClassName)}
-          style={{ zIndex: !hidden ? zIndex : undefined, ...backdropStyle }}
+          style={{ zIndex: !hidden ? resolvedZIndex : undefined, ...backdropStyle }}
           onClick={(event) => {
             onBackdropClickProp?.(event);
             onBackdropClick?.();
@@ -102,7 +131,9 @@ const PopoverPortal = ({
       )}
       <PopoverBackdropsContext.Provider value={descendants}>
         <PopoverDescendantsContext.Provider value={popoverDescendants}>
-          {children}
+          <PopoverParentContext.Provider value={parentContext}>
+            {children(hidden, resolvedZIndex)}
+          </PopoverParentContext.Provider>
         </PopoverDescendantsContext.Provider>
       </PopoverBackdropsContext.Provider>
     </AppRootPortal>
@@ -174,7 +205,7 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
   restoreFocus = true,
   className,
   noStyling = false,
-  zIndex = 'var(--vkui--z_index_popout)',
+  zIndex,
   disableFocusTrap,
   slotProps,
   modal = false,
@@ -183,23 +214,22 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
   ...restPopoverProps
 }: UsePopoverProps): UsePopoverResult<ElementType> => {
   const isModal = modal;
-  const parentPopovers = React.useContext(PopoverBackdropsContext);
-  const resolvedZIndex =
-    parentPopovers.length &&
-    !/^(auto|inherit|initial|unset|revert|revert-layer)$/.test(String(zIndex))
-      ? `calc(${zIndex} + ${parentPopovers.length})`
-      : zIndex;
   const descendantBackdrops = React.useRef(new Set<HTMLElement>()).current;
   const descendantPopovers = React.useRef(new Set<object>()).current;
+  const visibilityRef = React.useRef(false);
   const ignoreEscapeKeyDown = React.useCallback(
-    () => descendantPopovers.size > 0,
+    () => !visibilityRef.current || descendantPopovers.size > 0,
     [descendantPopovers],
   );
   const ignoreClickOutside = React.useCallback(
     (event: MouseEvent) =>
-      event.target instanceof Node &&
-      Array.from(descendantBackdrops).some((backdrop) => backdrop.contains(event.target as Node)),
-    [descendantBackdrops],
+      !visibilityRef.current ||
+      descendantPopovers.size > 0 ||
+      (event.target instanceof Node &&
+        Array.from(descendantBackdrops).some((backdrop) =>
+          backdrop.contains(event.target as Node),
+        )),
+    [descendantBackdrops, descendantPopovers],
   );
   // В модальном режиме закрытие обрабатывает backdrop. Глобальный обработчик вызвал бы закрытие
   // повторно и передал бы событие родительскому Popover.
@@ -246,46 +276,55 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
             hidden={hidden}
             modal={isModal}
             onBackdropClick={
-              disabled || disableCloseOnClickOutside || willBeHide ? undefined : onClickOutside
+              disabled || disableCloseOnClickOutside || willBeHide
+                ? undefined
+                : () => {
+                    if (descendantPopovers.size === 0) {
+                      onClickOutside();
+                    }
+                  }
             }
             usePortal={usePortal}
-            zIndex={resolvedZIndex}
+            zIndex={zIndex}
+            visibilityRef={visibilityRef}
           >
-            <div
-              ref={floatingRef}
-              className={classNames(styles.host, hidden && styles.hidden)}
-              {...floatingProps}
-              style={{
-                zIndex: !hidden ? resolvedZIndex : undefined,
-                ...floatingProps.style,
-              }}
-            >
-              <FocusTrapInternal
-                rootRef={focusTrapRootRef}
-                mount={!hidden}
-                disabled={hidden || disableFocusTrap}
-                autoFocus={disableInteractive ? false : autoFocus}
-                restoreFocus={restoreFocus ? () => onRestoreFocus(restoreFocus) : false}
+            {(hidden, resolvedZIndex) => (
+              <div
+                ref={floatingRef}
+                className={classNames(styles.host, hidden && styles.hidden)}
+                {...floatingProps}
+                style={{
+                  zIndex: !hidden ? resolvedZIndex : undefined,
+                  ...floatingProps.style,
+                }}
               >
-                <div
-                  {...restPopoverProps}
-                  tabIndex={-1}
-                  ref={focusTrapRootRef}
-                  role={role}
-                  aria-modal={isModal || undefined}
-                  className={classNames(
-                    styles.in,
-                    noStyling ? undefined : styles.inWithStyling,
-                    willBeHide ? animationFadeClassNames.fadeOut : animationFadeClassNames.fadeIn,
-                    transformOriginClassNames[resolvedPlacement],
-                    className,
-                  )}
+                <FocusTrapInternal
+                  rootRef={focusTrapRootRef}
+                  mount={!hidden}
+                  disabled={hidden || disableFocusTrap}
+                  autoFocus={disableInteractive ? false : autoFocus}
+                  restoreFocus={restoreFocus ? () => onRestoreFocus(restoreFocus) : false}
                 >
-                  {arrow}
-                  {typeof content === 'function' ? content({ onClose }) : content}
-                </div>
-              </FocusTrapInternal>
-            </div>
+                  <div
+                    {...restPopoverProps}
+                    tabIndex={-1}
+                    ref={focusTrapRootRef}
+                    role={role}
+                    aria-modal={isModal || restPopoverProps['aria-modal']}
+                    className={classNames(
+                      styles.in,
+                      noStyling ? undefined : styles.inWithStyling,
+                      willBeHide ? animationFadeClassNames.fadeOut : animationFadeClassNames.fadeIn,
+                      transformOriginClassNames[resolvedPlacement],
+                      className,
+                    )}
+                  >
+                    {arrow}
+                    {typeof content === 'function' ? content({ onClose }) : content}
+                  </div>
+                </FocusTrapInternal>
+              </div>
+            )}
           </PopoverPortal>
         );
       },
@@ -311,7 +350,7 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
         slotProps?.backdrop,
         usePortal,
         withArrow,
-        resolvedZIndex,
+        zIndex,
       ],
     );
 
@@ -343,6 +382,7 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
     disableInteractive,
     disableCloseOnClickOutside: disableGlobalCloseOnClickOutside,
     ignoreClickOutside,
+    ignoreIframeClickOutside: ignoreEscapeKeyDown,
     disableCloseOnEscKey,
     ignoreEscapeKeyDown,
     defaultShown,

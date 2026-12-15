@@ -28,6 +28,8 @@ export interface UseFloatingWithInteractionsProps {
   placement?: Placement | undefined;
   /** @private */
   ignoreClickOutside?: ((event: MouseEvent) => boolean) | undefined;
+  /** @private */
+  ignoreIframeClickOutside?: (() => boolean) | undefined;
   /**
    * Стратегия позиционирования всплывающего элемента.
    *
