@@ -121,6 +121,53 @@ describe(useVirtualKeyboardState, () => {
     clearWindowScrollToMock();
     clearViewportMeasuresMock();
   });
+
+  it('restores document scroll when the keyboard layout changes', async () => {
+    const clearVisualViewportMock = visualViewportMock();
+    const viewport = window.visualViewport!;
+    const clearViewportHeightMock = mockViewportHeight(viewport, 400);
+    const offsetTop = vi.spyOn(viewport, 'offsetTop', 'get').mockReturnValue(0);
+    let scrollY = 0;
+    const documentScroll = vi.spyOn(window, 'scrollY', 'get').mockImplementation(() => scrollY);
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation((_, y) => {
+      scrollY = y;
+    });
+    const input = document.createElement('input');
+    document.body.appendChild(input);
+    const { result, unmount } = renderHook(useVirtualKeyboardState);
+
+    try {
+      fireEvent.focusIn(input);
+      offsetTop.mockReturnValue(337);
+      scrollY = 396;
+      customResizeFireEvent(viewport);
+      await act(vi.runOnlyPendingTimers);
+      expect(result.current.opened).toBe(true);
+
+      offsetTop.mockReturnValue(295);
+      mockViewportHeight(viewport, 350);
+      scrollY = 420;
+      customResizeFireEvent(viewport);
+      await act(vi.runOnlyPendingTimers);
+      fireEvent.scroll(window);
+      await act(vi.runOnlyPendingTimers);
+      expect(scrollTo).toHaveBeenCalledWith(0, 396);
+      expect(scrollY).toBe(396);
+
+      scrollTo.mockClear();
+      fireEvent.scroll(window);
+      await act(vi.runOnlyPendingTimers);
+      expect(scrollTo).not.toHaveBeenCalled();
+    } finally {
+      unmount();
+      input.remove();
+      scrollTo.mockRestore();
+      documentScroll.mockRestore();
+      offsetTop.mockRestore();
+      clearViewportHeightMock();
+      clearVisualViewportMock();
+    }
+  });
 });
 
 function customResizeFireEvent(element: Window | VisualViewport) {
@@ -135,7 +182,9 @@ function visualViewportMock() {
   Object.defineProperty(window, 'visualViewport', {
     configurable: true,
     value: {
-      offsetTop: window.pageYOffset,
+      get offsetTop() {
+        return window.pageYOffset;
+      },
       offsetLeft: window.pageXOffset,
       width: window.innerWidth,
       height: window.innerHeight,

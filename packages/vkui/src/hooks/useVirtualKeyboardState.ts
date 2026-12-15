@@ -43,6 +43,7 @@ export function useVirtualKeyboardState(enabled = true): VirtualKeyboardState {
   const [keyboardOpened, setKeyboardOpened] = useState(false);
 
   const prevVisualViewportRef = useRef<VisualViewport | null>(null);
+  const keyboardScrollYRef = useRef<number | null>(null);
 
   useEffect(
     function handleFocusedEl() {
@@ -62,6 +63,7 @@ export function useVirtualKeyboardState(enabled = true): VirtualKeyboardState {
               break;
             case 'focusout':
               prevVisualViewportRef.current = null;
+              keyboardScrollYRef.current = null;
               setKeyboardOpened(false);
               setFocusedEl(null);
               break;
@@ -81,6 +83,7 @@ export function useVirtualKeyboardState(enabled = true): VirtualKeyboardState {
 
       return () => {
         prevVisualViewportRef.current = null;
+        keyboardScrollYRef.current = null;
         document.removeEventListener('focusin', handleFocus, eventOptions);
         document.removeEventListener('focusout', handleFocus, eventOptions);
       };
@@ -105,6 +108,8 @@ export function useVirtualKeyboardState(enabled = true): VirtualKeyboardState {
         const { offsetTop: prevOffsetTop, height: prevHeight } = prevVisualViewportRef.current;
         const { offsetTop: nextOffsetTop, height: nextHeight } = nextVisualViewport;
         if (prevOffsetTop !== nextOffsetTop || prevHeight !== nextHeight) {
+          // Запоминаем прокрутку документа при открытии клавиатуры. При смене раскладки она может сдвинуться.
+          keyboardScrollYRef.current ??= window.scrollY;
           setKeyboardOpened(true);
           prevVisualViewportRef.current = nextVisualViewport;
         }
@@ -134,8 +139,9 @@ export function useVirtualKeyboardState(enabled = true): VirtualKeyboardState {
       }
 
       const prevent = throttle(() => {
-        if (prevVisualViewportRef.current) {
-          window.scrollTo(0, prevVisualViewportRef.current.offsetTop);
+        const keyboardScrollY = keyboardScrollYRef.current;
+        if (keyboardScrollY !== null && window.scrollY !== keyboardScrollY) {
+          window.scrollTo(0, keyboardScrollY);
         }
       }, 100);
 
