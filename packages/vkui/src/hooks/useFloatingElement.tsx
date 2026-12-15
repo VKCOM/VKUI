@@ -21,6 +21,7 @@ export type FloatingComponentProps<FloatingElement extends HTMLElement = HTMLEle
   | 'floatingProps'
   | 'middlewareData'
   | 'onClose'
+  | 'onClickOutside'
   | 'onRestoreFocus'
   | 'placement'
 > & {
@@ -46,6 +47,7 @@ export type UseFloatingElementProps<
     renderFloatingComponent: RenderFloatingComponentFn<FloatingElement>;
     remapReferenceProps?: RemapReferencePropsFn<ReferenceElement> | undefined;
     externalFloatingElementRef?: React.Ref<FloatingElement> | undefined;
+    ignoreEscapeKeyDown?: (() => boolean) | undefined;
   };
 
 export type UseFloatingResult<ReferenceElement extends HTMLElement = HTMLElement> = {
@@ -81,6 +83,8 @@ export const useFloatingElement = <
   disableInteractive,
   disableCloseOnClickOutside,
   disableCloseOnEscKey,
+  ignoreClickOutside,
+  ignoreIframeClickOutside,
   defaultShown,
   shown: shownProp,
   onShownChange,
@@ -93,6 +97,7 @@ export const useFloatingElement = <
   renderFloatingComponent,
   externalFloatingElementRef,
   remapReferenceProps,
+  ignoreEscapeKeyDown,
 }: UseFloatingElementProps<
   FloatingElement,
   ReferenceElement
@@ -124,6 +129,7 @@ export const useFloatingElement = <
     floatingProps,
     middlewareData,
     onClose,
+    onClickOutside,
     onRestoreFocus,
     onEscapeKeyDown,
   } = useFloatingWithInteractions({
@@ -138,6 +144,8 @@ export const useFloatingElement = <
     disableInteractive,
     disableCloseOnClickOutside,
     disableCloseOnEscKey,
+    ignoreClickOutside,
+    ignoreIframeClickOutside,
     defaultShown,
     shown: shownProp,
     onShownChange,
@@ -158,11 +166,17 @@ export const useFloatingElement = <
     middlewareData,
     placement: resolvedPlacement,
     onClose,
+    onClickOutside,
     onRestoreFocus,
     setArrowRef,
   });
 
-  useGlobalEscKeyDown(shown, onEscapeKeyDown);
+  const handleEscapeKeyDown = React.useCallback(() => {
+    if (!ignoreEscapeKeyDown?.()) {
+      onEscapeKeyDown?.();
+    }
+  }, [ignoreEscapeKeyDown, onEscapeKeyDown]);
+  useGlobalEscKeyDown(shown, onEscapeKeyDown ? handleEscapeKeyDown : undefined);
 
   const remappedReferenceProps = useMemo(
     () =>

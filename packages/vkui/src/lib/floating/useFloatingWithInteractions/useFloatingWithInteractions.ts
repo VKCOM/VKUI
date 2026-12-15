@@ -45,6 +45,8 @@ export const useFloatingWithInteractions = <T extends HTMLElement = HTMLElement>
   disableInteractive = false,
   disableCloseOnClickOutside = false,
   disableCloseOnEscKey = false,
+  ignoreClickOutside,
+  ignoreIframeClickOutside,
 
   // uncontrolled
   defaultShown = false,
@@ -267,7 +269,11 @@ export const useFloatingWithInteractions = <T extends HTMLElement = HTMLElement>
   }, [commitShownLocalState]);
 
   useGlobalOnClickOutside(
-    handleClickOutside,
+    (event) => {
+      if (!ignoreClickOutside?.(event)) {
+        handleClickOutside();
+      }
+    },
     handleCloseOnReferenceClickOutsideDisabled ? null : refs.reference,
     handleCloseOnFloatingClickOutsideDisabled ? null : refs.floating,
   );
@@ -302,7 +308,7 @@ export const useFloatingWithInteractions = <T extends HTMLElement = HTMLElement>
           !contains(floating, activeElement) &&
           !(reference && contains(reference, activeElement))
         ) {
-          if (!closeOutsideIframe) {
+          if (!closeOutsideIframe || ignoreIframeClickOutside?.()) {
             return;
           }
 
@@ -347,6 +353,7 @@ export const useFloatingWithInteractions = <T extends HTMLElement = HTMLElement>
       blurTimeoutRef,
       disabled,
       disableCloseOnClickOutside,
+      ignoreIframeClickOutside,
       refs.reference,
       refs.floating,
       commitShownLocalState,
@@ -475,6 +482,7 @@ export const useFloatingWithInteractions = <T extends HTMLElement = HTMLElement>
     floatingProps,
     middlewareData,
     onClose: handleOnClose,
+    onClickOutside: handleClickOutside,
     // FocusTrap уже определяет нажатие на ESC, поэтому название события содержит конкретный код
     // кнопки вместо просто onKeyDown.
     onEscapeKeyDown: !shownFinalState || disableCloseOnEscKey ? undefined : handleEscapeKeyDown,

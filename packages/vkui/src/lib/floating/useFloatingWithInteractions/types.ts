@@ -26,6 +26,10 @@ export type OnShownChange = (shown: boolean, reason?: ShownChangeReason) => void
 
 export interface UseFloatingWithInteractionsProps {
   placement?: Placement | undefined;
+  /** @private */
+  ignoreClickOutside?: ((event: MouseEvent) => boolean) | undefined;
+  /** @private */
+  ignoreIframeClickOutside?: (() => boolean) | undefined;
   /**
    * Стратегия позиционирования всплывающего элемента.
    *
@@ -124,6 +128,7 @@ export interface UseFloatingWithInteractionsReturn<T extends HTMLElement = HTMLE
   floatingProps: FloatingProps<T>;
   middlewareData: UseFloatingData['middlewareData'];
   onClose: (this: void) => void;
+  onClickOutside: (this: void) => void;
   onEscapeKeyDown?: ((this: void) => void) | undefined;
   onRestoreFocus: (restoreFocus?: RestoreFocusType) => boolean | HTMLElement;
 }

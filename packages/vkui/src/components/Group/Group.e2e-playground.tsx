@@ -3,6 +3,14 @@ import { Box } from '../Box/Box';
 import { Header } from '../Header/Header';
 import { Group, type GroupProps } from './Group';
 
+export const GroupBlockSizePlayground = () => (
+  <div data-testid="parent" style={{ height: 200 }}>
+    <Group data-testid="group" blockSize="100%" layoutMode="plain" separator="hide">
+      Content
+    </Group>
+  </div>
+);
+
 export const GroupPlayground = (props: ComponentPlaygroundProps) => {
   return (
     <ComponentPlayground

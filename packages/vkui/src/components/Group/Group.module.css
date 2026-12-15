@@ -16,6 +16,10 @@
   color: var(--vkui--color_text_primary);
 }
 
+.hasBlockSize {
+  box-sizing: border-box;
+}
+
 .paddingS {
   --vkui_internal--Group_card_mode_padding_size: var(--vkui--spacing_size_xs);
 }

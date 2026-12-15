@@ -7,7 +7,7 @@ import type {
   FloatingContentRenderProp,
   OnShownChange,
 } from '../../lib/floating';
-import type { HTMLAttributesWithRootRef } from '../../types';
+import type { HasDataAttribute, HTMLAttributesWithRootRef } from '../../types';
 import type { FloatingArrowProps as FloatingArrowPropsPrivate } from '../FloatingArrow/FloatingArrow';
 import { usePopover } from './usePopover';
 
@@ -115,6 +115,22 @@ export interface PopoverProps
    * Управление автоматическим фокусом при открытии всплывающего элемента.
    */
   autoFocus?: boolean | 'root' | undefined;
+  /**
+   * Свойства, передаваемые во внутренние элементы компонента:
+   * - `backdrop` — подложка всплывающего элемента.
+   */
+  slotProps?:
+    | {
+        backdrop?:
+          | (Omit<HTMLAttributesWithRootRef<HTMLDivElement>, 'children'> & HasDataAttribute)
+          | undefined;
+      }
+    | undefined;
+  /**
+   * Включает модальный режим: отображает подложку, блокирует взаимодействие с содержимым страницы
+   * и её прокрутку.
+   */
+  modal?: boolean | undefined;
 }
 
 /**
