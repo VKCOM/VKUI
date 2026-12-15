@@ -20,6 +20,8 @@ import styles from './Popover.module.css';
 export type UsePopoverProps = Omit<PopoverProps, 'children'> & {
   /** Отключает дополнительную область наведения вокруг всплывающего элемента. */
   disableSafeZone?: boolean;
+  /** Скрывает всплывающий элемент до первого расчёта его позиции при открытии. */
+  hideUntilPositioned?: boolean | undefined;
   [key: `data-${string}`]: string | number | boolean;
 };
 
@@ -58,6 +60,7 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
   offsetByCrossAxis = 0,
   sameWidth,
   hideWhenReferenceHidden,
+  hideUntilPositioned,
   onReferenceHiddenChange,
   disabled,
   disableInteractive,
@@ -203,6 +206,7 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
     offsetByCrossAxis,
     sameWidth,
     hideWhenReferenceHidden,
+    hideUntilPositioned,
     disableFlipMiddleware,
     disableShiftMiddleware,
     customMiddlewares,

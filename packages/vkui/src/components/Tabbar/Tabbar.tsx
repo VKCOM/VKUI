@@ -62,7 +62,7 @@ export const Tabbar = ({
         !plain && styles.shadow,
       )}
       {...restProps}
-      ref={rootRef}
+      getRootRef={rootRef}
     />
   );
 };

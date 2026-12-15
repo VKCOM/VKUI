@@ -36,6 +36,7 @@ export interface UseFloatingWithInteractionsProps {
    */
   strategy?: FloatingPositionStrategy | undefined;
   middlewares?: UseFloatingMiddleware[] | undefined;
+  hideUntilPositioned?: boolean | undefined;
   /**
    * Механика вызова всплывающего элемента.
    *

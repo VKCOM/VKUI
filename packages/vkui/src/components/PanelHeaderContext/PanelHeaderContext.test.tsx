@@ -1,4 +1,5 @@
 import { createRef } from 'react';
+import { renderToString } from 'react-dom/server';
 import { render, screen } from '@testing-library/react';
 import { noop } from '@vkontakte/vkjs';
 import { describe, expect, it, vi } from 'vitest';
@@ -17,6 +18,24 @@ import panelHeaderContextStyles from './PanelHeaderContext.module.css';
 
 describe('PanelHeaderContext', () => {
   baselineComponent((props) => <PanelHeaderContext opened onClose={noop} {...props} />);
+
+  it('keeps an initially opened menu hidden until it is positioned after hydration', async () => {
+    const menu = (
+      <PanelHeaderContext opened onClose={noop}>
+        Menu item
+      </PanelHeaderContext>
+    );
+    const { getByTestId } = render(<div data-testid="ssr-container" />);
+    const container = getByTestId('ssr-container');
+    container.innerHTML = renderToString(menu);
+
+    expect(screen.getByText('Menu item')).not.toBeVisible();
+
+    render(menu, { container, hydrate: true });
+    await waitForFloatingPosition();
+
+    expect(screen.getByText('Menu item')).toBeVisible();
+  });
 
   it('anchors to the visible part of a fixed header when the context is wrapped', async () => {
     const headerRef = createRef<HTMLDivElement>();
@@ -38,6 +57,35 @@ describe('PanelHeaderContext', () => {
   });
 
   describe('Closes', () => {
+    it(
+      'does not restore focus to the opener after an outside click',
+      withFakeTimers(async () => {
+        const onClose = vi.fn();
+        const renderMenu = (opened: boolean) => (
+          <>
+            <button>Open menu</button>
+            <div>Outside</div>
+            <PanelHeaderContext opened={opened} onClose={onClose}>
+              Menu item
+            </PanelHeaderContext>
+          </>
+        );
+        const { rerender } = render(renderMenu(false));
+        const opener = screen.getByRole('button', { name: 'Open menu' });
+        opener.focus();
+        rerender(renderMenu(true));
+        await waitForFloatingPosition();
+
+        await userEvent.click(screen.getByText('Outside'));
+        expect(onClose).toHaveBeenCalledOnce();
+        rerender(renderMenu(false));
+        await waitCSSKeyframesAnimation(screen.getByTestId('content'));
+        await vi.runAllTimersAsync();
+
+        expect(opener).not.toHaveFocus();
+      }),
+    );
+
     it('does not close on mount', async () => {
       render(
         <PanelHeaderContext opened={false} onClose={noop}>
