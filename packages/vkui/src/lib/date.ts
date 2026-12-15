@@ -150,7 +150,8 @@ export function createDateInTimeZone(
   if (!timezone) {
     return new Date(year, month, date, hours, minutes, seconds, milliseconds);
   }
-  return fromWallTime(Date.UTC(year, month, date, hours, minutes, seconds, milliseconds), timezone);
+  const wallTime = Date.UTC(year, month, date, hours, minutes, seconds, milliseconds);
+  return new TimeZoneDate(fromWallTime(wallTime, timezone), timezone);
 }
 
 const dateOptions: Intl.DateTimeFormatOptions = {
