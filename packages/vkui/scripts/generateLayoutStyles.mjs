@@ -14,7 +14,8 @@ function getDeclaration(property, value) {
     if (property.startsWith('padding-inline')) {
       return `${property}: ${SYSTEM_PADDING_HORIZONTAL};`;
     }
-    return `padding-block: ${SYSTEM_PADDING_VERTICAL}; padding-inline: ${SYSTEM_PADDING_HORIZONTAL};`;
+    return `/* stylelint-disable-next-line plugin/logical-shorthands -- Системные отступы не зависят от writing-mode. */
+      padding: ${SYSTEM_PADDING_VERTICAL} ${SYSTEM_PADDING_HORIZONTAL};`;
   }
   const cssValue = DESIGN_SYSTEM_SIZES.includes(value)
     ? `var(--vkui--spacing_size_${value})`
