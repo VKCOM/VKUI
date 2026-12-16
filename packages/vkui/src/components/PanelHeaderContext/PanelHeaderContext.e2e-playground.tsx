@@ -96,12 +96,9 @@ export const PanelHeaderContextInEpic = ({
           <Epic
             activeStory="main"
             tabbar={
-              <>
-                <Tabbar data-testid="tabbar" style={{ insetInline: '10%', inlineSize: 'auto' }}>
-                  <TabbarItem href="#other-section" label="Other section" />
-                </Tabbar>
-                <Tabbar style={{ display: 'none' }} />
-              </>
+              <Tabbar data-testid="tabbar" style={{ insetInline: '10%', inlineSize: 'auto' }}>
+                <TabbarItem href="#other-section" label="Other section" />
+              </Tabbar>
             }
           >
             <View id="main" activePanel="panel">
