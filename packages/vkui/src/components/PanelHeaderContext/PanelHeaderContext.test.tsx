@@ -1,6 +1,6 @@
 import { createRef } from 'react';
 import { renderToString } from 'react-dom/server';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { noop } from '@vkontakte/vkjs';
 import { describe, expect, it, vi } from 'vitest';
 import { ViewWidth } from '../../lib/adaptivity';
@@ -12,7 +12,9 @@ import {
   withFakeTimers,
 } from '../../testing/utils';
 import { AdaptivityProvider } from '../AdaptivityProvider/AdaptivityProvider';
+import { Epic } from '../Epic/Epic';
 import { PanelHeader } from '../PanelHeader/PanelHeader';
+import { Tabbar } from '../Tabbar/Tabbar';
 import { PanelHeaderContext } from './PanelHeaderContext';
 import panelHeaderContextStyles from './PanelHeaderContext.module.css';
 
@@ -54,6 +56,58 @@ describe('PanelHeaderContext', () => {
     await waitForFloatingPosition();
 
     expect(getHeaderRect).toHaveBeenCalled();
+  });
+
+  it('measures a replacement header without rerendering the menu', async () => {
+    const headerRef = createRef<HTMLDivElement>();
+    const menu = <PanelHeaderContext opened onClose={noop} />;
+    const panel = (key: string) => (
+      <>
+        <PanelHeader key={key} fixed getRef={headerRef} />
+        <div>{menu}</div>
+      </>
+    );
+    const { rerender } = render(panel('first'));
+    await waitForFloatingPosition();
+
+    rerender(panel('second'));
+    const measure = vi.spyOn(headerRef.current!, 'getBoundingClientRect');
+    await waitFor(() => expect(measure).toHaveBeenCalled());
+  });
+
+  it('applies the custom z-index to the floating layer', async () => {
+    render(<PanelHeaderContext opened onClose={noop} style={{ zIndex: 55 }} />);
+    await waitForFloatingPosition();
+
+    expect(screen.getByRole('presentation').parentElement).toHaveStyle({ zIndex: '55' });
+  });
+
+  it('dims and blocks the visible Tabbar when a hidden Tabbar follows it', async () => {
+    const onClose = vi.fn();
+    render(
+      <Epic
+        activeStory="main"
+        tabbar={
+          <>
+            <Tabbar data-testid="visible">
+              <a href="#other">Other</a>
+            </Tabbar>
+            <Tabbar style={{ display: 'none' }} />
+          </>
+        }
+      >
+        <div id="main">
+          <PanelHeaderContext opened onClose={onClose} />
+        </div>
+      </Epic>,
+    );
+    await waitForFloatingPosition();
+
+    expect(
+      screen.getByTestId('visible').querySelector(`.${panelHeaderContextStyles.tabbarBackdrop}`),
+    ).toBeInTheDocument();
+    expect(fireEvent.click(screen.getByRole('link'))).toBe(false);
+    expect(onClose).toHaveBeenCalledTimes(1);
   });
 
   describe('Closes', () => {

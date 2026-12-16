@@ -109,7 +109,7 @@ export const PanelHeaderContext = ({
 }: PanelHeaderContextProps): React.ReactNode => {
   const platform = usePlatform();
   const { sizeX: legacySizeX, viewWidth = 'none' } = useAdaptivity();
-  const tabbarBackdropContainer = React.useContext(EpicTabbarBackdropContext);
+  const tabbarElements = React.useContext(EpicTabbarBackdropContext);
   const [contentElement, setContentElement] = React.useState<HTMLDivElement | null>(null);
   const elementRef = useExternRef<HTMLDivElement>(setContentElement);
   const fallbackAnchorRef = React.useRef<HTMLDivElement>(null);
@@ -131,14 +131,15 @@ export const PanelHeaderContext = ({
   const handleGlobalOnClickOutside = React.useCallback(
     (event: MouseEvent) => {
       if (opened) {
-        if (isElement(event.target) && tabbarBackdropContainer?.contains(event.target)) {
+        const target = event.target;
+        if (isElement(target) && tabbarElements.some((element) => element.contains(target))) {
           event.preventDefault();
         }
         event.stopPropagation();
         onClose();
       }
     },
-    [opened, onClose, tabbarBackdropContainer],
+    [opened, onClose, tabbarElements],
   );
 
   useGlobalOnClickOutside(handleGlobalOnClickOutside, contentElement ? elementRef : null);
@@ -164,7 +165,7 @@ export const PanelHeaderContext = ({
     style: { animation: 'none' },
     onAnimationStart: stopPropagation,
     onAnimationEnd: stopPropagation,
-    zIndex: 'var(--vkui_internal--z_index_panel_header_context)',
+    zIndex: restProps.style?.zIndex ?? 'var(--vkui_internal--z_index_panel_header_context)',
     content: (
       <OnboardingTooltipContainer
         {...restProps}
@@ -192,8 +193,30 @@ export const PanelHeaderContext = ({
 
   useIsomorphicLayoutEffect(() => {
     const fallbackAnchor = fallbackAnchorRef.current;
-    setRef(fallbackAnchor && (findPanelHeaderAnchor(fallbackAnchor) ?? fallbackAnchor), anchorRef);
-  });
+    if (!fallbackAnchor) {
+      setRef(null, anchorRef);
+      return;
+    }
+
+    // Шапка может смениться без повторного рендера меню.
+    const updateAnchor = (observer: MutationObserver) => {
+      const header = findPanelHeaderAnchor(fallbackAnchor);
+      setRef(header ?? fallbackAnchor, anchorRef);
+      observer.disconnect();
+      if (header?.parentElement) {
+        observer.observe(header.parentElement, { childList: true });
+      }
+      for (let parent = fallbackAnchor.parentElement; parent; parent = parent.parentElement) {
+        observer.observe(parent, { childList: true });
+        if (parent === header?.parentElement?.parentElement) {
+          break;
+        }
+      }
+    };
+    const observer = new MutationObserver((_, instance) => updateAnchor(instance));
+    updateAnchor(observer);
+    return () => observer.disconnect();
+  }, [anchorRef, visible]);
 
   return (
     visible && (
@@ -202,19 +225,20 @@ export const PanelHeaderContext = ({
         {popover}
         {/* Панель View создаёт свой контекст наложения под Tabbar. */}
         {popover &&
-          tabbarBackdropContainer &&
-          createPortal(
-            <div
-              className={classNames(
-                backdropClassName,
-                styles.tabbarBackdrop,
-                stylesTabbarItemGlobal.tabbarBackdrop,
-              )}
-              aria-hidden
-            >
-              <div className={styles.fade} />
-            </div>,
-            tabbarBackdropContainer,
+          tabbarElements.map((element) =>
+            createPortal(
+              <div
+                className={classNames(
+                  backdropClassName,
+                  styles.tabbarBackdrop,
+                  stylesTabbarItemGlobal.tabbarBackdrop,
+                )}
+                aria-hidden
+              >
+                <div className={styles.fade} />
+              </div>,
+              element,
+            ),
           )}
       </React.Fragment>
     )
