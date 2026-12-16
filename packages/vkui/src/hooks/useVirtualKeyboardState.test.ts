@@ -177,6 +177,52 @@ describe(useVirtualKeyboardState, () => {
     },
   );
 
+  it.each([0, 396])(
+    'preserves the scroll position %s when resize races with a pending scroll correction',
+    async (initialScrollY) => {
+      const clearVisualViewportMock = visualViewportMock();
+      const viewport = window.visualViewport!;
+      let scrollY = initialScrollY;
+      const documentScroll = vi.spyOn(window, 'scrollY', 'get').mockImplementation(() => scrollY);
+      const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation((_, y) => {
+        scrollY = y;
+      });
+      const el = document.createElement('input');
+      document.body.appendChild(el);
+      const h = renderHook(useVirtualKeyboardState);
+
+      try {
+        fireEvent.focusIn(el);
+        Object.defineProperty(viewport, 'height', { configurable: true, value: 456 });
+        customResizeFireEvent(viewport);
+        await act(() => vi.advanceTimersByTime(100));
+        expect(h.result.current.opened).toBe(true);
+
+        Object.defineProperty(viewport, 'height', { configurable: true, value: 404 });
+        customResizeFireEvent(viewport);
+        await act(() => vi.advanceTimersByTime(20));
+        scrollY = initialScrollY + 5;
+        fireEvent.scroll(window);
+        expect(scrollY).toBe(initialScrollY);
+
+        await act(() => vi.advanceTimersByTime(20));
+        scrollY = initialScrollY + 12;
+        fireEvent.scroll(window);
+        await act(() => vi.advanceTimersByTime(80));
+
+        expect(scrollTo).toHaveBeenCalledTimes(2);
+        expect(scrollTo).toHaveBeenLastCalledWith(0, initialScrollY);
+        expect(scrollY).toBe(initialScrollY);
+      } finally {
+        h.unmount();
+        el.remove();
+        scrollTo.mockRestore();
+        documentScroll.mockRestore();
+        clearVisualViewportMock();
+      }
+    },
+  );
+
   it('cancels a pending resize when focus moves to another field', async () => {
     const clearVisualViewportMock = visualViewportMock();
     const viewport = window.visualViewport!;
@@ -272,6 +318,56 @@ describe(useVirtualKeyboardState, () => {
       } else {
         Reflect.deleteProperty(window, 'scrollY');
       }
+      clearVisualViewportMock();
+    }
+  });
+
+  it('allows the document to scroll to another field and uses its new position', async () => {
+    const clearVisualViewportMock = visualViewportMock();
+    const viewport = window.visualViewport!;
+    let scrollY = 695;
+    const documentScroll = vi.spyOn(window, 'scrollY', 'get').mockImplementation(() => scrollY);
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation((_, y) => {
+      scrollY = y;
+    });
+    const first = document.createElement('input');
+    const second = document.createElement('input');
+    document.body.append(first, second);
+    const h = renderHook(useVirtualKeyboardState);
+
+    try {
+      act(() => first.focus());
+      Object.defineProperty(viewport, 'height', { configurable: true, value: 456 });
+      customResizeFireEvent(viewport);
+      await act(() => vi.advanceTimersByTime(100));
+      expect(h.result.current.opened).toBe(true);
+
+      scrollY = 700;
+      fireEvent.scroll(window);
+      scrollY = 707;
+      fireEvent.scroll(window);
+      act(() => second.focus());
+      expect(h.result.current.opened).toBe(false);
+
+      scrollY = 832;
+      fireEvent.scroll(window);
+      await act(() => vi.advanceTimersByTime(100));
+      expect(scrollY).toBe(832);
+
+      Object.defineProperty(viewport, 'height', { configurable: true, value: 404 });
+      customResizeFireEvent(viewport);
+      await act(() => vi.advanceTimersByTime(100));
+      expect(h.result.current.opened).toBe(true);
+      scrollY = 833;
+      fireEvent.scroll(window);
+      expect(scrollTo).toHaveBeenLastCalledWith(0, 832);
+      expect(scrollY).toBe(832);
+    } finally {
+      h.unmount();
+      first.remove();
+      second.remove();
+      scrollTo.mockRestore();
+      documentScroll.mockRestore();
       clearVisualViewportMock();
     }
   });

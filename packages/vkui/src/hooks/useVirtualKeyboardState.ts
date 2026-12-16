@@ -44,6 +44,7 @@ export function useVirtualKeyboardState(enabled = true): VirtualKeyboardState {
 
   // offsetTop относится к visual viewport, а scrollTo принимает координату документа.
   const prevVisualViewportRef = useRef<(VisualViewport & { scrollY: number }) | null>(null);
+  const scrollCorrectionPendingRef = useRef(false);
 
   useEffect(
     function handleFocusedEl() {
@@ -110,7 +111,13 @@ export function useVirtualKeyboardState(enabled = true): VirtualKeyboardState {
         const { offsetTop: nextOffsetTop, height: nextHeight } = nextVisualViewport;
         if (prevOffsetTop !== nextOffsetTop || prevHeight !== nextHeight) {
           setKeyboardOpened(true);
-          prevVisualViewportRef.current = { ...nextVisualViewport, scrollY: window.scrollY };
+          // Не сохраняем временную прокрутку, пока ожидается её отмена.
+          prevVisualViewportRef.current = {
+            ...nextVisualViewport,
+            scrollY: scrollCorrectionPendingRef.current
+              ? prevVisualViewportRef.current.scrollY
+              : window.scrollY,
+          };
         }
       }, 100);
 
@@ -139,17 +146,24 @@ export function useVirtualKeyboardState(enabled = true): VirtualKeyboardState {
       }
 
       const prevent = throttle(() => {
+        scrollCorrectionPendingRef.current = false;
         const snapshot = prevVisualViewportRef.current;
         if (snapshot && (window.scrollX !== 0 || window.scrollY !== snapshot.scrollY)) {
           window.scrollTo(0, snapshot.scrollY);
         }
       }, 100);
 
-      window.addEventListener('scroll', prevent, { passive: true });
+      const handleScroll = () => {
+        scrollCorrectionPendingRef.current = true;
+        prevent();
+      };
+
+      window.addEventListener('scroll', handleScroll, { passive: true });
 
       return function dispose() {
         prevent.cancel();
-        window.removeEventListener('scroll', prevent);
+        scrollCorrectionPendingRef.current = false;
+        window.removeEventListener('scroll', handleScroll);
       };
     },
     [keyboardOpened, window],
