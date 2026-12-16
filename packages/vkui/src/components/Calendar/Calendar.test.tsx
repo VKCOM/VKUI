@@ -265,6 +265,35 @@ describe('Calendar', () => {
     expect(screen.queryByRole('option', { selected: true, name: '40' })).toBeInTheDocument();
   });
 
+  it('checks disabled hours and minutes in the calendar time zone', () => {
+    const onChange = vi.fn();
+    render(
+      <Calendar
+        value={new Date('2024-12-31T16:30:00Z')}
+        minDateTime={new Date('2024-12-31T15:00:00Z')}
+        timezone="Asia/Tokyo"
+        enableTime
+        shouldDisableDate={(date) =>
+          date.getDate() === 1 && (date.getHours() === 0 || date.getMinutes() === 31)
+        }
+        hoursTestId="hours"
+        minutesTestId="minutes"
+        onChange={onChange}
+      />,
+    );
+
+    fireEvent.click(screen.getByTestId('hours'));
+    expect(screen.getByRole('option', { name: '00' })).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByRole('option', { name: '01' })).toHaveAttribute('aria-disabled', 'false');
+
+    fireEvent.click(screen.getByTestId('minutes'));
+    expect(screen.getByRole('option', { name: '31' })).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByRole('option', { name: '32' })).toHaveAttribute('aria-disabled', 'false');
+
+    fireEvent.click(screen.getByRole('option', { name: '32' }));
+    expect(onChange).toHaveBeenCalledWith(new Date('2024-12-31T16:32:00Z'));
+  });
+
   it('does not close time picker on scrollbar mouseDown', () => {
     render(<Calendar value={targetDate} hoursTestId="hours" enableTime />);
 
