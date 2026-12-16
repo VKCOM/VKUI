@@ -109,6 +109,15 @@ export type ModalManagerApi = {
    * Метод для изменения флага `saveHistory`
    */
   setSaveHistory: (saveHistory: boolean) => void;
+  /**
+   * Возвращает снимок состояния модальных окон. `activeModal` — идентификатор активного окна
+   * или `null`, `history` — идентификаторы открытых окон в порядке открытия, включая активное.
+   * Для получения актуального состояния вызовите `getState()` повторно.
+   */
+  getState: () => {
+    readonly activeModal: string | null;
+    readonly history: readonly string[];
+  };
 };
 
 export type UseModalManagerReturn = [ModalManagerApi, React.ReactElement | null];

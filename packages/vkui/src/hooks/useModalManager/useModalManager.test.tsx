@@ -40,37 +40,49 @@ describe('useModalManager', () => {
   });
   it('check open ModalPage and ModalCard with history', async () => {
     render(<Fixture setApi={setApi} saveHistory />);
+    const manager = getApi();
+    expect(manager.getState()).toEqual({ activeModal: null, history: [] });
+
     act(() => {
-      getApi().openModalCard({
+      manager.openModalCard({
         'title': 'Title',
         'id': 'modal-card',
         'data-testid': 'modal-card',
       });
     });
+    const cardState = { activeModal: 'modal-card', history: ['modal-card'] };
+    expect(manager.getState()).toEqual(cardState);
     await waitCSSTransitionEndConditionally(screen.getByTestId('modal-card'), 'ModalCard');
     expect(screen.getByTestId('modal-card')).toBeInTheDocument();
 
     act(() => {
-      getApi().openModalPage({
+      manager.openModalPage({
         'id': 'modal-page',
         'data-testid': 'modal-page',
         'children': 'Content',
       });
     });
+    const snapshot = manager.getState();
+    const pageState = { activeModal: 'modal-page', history: ['modal-card', 'modal-page'] };
+    expect(snapshot).toEqual(pageState);
 
     await waitCSSTransitionEndConditionally(screen.getByTestId('modal-card'), 'ModalCard');
     await waitCSSTransitionEndConditionally(screen.getByTestId('modal-page'), 'ModalPage');
     expect(screen.getByTestId('modal-page')).toBeInTheDocument();
     expect(screen.queryByTestId('modal-card')).not.toBeInTheDocument();
 
-    act(() => getApi().close('modal-page'));
+    act(() => manager.close('modal-page'));
+    expect(manager.getState()).toEqual(cardState);
 
     await waitCSSTransitionEndConditionally(screen.getByTestId('modal-page'), 'ModalPage');
     await waitCSSTransitionEndConditionally(screen.getByTestId('modal-card'), 'ModalCard');
     expect(screen.getByTestId('modal-card')).toBeInTheDocument();
     expect(screen.queryByTestId('modal-page')).not.toBeInTheDocument();
 
-    act(() => getApi().close('modal-card'));
+    expect(manager.getState()).toEqual(cardState);
+    expect(snapshot).toEqual(pageState);
+
+    act(() => manager.close('modal-card'));
     await waitCSSTransitionEndConditionally(screen.getByTestId('modal-card'), 'ModalCard');
     expect(screen.queryByTestId('modal-card')).not.toBeInTheDocument();
     expect(screen.queryByTestId('modal-page')).not.toBeInTheDocument();
@@ -96,6 +108,7 @@ describe('useModalManager', () => {
         'children': 'Content',
       });
     });
+    expect(getApi().getState()).toEqual({ activeModal: 'modal-page', history: ['modal-page'] });
 
     await waitCSSTransitionEndConditionally(screen.getByTestId('modal-card'), 'ModalCard');
     await waitCSSTransitionEndConditionally(screen.getByTestId('modal-page'), 'ModalPage');
@@ -135,6 +148,7 @@ describe('useModalManager', () => {
     expect(screen.queryByTestId('modal-card')).not.toBeInTheDocument();
 
     act(() => getApi().closeAll());
+    expect(getApi().getState()).toEqual({ activeModal: null, history: [] });
 
     await waitCSSTransitionEndConditionally(screen.getByTestId('modal-page'), 'ModalPage');
     expect(screen.queryByTestId('modal-card')).not.toBeInTheDocument();
@@ -174,6 +188,7 @@ describe('useModalManager', () => {
       });
     });
     expect(cardApi!.id).toBeTruthy();
+    expect(getApi().getState()).toEqual({ activeModal: cardApi!.id, history: [cardApi!.id] });
     expect(screen.getByText('Title')).toBeInTheDocument();
 
     act(() =>
