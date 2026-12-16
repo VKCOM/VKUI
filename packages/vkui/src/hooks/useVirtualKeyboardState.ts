@@ -42,7 +42,8 @@ export function useVirtualKeyboardState(enabled = true): VirtualKeyboardState {
   const [focusedEl, setFocusedEl] = useState<Element | null>(null);
   const [keyboardOpened, setKeyboardOpened] = useState(false);
 
-  const prevVisualViewportRef = useRef<VisualViewport | null>(null);
+  // offsetTop относится к visual viewport, а scrollTo принимает координату документа.
+  const prevVisualViewportRef = useRef<(VisualViewport & { scrollY: number }) | null>(null);
 
   useEffect(
     function handleFocusedEl() {
@@ -57,7 +58,10 @@ export function useVirtualKeyboardState(enabled = true): VirtualKeyboardState {
           const patchedEvent = event === true ? { type: 'focusin' } : event;
           switch (patchedEvent.type) {
             case 'focusin':
-              prevVisualViewportRef.current = getVisualViewport(window);
+              prevVisualViewportRef.current = {
+                ...getVisualViewport(window),
+                scrollY: window.scrollY,
+              };
               setFocusedEl(activeElement);
               break;
             case 'focusout':
@@ -106,7 +110,7 @@ export function useVirtualKeyboardState(enabled = true): VirtualKeyboardState {
         const { offsetTop: nextOffsetTop, height: nextHeight } = nextVisualViewport;
         if (prevOffsetTop !== nextOffsetTop || prevHeight !== nextHeight) {
           setKeyboardOpened(true);
-          prevVisualViewportRef.current = nextVisualViewport;
+          prevVisualViewportRef.current = { ...nextVisualViewport, scrollY: window.scrollY };
         }
       }, 100);
 
@@ -117,6 +121,7 @@ export function useVirtualKeyboardState(enabled = true): VirtualKeyboardState {
       }
 
       return function dispose() {
+        handleResize.cancel();
         if (window.visualViewport) {
           window.visualViewport.removeEventListener('resize', handleResize);
         } else {
@@ -134,14 +139,16 @@ export function useVirtualKeyboardState(enabled = true): VirtualKeyboardState {
       }
 
       const prevent = throttle(() => {
-        if (prevVisualViewportRef.current) {
-          window.scrollTo(0, prevVisualViewportRef.current.offsetTop);
+        const snapshot = prevVisualViewportRef.current;
+        if (snapshot && (window.scrollX !== 0 || window.scrollY !== snapshot.scrollY)) {
+          window.scrollTo(0, snapshot.scrollY);
         }
       }, 100);
 
       window.addEventListener('scroll', prevent, { passive: true });
 
       return function dispose() {
+        prevent.cancel();
         window.removeEventListener('scroll', prevent);
       };
     },
