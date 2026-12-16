@@ -4,6 +4,7 @@ import { baselineComponent } from '../../testing/utils';
 import { Flex, type FlexProps } from './Flex';
 import styles from './Flex.module.css';
 import gapStyles from '../../styles/gaps.module.css';
+import layoutStyles from '../../styles/layout.module.css';
 
 describe(Flex, () => {
   baselineComponent(Flex);
@@ -53,6 +54,16 @@ describe(Flex, () => {
     expect(
       getComputedStyle(screen.getByTestId('child')).getPropertyValue('--vkui_internal--row_gap'),
     ).toBe('0px');
+  });
+
+  it('should combine layout classes with Flex and user classes', () => {
+    render(<Flex data-testid="flex" padding="m" inlineSize={200} className="custom" />);
+    expect(screen.getByTestId('flex')).toHaveClass(
+      styles.host,
+      layoutStyles.paddingM,
+      layoutStyles.inlineSize,
+      'custom',
+    );
   });
 
   describe('check correct classNames', () => {

@@ -5,7 +5,6 @@ import type * as React from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot, type Root } from 'react-dom/client';
 import '../index.css';
-import '../../src/styles/layout.css';
 
 type Story = React.ComponentType<Record<string, unknown>>;
 type StoryModule = Record<string, unknown>;

@@ -1,6 +1,5 @@
 import * as path from 'node:path';
 import postcssGlobalData from '@csstools/postcss-global-data';
-import layoutClasses from '@project-tools/postcss-layout-classes';
 import marginTrim from '@project-tools/postcss-margin-trim';
 import restructureVariable from '@project-tools/postcss-restructure-variable';
 import autoprefixer from 'autoprefixer';
@@ -77,7 +76,6 @@ function makePostcssPlugins({
       ].map((pathSegment) => path.join(rootDirectory, pathSegment)),
     }),
 
-    layoutClasses(),
     marginTrim(),
 
     // Автопрефиксер

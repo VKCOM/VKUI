@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { resolveLayoutProps } from './resolveLayoutProps';
 import type { PaddingProp } from './types';
+import layoutStyles from '../../styles/layout.module.css';
 
 describe('resolveLayoutProps', () => {
   it('should work with empty values', () => {
@@ -39,7 +40,7 @@ describe('resolveLayoutProps', () => {
     const result = resolveLayoutProps(props);
 
     expect(result).toEqual({
-      className: 'vkui-padding-m',
+      className: layoutStyles.paddingM,
       style: undefined,
     });
   });
@@ -49,7 +50,7 @@ describe('resolveLayoutProps', () => {
     const result = resolveLayoutProps(props);
 
     expect(result).toEqual({
-      className: 'vkui-position-absolute',
+      className: layoutStyles.positionAbsolute,
       style: undefined,
     });
   });
@@ -59,7 +60,7 @@ describe('resolveLayoutProps', () => {
     const result = resolveLayoutProps(props);
 
     expect(result).toEqual({
-      className: 'vkui-padding',
+      className: layoutStyles.padding,
       style: { '--vkui_internal--padding': '16px' },
     });
   });
@@ -69,7 +70,7 @@ describe('resolveLayoutProps', () => {
     const result = resolveLayoutProps(props);
 
     expect(result).toEqual({
-      className: 'vkui-inline-size',
+      className: layoutStyles.inlineSize,
       style: { '--vkui_internal--inline-size': '200px' },
     });
   });
@@ -79,7 +80,7 @@ describe('resolveLayoutProps', () => {
     const result = resolveLayoutProps(props);
 
     expect(result).toEqual({
-      className: 'vkui-flex-grow',
+      className: layoutStyles.flexGrow,
       style: { '--vkui_internal--flex-grow': 2 },
     });
   });
@@ -89,7 +90,7 @@ describe('resolveLayoutProps', () => {
     const result = resolveLayoutProps(props);
 
     expect(result).toEqual({
-      className: 'vkui-flex-shrink',
+      className: layoutStyles.flexShrink,
       style: { '--vkui_internal--flex-shrink': 1 },
     });
   });
@@ -99,7 +100,7 @@ describe('resolveLayoutProps', () => {
     const result = resolveLayoutProps(props);
 
     expect(result).toEqual({
-      className: 'vkui-padding-m vkui-inline-size vkui-flex-grow',
+      className: `${layoutStyles.paddingM} ${layoutStyles.inlineSize} ${layoutStyles.flexGrow}`,
       style: {
         '--vkui_internal--inline-size': '200px',
         '--vkui_internal--flex-grow': 1,
@@ -113,7 +114,7 @@ describe('resolveLayoutProps', () => {
     const result = resolveLayoutProps(props);
 
     expect(result).toEqual({
-      className: 'vkui-inline-size',
+      className: layoutStyles.inlineSize,
       style: { '--vkui_internal--inline-size': '100px' },
     });
   });
@@ -123,7 +124,7 @@ describe('resolveLayoutProps', () => {
     const result = resolveLayoutProps(props);
 
     expect(result).toEqual({
-      className: 'vkui-padding',
+      className: layoutStyles.padding,
       style: { '--vkui_internal--padding': 'var(--custom-value)' },
     });
   });
@@ -133,7 +134,7 @@ describe('resolveLayoutProps', () => {
     const result = resolveLayoutProps(props);
 
     expect(result).toEqual({
-      className: 'vkui-padding-inherit',
+      className: layoutStyles.paddingInherit,
       style: undefined,
     });
   });
@@ -143,7 +144,7 @@ describe('resolveLayoutProps', () => {
     const result = resolveLayoutProps(props);
 
     expect(result).toEqual({
-      className: 'vkui-inline-size-auto',
+      className: layoutStyles.inlineSizeAuto,
       style: undefined,
     });
   });
@@ -158,7 +159,7 @@ describe('resolveLayoutProps', () => {
     const result = resolveLayoutProps(props);
 
     expect(result).toEqual({
-      'className': 'vkui-padding-m vkui-inline-size custom-class',
+      'className': `${layoutStyles.paddingM} ${layoutStyles.inlineSize} custom-class`,
       'style': { '--vkui_internal--inline-size': '100px' },
       'data-testid': 'test',
     });

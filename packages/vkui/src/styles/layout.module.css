@@ -1,0 +1,1560 @@
+/* Файл сгенерирован командой yarn workspace @vkontakte/vkui generate:layout. */
+
+/* stylelint-disable csstools/value-no-unknown-custom-properties -- Переменные задаются в resolveLayoutProps. */
+
+.margin2xs {
+  margin: var(--vkui--spacing_size_2xs);
+}
+
+.marginXs {
+  margin: var(--vkui--spacing_size_xs);
+}
+
+.marginS {
+  margin: var(--vkui--spacing_size_s);
+}
+
+.marginM {
+  margin: var(--vkui--spacing_size_m);
+}
+
+.marginL {
+  margin: var(--vkui--spacing_size_l);
+}
+
+.marginXl {
+  margin: var(--vkui--spacing_size_xl);
+}
+
+.margin2xl {
+  margin: var(--vkui--spacing_size_2xl);
+}
+
+.margin3xl {
+  margin: var(--vkui--spacing_size_3xl);
+}
+
+.margin4xl {
+  margin: var(--vkui--spacing_size_4xl);
+}
+
+.marginInherit {
+  margin: inherit;
+}
+
+.marginInitial {
+  margin: initial;
+}
+
+.marginUnset {
+  margin: unset;
+}
+
+.margin {
+  margin: var(--vkui_internal--margin);
+}
+
+.marginInline2xs {
+  margin-inline: var(--vkui--spacing_size_2xs);
+}
+
+.marginInlineXs {
+  margin-inline: var(--vkui--spacing_size_xs);
+}
+
+.marginInlineS {
+  margin-inline: var(--vkui--spacing_size_s);
+}
+
+.marginInlineM {
+  margin-inline: var(--vkui--spacing_size_m);
+}
+
+.marginInlineL {
+  margin-inline: var(--vkui--spacing_size_l);
+}
+
+.marginInlineXl {
+  margin-inline: var(--vkui--spacing_size_xl);
+}
+
+.marginInline2xl {
+  margin-inline: var(--vkui--spacing_size_2xl);
+}
+
+.marginInline3xl {
+  margin-inline: var(--vkui--spacing_size_3xl);
+}
+
+.marginInline4xl {
+  margin-inline: var(--vkui--spacing_size_4xl);
+}
+
+.marginInlineInherit {
+  margin-inline: inherit;
+}
+
+.marginInlineInitial {
+  margin-inline: initial;
+}
+
+.marginInlineUnset {
+  margin-inline: unset;
+}
+
+.marginInline {
+  margin-inline: var(--vkui_internal--margin-inline);
+}
+
+.marginBlock2xs {
+  margin-block: var(--vkui--spacing_size_2xs);
+}
+
+.marginBlockXs {
+  margin-block: var(--vkui--spacing_size_xs);
+}
+
+.marginBlockS {
+  margin-block: var(--vkui--spacing_size_s);
+}
+
+.marginBlockM {
+  margin-block: var(--vkui--spacing_size_m);
+}
+
+.marginBlockL {
+  margin-block: var(--vkui--spacing_size_l);
+}
+
+.marginBlockXl {
+  margin-block: var(--vkui--spacing_size_xl);
+}
+
+.marginBlock2xl {
+  margin-block: var(--vkui--spacing_size_2xl);
+}
+
+.marginBlock3xl {
+  margin-block: var(--vkui--spacing_size_3xl);
+}
+
+.marginBlock4xl {
+  margin-block: var(--vkui--spacing_size_4xl);
+}
+
+.marginBlockInherit {
+  margin-block: inherit;
+}
+
+.marginBlockInitial {
+  margin-block: initial;
+}
+
+.marginBlockUnset {
+  margin-block: unset;
+}
+
+.marginBlock {
+  margin-block: var(--vkui_internal--margin-block);
+}
+
+.marginInlineStart2xs {
+  margin-inline-start: var(--vkui--spacing_size_2xs);
+}
+
+.marginInlineStartXs {
+  margin-inline-start: var(--vkui--spacing_size_xs);
+}
+
+.marginInlineStartS {
+  margin-inline-start: var(--vkui--spacing_size_s);
+}
+
+.marginInlineStartM {
+  margin-inline-start: var(--vkui--spacing_size_m);
+}
+
+.marginInlineStartL {
+  margin-inline-start: var(--vkui--spacing_size_l);
+}
+
+.marginInlineStartXl {
+  margin-inline-start: var(--vkui--spacing_size_xl);
+}
+
+.marginInlineStart2xl {
+  margin-inline-start: var(--vkui--spacing_size_2xl);
+}
+
+.marginInlineStart3xl {
+  margin-inline-start: var(--vkui--spacing_size_3xl);
+}
+
+.marginInlineStart4xl {
+  margin-inline-start: var(--vkui--spacing_size_4xl);
+}
+
+.marginInlineStartInherit {
+  margin-inline-start: inherit;
+}
+
+.marginInlineStartInitial {
+  margin-inline-start: initial;
+}
+
+.marginInlineStartUnset {
+  margin-inline-start: unset;
+}
+
+.marginInlineStart {
+  margin-inline-start: var(--vkui_internal--margin-inline-start);
+}
+
+.marginInlineEnd2xs {
+  margin-inline-end: var(--vkui--spacing_size_2xs);
+}
+
+.marginInlineEndXs {
+  margin-inline-end: var(--vkui--spacing_size_xs);
+}
+
+.marginInlineEndS {
+  margin-inline-end: var(--vkui--spacing_size_s);
+}
+
+.marginInlineEndM {
+  margin-inline-end: var(--vkui--spacing_size_m);
+}
+
+.marginInlineEndL {
+  margin-inline-end: var(--vkui--spacing_size_l);
+}
+
+.marginInlineEndXl {
+  margin-inline-end: var(--vkui--spacing_size_xl);
+}
+
+.marginInlineEnd2xl {
+  margin-inline-end: var(--vkui--spacing_size_2xl);
+}
+
+.marginInlineEnd3xl {
+  margin-inline-end: var(--vkui--spacing_size_3xl);
+}
+
+.marginInlineEnd4xl {
+  margin-inline-end: var(--vkui--spacing_size_4xl);
+}
+
+.marginInlineEndInherit {
+  margin-inline-end: inherit;
+}
+
+.marginInlineEndInitial {
+  margin-inline-end: initial;
+}
+
+.marginInlineEndUnset {
+  margin-inline-end: unset;
+}
+
+.marginInlineEnd {
+  margin-inline-end: var(--vkui_internal--margin-inline-end);
+}
+
+.marginBlockStart2xs {
+  margin-block-start: var(--vkui--spacing_size_2xs);
+}
+
+.marginBlockStartXs {
+  margin-block-start: var(--vkui--spacing_size_xs);
+}
+
+.marginBlockStartS {
+  margin-block-start: var(--vkui--spacing_size_s);
+}
+
+.marginBlockStartM {
+  margin-block-start: var(--vkui--spacing_size_m);
+}
+
+.marginBlockStartL {
+  margin-block-start: var(--vkui--spacing_size_l);
+}
+
+.marginBlockStartXl {
+  margin-block-start: var(--vkui--spacing_size_xl);
+}
+
+.marginBlockStart2xl {
+  margin-block-start: var(--vkui--spacing_size_2xl);
+}
+
+.marginBlockStart3xl {
+  margin-block-start: var(--vkui--spacing_size_3xl);
+}
+
+.marginBlockStart4xl {
+  margin-block-start: var(--vkui--spacing_size_4xl);
+}
+
+.marginBlockStartInherit {
+  margin-block-start: inherit;
+}
+
+.marginBlockStartInitial {
+  margin-block-start: initial;
+}
+
+.marginBlockStartUnset {
+  margin-block-start: unset;
+}
+
+.marginBlockStart {
+  margin-block-start: var(--vkui_internal--margin-block-start);
+}
+
+.marginBlockEnd2xs {
+  margin-block-end: var(--vkui--spacing_size_2xs);
+}
+
+.marginBlockEndXs {
+  margin-block-end: var(--vkui--spacing_size_xs);
+}
+
+.marginBlockEndS {
+  margin-block-end: var(--vkui--spacing_size_s);
+}
+
+.marginBlockEndM {
+  margin-block-end: var(--vkui--spacing_size_m);
+}
+
+.marginBlockEndL {
+  margin-block-end: var(--vkui--spacing_size_l);
+}
+
+.marginBlockEndXl {
+  margin-block-end: var(--vkui--spacing_size_xl);
+}
+
+.marginBlockEnd2xl {
+  margin-block-end: var(--vkui--spacing_size_2xl);
+}
+
+.marginBlockEnd3xl {
+  margin-block-end: var(--vkui--spacing_size_3xl);
+}
+
+.marginBlockEnd4xl {
+  margin-block-end: var(--vkui--spacing_size_4xl);
+}
+
+.marginBlockEndInherit {
+  margin-block-end: inherit;
+}
+
+.marginBlockEndInitial {
+  margin-block-end: initial;
+}
+
+.marginBlockEndUnset {
+  margin-block-end: unset;
+}
+
+.marginBlockEnd {
+  margin-block-end: var(--vkui_internal--margin-block-end);
+}
+
+.padding2xs {
+  padding: var(--vkui--spacing_size_2xs);
+}
+
+.paddingXs {
+  padding: var(--vkui--spacing_size_xs);
+}
+
+.paddingS {
+  padding: var(--vkui--spacing_size_s);
+}
+
+.paddingM {
+  padding: var(--vkui--spacing_size_m);
+}
+
+.paddingL {
+  padding: var(--vkui--spacing_size_l);
+}
+
+.paddingXl {
+  padding: var(--vkui--spacing_size_xl);
+}
+
+.padding2xl {
+  padding: var(--vkui--spacing_size_2xl);
+}
+
+.padding3xl {
+  padding: var(--vkui--spacing_size_3xl);
+}
+
+.padding4xl {
+  padding: var(--vkui--spacing_size_4xl);
+}
+
+.paddingInherit {
+  padding: inherit;
+}
+
+.paddingInitial {
+  padding: initial;
+}
+
+.paddingUnset {
+  padding: unset;
+}
+
+.paddingSystem {
+  padding-block: var(--vkui--size_base_padding_vertical--regular);
+  padding-inline: var(--vkui--size_base_padding_horizontal--regular);
+}
+
+.padding {
+  padding: var(--vkui_internal--padding);
+}
+
+.paddingInline2xs {
+  padding-inline: var(--vkui--spacing_size_2xs);
+}
+
+.paddingInlineXs {
+  padding-inline: var(--vkui--spacing_size_xs);
+}
+
+.paddingInlineS {
+  padding-inline: var(--vkui--spacing_size_s);
+}
+
+.paddingInlineM {
+  padding-inline: var(--vkui--spacing_size_m);
+}
+
+.paddingInlineL {
+  padding-inline: var(--vkui--spacing_size_l);
+}
+
+.paddingInlineXl {
+  padding-inline: var(--vkui--spacing_size_xl);
+}
+
+.paddingInline2xl {
+  padding-inline: var(--vkui--spacing_size_2xl);
+}
+
+.paddingInline3xl {
+  padding-inline: var(--vkui--spacing_size_3xl);
+}
+
+.paddingInline4xl {
+  padding-inline: var(--vkui--spacing_size_4xl);
+}
+
+.paddingInlineInherit {
+  padding-inline: inherit;
+}
+
+.paddingInlineInitial {
+  padding-inline: initial;
+}
+
+.paddingInlineUnset {
+  padding-inline: unset;
+}
+
+.paddingInlineSystem {
+  padding-inline: var(--vkui--size_base_padding_horizontal--regular);
+}
+
+.paddingInline {
+  padding-inline: var(--vkui_internal--padding-inline);
+}
+
+.paddingBlock2xs {
+  padding-block: var(--vkui--spacing_size_2xs);
+}
+
+.paddingBlockXs {
+  padding-block: var(--vkui--spacing_size_xs);
+}
+
+.paddingBlockS {
+  padding-block: var(--vkui--spacing_size_s);
+}
+
+.paddingBlockM {
+  padding-block: var(--vkui--spacing_size_m);
+}
+
+.paddingBlockL {
+  padding-block: var(--vkui--spacing_size_l);
+}
+
+.paddingBlockXl {
+  padding-block: var(--vkui--spacing_size_xl);
+}
+
+.paddingBlock2xl {
+  padding-block: var(--vkui--spacing_size_2xl);
+}
+
+.paddingBlock3xl {
+  padding-block: var(--vkui--spacing_size_3xl);
+}
+
+.paddingBlock4xl {
+  padding-block: var(--vkui--spacing_size_4xl);
+}
+
+.paddingBlockInherit {
+  padding-block: inherit;
+}
+
+.paddingBlockInitial {
+  padding-block: initial;
+}
+
+.paddingBlockUnset {
+  padding-block: unset;
+}
+
+.paddingBlockSystem {
+  padding-block: var(--vkui--size_base_padding_vertical--regular);
+}
+
+.paddingBlock {
+  padding-block: var(--vkui_internal--padding-block);
+}
+
+.paddingInlineStart2xs {
+  padding-inline-start: var(--vkui--spacing_size_2xs);
+}
+
+.paddingInlineStartXs {
+  padding-inline-start: var(--vkui--spacing_size_xs);
+}
+
+.paddingInlineStartS {
+  padding-inline-start: var(--vkui--spacing_size_s);
+}
+
+.paddingInlineStartM {
+  padding-inline-start: var(--vkui--spacing_size_m);
+}
+
+.paddingInlineStartL {
+  padding-inline-start: var(--vkui--spacing_size_l);
+}
+
+.paddingInlineStartXl {
+  padding-inline-start: var(--vkui--spacing_size_xl);
+}
+
+.paddingInlineStart2xl {
+  padding-inline-start: var(--vkui--spacing_size_2xl);
+}
+
+.paddingInlineStart3xl {
+  padding-inline-start: var(--vkui--spacing_size_3xl);
+}
+
+.paddingInlineStart4xl {
+  padding-inline-start: var(--vkui--spacing_size_4xl);
+}
+
+.paddingInlineStartInherit {
+  padding-inline-start: inherit;
+}
+
+.paddingInlineStartInitial {
+  padding-inline-start: initial;
+}
+
+.paddingInlineStartUnset {
+  padding-inline-start: unset;
+}
+
+.paddingInlineStartSystem {
+  padding-inline-start: var(--vkui--size_base_padding_horizontal--regular);
+}
+
+.paddingInlineStart {
+  padding-inline-start: var(--vkui_internal--padding-inline-start);
+}
+
+.paddingInlineEnd2xs {
+  padding-inline-end: var(--vkui--spacing_size_2xs);
+}
+
+.paddingInlineEndXs {
+  padding-inline-end: var(--vkui--spacing_size_xs);
+}
+
+.paddingInlineEndS {
+  padding-inline-end: var(--vkui--spacing_size_s);
+}
+
+.paddingInlineEndM {
+  padding-inline-end: var(--vkui--spacing_size_m);
+}
+
+.paddingInlineEndL {
+  padding-inline-end: var(--vkui--spacing_size_l);
+}
+
+.paddingInlineEndXl {
+  padding-inline-end: var(--vkui--spacing_size_xl);
+}
+
+.paddingInlineEnd2xl {
+  padding-inline-end: var(--vkui--spacing_size_2xl);
+}
+
+.paddingInlineEnd3xl {
+  padding-inline-end: var(--vkui--spacing_size_3xl);
+}
+
+.paddingInlineEnd4xl {
+  padding-inline-end: var(--vkui--spacing_size_4xl);
+}
+
+.paddingInlineEndInherit {
+  padding-inline-end: inherit;
+}
+
+.paddingInlineEndInitial {
+  padding-inline-end: initial;
+}
+
+.paddingInlineEndUnset {
+  padding-inline-end: unset;
+}
+
+.paddingInlineEndSystem {
+  padding-inline-end: var(--vkui--size_base_padding_horizontal--regular);
+}
+
+.paddingInlineEnd {
+  padding-inline-end: var(--vkui_internal--padding-inline-end);
+}
+
+.paddingBlockStart2xs {
+  padding-block-start: var(--vkui--spacing_size_2xs);
+}
+
+.paddingBlockStartXs {
+  padding-block-start: var(--vkui--spacing_size_xs);
+}
+
+.paddingBlockStartS {
+  padding-block-start: var(--vkui--spacing_size_s);
+}
+
+.paddingBlockStartM {
+  padding-block-start: var(--vkui--spacing_size_m);
+}
+
+.paddingBlockStartL {
+  padding-block-start: var(--vkui--spacing_size_l);
+}
+
+.paddingBlockStartXl {
+  padding-block-start: var(--vkui--spacing_size_xl);
+}
+
+.paddingBlockStart2xl {
+  padding-block-start: var(--vkui--spacing_size_2xl);
+}
+
+.paddingBlockStart3xl {
+  padding-block-start: var(--vkui--spacing_size_3xl);
+}
+
+.paddingBlockStart4xl {
+  padding-block-start: var(--vkui--spacing_size_4xl);
+}
+
+.paddingBlockStartInherit {
+  padding-block-start: inherit;
+}
+
+.paddingBlockStartInitial {
+  padding-block-start: initial;
+}
+
+.paddingBlockStartUnset {
+  padding-block-start: unset;
+}
+
+.paddingBlockStartSystem {
+  padding-block-start: var(--vkui--size_base_padding_vertical--regular);
+}
+
+.paddingBlockStart {
+  padding-block-start: var(--vkui_internal--padding-block-start);
+}
+
+.paddingBlockEnd2xs {
+  padding-block-end: var(--vkui--spacing_size_2xs);
+}
+
+.paddingBlockEndXs {
+  padding-block-end: var(--vkui--spacing_size_xs);
+}
+
+.paddingBlockEndS {
+  padding-block-end: var(--vkui--spacing_size_s);
+}
+
+.paddingBlockEndM {
+  padding-block-end: var(--vkui--spacing_size_m);
+}
+
+.paddingBlockEndL {
+  padding-block-end: var(--vkui--spacing_size_l);
+}
+
+.paddingBlockEndXl {
+  padding-block-end: var(--vkui--spacing_size_xl);
+}
+
+.paddingBlockEnd2xl {
+  padding-block-end: var(--vkui--spacing_size_2xl);
+}
+
+.paddingBlockEnd3xl {
+  padding-block-end: var(--vkui--spacing_size_3xl);
+}
+
+.paddingBlockEnd4xl {
+  padding-block-end: var(--vkui--spacing_size_4xl);
+}
+
+.paddingBlockEndInherit {
+  padding-block-end: inherit;
+}
+
+.paddingBlockEndInitial {
+  padding-block-end: initial;
+}
+
+.paddingBlockEndUnset {
+  padding-block-end: unset;
+}
+
+.paddingBlockEndSystem {
+  padding-block-end: var(--vkui--size_base_padding_vertical--regular);
+}
+
+.paddingBlockEnd {
+  padding-block-end: var(--vkui_internal--padding-block-end);
+}
+
+.inlineSizeAuto {
+  inline-size: auto;
+}
+
+.inlineSizeMaxContent {
+  inline-size: max-content;
+}
+
+.inlineSizeMinContent {
+  inline-size: min-content;
+}
+
+.inlineSizeFitContent {
+  inline-size: fit-content;
+}
+
+.inlineSizeInherit {
+  inline-size: inherit;
+}
+
+.inlineSizeInitial {
+  inline-size: initial;
+}
+
+.inlineSizeUnset {
+  inline-size: unset;
+}
+
+.inlineSize {
+  inline-size: var(--vkui_internal--inline-size);
+}
+
+.minInlineSizeMaxContent {
+  min-inline-size: max-content;
+}
+
+.minInlineSizeMinContent {
+  min-inline-size: min-content;
+}
+
+.minInlineSizeFitContent {
+  min-inline-size: fit-content;
+}
+
+.minInlineSizeInherit {
+  min-inline-size: inherit;
+}
+
+.minInlineSizeInitial {
+  min-inline-size: initial;
+}
+
+.minInlineSizeUnset {
+  min-inline-size: unset;
+}
+
+.minInlineSize {
+  min-inline-size: var(--vkui_internal--min-inline-size);
+}
+
+.maxInlineSizeMaxContent {
+  max-inline-size: max-content;
+}
+
+.maxInlineSizeMinContent {
+  max-inline-size: min-content;
+}
+
+.maxInlineSizeFitContent {
+  max-inline-size: fit-content;
+}
+
+.maxInlineSizeInherit {
+  max-inline-size: inherit;
+}
+
+.maxInlineSizeInitial {
+  max-inline-size: initial;
+}
+
+.maxInlineSizeUnset {
+  max-inline-size: unset;
+}
+
+.maxInlineSize {
+  max-inline-size: var(--vkui_internal--max-inline-size);
+}
+
+.blockSizeAuto {
+  block-size: auto;
+}
+
+.blockSizeMaxContent {
+  block-size: max-content;
+}
+
+.blockSizeMinContent {
+  block-size: min-content;
+}
+
+.blockSizeFitContent {
+  block-size: fit-content;
+}
+
+.blockSizeInherit {
+  block-size: inherit;
+}
+
+.blockSizeInitial {
+  block-size: initial;
+}
+
+.blockSizeUnset {
+  block-size: unset;
+}
+
+.blockSize {
+  block-size: var(--vkui_internal--block-size);
+}
+
+.minBlockSizeMaxContent {
+  min-block-size: max-content;
+}
+
+.minBlockSizeMinContent {
+  min-block-size: min-content;
+}
+
+.minBlockSizeFitContent {
+  min-block-size: fit-content;
+}
+
+.minBlockSizeInherit {
+  min-block-size: inherit;
+}
+
+.minBlockSizeInitial {
+  min-block-size: initial;
+}
+
+.minBlockSizeUnset {
+  min-block-size: unset;
+}
+
+.minBlockSize {
+  min-block-size: var(--vkui_internal--min-block-size);
+}
+
+.maxBlockSizeMaxContent {
+  max-block-size: max-content;
+}
+
+.maxBlockSizeMinContent {
+  max-block-size: min-content;
+}
+
+.maxBlockSizeFitContent {
+  max-block-size: fit-content;
+}
+
+.maxBlockSizeInherit {
+  max-block-size: inherit;
+}
+
+.maxBlockSizeInitial {
+  max-block-size: initial;
+}
+
+.maxBlockSizeUnset {
+  max-block-size: unset;
+}
+
+.maxBlockSize {
+  max-block-size: var(--vkui_internal--max-block-size);
+}
+
+.inset2xs {
+  inset: var(--vkui--spacing_size_2xs);
+}
+
+.insetXs {
+  inset: var(--vkui--spacing_size_xs);
+}
+
+.insetS {
+  inset: var(--vkui--spacing_size_s);
+}
+
+.insetM {
+  inset: var(--vkui--spacing_size_m);
+}
+
+.insetL {
+  inset: var(--vkui--spacing_size_l);
+}
+
+.insetXl {
+  inset: var(--vkui--spacing_size_xl);
+}
+
+.inset2xl {
+  inset: var(--vkui--spacing_size_2xl);
+}
+
+.inset3xl {
+  inset: var(--vkui--spacing_size_3xl);
+}
+
+.inset4xl {
+  inset: var(--vkui--spacing_size_4xl);
+}
+
+.insetInherit {
+  inset: inherit;
+}
+
+.insetInitial {
+  inset: initial;
+}
+
+.insetUnset {
+  inset: unset;
+}
+
+.insetAuto {
+  inset: auto;
+}
+
+.inset {
+  inset: var(--vkui_internal--inset);
+}
+
+.insetInline2xs {
+  inset-inline: var(--vkui--spacing_size_2xs);
+}
+
+.insetInlineXs {
+  inset-inline: var(--vkui--spacing_size_xs);
+}
+
+.insetInlineS {
+  inset-inline: var(--vkui--spacing_size_s);
+}
+
+.insetInlineM {
+  inset-inline: var(--vkui--spacing_size_m);
+}
+
+.insetInlineL {
+  inset-inline: var(--vkui--spacing_size_l);
+}
+
+.insetInlineXl {
+  inset-inline: var(--vkui--spacing_size_xl);
+}
+
+.insetInline2xl {
+  inset-inline: var(--vkui--spacing_size_2xl);
+}
+
+.insetInline3xl {
+  inset-inline: var(--vkui--spacing_size_3xl);
+}
+
+.insetInline4xl {
+  inset-inline: var(--vkui--spacing_size_4xl);
+}
+
+.insetInlineInherit {
+  inset-inline: inherit;
+}
+
+.insetInlineInitial {
+  inset-inline: initial;
+}
+
+.insetInlineUnset {
+  inset-inline: unset;
+}
+
+.insetInlineAuto {
+  inset-inline: auto;
+}
+
+.insetInline {
+  inset-inline: var(--vkui_internal--inset-inline);
+}
+
+.insetBlock2xs {
+  inset-block: var(--vkui--spacing_size_2xs);
+}
+
+.insetBlockXs {
+  inset-block: var(--vkui--spacing_size_xs);
+}
+
+.insetBlockS {
+  inset-block: var(--vkui--spacing_size_s);
+}
+
+.insetBlockM {
+  inset-block: var(--vkui--spacing_size_m);
+}
+
+.insetBlockL {
+  inset-block: var(--vkui--spacing_size_l);
+}
+
+.insetBlockXl {
+  inset-block: var(--vkui--spacing_size_xl);
+}
+
+.insetBlock2xl {
+  inset-block: var(--vkui--spacing_size_2xl);
+}
+
+.insetBlock3xl {
+  inset-block: var(--vkui--spacing_size_3xl);
+}
+
+.insetBlock4xl {
+  inset-block: var(--vkui--spacing_size_4xl);
+}
+
+.insetBlockInherit {
+  inset-block: inherit;
+}
+
+.insetBlockInitial {
+  inset-block: initial;
+}
+
+.insetBlockUnset {
+  inset-block: unset;
+}
+
+.insetBlockAuto {
+  inset-block: auto;
+}
+
+.insetBlock {
+  inset-block: var(--vkui_internal--inset-block);
+}
+
+.insetInlineStart2xs {
+  inset-inline-start: var(--vkui--spacing_size_2xs);
+}
+
+.insetInlineStartXs {
+  inset-inline-start: var(--vkui--spacing_size_xs);
+}
+
+.insetInlineStartS {
+  inset-inline-start: var(--vkui--spacing_size_s);
+}
+
+.insetInlineStartM {
+  inset-inline-start: var(--vkui--spacing_size_m);
+}
+
+.insetInlineStartL {
+  inset-inline-start: var(--vkui--spacing_size_l);
+}
+
+.insetInlineStartXl {
+  inset-inline-start: var(--vkui--spacing_size_xl);
+}
+
+.insetInlineStart2xl {
+  inset-inline-start: var(--vkui--spacing_size_2xl);
+}
+
+.insetInlineStart3xl {
+  inset-inline-start: var(--vkui--spacing_size_3xl);
+}
+
+.insetInlineStart4xl {
+  inset-inline-start: var(--vkui--spacing_size_4xl);
+}
+
+.insetInlineStartInherit {
+  inset-inline-start: inherit;
+}
+
+.insetInlineStartInitial {
+  inset-inline-start: initial;
+}
+
+.insetInlineStartUnset {
+  inset-inline-start: unset;
+}
+
+.insetInlineStartAuto {
+  inset-inline-start: auto;
+}
+
+.insetInlineStart {
+  inset-inline-start: var(--vkui_internal--inset-inline-start);
+}
+
+.insetInlineEnd2xs {
+  inset-inline-end: var(--vkui--spacing_size_2xs);
+}
+
+.insetInlineEndXs {
+  inset-inline-end: var(--vkui--spacing_size_xs);
+}
+
+.insetInlineEndS {
+  inset-inline-end: var(--vkui--spacing_size_s);
+}
+
+.insetInlineEndM {
+  inset-inline-end: var(--vkui--spacing_size_m);
+}
+
+.insetInlineEndL {
+  inset-inline-end: var(--vkui--spacing_size_l);
+}
+
+.insetInlineEndXl {
+  inset-inline-end: var(--vkui--spacing_size_xl);
+}
+
+.insetInlineEnd2xl {
+  inset-inline-end: var(--vkui--spacing_size_2xl);
+}
+
+.insetInlineEnd3xl {
+  inset-inline-end: var(--vkui--spacing_size_3xl);
+}
+
+.insetInlineEnd4xl {
+  inset-inline-end: var(--vkui--spacing_size_4xl);
+}
+
+.insetInlineEndInherit {
+  inset-inline-end: inherit;
+}
+
+.insetInlineEndInitial {
+  inset-inline-end: initial;
+}
+
+.insetInlineEndUnset {
+  inset-inline-end: unset;
+}
+
+.insetInlineEndAuto {
+  inset-inline-end: auto;
+}
+
+.insetInlineEnd {
+  inset-inline-end: var(--vkui_internal--inset-inline-end);
+}
+
+.insetBlockStart2xs {
+  inset-block-start: var(--vkui--spacing_size_2xs);
+}
+
+.insetBlockStartXs {
+  inset-block-start: var(--vkui--spacing_size_xs);
+}
+
+.insetBlockStartS {
+  inset-block-start: var(--vkui--spacing_size_s);
+}
+
+.insetBlockStartM {
+  inset-block-start: var(--vkui--spacing_size_m);
+}
+
+.insetBlockStartL {
+  inset-block-start: var(--vkui--spacing_size_l);
+}
+
+.insetBlockStartXl {
+  inset-block-start: var(--vkui--spacing_size_xl);
+}
+
+.insetBlockStart2xl {
+  inset-block-start: var(--vkui--spacing_size_2xl);
+}
+
+.insetBlockStart3xl {
+  inset-block-start: var(--vkui--spacing_size_3xl);
+}
+
+.insetBlockStart4xl {
+  inset-block-start: var(--vkui--spacing_size_4xl);
+}
+
+.insetBlockStartInherit {
+  inset-block-start: inherit;
+}
+
+.insetBlockStartInitial {
+  inset-block-start: initial;
+}
+
+.insetBlockStartUnset {
+  inset-block-start: unset;
+}
+
+.insetBlockStartAuto {
+  inset-block-start: auto;
+}
+
+.insetBlockStart {
+  inset-block-start: var(--vkui_internal--inset-block-start);
+}
+
+.insetBlockEnd2xs {
+  inset-block-end: var(--vkui--spacing_size_2xs);
+}
+
+.insetBlockEndXs {
+  inset-block-end: var(--vkui--spacing_size_xs);
+}
+
+.insetBlockEndS {
+  inset-block-end: var(--vkui--spacing_size_s);
+}
+
+.insetBlockEndM {
+  inset-block-end: var(--vkui--spacing_size_m);
+}
+
+.insetBlockEndL {
+  inset-block-end: var(--vkui--spacing_size_l);
+}
+
+.insetBlockEndXl {
+  inset-block-end: var(--vkui--spacing_size_xl);
+}
+
+.insetBlockEnd2xl {
+  inset-block-end: var(--vkui--spacing_size_2xl);
+}
+
+.insetBlockEnd3xl {
+  inset-block-end: var(--vkui--spacing_size_3xl);
+}
+
+.insetBlockEnd4xl {
+  inset-block-end: var(--vkui--spacing_size_4xl);
+}
+
+.insetBlockEndInherit {
+  inset-block-end: inherit;
+}
+
+.insetBlockEndInitial {
+  inset-block-end: initial;
+}
+
+.insetBlockEndUnset {
+  inset-block-end: unset;
+}
+
+.insetBlockEndAuto {
+  inset-block-end: auto;
+}
+
+.insetBlockEnd {
+  inset-block-end: var(--vkui_internal--inset-block-end);
+}
+
+.positionStatic {
+  position: static;
+}
+
+.positionRelative {
+  position: relative;
+}
+
+.positionAbsolute {
+  position: absolute;
+}
+
+.positionFixed {
+  position: fixed;
+}
+
+.positionSticky {
+  position: sticky;
+}
+
+.flexGrowInherit {
+  flex-grow: inherit;
+}
+
+.flexGrowInitial {
+  flex-grow: initial;
+}
+
+.flexGrowUnset {
+  flex-grow: unset;
+}
+
+.flexGrow {
+  flex-grow: var(--vkui_internal--flex-grow);
+}
+
+.flexShrinkInherit {
+  flex-shrink: inherit;
+}
+
+.flexShrinkInitial {
+  flex-shrink: initial;
+}
+
+.flexShrinkUnset {
+  flex-shrink: unset;
+}
+
+.flexShrink {
+  flex-shrink: var(--vkui_internal--flex-shrink);
+}
+
+.flexBasisAuto {
+  flex-basis: auto;
+}
+
+.flexBasisMaxContent {
+  flex-basis: max-content;
+}
+
+.flexBasisMinContent {
+  flex-basis: min-content;
+}
+
+.flexBasisFitContent {
+  flex-basis: fit-content;
+}
+
+.flexBasisInherit {
+  flex-basis: inherit;
+}
+
+.flexBasisInitial {
+  flex-basis: initial;
+}
+
+.flexBasisUnset {
+  flex-basis: unset;
+}
+
+.flexBasisContent {
+  flex-basis: content;
+}
+
+.flexBasis {
+  flex-basis: var(--vkui_internal--flex-basis);
+}
+
+.alignSelfStart {
+  align-self: start;
+}
+
+.alignSelfCenter {
+  align-self: center;
+}
+
+.alignSelfEnd {
+  align-self: end;
+}
+
+.alignSelfBaseline {
+  align-self: baseline;
+}
+
+.alignSelfStretch {
+  align-self: stretch;
+}
+
+.alignSelf {
+  align-self: var(--vkui_internal--align-self);
+}
+
+.justifySelfStart {
+  justify-self: start;
+}
+
+.justifySelfCenter {
+  justify-self: center;
+}
+
+.justifySelfEnd {
+  justify-self: end;
+}
+
+.justifySelfBaseline {
+  justify-self: baseline;
+}
+
+.justifySelfStretch {
+  justify-self: stretch;
+}
+
+.justifySelf {
+  justify-self: var(--vkui_internal--justify-self);
+}
+
+.overflowVisible {
+  overflow: visible;
+}
+
+.overflowHidden {
+  overflow: hidden;
+}
+
+.overflowClip {
+  overflow: clip;
+}
+
+.overflowScroll {
+  overflow: scroll;
+}
+
+.overflowAuto {
+  overflow: auto;
+}
+
+.overflowInherit {
+  overflow: inherit;
+}
+
+.overflowInitial {
+  overflow: initial;
+}
+
+.overflowUnset {
+  overflow: unset;
+}
+
+.overflowBlockVisible {
+  overflow-block: visible;
+}
+
+.overflowBlockHidden {
+  overflow-block: hidden;
+}
+
+.overflowBlockClip {
+  overflow-block: clip;
+}
+
+.overflowBlockScroll {
+  overflow-block: scroll;
+}
+
+.overflowBlockAuto {
+  overflow-block: auto;
+}
+
+.overflowBlockInherit {
+  overflow-block: inherit;
+}
+
+.overflowBlockInitial {
+  overflow-block: initial;
+}
+
+.overflowBlockUnset {
+  overflow-block: unset;
+}
+
+.overflowInlineVisible {
+  overflow-inline: visible;
+}
+
+.overflowInlineHidden {
+  overflow-inline: hidden;
+}
+
+.overflowInlineClip {
+  overflow-inline: clip;
+}
+
+.overflowInlineScroll {
+  overflow-inline: scroll;
+}
+
+.overflowInlineAuto {
+  overflow-inline: auto;
+}
+
+.overflowInlineInherit {
+  overflow-inline: inherit;
+}
+
+.overflowInlineInitial {
+  overflow-inline: initial;
+}
+
+.overflowInlineUnset {
+  overflow-inline: unset;
+}
