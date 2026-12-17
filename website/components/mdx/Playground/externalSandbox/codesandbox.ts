@@ -6,7 +6,7 @@ const INDEX_HTML = `<!DOCTYPE html>
     <meta charset="utf-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=no, viewport-fit=cover"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content"
     />
     <title>VKUI Playground</title>
   </head>
