@@ -211,17 +211,23 @@ export const GlobalScrollController = ({ children }: ScrollControllerProps): Rea
       fn();
     });
     const { x: scrollX, y: scrollY } = getScroll({ compensateKeyboardHeight: false });
-    const overflowY = window!.innerWidth > document!.documentElement.clientWidth ? 'scroll' : '';
-    const overflowX = window!.innerHeight > document!.documentElement.clientHeight ? 'scroll' : '';
-
-    Object.assign(document!.documentElement.style, {
-      position: 'fixed',
+    const root = document!.documentElement;
+    // В установленном PWA на iOS position: fixed на html может уменьшить высоту окна.
+    // Сохраняем координаты в top и left для getScroll и scrollTo при обоих способах блокировки.
+    const isIOSStandalone =
+      'standalone' in window!.navigator && window!.navigator.standalone === true;
+    Object.assign(root.style, {
       top: `-${scrollY}px`,
       left: `-${scrollX}px`,
-      right: '0',
       overscrollBehavior: 'none',
-      overflowY,
-      overflowX,
+      ...(isIOSStandalone
+        ? { overflowX: 'hidden', overflowY: 'hidden' }
+        : {
+            position: 'fixed',
+            right: '0',
+            overflowY: window!.innerWidth > root.clientWidth ? 'scroll' : '',
+            overflowX: window!.innerHeight > root.clientHeight ? 'scroll' : '',
+          }),
     });
 
     scrollLockEnabledRef.current = true;

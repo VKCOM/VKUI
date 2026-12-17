@@ -76,6 +76,43 @@ describe(useScrollLock, () => {
 
       clearWindowMeasuresMock();
     });
+    test('keeps the document in flow until the last iOS PWA scroll lock is released', () => {
+      const contextRef = createRef<ScrollContextInterface>();
+      const { style } = document.documentElement;
+      Object.defineProperty(window.navigator, 'standalone', { configurable: true, value: true });
+      const clearWindowMeasures = mockWindowMeasures(402, 874);
+      const clearBodyScroll = mockElementScroll(document.body, 402, 2000);
+      const clearWindowScroll = mockWindowScrollTo();
+      try {
+        render(
+          <GlobalScrollController elRef={createRef<HTMLElement>()}>
+            <ChildWithContext contextRef={contextRef} />
+          </GlobalScrollController>,
+        );
+        const scroll = contextRef.current!;
+        scroll.scrollTo(0, 430);
+        scroll.incrementScrollLockCounter();
+        scroll.incrementScrollLockCounter();
+        scroll.decrementScrollLockCounter();
+
+        expect(style.position).toBe('');
+        expect(style.overflowX).toBe('hidden');
+        expect(style.overflowY).toBe('hidden');
+        expect(scroll.getScroll({ compensateKeyboardHeight: false }).y).toBe(430);
+
+        scroll.decrementScrollLockCounter();
+        expect(style.overflowX).toBe('');
+        expect(style.overflowY).toBe('');
+        expect(window.pageYOffset).toBe(430);
+      } finally {
+        Reflect.deleteProperty(window.navigator, 'standalone');
+        window.scrollTo({ left: 0, top: 0 });
+        clearWindowScroll();
+        clearBodyScroll();
+        clearWindowMeasures();
+      }
+    });
+
     test('unmount check', () => {
       const h = renderHook(useScrollLock, {
         wrapper: ({ children }) => (
