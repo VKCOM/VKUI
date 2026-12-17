@@ -80,7 +80,7 @@ export const TabbarItem = ({
         styles.host,
         stylesGlobal.tabbarItemHost,
         platform === 'ios' && styles.ios,
-        platform === 'android' && styles.android,
+        platform === 'android' && classNames(styles.android, stylesGlobal.tabbarItemAndroid),
         selected && styles.selected,
       )}
       {...restProps}

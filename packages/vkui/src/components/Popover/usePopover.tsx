@@ -141,6 +141,10 @@ const PopoverPortal = ({
 };
 
 export type UsePopoverProps = Omit<PopoverProps, 'children'> & {
+  /** Отключает дополнительную область наведения вокруг всплывающего элемента. */
+  disableSafeZone?: boolean;
+  /** Скрывает всплывающий элемент до первого расчёта его позиции при открытии. */
+  hideUntilPositioned?: boolean | undefined;
   [key: `data-${string}`]: string | number | boolean;
 };
 
@@ -179,6 +183,7 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
   offsetByCrossAxis = 0,
   sameWidth,
   hideWhenReferenceHidden,
+  hideUntilPositioned,
   onReferenceHiddenChange,
   disabled,
   disableInteractive,
@@ -207,6 +212,7 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
   noStyling = false,
   zIndex,
   disableFocusTrap,
+  disableSafeZone = false,
   slotProps,
   modal = false,
   // a11y
@@ -291,7 +297,11 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
             {(hidden, resolvedZIndex) => (
               <div
                 ref={floatingRef}
-                className={classNames(styles.host, hidden && styles.hidden)}
+                className={classNames(
+                  styles.host,
+                  !disableSafeZone && styles.withSafeZone,
+                  hidden && styles.hidden,
+                )}
                 {...floatingProps}
                 style={{
                   zIndex: !hidden ? resolvedZIndex : undefined,
@@ -339,6 +349,7 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
         disableCloseOnClickOutside,
         disableFocusTrap,
         disableInteractive,
+        disableSafeZone,
         disabled,
         focusTrapRootRef,
         keepMounted,
@@ -369,6 +380,7 @@ export const usePopover = <ElementType extends HTMLElement = HTMLElement>({
     offsetByCrossAxis,
     sameWidth,
     hideWhenReferenceHidden,
+    hideUntilPositioned,
     disableFlipMiddleware,
     disableShiftMiddleware,
     customMiddlewares,

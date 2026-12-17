@@ -36,6 +36,7 @@ export const useFloatingWithInteractions = <T extends HTMLElement = HTMLElement>
   placement: placementProp = 'bottom',
   strategy: strategyProp = 'fixed',
   middlewares,
+  hideUntilPositioned = false,
   hoverDelay = 0,
   closeAfterClick = false,
 
@@ -89,9 +90,10 @@ export const useFloatingWithInteractions = <T extends HTMLElement = HTMLElement>
   const { triggerOnFocus, triggerOnClick, triggerOnHover } = useResolveTriggerType(trigger);
 
   // Библиотека `floating-ui`
-  const { placement, x, y, strategy, refs, middlewareData } = useFloating<T>({
+  const { placement, x, y, strategy, refs, middlewareData, isPositioned } = useFloating<T>({
     strategy: strategyProp,
     placement: placementProp,
+    ...(hideUntilPositioned && { open: shownFinalState && !entering }),
     ...(middlewares !== undefined ? { middleware: middlewares } : {}),
     ...(!animating && { whileElementsMounted }),
   });
@@ -427,6 +429,10 @@ export const useFloatingWithInteractions = <T extends HTMLElement = HTMLElement>
       y,
       middlewareData,
     });
+
+    if (hideUntilPositioned && !isPositioned) {
+      floatingProps.style.visibility = 'hidden';
+    }
 
     if (disableInteractive) {
       floatingProps.style.pointerEvents = 'none';

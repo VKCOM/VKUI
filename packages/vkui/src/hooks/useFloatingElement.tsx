@@ -75,6 +75,7 @@ export const useFloatingElement = <
   overflowPadding,
 
   // useFloatingWithInteractions
+  hideUntilPositioned,
   trigger,
   hoverDelay,
   closeAfterClick,
@@ -135,6 +136,7 @@ export const useFloatingElement = <
     middlewares,
     strategy,
     placement: strictPlacement,
+    hideUntilPositioned,
     trigger,
     hoverDelay,
     closeAfterClick,
