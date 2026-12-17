@@ -39,7 +39,16 @@ export const Epic = ({
   ...restProps
 }: EpicProps): React.ReactNode => {
   const [scroll] = React.useState(() => new Map<string, number>());
-  const [tabbarElement, setTabbarElement] = React.useState<HTMLDivElement | null>(null);
+  const [tabbarElements, setTabbarElements] = React.useState<HTMLDivElement[]>([]);
+  const registerTabbar = React.useCallback((element: HTMLDivElement | null) => {
+    if (!element) {
+      return;
+    }
+    setTabbarElements((elements) => [...elements, element]);
+    return () => {
+      setTabbarElements((elements) => elements.filter((item) => item !== element));
+    };
+  }, []);
 
   const story =
     (React.Children.toArray(children).find(
@@ -53,7 +62,7 @@ export const Epic = ({
       {...restProps}
       baseClassName={classNames(styles.host, tabbar && stylesGlobal.vkuiInternalEpicHasTabbar)}
     >
-      <EpicTabbarBackdropContext.Provider value={tabbarElement}>
+      <EpicTabbarBackdropContext.Provider value={tabbarElements}>
         <ScrollSaver
           key={activeStory}
           initialScroll={scroll.get(activeStory) || 0}
@@ -64,9 +73,7 @@ export const Epic = ({
           {story}
         </ScrollSaver>
       </EpicTabbarBackdropContext.Provider>
-      <EpicTabbarRefContext.Provider value={setTabbarElement}>
-        {tabbar}
-      </EpicTabbarRefContext.Provider>
+      <EpicTabbarRefContext.Provider value={registerTabbar}>{tabbar}</EpicTabbarRefContext.Provider>
     </RootComponent>
   );
 };

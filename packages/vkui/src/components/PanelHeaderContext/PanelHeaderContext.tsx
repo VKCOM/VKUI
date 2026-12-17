@@ -109,7 +109,7 @@ export const PanelHeaderContext = ({
 }: PanelHeaderContextProps): React.ReactNode => {
   const platform = usePlatform();
   const { sizeX: legacySizeX, viewWidth = 'none' } = useAdaptivity();
-  const tabbarBackdropContainer = React.useContext(EpicTabbarBackdropContext);
+  const tabbarElements = React.useContext(EpicTabbarBackdropContext);
   const [contentElement, setContentElement] = React.useState<HTMLDivElement | null>(null);
   const elementRef = useExternRef<HTMLDivElement>(setContentElement);
   const fallbackAnchorRef = React.useRef<HTMLDivElement>(null);
@@ -131,14 +131,15 @@ export const PanelHeaderContext = ({
   const handleGlobalOnClickOutside = React.useCallback(
     (event: MouseEvent) => {
       if (opened) {
-        if (isElement(event.target) && tabbarBackdropContainer?.contains(event.target)) {
+        const target = event.target;
+        if (isElement(target) && tabbarElements.some((element) => element.contains(target))) {
           event.preventDefault();
         }
         event.stopPropagation();
         onClose();
       }
     },
-    [opened, onClose, tabbarBackdropContainer],
+    [opened, onClose, tabbarElements],
   );
 
   useGlobalOnClickOutside(handleGlobalOnClickOutside, contentElement ? elementRef : null);
@@ -202,19 +203,20 @@ export const PanelHeaderContext = ({
         {popover}
         {/* Панель View создаёт свой контекст наложения под Tabbar. */}
         {popover &&
-          tabbarBackdropContainer &&
-          createPortal(
-            <div
-              className={classNames(
-                backdropClassName,
-                styles.tabbarBackdrop,
-                stylesTabbarItemGlobal.tabbarBackdrop,
-              )}
-              aria-hidden
-            >
-              <div className={styles.fade} />
-            </div>,
-            tabbarBackdropContainer,
+          tabbarElements.map((element) =>
+            createPortal(
+              <div
+                className={classNames(
+                  backdropClassName,
+                  styles.tabbarBackdrop,
+                  stylesTabbarItemGlobal.tabbarBackdrop,
+                )}
+                aria-hidden
+              >
+                <div className={styles.fade} />
+              </div>,
+              element,
+            ),
           )}
       </React.Fragment>
     )
