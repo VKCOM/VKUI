@@ -87,5 +87,3 @@ export const LAYOUT_PROPS = {
   overflowBlock: OVERFLOW_VALUES,
   overflowInline: OVERFLOW_VALUES,
 };
-
-export type LayoutPropKeys = keyof typeof LAYOUT_PROPS;
