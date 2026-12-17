@@ -209,6 +209,29 @@ export function useVirtualKeyboardState(enabled = true): VirtualKeyboardState {
         canContinue: boolean;
       } | null = null;
       let lastUserInputHeight: number | undefined;
+      let previousHeight = window.visualViewport
+        ? Math.round(window.visualViewport.height)
+        : undefined;
+
+      const handleViewportResize = () => {
+        const height = window.visualViewport ? Math.round(window.visualViewport.height) : undefined;
+        if (height !== previousHeight) {
+          // Возврат к прежней клавиатуре может происходить без события scroll.
+          if (
+            nativeScroll &&
+            previousHeight !== undefined &&
+            height !== undefined &&
+            previousHeight > nativeScroll.nextHeight &&
+            height < previousHeight
+          ) {
+            nativeScroll = null;
+          }
+          if (height !== lastUserInputHeight) {
+            lastUserInputHeight = undefined;
+          }
+          previousHeight = height;
+        }
+      };
 
       const handleScroll = () => {
         const snapshot = prevVisualViewportRef.current;
@@ -318,6 +341,7 @@ export function useVirtualKeyboardState(enabled = true): VirtualKeyboardState {
       };
 
       window.addEventListener('scroll', handleScroll, { passive: true });
+      window.visualViewport?.addEventListener('resize', handleViewportResize);
       window.addEventListener('touchstart', handleUserInput, { passive: true, capture: true });
       window.addEventListener('wheel', handleUserInput, { passive: true, capture: true });
       window.addEventListener('pointerdown', handleUserInput, { passive: true, capture: true });
@@ -326,6 +350,7 @@ export function useVirtualKeyboardState(enabled = true): VirtualKeyboardState {
         prevent.cancel();
         scrollCorrectionPendingRef.current = false;
         window.removeEventListener('scroll', handleScroll);
+        window.visualViewport?.removeEventListener('resize', handleViewportResize);
         window.removeEventListener('touchstart', handleUserInput, true);
         window.removeEventListener('wheel', handleUserInput, true);
         window.removeEventListener('pointerdown', handleUserInput, true);

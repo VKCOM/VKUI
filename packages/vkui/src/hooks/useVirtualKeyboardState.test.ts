@@ -294,6 +294,70 @@ describe(useVirtualKeyboardState, () => {
   });
 
   it.each([true, false])(
+    'allows another keyboard adjustment after returning to letters (return scroll: %s)',
+    async (returnScroll) => {
+      const clearVisualViewportMock = visualViewportMock();
+      const viewport = window.visualViewport!;
+      let scrollY = 465;
+      const documentScroll = vi.spyOn(window, 'scrollY', 'get').mockImplementation(() => scrollY);
+      const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation((_, y) => {
+        scrollY = y;
+      });
+      const el = document.createElement('textarea');
+      document.body.appendChild(el);
+      const clearActiveElementMock = mockActiveElement(el);
+      vi.spyOn(el, 'getBoundingClientRect').mockImplementation(
+        () => new DOMRect(0, 0, 100, 397 - (scrollY - 465)),
+      );
+      const h = renderHook(useVirtualKeyboardState);
+
+      try {
+        fireEvent.focusIn(el);
+        Object.defineProperty(viewport, 'height', { configurable: true, value: 409 });
+        customResizeFireEvent(viewport);
+        await act(() => vi.advanceTimersByTime(100));
+
+        Object.defineProperty(viewport, 'height', { configurable: true, value: 356 });
+        customResizeFireEvent(viewport);
+        scrollY = 495;
+        Object.defineProperty(viewport, 'offsetTop', { configurable: true, value: 30 });
+        fireEvent.scroll(window);
+        await act(() => vi.advanceTimersByTime(150));
+        expect(scrollTo).not.toHaveBeenCalled();
+
+        if (returnScroll) {
+          fireEvent.touchStart(window);
+        }
+        Object.defineProperty(viewport, 'height', { configurable: true, value: 409 });
+        Object.defineProperty(viewport, 'offsetTop', { configurable: true, value: 0 });
+        customResizeFireEvent(viewport);
+        if (returnScroll) {
+          scrollY = 465;
+          fireEvent.scroll(window);
+        }
+        await act(() => vi.advanceTimersByTime(150));
+        expect(scrollTo).not.toHaveBeenCalled();
+
+        Object.defineProperty(viewport, 'height', { configurable: true, value: 356 });
+        customResizeFireEvent(viewport);
+        scrollY += 1;
+        Object.defineProperty(viewport, 'offsetTop', { configurable: true, value: 1 });
+        fireEvent.scroll(window);
+        await act(() => vi.advanceTimersByTime(150));
+        expect(scrollTo).not.toHaveBeenCalled();
+        expect(scrollY).toBe(returnScroll ? 466 : 496);
+      } finally {
+        h.unmount();
+        el.remove();
+        clearActiveElementMock();
+        scrollTo.mockRestore();
+        documentScroll.mockRestore();
+        clearVisualViewportMock();
+      }
+    },
+  );
+
+  it.each([true, false])(
     'does not accept user scrolling during a keyboard adjustment (first: %s)',
     async (first) => {
       const clearVisualViewportMock = visualViewportMock();
