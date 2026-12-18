@@ -16,6 +16,8 @@ export type ModalStore = {
   getState: () => ModalManagerState;
   subscribe: (listener: () => void) => () => void;
   needCloseModals: Set<string>;
+  renderedModals: Set<string>;
+  onCommitCallbacks: VoidFunction[];
   addModal: (modalData: ModalManagerItem) => void;
   removeModal: (id: string) => void;
   updateModalProps: (
@@ -37,6 +39,8 @@ export const createModalStore = (): ModalStore => {
   };
   const listeners = new Set<() => void>();
   const needCloseModals = new Set<string>();
+  const renderedModals = new Set<string>();
+  const onCommitCallbacks: VoidFunction[] = [];
 
   const notify = () => {
     listeners.forEach((listener) => listener());
@@ -57,10 +61,13 @@ export const createModalStore = (): ModalStore => {
       return () => listeners.delete(listener);
     },
     needCloseModals,
+    renderedModals,
+    onCommitCallbacks,
     addModal: (modalData) => {
       setState((oldState) => addModalToState(oldState, modalData));
     },
     removeModal: (id) => {
+      renderedModals.delete(id);
       setState((oldState) => removeModalFromState(oldState, id));
     },
     updateModalProps: (id, props) => {

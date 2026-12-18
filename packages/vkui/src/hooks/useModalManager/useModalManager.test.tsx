@@ -2,6 +2,7 @@ import { act } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { Button } from '../../components/Button/Button';
+import { ConfigProvider } from '../../components/ConfigProvider/ConfigProvider';
 import { ModalCard } from '../../components/ModalCard/ModalCard';
 import { ModalPage } from '../../components/ModalPage/ModalPage';
 import { waitCSSTransitionEndConditionally } from '../../components/ModalRoot/ModalRoot.test';
@@ -18,8 +19,12 @@ import { useModalManager } from './useModalManager';
 const Fixture = ({
   setApi,
   saveHistory = true,
-}: { setApi: (api: ModalManagerApi) => void } & Pick<UseModalManagerProps, 'saveHistory'>) => {
-  const [api, contextHolder] = useModalManager({ saveHistory });
+  disableCloseAnimation,
+}: { setApi: (api: ModalManagerApi) => void } & Pick<
+  UseModalManagerProps,
+  'saveHistory' | 'disableCloseAnimation'
+>) => {
+  const [api, contextHolder] = useModalManager({ saveHistory, disableCloseAnimation });
   useIsomorphicLayoutEffect(() => {
     setApi(api);
   }, [api, setApi]);
@@ -38,6 +43,263 @@ describe('useModalManager', () => {
   beforeEach(() => {
     api = null;
   });
+  it('uses updated onClose when a user closes the modal', async () => {
+    render(
+      <ConfigProvider platform="vkcom">
+        <Fixture setApi={setApi} />
+      </ConfigProvider>,
+    );
+    const manager = getApi();
+    const original = vi.fn();
+    const updated = vi.fn();
+    act(() => {
+      manager.openModalCard({
+        id: 'a',
+        title: 'a',
+        'data-testid': 'a',
+        modalDismissButtonTestId: 'dismiss',
+        onClose: original,
+      });
+    });
+    await waitCSSTransitionEndConditionally(screen.getByTestId('a'), 'ModalCard');
+    act(() => manager.update('a', 'card', { onClose: updated }));
+    fireEvent.click(screen.getByTestId('dismiss'));
+    expect(original).not.toHaveBeenCalled();
+    expect(updated).toHaveBeenCalledOnce();
+    expect(manager.getState()).toEqual({ activeModal: null, history: [] });
+    await waitCSSTransitionEndConditionally(screen.getByTestId('a'), 'ModalCard');
+  });
+  it.each(['normal', 'interrupted'] as const)(
+    'uses updated onClosed and completes the close (%s)',
+    async (mode) => {
+      render(<Fixture setApi={setApi} />);
+      const manager = getApi();
+      const original = vi.fn();
+      const updated = vi.fn();
+      const closePromiseResolved = vi.fn();
+      act(() => {
+        void manager
+          .openModalCard({ id: 'a', title: 'old', 'data-testid': 'old', onClosed: original })
+          .onClose(closePromiseResolved);
+      });
+      await waitCSSTransitionEndConditionally(screen.getByTestId('old'), 'ModalCard');
+      act(() => manager.update('a', 'card', { onClosed: updated }));
+      act(() => {
+        manager.close('a');
+        if (mode === 'interrupted') {
+          manager.openModalCard({ id: 'a', title: 'new', 'data-testid': 'new' });
+        }
+      });
+      if (mode === 'normal') {
+        await waitCSSTransitionEndConditionally(screen.getByTestId('old'), 'ModalCard');
+      }
+      await act(async () => {
+        await Promise.resolve();
+      });
+      expect(original).not.toHaveBeenCalled();
+      expect(updated).toHaveBeenCalledOnce();
+      expect(closePromiseResolved).toHaveBeenCalledOnce();
+      expect(manager.getState()).toEqual(
+        mode === 'normal'
+          ? { activeModal: null, history: [] }
+          : { activeModal: 'a', history: ['a'] },
+      );
+    },
+  );
+  it('calls onClosed once for an interrupted close before reusing its id', async () => {
+    render(<Fixture setApi={setApi} />);
+    const manager = getApi();
+    const onClosedCallback = vi.fn(() => {
+      expect(screen.queryByTestId('old')).not.toBeInTheDocument();
+      expect(screen.getByTestId('new')).toBeInTheDocument();
+    });
+    const closePromiseResolved = vi.fn();
+    act(() => {
+      void manager
+        .openModalCard({ id: 'a', title: 'old', 'data-testid': 'old', onClosed: onClosedCallback })
+        .onClose(closePromiseResolved);
+    });
+    await waitCSSTransitionEndConditionally(screen.getByTestId('old'), 'ModalCard');
+    act(() => {
+      manager.close('a');
+      manager.openModalCard({ id: 'a', title: 'new', 'data-testid': 'new' });
+    });
+    expect(onClosedCallback).toHaveBeenCalledOnce();
+    expect(manager.getState()).toEqual({ activeModal: 'a', history: ['a'] });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(closePromiseResolved).toHaveBeenCalledOnce();
+    await waitCSSTransitionEndConditionally(screen.getByTestId('new'), 'ModalCard');
+    act(() => manager.close('a'));
+    await waitCSSTransitionEndConditionally(screen.getByTestId('new'), 'ModalCard');
+    expect(onClosedCallback).toHaveBeenCalledOnce();
+  });
+  it('does not repeat onClosed for a hidden window when reusing its id', async () => {
+    render(<Fixture setApi={setApi} />);
+    const manager = getApi();
+    const onClosed = vi.fn();
+    act(() => {
+      manager.openModalCard({ id: 'a', title: 'a', 'data-testid': 'a', onClosed });
+    });
+    await waitCSSTransitionEndConditionally(screen.getByTestId('a'), 'ModalCard');
+    act(() => {
+      manager.openModalCard({ id: 'b', title: 'b', 'data-testid': 'b' });
+    });
+    await waitCSSTransitionEndConditionally(screen.getByTestId('a'), 'ModalCard');
+    await waitCSSTransitionEndConditionally(screen.getByTestId('b'), 'ModalCard');
+    expect(onClosed).toHaveBeenCalledOnce();
+    act(() => {
+      manager.close('a');
+      manager.openModalCard({ id: 'a', title: 'new', 'data-testid': 'new' });
+    });
+    expect(onClosed).toHaveBeenCalledOnce();
+    expect(manager.getState()).toEqual({ activeModal: 'a', history: ['b', 'a'] });
+  });
+  it('replaces the active modal with the same id when history is disabled', () => {
+    render(<Fixture setApi={setApi} saveHistory={false} />);
+    const manager = getApi();
+    act(() => {
+      manager.openModalCard({ id: 'a', title: 'old' });
+      manager.openModalCard({ id: 'a', title: 'new' });
+    });
+    expect(manager.getState()).toEqual({ activeModal: 'a', history: ['a'] });
+    expect(screen.getByText('new')).toBeInTheDocument();
+  });
+  it('reopens a modal while its previous instance is closing, even after a repeated close', async () => {
+    render(<Fixture setApi={setApi} />);
+    const manager = getApi();
+    const closePromiseResolved = vi.fn();
+    act(() => {
+      manager.openModalCard({ id: 'a', title: 'a', 'data-testid': 'a' });
+    });
+    await waitCSSTransitionEndConditionally(screen.getByTestId('a'), 'ModalCard');
+    act(() => {
+      void manager
+        .openModalCard({ id: 'b', title: 'old', 'data-testid': 'b' })
+        .onClose(closePromiseResolved);
+    });
+    await waitCSSTransitionEndConditionally(screen.getByTestId('a'), 'ModalCard');
+    await waitCSSTransitionEndConditionally(screen.getByTestId('b'), 'ModalCard');
+    act(() => manager.close('b'));
+    act(() => manager.close('b'));
+    act(() => {
+      manager.openModalCard({ id: 'b', title: 'new', 'data-testid': 'b' });
+    });
+    expect(manager.getState()).toEqual({ activeModal: 'b', history: ['a', 'b'] });
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(closePromiseResolved).toHaveBeenCalledOnce();
+    expect(screen.getByText('new')).toBeInTheDocument();
+  });
+
+  it('closes custom windows and settles their promises when closeAll interrupts a transition', async () => {
+    const CustomCard = ({ modalProps }: CustomModalProps<OpenModalCardProps>) => (
+      <ModalCard {...modalProps} />
+    );
+    const CustomPage = ({ modalProps }: CustomModalProps<OpenModalPageProps>) => (
+      <ModalPage {...modalProps} />
+    );
+    render(<Fixture setApi={setApi} />);
+    const manager = getApi();
+    const closePromiseResolved = vi.fn();
+    act(() => {
+      void manager
+        .openCustomModalCard({
+          id: 'a',
+          component: CustomCard,
+          baseProps: { title: 'a', 'data-testid': 'a' },
+        })
+        .onClose(closePromiseResolved);
+    });
+    await waitCSSTransitionEndConditionally(screen.getByTestId('a'), 'ModalCard');
+    act(() => {
+      void manager
+        .openCustomModalPage({
+          id: 'b',
+          component: CustomPage,
+          baseProps: { children: 'b', 'data-testid': 'b' },
+        })
+        .onClose(closePromiseResolved);
+    });
+    await waitCSSTransitionEndConditionally(screen.getByTestId('a'), 'ModalCard');
+    await waitCSSTransitionEndConditionally(screen.getByTestId('b'), 'ModalPage');
+    act(() => manager.close('b'));
+    act(() => manager.closeAll());
+    expect(manager.getState()).toEqual({ activeModal: null, history: [] });
+    await waitCSSTransitionEndConditionally(screen.getByTestId('b'), 'ModalPage');
+    const card = screen.queryByTestId('a');
+    if (card) {
+      await waitCSSTransitionEndConditionally(card, 'ModalCard');
+    }
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(closePromiseResolved).toHaveBeenCalledTimes(2);
+    act(() => {
+      manager.openCustomModalCard({
+        id: 'a',
+        component: CustomCard,
+        baseProps: { title: 'again', 'data-testid': 'a' },
+      });
+    });
+    expect(manager.getState()).toEqual({ activeModal: 'a', history: ['a'] });
+  });
+  it('skips closing windows when closing the active window before transitions finish', async () => {
+    render(<Fixture setApi={setApi} />);
+    const manager = getApi();
+    for (const id of ['a', 'b', 'c']) {
+      act(() => {
+        manager.openModalCard({ id, title: id, 'data-testid': id });
+      });
+      await waitCSSTransitionEndConditionally(screen.getByTestId(id), 'ModalCard');
+    }
+
+    act(() => manager.close('c'));
+    expect(manager.getState()).toEqual({ activeModal: 'b', history: ['a', 'b'] });
+    act(() => manager.close('b'));
+    expect(manager.getState()).toEqual({ activeModal: 'a', history: ['a'] });
+    act(() => manager.close('a'));
+    expect(manager.getState()).toEqual({ activeModal: null, history: [] });
+  });
+  it.each([false, true])(
+    'allows reopening after a batched close (disableCloseAnimation=%s)',
+    async (disableCloseAnimation) => {
+      render(<Fixture setApi={setApi} disableCloseAnimation={disableCloseAnimation} />);
+      const manager = getApi();
+      const closePromiseResolved = vi.fn();
+      act(() => {
+        void manager
+          .openModalCard({ id: 'a', title: 'a', 'data-testid': 'a' })
+          .onClose(closePromiseResolved);
+      });
+      await waitCSSTransitionEndConditionally(screen.getByTestId('a'), 'ModalCard');
+      act(() => {
+        manager.openModalCard({ id: 'b', title: 'b', 'data-testid': 'b' });
+      });
+      if (!disableCloseAnimation) {
+        await waitCSSTransitionEndConditionally(screen.getByTestId('a'), 'ModalCard');
+      }
+      await waitCSSTransitionEndConditionally(screen.getByTestId('b'), 'ModalCard');
+
+      act(() => {
+        manager.close('b');
+        manager.close('a');
+      });
+      if (!disableCloseAnimation) {
+        await waitCSSTransitionEndConditionally(screen.getByTestId('b'), 'ModalCard');
+      }
+      await act(async () => {
+        await Promise.resolve();
+      });
+      expect(closePromiseResolved).toHaveBeenCalledOnce();
+      act(() => {
+        manager.openModalCard({ id: 'a', title: 'a', 'data-testid': 'a' });
+      });
+      expect(manager.getState()).toEqual({ activeModal: 'a', history: ['a'] });
+    },
+  );
   it('check open ModalPage and ModalCard with history', async () => {
     render(<Fixture setApi={setApi} saveHistory />);
     const manager = getApi();
