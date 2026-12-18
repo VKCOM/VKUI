@@ -109,6 +109,16 @@ export default withBundleAnalyzer(
       if (!isServer) {
         if (!dev) {
           config.plugins.push(compileHintsPlugin(compileHintTargets));
+          // Для дельта-сжатия шлюз сопоставляет версии чанка по ID до хеша содержимого.
+          if (!basePath) {
+            const css = config.plugins.find(
+              (plugin) => plugin?.options?.filename === 'static/css/[contenthash].css',
+            );
+            if (css) {
+              css.options.filename = 'static/css/[id]-[contenthash].css';
+              css.options.chunkFilename = css.options.filename;
+            }
+          }
         }
         config.resolve = {
           ...config.resolve,
