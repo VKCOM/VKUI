@@ -3,6 +3,7 @@
 import * as React from 'react';
 import { ModalRoot } from '../../../components/ModalRoot/ModalRoot';
 import type { ModalRootProps } from '../../../components/ModalRoot/types';
+import { useIsomorphicLayoutEffect } from '../../../lib/useIsomorphicLayoutEffect';
 import type { ModalStore } from '../helpers/createModalStore';
 import { useActiveModalProps } from '../helpers/useActiveModalProps';
 
@@ -20,6 +21,21 @@ export function ContextHolder({
   ...restProps
 }: ContextHolderProps) {
   const state = React.useSyncExternalStore(store.subscribe, store.getState, store.getState);
+  useIsomorphicLayoutEffect(() => {
+    if (state.activeModal) {
+      store.renderedModals.add(state.activeModal);
+    }
+
+    // A modal can be activated and closed between React commits. It has no exit
+    // transition, so its onClosed callback will never remove it from the store.
+    state.modals.forEach((modal) => {
+      if (store.needCloseModals.has(modal.id) && !store.renderedModals.has(modal.id)) {
+        modal.finishClose?.();
+      }
+    });
+    // Notify interrupted modal instances after React commits their removal.
+    store.onCommitCallbacks.splice(0).forEach((callback) => callback());
+  }, [state.activeModal, state.modals, store]);
 
   const activeModalProps = useActiveModalProps(state);
 
@@ -60,7 +76,7 @@ export function ContextHolder({
             const Modal = modalData.component;
             return (
               <Modal
-                key={modalData.id}
+                key={modalData.instanceKey ?? modalData.id}
                 id={modalData.id}
                 modalProps={modalData.modalProps}
                 {...modalData.additionalProps}

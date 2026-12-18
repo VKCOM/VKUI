@@ -21,42 +21,67 @@ import type { ModalStore } from './createModalStore';
 type CreateModalCallbacks = {
   onClose: (reason: ModalPageCloseReason, event?: UIEvent<HTMLElement>) => void;
   onClosed: () => void;
+  finishClose: () => VoidFunction | undefined;
 };
 
 const createModalCallbacks = (
   id: string,
-  modalProps: OpenModalPageProps | OpenModalCardProps,
+  instanceKey: string,
   store: ModalStore,
   resolvePromise: () => void,
 ): CreateModalCallbacks => {
+  const getModal = () =>
+    store.getState().modals.find((modal) => modal.id === id && modal.instanceKey === instanceKey);
+
   const onClose: OpenModalPageProps['onClose'] = (reason, event) => {
+    const modal = getModal();
+    if (!modal) {
+      return;
+    }
     store.setPrevActive(id);
-    modalProps.onClose?.(reason, event);
+    modal.userCallbacks?.onClose?.(reason, event);
+  };
+
+  const finishClose = () => {
+    const modal = getModal();
+    if (modal && store.needCloseModals.has(id)) {
+      const wasRendered = store.renderedModals.has(id);
+      store.needCloseModals.delete(id);
+      store.removeModal(id);
+      resolvePromise();
+      return wasRendered ? modal.userCallbacks?.onClosed : undefined;
+    }
+    return undefined;
   };
 
   const onClosed = () => {
-    if (store.needCloseModals.has(id)) {
-      store.removeModal(id);
-      store.needCloseModals.delete(id);
-      resolvePromise();
+    const modal = getModal();
+    if (!modal) {
+      return;
     }
-    modalProps.onClosed?.();
+    store.renderedModals.delete(id);
+    finishClose();
+    modal.userCallbacks?.onClosed?.();
   };
 
-  return { onClose, onClosed };
+  return { onClose, onClosed, finishClose };
 };
 
 const createModalData = (
   item: ModalManagerItem,
   id: string,
+  instanceKey: string,
   callbacks: CreateModalCallbacks,
 ): ModalManagerItem => {
-  const { onClose, onClosed } = callbacks;
+  const { onClose, onClosed, finishClose } = callbacks;
 
   switch (item.type) {
     case 'card':
       return {
         ...item,
+        finishClose,
+        instanceKey,
+        userCallbacks: { onClose: item.modalProps?.onClose, onClosed: item.modalProps?.onClosed },
         id,
         modalProps: {
           ...item.modalProps,
@@ -68,6 +93,9 @@ const createModalData = (
     case 'page':
       return {
         ...item,
+        finishClose,
+        instanceKey,
+        userCallbacks: { onClose: item.modalProps?.onClose, onClosed: item.modalProps?.onClosed },
         id,
         modalProps: {
           ...item.modalProps,
@@ -115,8 +143,6 @@ export const useModalActions = ({ store, saveHistory }: UseModalActionsProps) =>
       : T extends CustomModalCardItem
         ? OpenCardReturn
         : never => {
-      const modalProps: OpenModalPageProps | OpenModalCardProps = item.modalProps || {};
-
       const id = item.id;
 
       let resolvePromise: () => void;
@@ -124,14 +150,25 @@ export const useModalActions = ({ store, saveHistory }: UseModalActionsProps) =>
         resolvePromise = resolve;
       });
 
-      const callbacks = createModalCallbacks(id, modalProps, store, resolvePromise!);
+      const instanceKey = randomUUID();
+      const callbacks = createModalCallbacks(id, instanceKey, store, resolvePromise!);
 
-      const newModalData = createModalData(item, id, callbacks);
+      const newModalData = createModalData(item, id, instanceKey, callbacks);
 
       if (!saveHistoryRef.current) {
         store.closePrevActiveIfNoHistory();
       }
 
+      const interruptedOnClosed = store.needCloseModals.has(id)
+        ? store
+            .getState()
+            .modals.find((modal) => modal.id === id)
+            ?.finishClose?.()
+        : undefined;
+
+      if (interruptedOnClosed) {
+        store.onCommitCallbacks.push(interruptedOnClosed);
+      }
       store.addModal(newModalData);
 
       return {

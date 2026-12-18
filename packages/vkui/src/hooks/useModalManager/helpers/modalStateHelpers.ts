@@ -38,12 +38,13 @@ export const setPrevActiveModal = (
 
   needCloseModals.add(id);
 
-  const activeModalIndex = modals.findIndex(({ id: modalId }) => id === modalId);
-  if (activeModal === id && activeModalIndex === modals.length - 1) {
-    if (modals.length === 1) {
-      newActiveModal = null;
-    } else {
-      newActiveModal = modals[activeModalIndex - 1].id || null;
+  if (activeModal === id) {
+    newActiveModal = null;
+    for (let i = modals.length - 1; i >= 0; i--) {
+      if (!needCloseModals.has(modals[i].id)) {
+        newActiveModal = modals[i].id;
+        break;
+      }
     }
   }
 
@@ -72,12 +73,22 @@ export const updateModalPropsInState = (
   }
 
   const currentModal = modals[modalIndex];
+  const userCallbacks = { ...currentModal.userCallbacks };
+  if ('onClose' in cleanProps) {
+    userCallbacks.onClose = cleanProps.onClose;
+    delete cleanProps.onClose;
+  }
+  if ('onClosed' in cleanProps) {
+    userCallbacks.onClosed = cleanProps.onClosed;
+    delete cleanProps.onClosed;
+  }
   const newModalProps = (() => {
     switch (currentModal.type) {
       case 'page':
       case 'card':
         return {
           ...currentModal,
+          userCallbacks,
           modalProps: {
             ...currentModal.modalProps,
             ...cleanProps,
@@ -96,22 +107,18 @@ export const closeAllModals = (
   state: ModalManagerState,
   needCloseModals: Set<string>,
 ): ModalManagerState => {
-  const { modals, activeModal } = state;
-  const newModals = modals.filter(({ id: modalId }) => activeModal === modalId);
-
-  if (activeModal) {
-    needCloseModals.add(activeModal);
-  }
+  const { modals } = state;
+  modals.forEach(({ id }) => needCloseModals.add(id));
 
   return {
     ...state,
-    modals: newModals,
+    modals,
     activeModal: null,
   };
 };
 
 /**
- * Закрывает модал: если активный - устанавливает предыдущий, иначе просто удаляет
+ * Помечает окно для закрытия и при необходимости активирует предыдущее.
  */
 export const closeModal = (
   state: ModalManagerState,
@@ -120,15 +127,10 @@ export const closeModal = (
 ): ModalManagerState => {
   const { activeModal } = state;
 
-  if (!activeModal) {
+  if (!activeModal || needCloseModals.has(id) || !state.modals.some((modal) => modal.id === id)) {
     return state;
   }
-
-  if (activeModal === id) {
-    return setPrevActiveModal(state, activeModal, needCloseModals);
-  } else {
-    return removeModalFromState(state, id);
-  }
+  return setPrevActiveModal(state, id, needCloseModals);
 };
 
 export const addModalToState = (
