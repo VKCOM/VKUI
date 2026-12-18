@@ -153,6 +153,10 @@ jobs:
       - name: Install Brotli
         run: sudo apt-get update && sudo apt-get install -y brotli
 
+      - name: Compress component pages for latest (RFC 9842)
+        if: ${{ fromJSON(needs.payload.outputs.is_for_prerelease) != true }}
+        run: node website/scripts/compress-components.ts
+
       - name: Create website archive
         shell: bash
         env:
