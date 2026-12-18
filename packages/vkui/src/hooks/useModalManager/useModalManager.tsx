@@ -40,6 +40,13 @@ export const useModalManager = ({
       update,
       closeAll,
       setSaveHistory,
+      getState: () => {
+        const { activeModal, modals } = store.getState();
+        const history = modals
+          .filter(({ id }) => !store.needCloseModals.has(id))
+          .map(({ id }) => id);
+        return { activeModal, history };
+      },
     }),
     [
       close,
@@ -48,6 +55,7 @@ export const useModalManager = ({
       openCustomModalPage,
       openModalCard,
       openModalPage,
+      store,
       update,
     ],
   );
