@@ -22,7 +22,7 @@
   }
 }
 
-.vkui--vkBase--light {
+.vkui--legoAndroid--light {
   color-scheme: light;
 
   --vkui_docs--color_text_primary: var(--vkui--color_text_muted);
@@ -32,7 +32,7 @@
   --vkui_docs--color_background_playground: #f7f7f7;
 }
 
-.vkui--vkBase--dark {
+.vkui--legoAndroid--dark {
   color-scheme: dark;
 
   --vkui_docs--color_background_content: #161617;
@@ -41,6 +41,6 @@
   --vkui_docs--color_background_playground: #0e0e0f;
 }
 
-.vkui--vkBase--dark.vkui--vkBase--dark {
+.vkui--legoAndroid--dark.vkui--legoAndroid--dark {
   --vkui_docs--color_text_primary: #cfd8d8;
 }
