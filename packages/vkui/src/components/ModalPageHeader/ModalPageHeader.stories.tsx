@@ -6,7 +6,7 @@ import { usePlatform } from '../../hooks/usePlatform';
 import { ModalWrapper } from '../../storybook/ModalWrapper';
 import { withVKUILayout } from '../../storybook/VKUIDecorators';
 import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
-import { Div } from '../Div/Div';
+import { Box } from '../Box/Box';
 import { ModalPage } from '../ModalPage/ModalPage';
 import { ModalRootContext } from '../ModalRoot/ModalRootContext';
 import { PanelHeaderButton } from '../PanelHeaderButton/PanelHeaderButton';
@@ -76,13 +76,14 @@ export const Playground: Story = (args: ModalPageHeaderProps) => {
           }
           {...modalProps}
         >
-          <Div
+          <Box
+            padding="system"
             style={{
               height: 1000,
             }}
           >
             Example
-          </Div>
+          </Box>
         </ModalPage>
       );
     },

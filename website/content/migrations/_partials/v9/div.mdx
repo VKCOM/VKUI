@@ -1,0 +1,20 @@
+В VKUI 9 удалены компонент `Div` и тип `DivProps`. Замените `Div` на [`Box`](/components/box)
+с `padding="system"`, чтобы сохранить системные внутренние отступы. Вместо `DivProps`
+импортируйте `BoxProps`.
+
+```diff
+- import { Div } from '@vkontakte/vkui';
++ import { Box } from '@vkontakte/vkui';
+
+- <Div>Контент</Div>
++ <Box padding="system">Контент</Box>
+```
+
+Если у блока уже есть контейнер, добавьте системные отступы в его стили.
+
+```css
+.content {
+  padding-block: var(--vkui--size_base_padding_vertical--regular);
+  padding-inline: var(--vkui--size_base_padding_horizontal--regular);
+}
+```

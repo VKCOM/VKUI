@@ -18,7 +18,6 @@ import { CellButton } from '../CellButton/CellButton';
 import { Checkbox } from '../Checkbox/Checkbox';
 import { CustomSelect } from '../CustomSelect/CustomSelect';
 import { DateInput } from '../DateInput/DateInput';
-import { Div } from '../Div/Div';
 import { FormItem } from '../FormItem/FormItem';
 import { Gradient } from '../Gradient/Gradient';
 import { Group } from '../Group/Group';
@@ -350,8 +349,9 @@ export const Sandbox: Story = (props: ModalPageProps) => {
             maxHeight={110}
           />
         </FormItem>
-        <Div>
-          <Div
+        <Box padding="system">
+          <Box
+            padding="system"
             style={{
               paddingBlock: 24,
               borderRadius: 12,
@@ -363,8 +363,8 @@ export const Sandbox: Story = (props: ModalPageProps) => {
             <code>event.stopPropagation()</code> на <code>onTouchStart</code>/
             <code>onMouseDown</code> должен блокировать жесты вызывающие сворачивание/разворачивание
             панели
-          </Div>
-        </Div>
+          </Box>
+        </Box>
         <Group
           header={
             <Header size="m" multiline>

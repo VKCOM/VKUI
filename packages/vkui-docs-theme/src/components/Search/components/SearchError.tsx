@@ -1,4 +1,4 @@
-import { Div, FormStatus } from '@vkontakte/vkui';
+import { Box, FormStatus } from '@vkontakte/vkui';
 
 interface SearchErrorProps {
   message: string;
@@ -6,10 +6,10 @@ interface SearchErrorProps {
 
 export function SearchError({ message }: SearchErrorProps) {
   return (
-    <Div>
+    <Box padding="system">
       <FormStatus title="Произошла ошибка" mode="error">
         {message}
       </FormStatus>
-    </Div>
+    </Box>
   );
 }

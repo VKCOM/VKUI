@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Div, ModalPage, ModalPageHeader, PanelSpinner, SimpleCell } from '@vkontakte/vkui';
+import { Box, ModalPage, ModalPageHeader, PanelSpinner, SimpleCell } from '@vkontakte/vkui';
 import semverGte from 'semver/functions/gte';
 import semverRcompare from 'semver/functions/rcompare';
 import useSWR, { preload } from 'swr';
@@ -70,7 +70,7 @@ function VersionsModalInner() {
   const data = React.useMemo(() => processData(dataRaw), [dataRaw]);
 
   if (error) {
-    return <Div>Произошла ошибка</Div>;
+    return <Box padding="system">Произошла ошибка</Box>;
   }
 
   if (!data) {

@@ -15,8 +15,8 @@ import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constan
 import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
 import { AdaptiveIconRenderer } from '../AdaptiveIconRenderer/AdaptiveIconRenderer';
 import { Avatar } from '../Avatar/Avatar';
+import { Box } from '../Box/Box';
 import { Counter } from '../Counter/Counter';
-import { Div } from '../Div/Div';
 import { Panel } from '../Panel/Panel';
 import { PanelHeaderBack } from '../PanelHeaderBack/PanelHeaderBack';
 import { PanelHeaderButton } from '../PanelHeaderButton/PanelHeaderButton';
@@ -46,7 +46,7 @@ export const Playground: Story = () => (
       <PanelHeader before={<PanelHeaderClose onClick={noop} />} after={<Avatar size={36} />}>
         Стартовый экран
       </PanelHeader>
-      <Div>PanelHeader c before PanelHeaderClose и after Avatar</Div>
+      <Box padding="system">PanelHeader c before PanelHeaderClose и after Avatar</Box>
     </Panel>
   </View>
 );
@@ -80,7 +80,7 @@ export const PanelHeaderWithCounter: Story = () => {
         >
           Вторая панель
         </PanelHeader>
-        <Div>PanelHeader c before PanelHeaderBack и after PanelHeaderButton</Div>
+        <Box padding="system">PanelHeader c before PanelHeaderBack и after PanelHeaderButton</Box>
       </Panel>
     </View>
   );
@@ -126,7 +126,7 @@ export const PanelHeaderWithMultipleIcons: Story = () => (
       >
         Две иконки
       </PanelHeader>
-      <Div>Несколько иконок</Div>
+      <Box padding="system">Несколько иконок</Box>
     </Panel>
   </View>
 );
@@ -139,7 +139,7 @@ export const PanelHeaderWithSearch: Story = () => {
         <PanelHeader before={platform !== 'vkcom' && <PanelHeaderBack onClick={noop} />}>
           <Search />
         </PanelHeader>
-        <Div>Search</Div>
+        <Box padding="system">Search</Box>
       </Panel>
     </View>
   );
@@ -154,7 +154,7 @@ export const PanelHeaderWithTabs: Story = () => (
           <TabsItem>Интересное</TabsItem>
         </Tabs>
       </PanelHeader>
-      <Div>Tabs</Div>
+      <Box padding="system">Tabs</Box>
     </Panel>
   </View>
 );

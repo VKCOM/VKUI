@@ -11,8 +11,8 @@ import { noop } from '@vkontakte/vkjs';
 import { withVKUILayout } from '../../storybook/VKUIDecorators';
 import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
 import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
+import { Box } from '../Box/Box';
 import { Cell } from '../Cell/Cell';
-import { Div } from '../Div/Div';
 import { Panel } from '../Panel/Panel';
 import { PanelHeader } from '../PanelHeader/PanelHeader';
 import { PanelHeaderBack } from '../PanelHeaderBack/PanelHeaderBack';
@@ -87,7 +87,7 @@ export const Playground: StoryFn<PanelHeaderContextProps> = () => {
             Managed Communities
           </Cell>
         </PanelHeaderContext>
-        <Div>PanelHeaderContext</Div>
+        <Box padding="system">PanelHeaderContext</Box>
       </Panel>
     </View>
   );

@@ -1,5 +1,5 @@
 import { ComponentPlayground, type ComponentPlaygroundProps } from '@vkui-e2e/playground-helpers';
-import { Div } from '../Div/Div';
+import { Box } from '../Box/Box';
 import { Group } from '../Group/Group';
 import { Panel } from '../Panel/Panel';
 import { PanelHeader } from '../PanelHeader/PanelHeader';
@@ -12,7 +12,8 @@ import { FixedLayout, type FixedLayoutProps } from './FixedLayout';
 function StubContent() {
   return (
     <Group>
-      <Div
+      <Box
+        padding="system"
         style={{
           paddingTop: 60,
           paddingBottom: 60,
@@ -65,7 +66,7 @@ function StubContent() {
         in quam eget quam lacinia pharetra. Phasellus ipsum magna, aliquet id elit eget, cursus
         tincidunt ex. In rhoncus turpis turpis, et viverra ex malesuada vel. Donec nisi tellus,
         mollis et posuere vel, dictum eget neque.
-      </Div>
+      </Box>
     </Group>
   );
 }

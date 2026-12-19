@@ -4,7 +4,7 @@ import {
   type ComponentPlaygroundProps,
   TEST_CLASS_NAMES,
 } from '@vkui-e2e/playground-helpers';
-import { Div } from '../Div/Div';
+import { Box } from '../Box/Box';
 import { Accordion } from './Accordion';
 import type { AccordionSummaryProps } from './AccordionSummary';
 
@@ -29,7 +29,9 @@ export const AccordionPlayground = (props: ComponentPlaygroundProps) => {
         <Accordion expanded={open}>
           <Accordion.Summary {...restProps}>Title</Accordion.Summary>
           <Accordion.Content>
-            <Div className={TEST_CLASS_NAMES.CONTENT}>Content</Div>
+            <Box padding="system" className={TEST_CLASS_NAMES.CONTENT}>
+              Content
+            </Box>
           </Accordion.Content>
         </Accordion>
       )}

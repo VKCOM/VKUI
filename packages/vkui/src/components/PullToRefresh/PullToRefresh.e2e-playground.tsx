@@ -1,5 +1,5 @@
 import { ComponentPlayground, type ComponentPlaygroundProps } from '@vkui-e2e/playground-helpers';
-import { Div } from '../Div/Div';
+import { Box } from '../Box/Box';
 import { PullToRefresh, type PullToRefreshProps } from './PullToRefresh';
 
 export const PullToRefreshPlayground = (
@@ -9,7 +9,7 @@ export const PullToRefreshPlayground = (
   return (
     <ComponentPlayground {...playgroundProps} platform="vkcom">
       {({ ...props }: PullToRefreshProps) => (
-        <Div style={{ width: '300px', paddingLeft, boxSizing: 'content-box' }}>
+        <Box padding="system" style={{ width: '300px', paddingLeft, boxSizing: 'content-box' }}>
           <PullToRefresh {...props}>
             <div
               style={{
@@ -34,7 +34,7 @@ export const PullToRefreshPlayground = (
               aliquet bibendum pretium.
             </div>
           </PullToRefresh>
-        </Div>
+        </Box>
       )}
     </ComponentPlayground>
   );
@@ -44,7 +44,10 @@ export const PullToRefreshChildrenPositionPlayground = (props: ComponentPlaygrou
   return (
     <ComponentPlayground {...props} platform="vkcom">
       {({ ...props }: PullToRefreshProps) => (
-        <Div style={{ width: '300px', height: '500px', display: 'flex', boxSizing: 'content-box' }}>
+        <Box
+          padding="system"
+          style={{ width: '300px', height: '500px', display: 'flex', boxSizing: 'content-box' }}
+        >
           <PullToRefresh {...props}>
             <div
               style={{
@@ -58,7 +61,7 @@ export const PullToRefreshChildrenPositionPlayground = (props: ComponentPlaygrou
               Smaller content can be centered vertically
             </div>
           </PullToRefresh>
-        </Div>
+        </Box>
       )}
     </ComponentPlayground>
   );

@@ -4,9 +4,9 @@ import { type CustomModalProps, type OpenModalPageProps } from '../../hooks/useM
 import { ModalWrapper } from '../../storybook/ModalWrapper';
 import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
 import { multiplyText } from '../../testing/mock';
+import { Box } from '../Box/Box';
 import { Button } from '../Button/Button';
 import { Checkbox } from '../Checkbox/Checkbox';
-import { Div } from '../Div/Div';
 import { Flex } from '../Flex/Flex';
 import { Group } from '../Group/Group';
 import { Input } from '../Input/Input';
@@ -118,19 +118,19 @@ export const Managing: Story = () => {
       <ModalRoot activeModal={activeModal} onClose={() => setActiveModal(null)}>
         <ModalPage id="1" settlingHeight={50} header={header}>
           {renderNavigationButtonGroup()}
-          <Div>{multiplyText('Lorem ipsum', 400)}</Div>
+          <Box padding="system">{multiplyText('Lorem ipsum', 400)}</Box>
         </ModalPage>
         <ModalPage id="2" settlingHeight={50} header={header}>
           {renderNavigationButtonGroup()}
-          <Div>{multiplyText('Lorem ipsum', 5)}</Div>
+          <Box padding="system">{multiplyText('Lorem ipsum', 5)}</Box>
         </ModalPage>
         <ModalPage id="3" dynamicContentHeight header={header}>
           {renderNavigationButtonGroup()}
-          <Div>{multiplyText('Lorem ipsum', 400)}</Div>
+          <Box padding="system">{multiplyText('Lorem ipsum', 400)}</Box>
         </ModalPage>
         <ModalPage id="4" dynamicContentHeight header={header}>
           {renderNavigationButtonGroup()}
-          <Div>{multiplyText('Lorem ipsum', 5)}</Div>
+          <Box padding="system">{multiplyText('Lorem ipsum', 5)}</Box>
         </ModalPage>
       </ModalRoot>
     </>

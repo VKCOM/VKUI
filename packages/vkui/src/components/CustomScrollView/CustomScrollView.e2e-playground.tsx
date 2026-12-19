@@ -1,5 +1,5 @@
 import { ComponentPlayground, type ComponentPlaygroundProps } from '@vkui-e2e/playground-helpers';
-import { Div } from '../Div/Div';
+import { Box } from '../Box/Box';
 import { CustomScrollView, type CustomScrollViewProps } from './CustomScrollView';
 
 export const CustomScrollViewWithBothScrollsPlayground = (props: ComponentPlaygroundProps) => {
@@ -22,7 +22,8 @@ export const CustomScrollViewWithBothScrollsPlayground = (props: ComponentPlaygr
           }}
         >
           <CustomScrollView {...props} enableHorizontalScroll style={{ height: 300, width: 600 }}>
-            <Div
+            <Box
+              padding="system"
               style={{
                 width: 1440,
                 boxSizing: 'content-box',
@@ -79,7 +80,7 @@ export const CustomScrollViewWithBothScrollsPlayground = (props: ComponentPlaygr
               Phasellus ipsum magna, aliquet id elit eget, cursus tincidunt ex. In rhoncus turpis
               turpis, et viverra ex malesuada vel. Donec nisi tellus, mollis et posuere vel, dictum
               eget neque.
-            </Div>
+            </Box>
           </CustomScrollView>
         </div>
       )}
