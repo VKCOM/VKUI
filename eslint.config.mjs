@@ -354,6 +354,8 @@ export default [
       '**/_pagefind/**',
       '**/.docgen/**',
       'website/generated/**',
+      // The TypeScript 6 parser cannot read ambient modules with import attributes.
+      'website/inline/text.native.d.ts',
     ],
     'vkui/global-ignores',
   ),

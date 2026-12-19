@@ -1,7 +1,7 @@
 /* eslint no-console: 0 */
 import fs from 'node:fs';
 import path from 'node:path';
-import ts from 'typescript';
+import { API, ModuleKind } from '@typescript/native/sync';
 
 const inputSourceFilePath = path.resolve(
   import.meta.dirname,
@@ -21,15 +21,14 @@ const outputSourceFilePath = path.resolve(
  * > для обновления CSS файла, и закоммитить изменения.
  *
  * @link https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-custom-media
- * @link https://github.com/Microsoft/TypeScript-wiki/blob/main/Using-the-Compiler-API.md#a-simple-transform-function
  * @link https://2ality.com/2019/10/eval-via-import.html#evaluating-simple-code-via-import()
  *
  * @returns {Promise<import('../src/lib/adaptivity').CSSCustomMedias>}
  */
 export const getCustomMedias = async () => {
-  const sourceTS = fs.readFileSync(inputSourceFilePath, 'utf-8').toString();
-  const { outputText: sourceJS } = ts.transpileModule(sourceTS, {
-    compilerOptions: { module: ts.ModuleKind.ESNext },
+  using api = new API();
+  const { outputText: sourceJS } = api.transpileModuleFromFile(inputSourceFilePath, {
+    compilerOptions: { module: ModuleKind.ESNext },
   });
   const { BREAKPOINTS, MEDIA_QUERIES, widthPlus, widthMinus, heightMinus, heightPlus } =
     await import(`data:text/javascript;charset=utf-8,${encodeURIComponent(sourceJS)}`);

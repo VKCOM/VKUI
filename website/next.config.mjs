@@ -130,25 +130,11 @@ export default withBundleAnalyzer(
         };
       }
 
-      config.module.rules.forEach((element) => {
-        if (element.resourceQuery) {
-          return;
-        }
-
-        element.resourceQuery = { not: [/raw/] };
-      });
-
-      config.module.rules.push({
-        resourceQuery: /raw/,
-        type: 'asset/source',
-      });
-
       if (!isServer) {
         config.module.rules.push({
           test: /\.[jt]sx?$/,
           include: [import.meta.dirname, path.resolve(import.meta.dirname, '../packages/vkui')],
           exclude: /node_modules/,
-          resourceQuery: { not: [/raw/] },
           enforce: 'pre',
           loader: 'swc-loader',
           options: {
@@ -161,6 +147,7 @@ export default withBundleAnalyzer(
                 syntax: 'typescript',
                 tsx: true,
               },
+              experimental: { keepImportAssertions: true },
               transform: {
                 react: {
                   runtime: 'preserve',
@@ -171,6 +158,21 @@ export default withBundleAnalyzer(
           },
         });
       }
+
+      const inlineScripts = path.join(import.meta.dirname, 'inline') + path.sep;
+      for (const rule of config.module.rules) {
+        if (rule && typeof rule === 'object') {
+          rule.exclude = rule.exclude ? [rule.exclude, inlineScripts] : inlineScripts;
+        }
+      }
+      config.module.rules.push({
+        include: inlineScripts,
+        oneOf: [
+          { with: { type: 'text' }, type: 'asset/source' },
+          // Next.js SWC emits import attributes as assertions.
+          { assert: { type: 'text' }, type: 'asset/source' },
+        ],
+      });
 
       return config;
     },

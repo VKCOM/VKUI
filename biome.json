@@ -42,6 +42,7 @@
       "!**/.next/",
       "!**/out/",
       "!**/.docgen/",
+      "!website/inline/text.native.d.ts",
       "!packages/vkui/**/*.css.d.ts",
       "!packages/vkui-floating-ui/**/*.d.ts",
       "!packages/vkui-floating-ui/**/*.d.mts",
