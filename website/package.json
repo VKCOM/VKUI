@@ -5,7 +5,7 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "node --run generate && next dev --webpack",
-    "build": "node --run generate && next build --webpack && node --run pagefind",
+    "build": "node --run generate && next build --webpack && node --run tsc && node --run pagefind",
     "start": "serve out",
     "pagefind": "pagefind --site out/ --output-path ./public/_pagefind && cp -r ./public/_pagefind ./out",
     "next-sitemap": "next-sitemap",
@@ -13,12 +13,14 @@
     "test": "node ./scripts/generate-previews.ts && yarn run -T vitest run",
     "test:ci": "node --run test",
     "generate:package-docs": "node ./scripts/generate-package-docs.ts",
-    "lint:types": "node ./scripts/generate-previews.ts && node ../node_modules/@typescript/native/bin/tsc"
+    "lint:types": "node ./scripts/generate-previews.ts && node --run tsc",
+    "tsc": "node ../node_modules/@typescript/native/bin/tsc -p tsconfig.native.json"
   },
   "devDependencies": {
     "@next/bundle-analyzer": "^16.5.3",
     "@project-tools/webpack-plugin-compile-hints": "workspace:1.0.0",
     "@shikijs/transformers": "^4.6.1",
+    "@typescript/native": "npm:typescript@^7.1.2",
     "@vkontakte/vkui": "workspace:^",
     "@vkontakte/vkui-docs-theme": "workspace:^",
     "browserslist-vscode": "github:browserslist/browserslist-vscode",
@@ -39,7 +41,7 @@
     "serve": "^14.2.8",
     "slug": "^12.0.1",
     "swr": "^2.5.1",
-    "typescript": "*",
+    "typescript": "^6.0.3",
     "unified": "^11.0.5",
     "yaml": "^2.9.1",
     "zustand": "^5.1.0"

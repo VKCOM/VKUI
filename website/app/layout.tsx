@@ -3,9 +3,9 @@ import { Footer, Head, Layout, Search, type SearchProps } from '@vkontakte/vkui-
 import type { Metadata, Viewport } from 'next';
 import type { PageMapItem } from 'nextra';
 import { getPageMap } from 'nextra/page-map';
+import challengeCode from '@/inline/challange.js' with { type: 'text' };
+import uwuCode from '@/inline/uwu.js' with { type: 'text' };
 import { PlaygroundStoreProvider } from '@/providers/playgroundStoreProvider';
-import challengeCode from '../inline/challange.js?raw';
-import uwuCode from '../inline/uwu.js?raw';
 import { SITE_DESCRIPTION, SITE_IMAGE, SITE_TITLE, SITE_URL } from '../lib/metadata';
 import {
   AlternateMdxLink,
