@@ -10,8 +10,8 @@
   },
   "dependencies": {
     "@storybook/icons": "^2.2.0",
-    "@storybook/react": "11.0.4",
-    "storybook": "11.0.4"
+    "@storybook/react": "11.0.7",
+    "storybook": "11.0.7"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",
