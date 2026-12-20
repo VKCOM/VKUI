@@ -5552,15 +5552,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vkontakte/icons@npm:^3.84.0":
-  version: 3.84.0
-  resolution: "@vkontakte/icons@npm:3.84.0"
+"@vkontakte/icons@npm:^3.85.0":
+  version: 3.85.0
+  resolution: "@vkontakte/icons@npm:3.85.0"
   dependencies:
     "@swc/helpers": "npm:^0.5.24"
     "@vkontakte/icons-sprite": "npm:^3.3.0"
   peerDependencies:
     react: ^18 || ^19
-  checksum: 10/93fb59f94b3616a199464436aaeaf2d3bf6508749f4caedf065c6b97ed0c5017dc57b5bee186505b9688dd3c64fc54bbe7be1af2d9ec30e3cf6ef4f3476ee953
+  checksum: 10/1ed5b7bb86c10489f810a9adf1d74b4c8c07c872b174ff3e39b2555c4fcf072725638e138d4a5820cf86ffed788aa627c0f8c6d1fbadc8e4b53f5214b9588c58
   languageName: node
   linkType: hard
 
@@ -5638,7 +5638,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@vkontakte/vkui-docs-theme@workspace:packages/vkui-docs-theme"
   dependencies:
-    "@vkontakte/icons": "npm:^3.84.0"
+    "@vkontakte/icons": "npm:^3.85.0"
     "@vkontakte/vkjs": "npm:^2.0.2"
     "@vkontakte/vkui": "workspace:^"
     "@vkontakte/vkui-tokens": "npm:4.104.0"
@@ -5824,7 +5824,7 @@ __metadata:
     "@testing-library/jest-dom": "npm:^8.0.0"
     "@types/node": "npm:*"
     "@types/postcss-import": "npm:^14.0.3"
-    "@vkontakte/icons": "npm:^3.84.0"
+    "@vkontakte/icons": "npm:^3.85.0"
     "@vkontakte/storybook-addons": "workspace:^"
     "@vkontakte/vkjs": "npm:^2.0.2"
     "@vkontakte/vkui-floating-ui": "npm:^0.2.8"
