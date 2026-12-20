@@ -5748,7 +5748,7 @@ __metadata:
     cross-env: "npm:^10.1.0"
     css-loader: "npm:^7.1.5"
     css-minimizer-webpack-plugin: "npm:^8.0.0"
-    cssnano: "npm:^10.1.0"
+    cssnano: "npm:^10.1.1"
     diff2html-cli: "npm:^6.2.4"
     dotenv: "npm:^18.0.10"
     eslint: "npm:^10.16.0"
@@ -7699,9 +7699,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cssnano@npm:^10.1.0":
-  version: 10.1.0
-  resolution: "cssnano@npm:10.1.0"
+"cssnano@npm:^10.1.1":
+  version: 10.1.1
+  resolution: "cssnano@npm:10.1.1"
   dependencies:
     "@colordx/core": "npm:^7.5.0"
     "@csstools/css-tokenizer": "npm:^4.0.3"
@@ -7710,7 +7710,7 @@ __metadata:
     postcss-calc: "npm:^11.3.0"
   peerDependencies:
     postcss: ^8.5.34
-  checksum: 10/87e466b4e6eb7f9548aa62348d874a6e87fdce6840443fc9916861861f8c5e320e6bebb3e0b37473bd0b55bfe83a751452d421102ec9a297468a1a52e84dd6d2
+  checksum: 10/318ad94b09b84a96eed31da18188c171bdc61986874325d80c0e1b72535553d7846fcc67ae30eaaac4c5baead3e0b6852d0abc6913b18e584e6e469332266004
   languageName: node
   linkType: hard
 
