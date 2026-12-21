@@ -29,8 +29,7 @@ function DevelopmentCheck({ children }: Pick<ImageBaseOverlayInteractiveProps, '
 }
 
 export type ImageBaseOverlayProps =
-  | ImageBaseOverlayInteractiveProps
-  | ImageBaseOverlayNonInteractiveProps;
+  ImageBaseOverlayInteractiveProps | ImageBaseOverlayNonInteractiveProps;
 
 const ImageBaseOverlayInteractive = ({
   children,

@@ -36,8 +36,7 @@ export interface UnstyledTextFieldAsTextareaProps
 }
 
 export type UnstyledTextFieldProps =
-  | UnstyledTextFieldAsInputProps
-  | UnstyledTextFieldAsTextareaProps;
+  UnstyledTextFieldAsInputProps | UnstyledTextFieldAsTextareaProps;
 
 /**
  * Компонент сбрасывает [User-agent stylesheets](https://www.geeksforgeeks.org/what-is-a-user-agent-stylesheet/)

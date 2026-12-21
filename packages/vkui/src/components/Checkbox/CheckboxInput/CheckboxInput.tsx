@@ -22,8 +22,7 @@ import styles from './CheckboxInput.module.css';
 type VendorIconType = typeof Icon20CheckBoxOn;
 
 export type CheckboxInputIconType =
-  | React.ComponentType<React.SVGProps<SVGSVGElement>>
-  | VendorIconType;
+  React.ComponentType<React.SVGProps<SVGSVGElement>> | VendorIconType;
 
 function setIndeterminate(el: HTMLInputElement, indeterminate: boolean) {
   el.indeterminate = indeterminate;

@@ -1,12 +1,7 @@
 /* eslint-disable jsdoc/require-jsdoc */
 
 export type SnackbarPlacement =
-  | 'top-start'
-  | 'top'
-  | 'top-end'
-  | 'bottom-start'
-  | 'bottom'
-  | 'bottom-end';
+  'top-start' | 'top' | 'top-end' | 'bottom-start' | 'bottom' | 'bottom-end';
 
 export type ShiftData = {
   x: number;
