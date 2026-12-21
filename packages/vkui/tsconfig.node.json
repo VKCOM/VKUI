@@ -2,6 +2,7 @@
   "include": [
     "vitest.config.ts",
     "playwright-ct.config.ts",
+    "playwright/postcss.config.ts",
     "vite.config.ts",
     "rspack.styles.config.ts",
     "cssm/*.ts",
