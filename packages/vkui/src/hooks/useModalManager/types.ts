@@ -28,11 +28,7 @@ export type CustomModalCardItem = Pick<OpenCardReturn, 'update' | 'close'> & {
   modalProps?: OpenModalCardProps | undefined;
 };
 
-export type ModalManagerItem = (CustomModalPageItem | CustomModalCardItem) & {
-  finishClose?: (() => VoidFunction | undefined) | undefined;
-  instanceKey?: string | undefined;
-  userCallbacks?: Pick<OpenModalPageProps, 'onClose' | 'onClosed'> | undefined;
-};
+export type ModalManagerItem = CustomModalPageItem | CustomModalCardItem;
 
 export type OpenModalReturn<T> = {
   id: string;

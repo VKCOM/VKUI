@@ -1,6 +1,4 @@
-import type { UIEvent } from 'react';
 import * as React from 'react';
-import type { ModalPageCloseReason } from '../../../components/ModalPage/types';
 import { randomUUID } from '../../../lib/randomUUID';
 import { ModalCardWrapper } from '../components/ModalCardWrapper';
 import { ModalPageWrapper } from '../components/ModalPageWrapper';
@@ -10,7 +8,6 @@ import type {
   CustomModalPayload,
   CustomModalProps,
   ModalManagerApi,
-  ModalManagerItem,
   OpenCardReturn,
   OpenModalCardProps,
   OpenModalPageProps,
@@ -18,94 +15,9 @@ import type {
 } from '../types';
 import type { ModalStore } from './createModalStore';
 
-type CreateModalCallbacks = {
-  onClose: (reason: ModalPageCloseReason, event?: UIEvent<HTMLElement>) => void;
-  onClosed: () => void;
-  finishClose: () => VoidFunction | undefined;
-};
-
-const createModalCallbacks = (
-  id: string,
-  instanceKey: string,
-  store: ModalStore,
-  resolvePromise: () => void,
-): CreateModalCallbacks => {
-  const getModal = () =>
-    store.getState().modals.find((modal) => modal.id === id && modal.instanceKey === instanceKey);
-
-  const onClose: OpenModalPageProps['onClose'] = (reason, event) => {
-    const modal = getModal();
-    if (!modal) {
-      return;
-    }
-    store.setPrevActive(id);
-    modal.userCallbacks?.onClose?.(reason, event);
-  };
-
-  const finishClose = () => {
-    const modal = getModal();
-    if (modal && store.needCloseModals.has(id)) {
-      const wasRendered = store.renderedModals.has(id);
-      store.needCloseModals.delete(id);
-      store.removeModal(id);
-      resolvePromise();
-      return wasRendered ? modal.userCallbacks?.onClosed : undefined;
-    }
-    return undefined;
-  };
-
-  const onClosed = () => {
-    const modal = getModal();
-    if (!modal) {
-      return;
-    }
-    store.renderedModals.delete(id);
-    finishClose();
-    modal.userCallbacks?.onClosed?.();
-  };
-
-  return { onClose, onClosed, finishClose };
-};
-
-const createModalData = (
-  item: ModalManagerItem,
-  id: string,
-  instanceKey: string,
-  callbacks: CreateModalCallbacks,
-): ModalManagerItem => {
-  const { onClose, onClosed, finishClose } = callbacks;
-
-  switch (item.type) {
-    case 'card':
-      return {
-        ...item,
-        finishClose,
-        instanceKey,
-        userCallbacks: { onClose: item.modalProps?.onClose, onClosed: item.modalProps?.onClosed },
-        id,
-        modalProps: {
-          ...item.modalProps,
-          id,
-          onClose,
-          onClosed,
-        },
-      };
-    case 'page':
-      return {
-        ...item,
-        finishClose,
-        instanceKey,
-        userCallbacks: { onClose: item.modalProps?.onClose, onClosed: item.modalProps?.onClosed },
-        id,
-        modalProps: {
-          ...item.modalProps,
-          id,
-          onClose,
-          onClosed,
-        },
-      };
-  }
-};
+type OpenModalItem =
+  | Omit<CustomModalPageItem, 'close' | 'update'>
+  | Omit<CustomModalCardItem, 'close' | 'update'>;
 
 const resolveProps = <
   T extends OpenModalCardProps | OpenModalPageProps,
@@ -136,48 +48,35 @@ export const useModalActions = ({ store, saveHistory }: UseModalActionsProps) =>
   }, [saveHistory]);
 
   const open = React.useCallback(
-    <T extends ModalManagerItem>(
+    <T extends OpenModalItem>(
       item: T,
-    ): T extends CustomModalPageItem
-      ? OpenPageReturn
-      : T extends CustomModalCardItem
-        ? OpenCardReturn
-        : never => {
+    ): T['type'] extends 'page' ? OpenPageReturn : OpenCardReturn => {
       const id = item.id;
 
-      let resolvePromise: () => void;
-      const promise = new Promise<void>((resolve) => {
-        resolvePromise = resolve;
+      let resolveClose!: VoidFunction;
+      const closePromise = new Promise<void>((resolve) => {
+        resolveClose = resolve;
       });
 
-      const instanceKey = randomUUID();
-      const callbacks = createModalCallbacks(id, instanceKey, store, resolvePromise!);
-
-      const newModalData = createModalData(item, id, instanceKey, callbacks);
-
-      if (!saveHistoryRef.current) {
-        store.closePrevActiveIfNoHistory();
-      }
-
-      const interruptedOnClosed = store.needCloseModals.has(id)
-        ? store
-            .getState()
-            .modals.find((modal) => modal.id === id)
-            ?.finishClose?.()
-        : undefined;
-
-      if (interruptedOnClosed) {
-        store.onCommitCallbacks.push(interruptedOnClosed);
-      }
-      store.addModal(newModalData);
+      const modal = store.addModal(
+        {
+          ...item,
+          closePromise,
+          resolveClose,
+          close: () => store.closeModal(id, resolveClose),
+          update: (props: Omit<OpenModalPageProps | OpenModalCardProps, 'id'>) =>
+            store.updateModalProps(id, props, resolveClose),
+        },
+        saveHistoryRef.current,
+      );
 
       return {
         id,
-        close: () => store.closeModal(id),
+        close: modal.close,
         onClose: <R>(resolve?: () => R) => {
-          return promise.then(resolve);
+          return modal.closePromise.then(resolve);
         },
-        update: item.update,
+        update: modal.update,
       } as any;
     },
     [store],
@@ -206,17 +105,15 @@ export const useModalActions = ({ store, saveHistory }: UseModalActionsProps) =>
 
       const id = idProp || randomUUID();
 
-      return open<CustomModalCardItem>({
+      return open({
         type: 'card',
         id,
         component,
         additionalProps,
         modalProps: modalProps,
-        close: () => close(id),
-        update: (newProps) => update(id, 'card', newProps),
       });
     },
-    [close, open, update],
+    [open],
   );
 
   const openCustomModalPage: ModalManagerApi['openCustomModalPage'] = React.useCallback(
@@ -231,11 +128,9 @@ export const useModalActions = ({ store, saveHistory }: UseModalActionsProps) =>
         component,
         additionalProps,
         modalProps: modalProps,
-        close: () => close(id),
-        update: (newProps) => update(id, 'page', newProps),
       });
     },
-    [close, open, update],
+    [open],
   );
 
   const openModalPage: ModalManagerApi['openModalPage'] = React.useCallback(
