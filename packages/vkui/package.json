@@ -99,7 +99,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
     "@storybook/icons": "^2.2.0",
-    "@storybook/react-vite": "11.0.4",
+    "@storybook/react-vite": "11.0.7",
     "@testing-library/jest-dom": "^8.0.0",
     "@types/node": "*",
     "@types/postcss-import": "^14.0.3",
@@ -107,7 +107,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "size-limit": "^14.3.0",
-    "storybook": "11.0.4",
+    "storybook": "11.0.7",
     "typescript": "^6.0.3",
     "vite": "^8.4.2"
   },
