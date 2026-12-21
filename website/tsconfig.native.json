@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.json",
+  "files": ["inline/text.native.d.ts"],
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.native.tsbuildinfo"
+  }
+}

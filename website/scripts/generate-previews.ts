@@ -1,5 +1,6 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { API } from '@typescript/native/sync';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkMdx from 'remark-mdx';
 import remarkParse from 'remark-parse';
@@ -51,12 +52,13 @@ async function generate() {
     }
   }
 
+  using api = new API();
   for (const [id, { code, filename: sourceFile }] of examples) {
     const filename = path.join(output, 'previews', `${id}.js`);
     // Recompile on each process start; subsequent dev compilations reuse identical examples.
     if (!fs.existsSync(filename) || !compiled.has(id)) {
       try {
-        writeChanged(filename, compilePreview(code));
+        writeChanged(filename, compilePreview(code, api));
       } catch (cause) {
         throw new Error(`Could not compile Playground in ${sourceFile}: ${String(cause)}`);
       }
