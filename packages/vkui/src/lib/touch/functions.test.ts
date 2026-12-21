@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { coordX, coordY, type VKUITouchEvent } from './functions';
+import { coordX, coordY } from './functions';
 
 // Настоящего Touch нет в jsdom: https://github.com/jsdom/jsdom/issues/1508
 const touch = (ops: Partial<TouchInit>) => ops as Touch;
@@ -13,7 +13,7 @@ describe('touch', () => {
           new MouseEvent('mousemove', {
             clientX: 100,
             clientY: 100,
-          }) as VKUITouchEvent,
+          }),
         ),
       ).toBe(100);
     });
@@ -22,7 +22,7 @@ describe('touch', () => {
         getter(
           new TouchEvent('touchmove', {
             changedTouches: [touch({ clientX: 100, clientY: 100 })],
-          }) as VKUITouchEvent,
+          }),
         ),
       ).toBe(100);
     });
@@ -32,7 +32,7 @@ describe('touch', () => {
           new MouseEvent('mousemove', {
             clientX: 0,
             clientY: 0,
-          }) as VKUITouchEvent,
+          }),
         ),
       ).toBe(0);
     });

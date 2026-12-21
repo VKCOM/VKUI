@@ -315,7 +315,7 @@ export const Search = ({
     ) {
       inputRef.current?.focus();
     }
-  }, [hasValue]);
+  }, [hasValue, inputRef, clearButtonRef]);
 
   const renderIconButton: RenderIconButtonFn = (icon, props = {}) => (
     <IconButton
