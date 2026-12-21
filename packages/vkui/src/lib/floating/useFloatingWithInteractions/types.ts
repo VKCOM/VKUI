@@ -15,12 +15,7 @@ export type TriggerType = ManualTriggerType | InteractiveTriggerType | Interacti
 export type RestoreFocusType = boolean | 'anchor-element' | HTMLElement;
 
 export type ShownChangeReason =
-  | 'click-outside'
-  | 'escape-key'
-  | 'click'
-  | 'hover'
-  | 'focus'
-  | 'callback';
+  'click-outside' | 'escape-key' | 'click' | 'hover' | 'focus' | 'callback';
 
 export type OnShownChange = (shown: boolean, reason?: ShownChangeReason) => void;
 

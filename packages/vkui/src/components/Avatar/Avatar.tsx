@@ -37,8 +37,7 @@ const COLORS_NUMBER_TO_TEXT_MAP = {
 export type InitialsAvatarNumberGradients = keyof typeof COLORS_NUMBER_TO_TEXT_MAP;
 
 export type InitialsAvatarTextGradients =
-  | (typeof COLORS_NUMBER_TO_TEXT_MAP)[InitialsAvatarNumberGradients]
-  | 'blue';
+  (typeof COLORS_NUMBER_TO_TEXT_MAP)[InitialsAvatarNumberGradients] | 'blue';
 
 const gradientStyles = {
   'red': styles.gradientRed,

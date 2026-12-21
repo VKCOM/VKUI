@@ -21,17 +21,7 @@ export type FloatElementPlacement =
   | 'middle-end';
 
 export type FloatElementIndentation =
-  | '2xs'
-  | 'xs'
-  | 's'
-  | 'm'
-  | 'l'
-  | 'xl'
-  | '2xl'
-  | '3xl'
-  | '4xl'
-  | number
-  | string;
+  '2xs' | 'xs' | 's' | 'm' | 'l' | 'xl' | '2xl' | '3xl' | '4xl' | number | string;
 
 const positionPlacementClassNames = {
   'top-start': styles.placementTopStart,
