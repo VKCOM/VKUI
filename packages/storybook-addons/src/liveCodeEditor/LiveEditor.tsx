@@ -77,7 +77,7 @@ export const LiveEditor = ({
     api.applyQueryParams({
       live_code_editor: undefined,
     });
-  }, [api, storyId]);
+  }, [api, storyId, setLiveCodeEditorState]);
   const handleUpdate = React.useCallback(
     (nextCode: string) => {
       setLiveCodeEditorState((state) => {
@@ -94,7 +94,7 @@ export const LiveEditor = ({
         };
       });
     },
-    [storyId, code],
+    [storyId, code, setLiveCodeEditorState],
   );
   const debouncedHandleUpdate = React.useMemo(() => debounce(handleUpdate, 350), [handleUpdate]);
 
