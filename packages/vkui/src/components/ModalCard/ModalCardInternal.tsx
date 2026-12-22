@@ -18,6 +18,7 @@ import {
   ModalOverlay as ModalOverlayDefault,
   type ModalOverlayProps,
 } from '../ModalOverlay/ModalOverlay';
+import { useManagedModalPresence } from '../ModalRoot/ModalRootContext';
 import type { ModalCardProps } from './types';
 import styles from './ModalCard.module.css';
 
@@ -114,6 +115,7 @@ export const ModalCardInternal = ({
       },
     },
   );
+  useManagedModalPresence(restProps.id, !hidden);
   const handleRef = useExternRef<HTMLDivElement>(setSheetEl, ref, getRootRef, refProp);
   const style = keyboardOpened
     ? {

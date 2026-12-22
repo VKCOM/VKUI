@@ -1,15 +1,62 @@
 'use client';
 
 import * as React from 'react';
+import type { ModalPageCloseReason } from '../../../components/ModalPage/types';
 import { ModalRoot } from '../../../components/ModalRoot/ModalRoot';
+import { ManagedModalPresenceContext } from '../../../components/ModalRoot/ModalRootContext';
 import type { ModalRootProps } from '../../../components/ModalRoot/types';
 import { useIsomorphicLayoutEffect } from '../../../lib/useIsomorphicLayoutEffect';
 import type { ModalStore } from '../helpers/createModalStore';
+import type { ManagedModal } from '../helpers/modalStateHelpers';
 import { useActiveModalProps } from '../helpers/useActiveModalProps';
 
 type ContextHolderProps = Omit<ModalRootProps, 'activeModal' | 'children'> & {
   store: ModalStore;
 };
+
+function ManagedModalView({
+  modal: { component: Modal, id, modalProps, resolveClose, additionalProps, update, close },
+  store,
+}: {
+  modal: ManagedModal;
+  store: ModalStore;
+}) {
+  const userOnClose = modalProps?.onClose;
+  const userOnClosed = modalProps?.onClosed;
+  const onClose = React.useCallback(
+    (reason: ModalPageCloseReason, event?: React.UIEvent<HTMLElement>) => {
+      close();
+      userOnClose?.(reason, event);
+    },
+    [close, userOnClose],
+  );
+  const onClosed = React.useCallback(() => {
+    if (store.finishClosing(id, resolveClose)) {
+      userOnClosed?.();
+    }
+  }, [id, resolveClose, store, userOnClosed]);
+  const managedProps = React.useMemo(
+    () => ({ ...modalProps, id, onClose, onClosed }),
+    [id, modalProps, onClose, onClosed],
+  );
+  const trackPresence = React.useCallback(
+    (present: boolean) => {
+      if (present) {
+        store.markShown(resolveClose);
+      } else {
+        store.markDetached(id, resolveClose);
+      }
+    },
+    [id, resolveClose, store],
+  );
+  const presence = React.useMemo(() => ({ id, trackPresence }), [id, trackPresence]);
+
+  return (
+    <ManagedModalPresenceContext.Provider value={presence}>
+      <Modal id={id} modalProps={managedProps} {...additionalProps} update={update} close={close} />
+    </ManagedModalPresenceContext.Provider>
+  );
+}
 
 export function ContextHolder({
   store,
@@ -22,20 +69,8 @@ export function ContextHolder({
 }: ContextHolderProps) {
   const state = React.useSyncExternalStore(store.subscribe, store.getState, store.getState);
   useIsomorphicLayoutEffect(() => {
-    if (state.activeModal) {
-      store.renderedModals.add(state.activeModal);
-    }
-
-    // A modal can be activated and closed between React commits. It has no exit
-    // transition, so its onClosed callback will never remove it from the store.
-    state.modals.forEach((modal) => {
-      if (store.needCloseModals.has(modal.id) && !store.renderedModals.has(modal.id)) {
-        modal.finishClose?.();
-      }
-    });
-    // Notify interrupted modal instances after React commits their removal.
-    store.onCommitCallbacks.splice(0).forEach((callback) => callback());
-  }, [state.activeModal, state.modals, store]);
+    store.flushInterruptedClosures();
+  }, [state.modals, store]);
 
   const activeModalProps = useActiveModalProps(state);
 
@@ -69,23 +104,9 @@ export function ContextHolder({
       onOverlayClosed={onOverlayClosed}
       onOverlayShowed={onOverlayShowed}
     >
-      {state.modals.map((modalData) => {
-        switch (modalData.type) {
-          case 'page':
-          case 'card':
-            const Modal = modalData.component;
-            return (
-              <Modal
-                key={modalData.instanceKey ?? modalData.id}
-                id={modalData.id}
-                modalProps={modalData.modalProps}
-                {...modalData.additionalProps}
-                update={modalData.update}
-                close={modalData.close}
-              />
-            );
-        }
-      })}
+      {state.modals.map((modal) => (
+        <ManagedModalView key={modal.instanceId} modal={modal} store={store} />
+      ))}
     </ModalRoot>
   );
 }

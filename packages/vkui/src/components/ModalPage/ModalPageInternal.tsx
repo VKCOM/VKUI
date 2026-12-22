@@ -19,6 +19,7 @@ import {
   ModalOverlay as ModalOverlayDefault,
   type ModalOverlayProps,
 } from '../ModalOverlay/ModalOverlay';
+import { useManagedModalPresence } from '../ModalRoot/ModalRootContext';
 import { RootComponent } from '../RootComponent/RootComponent';
 import { ModalPageBase } from './ModalPageBase';
 import type { ModalPageProps } from './types';
@@ -100,6 +101,7 @@ export const ModalPageInternal = ({
   });
   const opened = transitionState === 'appeared' || transitionState === 'entered';
   const hidden = transitionState === 'exited';
+  useManagedModalPresence(restProps.id, !hidden);
   const closable = !preventClose && opened;
 
   const { isDesktop } = useAdaptivityWithJSMediaQueries();
