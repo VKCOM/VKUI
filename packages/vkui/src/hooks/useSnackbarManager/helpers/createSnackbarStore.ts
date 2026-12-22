@@ -72,8 +72,13 @@ export const createSnackbarStore = (): SnackbarStore => {
       setState((oldState) => addSnackbarToState(oldState, snackbar));
     },
     removeSnackbar: (id) => {
-      setState((oldState) => removeSnackbarFromState(oldState, id));
+      for (const snackbar of state.snackbars) {
+        if (snackbar.id === id) {
+          snackbar.resolveClose();
+        }
+      }
       showedSnackbars.delete(id);
+      setState((oldState) => removeSnackbarFromState(oldState, id));
     },
     updateSnackbar: (id, config) => {
       setState((oldState) => updateSnackbarPropsInState(oldState, id, config));
@@ -82,6 +87,11 @@ export const createSnackbarStore = (): SnackbarStore => {
       setState((oldState) => closeSnackbarInState(oldState, id));
     },
     closeAll: (showed) => {
+      for (const snackbar of state.snackbars) {
+        if (!showed.has(snackbar.id)) {
+          snackbar.resolveClose();
+        }
+      }
       setState((oldState) => closeAllSnackbarsInState(oldState, showed));
     },
     closeOverflowedSnackbars: (placementSnackbars) => {
