@@ -1,6 +1,7 @@
 import * as fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { Worker } from 'node:worker_threads';
+import { runIfMain } from './common/runIfMain.ts';
 
 /**
  * Запускает генератор в отдельном worker thread — реальная параллельность
@@ -25,7 +26,7 @@ function runWorker(scriptUrl: URL): Promise<void> {
 // copy-mdx-to-public зависит от generate-props (читает .docgen/docgen.json),
 // поэтому запускаем их последовательно в одной цепочке.
 // generate-llms-txt, generate-previews и generate-agent-skills запускаются параллельно с этой цепочкой.
-async function main() {
+export async function generateWebsite() {
   const propsChain = runWorker(new URL('./generate-props/generate-props.ts', import.meta.url)).then(
     () => runWorker(new URL('./copy-mdx-to-public.ts', import.meta.url)),
   );
@@ -54,4 +55,4 @@ async function main() {
   }
 }
 
-await main();
+await runIfMain(import.meta.url, generateWebsite);
