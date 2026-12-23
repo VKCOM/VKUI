@@ -79,7 +79,7 @@ export const CustomSelectDropdown = ({
       >
         {fetching ? (
           <div className={styles.fetching}>
-            <Spinner size="s" />
+            <Spinner size={16} />
           </div>
         ) : (
           children

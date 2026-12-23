@@ -6,22 +6,27 @@ import type { HTMLAttributesWithRootRef } from '../../types';
 import { RootComponent } from '../RootComponent/RootComponent';
 import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden';
 import { SpinnerAnimation } from './SpinnerAnimation';
-import { Icon16Spinner, Icon24Spinner, Icon32Spinner, Icon44Spinner } from './icons';
+import { SpinnerIcon } from './icons';
 import styles from './Spinner.module.css';
 import stylesDelay from '../../styles/animationVisibilityDelay.module.css';
 
-const spinnerIconMap = {
-  s: Icon16Spinner,
-  m: Icon24Spinner,
-  l: Icon32Spinner,
-  xl: Icon44Spinner,
+const spinnerDiameters = {
+  12: 8,
+  16: 12.5,
+  20: 16,
+  24: 20,
+  28: 26,
+  32: 32,
+  36: 36,
+  48: 48,
+  56: 56,
 };
 
 export interface SpinnerProps extends HTMLAttributesWithRootRef<HTMLSpanElement> {
   /**
-   * Размер спиннера.
+   * Размер спиннера в пикселях.
    */
-  size?: 's' | 'm' | 'l' | 'xl' | undefined;
+  size?: keyof typeof spinnerDiameters | undefined;
   /**
    * Отключение анимации.
    */
@@ -42,15 +47,13 @@ export interface SpinnerProps extends HTMLAttributesWithRootRef<HTMLSpanElement>
 // eslint-disable-next-line react/display-name -- используется defineComponentDisplayNames
 export const Spinner = React.memo(
   ({
-    size = 'm',
+    size = 24,
     children = 'Загружается...',
     disableAnimation = false,
     noColor = false,
     visibilityDelay,
     ...restProps
   }: SpinnerProps) => {
-    const SpinnerIcon = spinnerIconMap[size];
-
     return (
       <RootComponent
         Component="span"
@@ -63,7 +66,9 @@ export const Spinner = React.memo(
         )}
         baseStyle={animationVisibilityDelayStyles(visibilityDelay)}
       >
-        <SpinnerIcon>{disableAnimation ? null : <SpinnerAnimation size={size} />}</SpinnerIcon>
+        <SpinnerIcon size={size} diameter={spinnerDiameters[size]}>
+          {disableAnimation ? null : <SpinnerAnimation center={size / 2} />}
+        </SpinnerIcon>
         {hasReactNode(children) && <VisuallyHidden>{children}</VisuallyHidden>}
       </RootComponent>
     );

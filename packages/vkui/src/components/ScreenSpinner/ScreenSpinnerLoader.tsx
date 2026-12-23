@@ -15,7 +15,7 @@ export const ScreenSpinnerLoader = ({ children, ...restProps }: ScreenSpinnerLoa
   return (
     <Spinner
       className={classNames(styles.spinner, !label && styles.spinnerTransition)}
-      size="xl"
+      size={48}
       noColor
       {...restProps}
     >

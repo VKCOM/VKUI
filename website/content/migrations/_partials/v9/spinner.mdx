@@ -1,0 +1,27 @@
+В VKUI 9 свойство `size` у `Spinner` и `PanelSpinner` принимает число в пикселях. Замените строковые значения по таблице.
+
+| VKUI 8 | VKUI 9 |
+| ------ | ------ |
+| `'s'`  | `16`   |
+| `'m'`  | `24`   |
+| `'l'`  | `32`   |
+| `'xl'` | `48`   |
+
+Если `size` не задан, размер остаётся 24 пикселя. При переходе с `'xl'` иконка увеличится с 44 до 48 пикселей. Проверьте, что она помещается в контейнер. Иконка загрузки в `ScreenSpinner` тоже увеличится до 48 пикселей автоматически.
+
+```diff
+- <PanelSpinner size="l" />
++ <PanelSpinner size={32} />
+```
+
+Удалён экспорт `unstable_ExpressiveSpinner`. Для индикации загрузки используйте `Spinner`.
+
+```diff
+- import { unstable_ExpressiveSpinner as ExpressiveSpinner } from '@vkontakte/vkui';
++ import { Spinner } from '@vkontakte/vkui';
+
+- <ExpressiveSpinner size="xl" />
++ <Spinner size={48} />
+```
+
+Цвет `Spinner` по умолчанию теперь задаёт токен `--vkui--color_icon_primary`. Чтобы сохранить прежний цвет, передайте `noColor` и задайте родительскому элементу `color: var(--vkui--color_icon_medium)`.

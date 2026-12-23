@@ -64,8 +64,6 @@ export function svgPathToString(svgPath: DeepReadonly<SVGPath>): string {
 
   let value = '';
 
-  // WARNING: При изменении кода рекомендуется проверить изменение
-  // времени исполнения на компоненте ExpressiveSpinner в профайлерах
   for (let index = 0; index < svgPath.length; index++) {
     value += svgPath[index][0];
     for (let valueIndex = 0; valueIndex < svgPath[index][1].length - 1; valueIndex++) {
