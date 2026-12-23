@@ -4,13 +4,17 @@ import type * as React from 'react';
 import { classNames, hasReactNode } from '@vkontakte/vkjs';
 import { getFetchPriorityProp } from '../../lib/utils';
 import type { HasComponent, HasRef, HasRootRef } from '../../types';
-import { Card, type CardProps } from '../Card/Card';
+import { RootComponent } from '../RootComponent/RootComponent';
 import { Tappable, type TappableOmitProps } from '../Tappable/Tappable';
 import { Caption } from '../Typography/Caption/Caption';
 import { Footnote } from '../Typography/Footnote/Footnote';
 import { Headline } from '../Typography/Headline/Headline';
 import { Text } from '../Typography/Text/Text';
 import styles from './ContentCard.module.css';
+import stylesCardGridGlobal from '../CardGrid/CardGrid.global.module.css';
+import stylesCardScrollGlobal from '../CardScroll/CardScroll.global.module.css';
+import stylesGroupGlobal from '../Group/Group.global.module.css';
+import stylesSplitColGlobal from '../SplitCol/SplitCol.global.module.css';
 
 export interface ContentCardProps
   extends HasRootRef<HTMLDivElement>,
@@ -45,7 +49,7 @@ export interface ContentCardProps
   /**
    * Внешний вид карточки.
    */
-  mode?: CardProps['mode'] | undefined;
+  mode?: 'tint' | 'shadow' | 'outline' | 'outline-tint' | 'plain' | undefined;
   /**
    * Пользовательское значения стиля `object-fit` для картинки
    * Подробнее можно почитать в [документации](https://developer.mozilla.org/ru/docs/Web/CSS/object-fit).
@@ -91,14 +95,25 @@ export const ContentCard = ({
   ...restProps
 }: ContentCardProps): React.ReactNode => {
   return (
-    <Card
-      mode={mode}
+    <RootComponent
       getRootRef={getRootRef}
       ref={refProp}
       Component={Component}
       render={render}
       style={style}
-      className={classNames(restProps.disabled && styles.disabled, className)}
+      className={className}
+      baseClassName={classNames(
+        styles.host,
+        stylesCardScrollGlobal.cardHost,
+        stylesGroupGlobal.cardHost,
+        stylesSplitColGlobal.cardHost,
+        stylesCardGridGlobal.cardHost,
+        mode === 'outline' && styles.modeOutline,
+        mode === 'shadow' && styles.modeShadow,
+        mode === 'plain' && styles.modePlain,
+        (mode === 'outline' || mode === 'outline-tint') && styles.withBorder,
+        restProps.disabled && styles.disabled,
+      )}
     >
       <Tappable
         hasHover={hasHover}
@@ -150,6 +165,6 @@ export const ContentCard = ({
           )}
         </div>
       </Tappable>
-    </Card>
+    </RootComponent>
   );
 };

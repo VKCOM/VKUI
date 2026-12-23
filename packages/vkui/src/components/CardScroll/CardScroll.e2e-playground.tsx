@@ -3,7 +3,7 @@ import { Card } from '../Card/Card';
 import { CardScroll, type CardScrollProps } from './CardScroll';
 
 const items = new Array(20).fill(0).map((_, index) => (
-  <Card key={index}>
+  <Card Component="li" key={index}>
     <div style={{ paddingBottom: '66%' }} />
   </Card>
 ));

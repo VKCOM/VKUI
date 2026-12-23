@@ -3,35 +3,37 @@
   display: block;
   list-style-type: none;
   background: var(--vkui--color_background_secondary);
-  border-radius: var(--vkui--size_card_border_radius--regular);
+  box-shadow: inset 0 0 0 1px var(--vkui--color_field_border_alpha);
 }
 
-.modeShadow {
-  box-shadow: var(
-    --vkui--elevation3,
-    0 2px 24px 0 rgb(0, 0, 0, 0.08),
-    0 0 2px 0 rgb(0, 0, 0, 0.08)
-  );
+.radius2xs {
+  border-radius: var(--vkui--radius_2x_s, 4px);
 }
 
-.modeShadow,
-.modeOutline,
-.modePlain {
-  background: var(--vkui--color_background_contrast_themed);
+.radiusXs {
+  border-radius: var(--vkui--radius_x_s, 6px);
 }
 
-.withBorder::after {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  box-sizing: border-box;
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  pointer-events: none;
-  content: '';
-  border: var(--vkui--size_border--regular) solid var(--vkui--color_image_border_alpha);
-  border-radius: inherit;
+.radiusS {
+  border-radius: var(--vkui--radius_s, 8px);
 }
 
-/* CardScroll sizing rules live in CardScroll.global.module.css. */
+.radiusM {
+  border-radius: var(--vkui--radius_m, 12px);
+}
+
+.radiusL {
+  border-radius: var(--vkui--radius_l, 16px);
+}
+
+.radiusXl {
+  border-radius: var(--vkui--radius_x_l, 20px);
+}
+
+.radius2xl {
+  border-radius: var(--vkui--radius_2x_l, 24px);
+}
+
+.radius3xl {
+  border-radius: var(--vkui--radius_3x_l, 32px);
+}

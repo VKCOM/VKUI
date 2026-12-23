@@ -390,7 +390,7 @@ export const Sandbox: Story = (props: ModalPageProps) => {
           <Spacing size="m" />
           <CardScroll padding>
             {mockData.map((_, index) => (
-              <Card key={index}>
+              <Card Component="li" key={index}>
                 <div
                   style={{
                     height: 96,

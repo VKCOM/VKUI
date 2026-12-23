@@ -42,7 +42,6 @@ export const ShowcaseCard = React.memo(function ShowcaseCard({ item }: ShowcaseC
   return (
     <Card
       Component={Tappable}
-      mode="outline-tint"
       className={styles.root}
       getRootRef={cardRef}
       aria-label={`Перейти на страницу компонента ${item.name}`}
