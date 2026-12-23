@@ -11,9 +11,6 @@ export const SwitchPlayground = (props: ComponentPlaygroundProps) => {
           disabled: [true, false],
           $direction: true,
         },
-        {
-          $adaptivity: 'y',
-        },
       ]}
     >
       {({ dir, ...props }: SwitchProps) => (
