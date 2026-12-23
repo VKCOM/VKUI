@@ -12,34 +12,36 @@ export interface CardProps
     HasComponent,
     HasRender<HTMLDivElement> {
   /**
-   * Внешний вид карточки.
+   * Радиус скругления углов карточки. По умолчанию — `xl`.
    */
-  mode?: 'tint' | 'shadow' | 'outline' | 'outline-tint' | 'plain' | undefined;
+  borderRadius?: '2xs' | 'xs' | 's' | 'm' | 'l' | 'xl' | '2xl' | '3xl' | undefined;
 }
+
+const borderRadiusClassNames: Record<NonNullable<CardProps['borderRadius']>, string> = {
+  '2xs': styles.radius2xs,
+  xs: styles.radiusXs,
+  s: styles.radiusS,
+  m: styles.radiusM,
+  l: styles.radiusL,
+  xl: styles.radiusXl,
+  '2xl': styles.radius2xl,
+  '3xl': styles.radius3xl,
+};
 
 /**
  * @see https://vkui.io/components/card
  */
-export const Card = ({
-  mode = 'tint',
-  Component = 'li',
-  ...restProps
-}: CardProps): React.ReactNode => {
-  const withBorder = mode === 'outline' || mode === 'outline-tint';
+export const Card = ({ borderRadius = 'xl', ...restProps }: CardProps): React.ReactNode => {
   return (
     <RootComponent
       {...restProps}
-      Component={Component}
       baseClassName={classNames(
         styles.host,
         stylesCardScrollGlobal.cardHost,
         stylesGroupGlobal.cardHost,
         stylesSplitColGlobal.cardHost,
         stylesCardGridGlobal.cardHost,
-        mode === 'outline' && styles.modeOutline,
-        mode === 'shadow' && styles.modeShadow,
-        mode === 'plain' && styles.modePlain,
-        withBorder && styles.withBorder,
+        borderRadiusClassNames[borderRadius],
       )}
     />
   );

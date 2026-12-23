@@ -1,12 +1,14 @@
-import { describe } from 'vitest';
+import { render } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
 import { baselineComponent } from '../../testing/utils';
-import { CardGrid } from '../CardGrid/CardGrid';
 import { Card } from './Card';
 
 describe('Card', () => {
-  baselineComponent((props) => (
-    <CardGrid>
-      <Card {...props} />
-    </CardGrid>
-  ));
+  baselineComponent(Card);
+
+  it('renders a div by default', () => {
+    const { container } = render(<Card />);
+
+    expect(container.firstElementChild?.tagName).toBe('DIV');
+  });
 });

@@ -14,7 +14,7 @@ interface PostProps extends PostMetaProps {
 
 export function Post({ title, description, tags, publishDate, route, image }: PostProps) {
   return (
-    <Card className={styles.root} mode="outline-tint" Component="article">
+    <Card className={styles.root} Component="article">
       <img
         src={`${process.env.NEXT_PUBLIC_VKUI_DOCS_BASE_PATH || ''}${image}`}
         alt={`Лого для карточки ${title}`}

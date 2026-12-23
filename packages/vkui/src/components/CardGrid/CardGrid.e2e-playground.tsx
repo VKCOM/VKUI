@@ -11,7 +11,7 @@ const getCardPaddingBottom = (size: Exclude<CardGridProps['size'], undefined>) =
 
 const getItems = (size: Exclude<CardGridProps['size'], undefined>) => {
   return new Array(3).fill(0).map((_, index) => (
-    <Card key={index}>
+    <Card Component="li" key={index}>
       <div style={{ paddingBottom: getCardPaddingBottom(size) }} />
     </Card>
   ));
