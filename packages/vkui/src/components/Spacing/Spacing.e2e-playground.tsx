@@ -1,7 +1,7 @@
 import { ComponentPlayground, type ComponentPlaygroundProps } from '@vkui-e2e/playground-helpers';
 import { type SpacingSize, spacingSizeClassNames } from '../../lib/spacings/sizes';
 import type { CSSCustomProperties } from '../../types';
-import { Div } from '../Div/Div';
+import { Box } from '../Box/Box';
 import { Separator } from '../Separator/Separator';
 import { Spacing, type SpacingProps } from './Spacing';
 
@@ -23,7 +23,7 @@ export const SpacingPlayground = (props: ComponentPlaygroundProps) => {
       ]}
     >
       {({ size }: SpacingProps) => (
-        <Div style={divStyle}>
+        <Box padding="system" style={divStyle}>
           <Separator padding />
           <Spacing size={size} />
           <Separator padding />
@@ -31,7 +31,7 @@ export const SpacingPlayground = (props: ComponentPlaygroundProps) => {
           <Spacing size={size} style={{ background: '#b0bfb4' }}>
             <Separator padding />
           </Spacing>
-        </Div>
+        </Box>
       )}
     </ComponentPlayground>
   );

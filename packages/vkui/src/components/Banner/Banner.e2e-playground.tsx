@@ -1,7 +1,7 @@
 import { ComponentPlayground, type ComponentPlaygroundProps } from '@vkui-e2e/playground-helpers';
+import { Box } from '../Box/Box';
 import { Button } from '../Button/Button';
 import { ButtonGroup } from '../ButtonGroup/ButtonGroup';
-import { Div } from '../Div/Div';
 import { Image } from '../Image/Image';
 import { Banner, type BannerProps } from './Banner';
 
@@ -72,7 +72,7 @@ export const BannerPlayground = (props: ComponentPlaygroundProps) => {
       ]}
     >
       {(props: BannerProps) => (
-        <Div>
+        <Box padding="system">
           <Banner
             before={<Image size={96} src="" />}
             title="Баста в Ледовом"
@@ -81,7 +81,7 @@ export const BannerPlayground = (props: ComponentPlaygroundProps) => {
             actions={<Button>Подробнее</Button>}
             {...props}
           />
-        </Div>
+        </Box>
       )}
     </ComponentPlayground>
   );

@@ -412,8 +412,6 @@ export type { SkeletonProps } from './components/Skeleton/Skeleton';
 /**
  * Helpers
  */
-export { Div } from './components/Div/Div';
-export type { DivProps } from './components/Div/Div';
 export {
   DEFAULT_ARROW_HEIGHT as DEFAULT_ICON_ARROW_HEIGHT,
   DEFAULT_ARROW_WIDTH as DEFAULT_ICON_ARROW_WIDTH,

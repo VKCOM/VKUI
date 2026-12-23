@@ -1,7 +1,7 @@
 import { type Meta, type StoryFn } from '@storybook/react';
 import { useConfigDirection } from '../../hooks/useConfigDirection';
 import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
-import { Div } from '../Div/Div';
+import { Box } from '../Box/Box';
 import { Flex } from '../Flex/Flex';
 import { DirectionProvider, type DirectionProviderProps } from './DirectionProvider';
 
@@ -19,9 +19,9 @@ const Fixture = () => {
 
   return (
     <Flex dir={dir}>
-      <Div>1</Div>
-      <Div>2</Div>
-      <Div>3</Div>
+      <Box padding="system">1</Box>
+      <Box padding="system">2</Box>
+      <Box padding="system">3</Box>
     </Flex>
   );
 };

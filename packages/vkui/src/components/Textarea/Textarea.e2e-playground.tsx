@@ -7,8 +7,8 @@ import {
 import { withLabel } from '@vkui-e2e/utils';
 import { BREAKPOINTS } from '../../lib/adaptivity';
 import { AdaptivityProvider } from '../AdaptivityProvider/AdaptivityProvider';
+import { Box } from '../Box/Box';
 import { ColorSchemeProvider } from '../ColorSchemeProvider/ColorSchemeProvider';
-import { Div } from '../Div/Div';
 import { Flex } from '../Flex/Flex';
 import { IconButton } from '../IconButton/IconButton';
 import { Textarea, type TextareaProps } from './Textarea';
@@ -90,9 +90,9 @@ export const TextareaStatePlayground = ({ colorScheme }: ComponentPlaygroundProp
     >
       <ColorSchemeProvider value={colorScheme}>
         <AdaptivityProvider density="regular">
-          <Div style={{ padding: 10 }}>
+          <Box padding={10}>
             <Textarea id="textarea" />
-          </Div>
+          </Box>
         </AdaptivityProvider>
       </ColorSchemeProvider>
     </AppDefaultWrapper>
