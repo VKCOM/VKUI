@@ -9,7 +9,7 @@
 }
 
 /* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
-:global(.vkui--vkBase--dark) .background {
+:global(.vkui--legoAndroid--dark) .background {
   background-image: radial-gradient(
     ellipse at 0 50px,
     transparent 60%,
@@ -31,7 +31,7 @@
 }
 
 /* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
-:global(.vkui--vkBase--dark) .hover .background {
+:global(.vkui--legoAndroid--dark) .hover .background {
   opacity: 0.6;
 }
 
