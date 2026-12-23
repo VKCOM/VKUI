@@ -1,26 +1,66 @@
 .icon {
-  display: flex;
+  --vkui_internal--RadioInput__duration: 350ms;
+  --vkui_internal--RadioInput__opacity_duration: 100ms;
+
+  box-sizing: border-box;
+  display: grid;
   flex-shrink: 0;
-  color: var(--vkui--color_icon_tertiary);
-  transition: color 0.15s var(--vkui--animation_easing_platform);
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  overflow: hidden;
+  background-color: var(--vkui--color_background_secondary);
+  border: 1px solid var(--vkui--color_field_border_alpha);
+  border-radius: 50%;
+}
+
+.pin {
+  inline-size: 10px;
+  block-size: 10px;
+  background-color: var(--vkui--color_icon_contrast_themed);
+  border-radius: 50%;
+  opacity: 0;
 }
 
 .input:checked ~ .icon {
-  color: var(--vkui--color_icon_accent);
-}
-
-.icon .pin {
-  transform: scale(0);
-  transform-origin: center;
-  transition: transform 0.15s var(--vkui--animation_easing_platform);
-}
-
-@media (--reduce-motion) {
-  .icon .pin {
-    transition: none;
-  }
+  background-color: var(--vkui--color_icon_primary);
 }
 
 .input:checked ~ .icon .pin {
-  transform: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .icon {
+    transition: background-color var(--vkui_internal--RadioInput__duration)
+      cubic-bezier(0.3, 0, 0, 1);
+  }
+
+  .pin {
+    filter: blur(5px);
+    transition:
+      filter var(--vkui_internal--RadioInput__duration) cubic-bezier(0.3, 0, 0.7, 1),
+      opacity var(--vkui_internal--RadioInput__opacity_duration) linear 250ms;
+  }
+
+  .input:checked ~ .icon .pin {
+    filter: blur(0);
+    transition-delay: 0ms;
+  }
+}
+@media (forced-colors: active) {
+  .icon {
+    forced-color-adjust: none;
+    background-color: Canvas;
+    border-color: ButtonText;
+  }
+
+  .pin {
+    background-color: HighlightText;
+  }
+
+  .input:checked ~ .icon {
+    background-color: Highlight;
+    border-color: Highlight;
+  }
 }
