@@ -4,18 +4,17 @@ import * as React from 'react';
 import { classNames } from '@vkontakte/vkjs';
 import { mergeStyle } from '../../helpers/mergeStyle';
 import { useBooleanState } from '../../hooks/useBooleanState';
+import { useConfigDirection } from '../../hooks/useConfigDirection';
 import { useExternRef } from '../../hooks/useExternRef';
-import { useResizeObserver } from '../../hooks/useResizeObserver';
-import { useStateWithPrev } from '../../hooks/useStateWithPrev';
 import { millisecondsInSecond } from '../../lib/date';
-import { useDOM } from '../../lib/dom';
+import { isElement, useDOM } from '../../lib/dom';
 import { animationVisibilityDelayStyles } from '../../styles/animationVisibilityDelay';
 import type { CSSCustomProperties, HTMLAttributesWithRootRef } from '../../types';
 import { RootComponent } from '../RootComponent/RootComponent';
 import styles from './Skeleton.module.css';
 import stylesDelay from '../../styles/animationVisibilityDelay.module.css';
 
-const CUSTOM_PROPERTY_GRADIENT_LEFT = '--vkui_internal--skeleton_gradient_left';
+const CUSTOM_PROPERTY_GRADIENT_OFFSET = '--vkui_internal--skeleton_gradient_offset';
 
 /**
  * Синхронизирует анимацию скелетонов с помощью временных отрезков.
@@ -65,32 +64,46 @@ function useSkeletonSyncAnimation(disableAnimation: boolean, duration = 1.5) {
 }
 
 /**
- * Вычисляет позицию скелетона.
+ * Привязывает градиент к видимой области окна при прокрутке.
  */
-function useSkeletonPosition(rootRef: React.RefObject<HTMLElement | null>) {
+function useSkeletonGradientOffset(
+  rootRef: React.RefObject<HTMLElement | null>,
+  noAnimation: boolean,
+  dir: SkeletonProps['dir'],
+) {
   const { window } = useDOM();
-  const [[skeletonGradientLeft, prevSkeletonGradientLeft], setSkeletonGradientLeft] =
-    useStateWithPrev('0');
+  const configDirection = useConfigDirection();
+  const [offset, setOffset] = React.useState('0px');
 
-  const updatePosition = React.useCallback(() => {
+  React.useEffect(() => {
     const el = rootRef.current;
-    if (!el) {
+    if (!el || !window || noAnimation) {
       return;
     }
 
-    const value = -(
-      el.getBoundingClientRect().left - el.ownerDocument.body.getBoundingClientRect().left
-    );
-    const gradientValue = value === 0 ? '0' : `${value}px`;
-    if (prevSkeletonGradientLeft !== gradientValue) {
-      setSkeletonGradientLeft(gradientValue);
-    }
-  }, [prevSkeletonGradientLeft, rootRef, setSkeletonGradientLeft]);
+    const updateOffset = () => {
+      const { left, right } = el.getBoundingClientRect();
+      const isRtl = window.getComputedStyle(el).direction === 'rtl';
+      setOffset(`${isRtl ? right - window.innerWidth : -left}px`);
+    };
 
-  React.useEffect(updatePosition, [updatePosition]);
-  useResizeObserver(window, updatePosition);
+    const { ownerDocument } = el;
+    const handleScroll = ({ target }: Event) => {
+      if (target === ownerDocument || (isElement(target) && target.contains(el))) {
+        updateOffset();
+      }
+    };
 
-  return skeletonGradientLeft;
+    updateOffset();
+    ownerDocument.addEventListener('scroll', handleScroll, { capture: true, passive: true });
+    window.addEventListener('resize', updateOffset);
+    return () => {
+      ownerDocument.removeEventListener('scroll', handleScroll, true);
+      window.removeEventListener('resize', updateOffset);
+    };
+  }, [configDirection, dir, noAnimation, rootRef, window]);
+
+  return offset;
 }
 
 export interface SkeletonProps
@@ -168,7 +181,7 @@ export const Skeleton = ({
   const rootRef = useExternRef(getRootRef, refProp);
 
   const disableAnimation = !useSkeletonSyncAnimation(noAnimation, duration);
-  const skeletonGradientLeft = useSkeletonPosition(rootRef);
+  const gradientOffset = useSkeletonGradientOffset(rootRef, noAnimation, restProps.dir);
 
   const skeletonStyle: React.CSSProperties & CSSCustomProperties = {
     width,
@@ -179,7 +192,7 @@ export const Skeleton = ({
     maxInlineSize,
     borderRadius,
     margin,
-    [CUSTOM_PROPERTY_GRADIENT_LEFT]: skeletonGradientLeft,
+    [CUSTOM_PROPERTY_GRADIENT_OFFSET]: gradientOffset,
   };
 
   if (colorFrom) {
