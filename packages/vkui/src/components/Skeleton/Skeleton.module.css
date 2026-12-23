@@ -2,7 +2,7 @@
   --vkui_internal--skeleton_color_from: var(--vkui--color_skeleton_from);
   --vkui_internal--skeleton_color_to: var(--vkui--color_skeleton_to);
   --vkui_internal--skeleton_animation_duration: 1.5s;
-  --vkui_internal--skeleton_gradient_left: 0;
+  --vkui_internal--skeleton_gradient_offset: 0px;
 
   position: relative;
   display: inline-flex;
@@ -28,7 +28,7 @@
 .host::before {
   position: absolute;
   inset-block-start: 0;
-  inset-inline-start: var(--vkui_internal--skeleton_gradient_left);
+  inset-inline-start: var(--vkui_internal--skeleton_gradient_offset);
   inline-size: 100vw;
   block-size: 100%;
   content: ' ';

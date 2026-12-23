@@ -1,0 +1,79 @@
+.scrollContainer {
+  inline-size: 100%;
+  overflow: auto;
+}
+
+.frame {
+  inline-size: max-content;
+  padding: 40px;
+  background-color: var(--vkui--color_background);
+  border-radius: 32px;
+}
+
+.table {
+  --documentation-shape-column-width: 52px;
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- Цвет аннотаций в макете Figma. */
+  --documentation-label-color: rgb(102, 79, 221);
+
+  border-spacing: 0;
+  border-collapse: separate;
+}
+
+.shapeColumn {
+  inline-size: var(--documentation-shape-column-width);
+}
+
+.sizeColumn {
+  inline-size: 120px;
+}
+
+.columnLabel,
+.rowLabel {
+  font-family: var(--vkui--font_footnote--font_family--regular);
+  font-size: 13px;
+  font-weight: var(--vkui--font_weight_base2);
+  line-height: 18px;
+  color: var(--documentation-label-color);
+}
+
+.columnLabel {
+  padding-block: 4px 12px;
+  padding-inline: 0;
+  text-align: center;
+}
+
+.rowLabel {
+  padding-block: 0;
+  padding-inline: 0 12px;
+  vertical-align: middle;
+  text-align: end;
+}
+
+.samples {
+  position: relative;
+}
+
+.samples::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--documentation-shape-column-width) 0;
+  pointer-events: none;
+  content: '';
+  border: 1px dashed var(--documentation-label-color);
+  border-start-start-radius: 5px;
+  border-start-end-radius: 5px;
+}
+
+.row {
+  block-size: 120px;
+}
+
+.cell {
+  padding: 0;
+  vertical-align: middle;
+}
+
+.cell .skeleton {
+  display: block;
+  margin-inline: auto;
+}

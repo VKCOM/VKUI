@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import { baselineComponent } from '../../testing/utils';
 import { Skeleton, type SkeletonProps } from './Skeleton';
 import styles from './Skeleton.module.css';
@@ -58,5 +58,26 @@ describe('Skeleton', () => {
     render(<Skeleton visibilityDelay={200} />);
 
     expect(document.querySelector(`.${stylesDelay.visibilityDelay}`)).not.toBeNull();
+  });
+
+  it('should update the gradient offset when a scroll container moves the skeleton', () => {
+    render(
+      <div data-testid="scroller">
+        <Skeleton data-testid="skeleton" />
+      </div>,
+    );
+
+    const scroller = screen.getByTestId('scroller');
+    const skeleton = screen.getByTestId('skeleton');
+    const getRect = vi.spyOn(skeleton, 'getBoundingClientRect');
+    const property = '--vkui_internal--skeleton_gradient_offset';
+
+    getRect.mockReturnValue(new DOMRect(2024, 0, 96, 96));
+    fireEvent.scroll(scroller);
+    expect(skeleton.style.getPropertyValue(property)).toBe('-2024px');
+
+    getRect.mockReturnValue(new DOMRect(652, 0, 96, 96));
+    fireEvent.scroll(scroller);
+    expect(skeleton.style.getPropertyValue(property)).toBe('-652px');
   });
 });
