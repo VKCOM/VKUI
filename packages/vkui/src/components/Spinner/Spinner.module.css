@@ -4,9 +4,22 @@
   justify-content: center;
   inline-size: 100%;
   block-size: 100%;
-  color: var(--vkui--color_icon_medium);
+  color: var(--vkui--color_icon_primary);
 }
 
 .noColor {
   color: currentColor;
+}
+
+.arcGradient {
+  inline-size: 100%;
+  block-size: 100%;
+  background: conic-gradient(from 90deg, currentColor, transparent 72deg, currentColor);
+}
+
+@media (forced-colors: active) {
+  .arcGradient {
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
 }

@@ -15,7 +15,7 @@ export interface PanelSpinnerProps extends SpinnerProps {
 // eslint-disable-next-line react/display-name -- используется defineComponentDisplayNames
 export const PanelSpinner = React.memo(
   ({ height = 96, style, ...restProps }: PanelSpinnerProps) => (
-    <Spinner size="m" {...restProps} style={{ height, ...style }} />
+    <Spinner size={24} {...restProps} style={{ height, ...style }} />
   ),
 );
 
