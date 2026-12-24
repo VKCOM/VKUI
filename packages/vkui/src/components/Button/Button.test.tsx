@@ -9,6 +9,43 @@ const button = () => screen.getByTestId('custom-btn');
 describe('Button', () => {
   baselineComponent((props) => <Button {...props}>Button</Button>);
 
+  it('accepts an indicator without changing the accessible name or forwarding it to the DOM', () => {
+    render(
+      <ButtonTest onlyIcon indicator aria-label="Уведомления: есть новые">
+        <svg aria-hidden="true" />
+      </ButtonTest>,
+    );
+
+    expect(screen.getByRole('button', { name: 'Уведомления: есть новые' })).toBe(button());
+    expect(button()).not.toHaveAttribute('indicator');
+  });
+
+  it('renders a zero counter between the label and after content', () => {
+    render(
+      <ButtonTest before="Before" counter={0} after="After">
+        Label
+      </ButtonTest>,
+    );
+
+    expect(button()).toHaveTextContent('BeforeLabel0After');
+    expect(screen.getByText('0')).toBeVisible();
+    expect(button()).not.toHaveAttribute('counter');
+  });
+
+  it.each([undefined, null, false])('does not render an empty counter (%s)', (counter) => {
+    render(<ButtonTest counter={counter}>Label</ButtonTest>);
+
+    expect(screen.getByTestId('children').parentElement?.childElementCount).toBe(1);
+    expect(button()).toHaveTextContent('Label');
+  });
+
+  it('accepts custom counter content', () => {
+    render(<ButtonTest counter={<span aria-label="3 notifications">3</span>}>Label</ButtonTest>);
+
+    expect(screen.getByLabelText('3 notifications')).toBeVisible();
+    expect(button()).toHaveTextContent('Label3');
+  });
+
   it('Component: Button is handled as a native button', () => {
     render(<ButtonTest>Native Button</ButtonTest>);
     expect(button().tagName.toLowerCase()).toMatch('button');

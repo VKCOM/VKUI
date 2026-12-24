@@ -4,8 +4,17 @@ test('ButtonGroup', async ({
   mount,
   expectScreenshotClippedToContent,
   componentPlaygroundProps,
+  platform,
 }) => {
-  await mount('ButtonGroupPlayground', componentPlaygroundProps);
+  await mount(
+    'ButtonGroupPlayground',
+    platform === 'vkcom'
+      ? {
+          ...componentPlaygroundProps,
+          adaptivityProviderProps: { viewWidth: ViewWidth.SMALL_TABLET },
+        }
+      : componentPlaygroundProps,
+  );
   await expectScreenshotClippedToContent();
 });
 

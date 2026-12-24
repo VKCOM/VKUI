@@ -28,7 +28,7 @@ return (
     <Panel id="panel-1">
       <PanelHeader>Экран 1</PanelHeader>
       <Placeholder stretched>
-        <Button appearance="positive" onClick={() => setActivePanel('panel-2')}>
+        <Button appearance="custom" appearanceCustomColor="var(--vkui--color_background_positive)" onClick={() => setActivePanel('panel-2')}>
           Перейти к Экрану 2
         </Button>
       </Placeholder>
@@ -37,10 +37,10 @@ return (
       <PanelHeader>Экран 2</PanelHeader>
       <Placeholder stretched>
         <ButtonGroup mode="vertical" align="center">
-          <Button appearance="positive" onClick={() => setActivePanel('panel-3')}>
+          <Button appearance="custom" appearanceCustomColor="var(--vkui--color_background_positive)" onClick={() => setActivePanel('panel-3')}>
             Перейти к Экрану 3
           </Button>
-          <Button appearance="negative" onClick={() => setActivePanel('panel-1')}>
+          <Button appearance="custom" appearanceCustomColor="var(--vkui--color_background_negative)" onClick={() => setActivePanel('panel-1')}>
             Вернуться к Экрану 1
           </Button>
         </ButtonGroup>
@@ -50,10 +50,10 @@ return (
       <PanelHeader>Экран 3</PanelHeader>
       <Placeholder stretched>
         <ButtonGroup mode="vertical" align="center">
-          <Button appearance="negative" onClick={() => setActivePanel('panel-1')}>
+          <Button appearance="custom" appearanceCustomColor="var(--vkui--color_background_negative)" onClick={() => setActivePanel('panel-1')}>
             Вернуться к Экрану 1
           </Button>
-          <Button appearance="negative" onClick={() => setActivePanel('panel-2')}>
+          <Button appearance="custom" appearanceCustomColor="var(--vkui--color_background_negative)" onClick={() => setActivePanel('panel-2')}>
             Вернуться к Экрану 2
           </Button>
         </ButtonGroup>

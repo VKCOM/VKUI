@@ -389,7 +389,7 @@ export const Snackbar: React.FC<SnackbarProps> & { Basic: typeof Basic } = ({
                   mode === 'dark'
                     ? /* istanbul ignore next: проверяется в e2e */
                       'overlay'
-                    : 'accent'
+                    : 'neutral'
                 }
                 size="s"
                 onClick={handleActionClick}

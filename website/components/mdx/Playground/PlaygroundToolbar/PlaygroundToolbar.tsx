@@ -26,6 +26,7 @@ export function PlaygroundToolbar({ code, codeVisible, setCodeVisible }: Playgro
         <ThemePicker className={styles.themePicker} />
         <ColorSchemePicker />
         <Button
+          onlyIcon
           size="s"
           mode="secondary"
           appearance="neutral"
@@ -36,6 +37,7 @@ export function PlaygroundToolbar({ code, codeVisible, setCodeVisible }: Playgro
           aria-label="Открыть в StackBlitz"
         />
         <Button
+          onlyIcon
           size="s"
           mode="secondary"
           appearance="neutral"
@@ -46,6 +48,7 @@ export function PlaygroundToolbar({ code, codeVisible, setCodeVisible }: Playgro
           aria-label="Открыть в CodeSandbox"
         />
         <Button
+          onlyIcon
           size="s"
           mode="secondary"
           appearance="neutral"

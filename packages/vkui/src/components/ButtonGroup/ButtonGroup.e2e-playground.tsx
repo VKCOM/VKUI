@@ -24,32 +24,26 @@ export const ButtonGroupPlayground = (props: ComponentPlaygroundProps) => {
     >
       {({ mode, gap, stretched, style, children }: ButtonGroupProps) => (
         <ButtonGroup mode="vertical" gap={gap} stretched={stretched} style={style}>
-          <Button size="l" appearance="accent" stretched>
+          <Button size="l" stretched>
             {children || 'Разрешить'}
           </Button>
-          <Button size="l" appearance="accent" stretched>
+          <Button size="l" stretched>
             Завершить
           </Button>
           <ButtonGroup mode="vertical" gap={gap} stretched>
             <ButtonGroup mode={mode} gap={gap} stretched>
-              <Button size="l" appearance="negative" stretched>
+              <Button size="l" stretched>
                 {children || 'Не сейчас'}
               </Button>
-              <Button size="l" appearance="positive" stretched>
+              <Button size="l" stretched>
                 Продолжить
               </Button>
             </ButtonGroup>
             <ButtonGroup mode="horizontal" gap="space" stretched={stretched}>
-              <Button
-                size="l"
-                appearance="accent"
-                mode="tertiary"
-                before={<Icon24Attach />}
-                stretched
-              >
+              <Button size="l" before={<Icon24Attach />} stretched>
                 Прикрепить файл
               </Button>
-              <Button size="l" appearance="accent" before={<Icon24Add />} />
+              <Button size="l" onlyIcon before={<Icon24Add />} />
             </ButtonGroup>
           </ButtonGroup>
         </ButtonGroup>
@@ -71,19 +65,11 @@ export const ButtonGroupWithAlignPlayground = (props: ComponentPlaygroundProps) 
     >
       {({ mode, align }: ButtonGroupProps) => (
         <ButtonGroup mode={mode} align={align} style={{ width: '100%' }}>
-          <Button size="l" appearance="accent">
-            Разрешить
-          </Button>
-          <Button size="l" appearance="accent">
-            Завершить
-          </Button>
+          <Button size="l">Разрешить</Button>
+          <Button size="l">Завершить</Button>
           <ButtonGroup>
-            <Button size="l" appearance="negative">
-              Не сейчас
-            </Button>
-            <Button size="l" appearance="positive">
-              Продолжить
-            </Button>
+            <Button size="l">Не сейчас</Button>
+            <Button size="l">Продолжить</Button>
           </ButtonGroup>
         </ButtonGroup>
       )}
