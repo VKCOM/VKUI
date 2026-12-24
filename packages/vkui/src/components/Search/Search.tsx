@@ -441,11 +441,9 @@ export const Search = ({
       {hasAfter && (
         <div className={styles.after}>
           <Button
-            mode="tertiary"
+            mode="link"
             size="m"
             focusVisibleMode="inside"
-            hoverMode="opacity"
-            activeMode="opacity"
             onClick={onCancel}
             onFocus={setFocusedTrue}
             onBlur={setFocusedFalse}

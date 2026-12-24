@@ -1,7 +1,6 @@
 import { Icon12Add, Icon12Tag, Icon16Add, Icon24Camera } from '@vkontakte/icons';
 import { ComponentPlayground, type ComponentPlaygroundProps } from '@vkui-e2e/playground-helpers';
 import { ButtonGroup } from '../ButtonGroup/ButtonGroup';
-import { Counter } from '../Counter/Counter';
 import { Button, type ButtonProps } from './Button';
 
 export const ButtonPlayground = (props: ComponentPlaygroundProps) => {
@@ -10,7 +9,7 @@ export const ButtonPlayground = (props: ComponentPlaygroundProps) => {
       {...props}
       propSets={[
         {
-          mode: ['primary', 'secondary', 'tertiary', 'outline', 'link'],
+          mode: ['primary', 'secondary', 'outline', 'link'],
           disabled: [undefined, true],
         },
         {
@@ -31,31 +30,31 @@ export const ButtonPlayground = (props: ComponentPlaygroundProps) => {
         {
           mode: ['primary'],
           before: [undefined, <Icon24Camera key="icon-24" />],
-          after: [<Counter key="counter">16</Counter>],
+          counter: [16],
           size: ['l'],
           $adaptivity: 'y',
         },
         {
           mode: ['outline'],
           before: [undefined, <Icon24Camera key="icon-24" />],
-          after: [<Counter key="counter">16</Counter>],
+          counter: [16],
           size: ['l'],
         },
         {
           mode: ['primary', 'secondary'],
           before: [<Icon24Camera key="icon-24" />],
-          after: [<Counter key="counter">16</Counter>],
+          counter: [16],
           size: ['s', 'm', 'l'],
           disableSpinnerAnimation: [true],
           loading: [true],
         },
         {
-          mode: ['primary', 'secondary', 'tertiary', 'outline', 'link'],
-          appearance: ['accent', 'positive', 'negative', 'neutral', 'overlay', 'accent-invariable'],
+          mode: ['primary', 'secondary', 'outline', 'link'],
+          appearance: ['neutral', 'overlay', 'custom'],
         },
         {
           mode: ['primary'],
-          appearance: ['accent'],
+          appearance: ['neutral'],
           size: ['s', 'm', 'l'],
           $adaptivity: 'y',
         },
@@ -84,10 +83,15 @@ export const ButtonWithCounterPlayground = (props: ComponentPlaygroundProps) => 
       {...props}
       propSets={[
         {
-          mode: ['primary', 'secondary', 'tertiary', 'outline', 'link'],
-          appearance: ['accent', 'positive', 'negative', 'neutral', 'overlay', 'accent-invariable'],
-          size: ['l'],
-          after: [<Counter key="counter">16</Counter>],
+          mode: ['primary', 'secondary', 'outline', 'link'],
+          appearance: ['neutral', 'overlay', 'custom'],
+          size: ['s', 'm', 'l'],
+          counter: [16],
+        },
+        {
+          size: ['s', 'm', 'l'],
+          counter: [0],
+          after: [<Icon16Add key="after" />],
         },
       ]}
     >
@@ -105,6 +109,18 @@ export const ButtonWithCounterPlayground = (props: ComponentPlaygroundProps) => 
     </ComponentPlayground>
   );
 };
+
+export const ButtonLoadingPlayground = () => (
+  <>
+    <Button loading>Animated</Button>
+    <Button loading disableSpinnerAnimation>
+      Static
+    </Button>
+    <Button loading mode="link">
+      Link
+    </Button>
+  </>
+);
 
 export const ButtonWithPaddingsPlayground = (props: ComponentPlaygroundProps) => {
   return (
@@ -126,8 +142,8 @@ export const ButtonWithPaddingsPlayground = (props: ComponentPlaygroundProps) =>
     >
       {(props: ButtonProps) => (
         <div style={{ display: 'flex', flexWrap: 'wrap' }}>
-          {(['primary', 'secondary', 'tertiary', 'outline', 'link'] as const).map((mode) => (
-            <Button key={mode} {...props} mode={mode} />
+          {(['primary', 'secondary', 'outline', 'link'] as const).map((mode) => (
+            <Button key={mode} {...props} mode={mode} onlyIcon />
           ))}
         </div>
       )}
@@ -141,10 +157,10 @@ export const ButtonWithStatePlayground = (props: ComponentPlaygroundProps) => {
       {...props}
       propSets={[
         {
-          mode: ['primary', 'secondary', 'tertiary', 'outline', 'link'],
-          appearance: ['accent', 'positive', 'negative', 'neutral', 'overlay', 'accent-invariable'],
+          mode: ['primary', 'secondary', 'outline', 'link'],
+          appearance: ['neutral', 'overlay', 'custom'],
           before: [<Icon24Camera key="icon-24" />],
-          after: [<Counter key="counter">16</Counter>],
+          counter: [16],
         },
       ]}
     >

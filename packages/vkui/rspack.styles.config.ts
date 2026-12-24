@@ -37,6 +37,10 @@ const config: rspack.Configuration = {
   module: {
     rules: [
       {
+        test: /\.svg$/,
+        type: 'asset/inline',
+      },
+      {
         sideEffects: true,
         test: /\.[jt]sx?$/,
         exclude: /node_modules/,

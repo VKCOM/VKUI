@@ -2,13 +2,13 @@
 
 import * as React from 'react';
 import { classNames, hasReactNode } from '@vkontakte/vkjs';
+import { mergeStyle } from '../../helpers/mergeStyle';
 import { useAdaptivity } from '../../hooks/useAdaptivity';
+import { useColorScheme } from '../../hooks/useColorScheme';
 import { useRootRef } from '../../hooks/useExternRef';
-import { usePlatform } from '../../hooks/usePlatform';
-import type { Elevation, HasAlign } from '../../types';
+import type { CSSCustomProperties, Elevation, HasAlign } from '../../types';
+import { Clickable, type ClickableProps } from '../Clickable/Clickable';
 import { Spinner } from '../Spinner/Spinner';
-import { Tappable, type TappableOmitProps } from '../Tappable/Tappable';
-import '../Tappable/Tappable.module.css';
 import '../Spinner/Spinner.module.css';
 import styles from './Button.module.css';
 
@@ -28,18 +28,14 @@ const stylesSize = {
 const stylesMode = {
   primary: styles.modePrimary,
   secondary: styles.modeSecondary,
-  tertiary: styles.modeTertiary,
   outline: styles.modeOutline,
   link: styles.modeLink,
 };
 
 const stylesAppearance = {
-  'accent': styles.appearanceAccent,
-  'positive': styles.appearancePositive,
-  'negative': styles.appearanceNegative,
-  'neutral': styles.appearanceNeutral,
-  'overlay': styles.appearanceOverlay,
-  'accent-invariable': styles.appearanceAccentInvariable,
+  neutral: styles.appearanceNeutral,
+  overlay: styles.appearanceOverlay,
+  custom: styles.appearanceCustom,
 };
 
 const stylesAlign = {
@@ -56,24 +52,24 @@ export interface VKUIButtonProps extends HasAlign {
   /**
    * Режим отображения кнопки.
    */
-  mode?: 'primary' | 'secondary' | 'tertiary' | 'outline' | 'link' | undefined;
+  mode?: 'primary' | 'secondary' | 'outline' | 'link' | undefined;
   /**
    * Цветовая схема кнопки.
+   * @default 'neutral'
    */
-  appearance?:
-    | 'accent'
-    | 'positive'
-    | 'negative'
-    | 'neutral'
-    | 'overlay'
-    | 'accent-invariable'
-    | undefined;
+  appearance?: 'neutral' | 'overlay' | 'custom' | undefined;
+  /**
+   * Пользовательский цвет кнопки при `appearance="custom"`.
+   * @default 'var(--vkui--color_accent_purple)'
+   */
+  appearanceCustomColor?: string | undefined;
   /**
    * Размер кнопки.
    */
   size?: 's' | 'm' | 'l' | undefined;
   /**
    * Растягивает кнопку на всю ширину контейнера.
+   * Доступно для размеров `m` и `l`.
    */
   stretched?: boolean | undefined;
   /**
@@ -85,7 +81,23 @@ export interface VKUIButtonProps extends HasAlign {
    */
   after?: React.ReactNode | undefined;
   /**
-   * Включает состояние загрузки (отображает спиннер).
+   * Счётчик между основным содержимым и `after`.
+   * Значение `0` отображается.
+   */
+  counter?: React.ReactNode | undefined;
+  /**
+   * Указывает, что кнопка отображает только иконку.
+   * Иконку можно передать через `children`, `before` или `after`.
+   */
+  onlyIcon?: boolean | undefined;
+  /**
+   * Показывает красную точку в верхнем углу иконки со стороны конца строки.
+   * Доступно только при `onlyIcon={true}`. Скрывается во время загрузки.
+   * Укажите смысл индикатора в доступном имени кнопки через `aria-label`.
+   */
+  indicator?: boolean | undefined;
+  /**
+   * Включает состояние загрузки.
    *
    * ⚠️ **Важно для доступности**: При использовании `loading={true}` компонент автоматически
    * устанавливает `aria-label` в значение `loadingLabel` (по умолчанию "Загрузка..."),
@@ -106,7 +118,7 @@ export interface VKUIButtonProps extends HasAlign {
    */
   loadingLabel?: string | undefined;
   /**
-   * Отключает анимацию спиннера загрузки.
+   * Показывает статический спиннер во время загрузки.
    */
   disableSpinnerAnimation?: boolean | undefined;
   /**
@@ -119,7 +131,9 @@ export interface VKUIButtonProps extends HasAlign {
   elevation?: Elevation | undefined;
 }
 
-export interface ButtonProps extends Omit<TappableOmitProps, 'size'>, VKUIButtonProps {}
+export interface ButtonProps
+  extends Omit<ClickableProps, 'DefaultComponent' | 'baseClassName' | 'baseStyle' | 'size'>,
+    VKUIButtonProps {}
 
 /**
  * @see https://vkui.io/components/button
@@ -127,12 +141,16 @@ export interface ButtonProps extends Omit<TappableOmitProps, 'size'>, VKUIButton
 export const Button = ({
   size = 's',
   mode = 'primary',
-  appearance = 'accent',
+  appearance = 'neutral',
+  appearanceCustomColor,
   stretched = false,
   align = 'center',
   children,
   before,
   after,
+  counter,
+  onlyIcon = false,
+  indicator = false,
   getRootRef: getRootRefProp,
   ref: refProp,
   loading,
@@ -144,14 +162,21 @@ export const Button = ({
   href,
   'aria-label': ariaLabelProp,
   elevation,
+  style,
   ...restProps
 }: ButtonProps): React.ReactNode => {
   const getRootRef = useRootRef(getRootRefProp, refProp);
-  const hasIconOnly = !children && Boolean(after) !== Boolean(before);
+  const isStretched = stretched && size !== 's';
+  const hasNeutralBackground = mode === 'primary' && appearance === 'neutral';
+  const appearanceCustomStyle: (React.CSSProperties & CSSCustomProperties) | undefined =
+    appearance === 'custom' && appearanceCustomColor !== undefined
+      ? { '--vkui_internal--button_custom_color': appearanceCustomColor }
+      : undefined;
   const { density = 'none' } = useAdaptivity();
-  const platform = usePlatform();
+  const colorScheme = useColorScheme();
 
   const isDisabled = disabled || loading;
+  const hasAnimatedLoader = loading && mode !== 'link' && !disableSpinnerAnimation;
   const hasHref = href !== undefined;
 
   const ariaLabel = loading ? loadingLabel : ariaLabelProp;
@@ -174,20 +199,22 @@ export const Button = ({
       return {
         Component: 'button' as const,
         disabled,
+        type: 'button' as const,
       };
     }
   }, [disabled, hasHref, href, isDisabled]);
 
   return (
-    <Tappable
-      hoverMode={styles.hover}
-      activeMode={styles.active}
+    <Clickable
+      hoverClassName={styles.hover}
+      activeClassName={styles.active}
       focusVisibleMode="outside"
       aria-busy={loading}
       hasHover={!loading}
       hasActive={!loading}
       {...buttonProps}
       {...restProps}
+      style={mergeStyle(style, appearanceCustomStyle)}
       aria-label={ariaLabel}
       onClick={isDisabled ? undefined : onClick}
       baseClassName={classNames(
@@ -195,18 +222,25 @@ export const Button = ({
         stylesSize[size],
         stylesMode[mode],
         stylesAppearance[appearance],
+        colorScheme === 'dark' && styles.dark,
         align !== 'center' && stylesAlign[align],
         density !== 'compact' && densityClassNames[density],
-        platform === 'ios' && styles.ios,
-        stretched && styles.stretched,
-        hasIconOnly && !stretched && styles.singleIcon,
+        isStretched && styles.stretched,
+        onlyIcon && !isStretched && styles.singleIcon,
         loading && styles.loading,
+        hasAnimatedLoader && styles.animatedLoading,
         rounded && styles.rounded,
         disabled && styles.disabled,
         elevation && stylesElevation[elevation],
       )}
       getRootRef={getRootRef}
     >
+      {hasNeutralBackground && <span className={styles.background} aria-hidden="true" />}
+      {hasAnimatedLoader && (
+        <span className={styles.loader} aria-hidden="true">
+          <span className={styles.loaderPulse} />
+        </span>
+      )}
       {loading && (
         <Spinner
           size={size === 's' ? 's' : 'm'}
@@ -216,7 +250,10 @@ export const Button = ({
           aria-hidden="true"
         />
       )}
-      <span className={styles.in}>
+      <span
+        className={classNames(styles.in, onlyIcon && indicator && styles.indicator)}
+        aria-hidden={loading || undefined}
+      >
         {hasReactNode(before) && (
           <span
             className={styles.before}
@@ -234,6 +271,7 @@ export const Button = ({
             {children}
           </span>
         )}
+        {hasReactNode(counter) && <span className={styles.counter}>{counter}</span>}
         {hasReactNode(after) && (
           <span
             className={styles.after}
@@ -244,6 +282,6 @@ export const Button = ({
           </span>
         )}
       </span>
-    </Tappable>
+    </Clickable>
   );
 };

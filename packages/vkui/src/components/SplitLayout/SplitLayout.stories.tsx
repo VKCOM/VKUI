@@ -162,7 +162,7 @@ export const Playground: Story = ({ children, ...restProps }: SplitLayoutProps) 
                 <Placeholder
                   icon={<Icon56MessageReadOutline />}
                   action={
-                    <Button size="m" mode="tertiary">
+                    <Button size="m" mode="link">
                       Показать все сообщения
                     </Button>
                   }

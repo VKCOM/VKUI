@@ -51,9 +51,10 @@ export function Navbar({ logo, logoHref, additionalItems }: NavbarProps): React.
         <nav className={styles.navbar} aria-label="Главная навигация">
           <Flex align="center">
             <Button
+              onlyIcon
               size="l"
               before={<Icon24MenuOutline />}
-              mode="tertiary"
+              mode="secondary"
               appearance="neutral"
               className={styles.menuButton}
               aria-label="Меню"
@@ -135,7 +136,7 @@ function NavBarLink({ title, href, ...restProps }: NavBarLinkProps) {
     : { Component: NextLink };
 
   return (
-    <Button size="l" mode="tertiary" appearance="neutral" href={href} {...ownProps} {...restProps}>
+    <Button size="l" mode="secondary" appearance="neutral" href={href} {...ownProps} {...restProps}>
       {title}
     </Button>
   );

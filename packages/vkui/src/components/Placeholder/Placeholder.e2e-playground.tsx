@@ -9,14 +9,14 @@ const propsPlaceholder = {
   action: [
     <ButtonGroup key="button-group" mode="vertical" align="center">
       <Button size="m">Button</Button>
-      <Button size="m" mode="tertiary">
+      <Button size="m" mode="link">
         Button
       </Button>
     </ButtonGroup>,
     <Button key="button" size="m">
       Button
     </Button>,
-    <Button key="button" size="m" mode="tertiary">
+    <Button key="button" size="m" mode="link">
       Button
     </Button>,
     undefined,
@@ -50,14 +50,14 @@ export const PlaceholderPlayground = (props: ComponentPlaygroundProps) => {
           action: [
             <ButtonGroup key="button-group" mode="vertical">
               <Button size="m">Button</Button>
-              <Button size="m" mode="tertiary">
+              <Button size="m" mode="link">
                 Button
               </Button>
             </ButtonGroup>,
             <Button key="button" size="m">
               Button
             </Button>,
-            <Button key="button" size="m" mode="tertiary">
+            <Button key="button" size="m" mode="link">
               Button
             </Button>,
           ],

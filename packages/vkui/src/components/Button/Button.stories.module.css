@@ -1,0 +1,286 @@
+.scrollContainer {
+  inline-size: 100%;
+  overflow: auto;
+}
+
+.frame {
+  box-sizing: border-box;
+  inline-size: 1140px;
+  min-block-size: 1426px;
+  padding-block: 98px 94px;
+  padding-inline: 98px;
+  background-color: var(--vkui--color_background_content);
+}
+
+.section {
+  --documentation-caption-gap: 36px;
+  --documentation-heading-gap: 36px;
+  --documentation-small-row-gap: 63px;
+
+  table-layout: fixed;
+  border-spacing: 0;
+}
+
+.primary {
+  inline-size: 940px;
+}
+
+.overlay {
+  --documentation-caption-gap: 33px;
+  --documentation-heading-gap: 39px;
+  --documentation-small-row-gap: 61px;
+
+  inline-size: 852px;
+  margin-block-start: 76px;
+}
+
+.custom {
+  --documentation-caption-gap: 34px;
+  --documentation-heading-gap: 39px;
+  --documentation-small-row-gap: 60px;
+
+  inline-size: 852px;
+  margin-block-start: 75px;
+}
+
+.caption {
+  padding-block-end: var(--documentation-caption-gap);
+  text-align: start;
+}
+
+.badge {
+  color: var(--vkui--color_text_primary);
+  background-color: var(--vkui--color_background_secondary);
+}
+
+.sizeColumn {
+  inline-size: 112px;
+}
+
+.stateColumn {
+  inline-size: 148px;
+}
+
+.skeletonColumn {
+  inline-size: 88px;
+}
+
+.columnLabel,
+.rowLabel {
+  padding: 0;
+  font-family: var(--vkui--font_footnote--font_family--regular);
+  font-size: 12px;
+  font-weight: var(--vkui--font_weight_base2);
+  line-height: 16px;
+  color: var(--vkui--color_text_secondary);
+  text-align: start;
+  letter-spacing: -0.08px;
+}
+
+.columnLabel {
+  padding-block-end: var(--documentation-heading-gap);
+}
+
+.rowLabel {
+  padding-inline-start: 14px;
+  vertical-align: middle;
+}
+
+.cell {
+  padding: 0;
+  vertical-align: middle;
+}
+
+.large .cell,
+.large .rowLabel {
+  padding-block-end: 64px;
+}
+
+.medium .cell,
+.medium .rowLabel {
+  padding-block-end: var(--documentation-small-row-gap);
+}
+
+.skeleton {
+  vertical-align: middle;
+  background-image: linear-gradient(
+    90deg,
+    var(--vkui--color_skeleton_from),
+    var(--vkui--color_skeleton_to)
+  );
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: clip;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.overviewFrame {
+  --documentation-cell-width: 168px;
+  --documentation-cell-padding: 20px;
+  --documentation-frame-width: 3996px;
+  --documentation-stub-size: 16px;
+
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- Figma annotation color, independent of Button appearance tokens. */
+  --documentation-label-color: rgb(102, 79, 221);
+
+  box-sizing: border-box;
+  inline-size: var(--documentation-frame-width);
+  min-block-size: 850px;
+  padding: 40px;
+  background-color: var(--vkui--color_background_content);
+}
+
+.overviewMedium {
+  --documentation-cell-padding: 8px;
+  --documentation-stub-size: 20px;
+}
+
+.overviewLarge {
+  --documentation-cell-width: 200px;
+  --documentation-cell-padding: 8px;
+  --documentation-frame-width: 4668px;
+  --documentation-stub-size: 24px;
+}
+
+.overviewTable {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  border-collapse: separate;
+}
+
+.overviewDisabledColumn {
+  inline-size: 114px;
+}
+
+.overviewContentColumn {
+  inline-size: 96px;
+}
+
+.overviewDescriptionColumn {
+  inline-size: 178px;
+}
+
+.overviewCornerHeader {
+  padding: 0;
+}
+
+.overviewGroupHeader {
+  position: relative;
+  box-sizing: border-box;
+  block-size: 48px;
+  padding-block: 4px 0;
+  padding-inline: 0;
+  font-size: 13px;
+  font-weight: var(--vkui--font_weight_base2);
+  line-height: 18px;
+  vertical-align: top;
+  color: var(--documentation-label-color);
+  text-align: center;
+}
+
+.overviewGroupHeader::after {
+  position: absolute;
+  inset-block-start: 30px;
+  inset-inline: 4px;
+  box-sizing: border-box;
+  block-size: 14px;
+  content: '';
+  border-block-start: 1px solid var(--documentation-label-color);
+  border-inline: 1px solid var(--documentation-label-color);
+  border-start-start-radius: 5px;
+  border-start-end-radius: 5px;
+}
+
+.overviewModeHeader {
+  box-sizing: border-box;
+  block-size: 34px;
+  padding-block: 4px 0;
+  padding-inline: 0;
+  font-size: 13px;
+  font-weight: var(--vkui--font_weight_base2);
+  line-height: 18px;
+  vertical-align: top;
+  color: var(--documentation-label-color);
+  text-align: center;
+}
+
+.overviewRow {
+  block-size: 80px;
+}
+
+.overviewRowGroup,
+.overviewRowDescription {
+  padding-block: 0;
+  font-size: 13px;
+  font-weight: var(--vkui--font_weight_base2);
+  line-height: 18px;
+  vertical-align: middle;
+  color: var(--documentation-label-color);
+}
+
+.overviewRowGroup {
+  position: relative;
+  padding-inline: 4px 26px;
+  text-align: end;
+}
+
+.overviewRowGroup::after {
+  position: absolute;
+  inset-block: 0 8px;
+  inset-inline-end: 4px;
+  box-sizing: border-box;
+  inline-size: 14px;
+  content: '';
+  border-block: 1px solid var(--documentation-label-color);
+  border-inline-start: 1px solid var(--documentation-label-color);
+  border-start-start-radius: 5px;
+  border-end-start-radius: 5px;
+}
+
+.overviewRowDescription {
+  padding-inline: 4px 12px;
+  text-align: start;
+}
+
+.overviewCell {
+  box-sizing: border-box;
+  inline-size: var(--documentation-cell-width);
+  block-size: 80px;
+  padding-block: 0;
+  padding-inline: var(--documentation-cell-padding);
+  vertical-align: middle;
+  text-align: center;
+}
+
+.overviewOverlayCell {
+  background-color: #000;
+}
+
+.overviewButtonCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 80px;
+}
+
+.overviewStubIcon {
+  display: block;
+  flex: none;
+  forced-color-adjust: none;
+}
+
+.overviewIconButton {
+  position: relative;
+  display: inline-flex;
+}
+
+.overviewIconButtonFilled {
+  justify-content: center;
+  inline-size: 100%;
+}

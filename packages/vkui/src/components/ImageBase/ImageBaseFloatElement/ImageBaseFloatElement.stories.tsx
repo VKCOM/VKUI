@@ -36,7 +36,7 @@ const ContextMenu = () => {
         </div>
       )}
     >
-      <Button mode="primary" after={<Icon16MoreHorizontal />}></Button>
+      <Button mode="primary" onlyIcon after={<Icon16MoreHorizontal />}></Button>
     </Popover>
   );
 };

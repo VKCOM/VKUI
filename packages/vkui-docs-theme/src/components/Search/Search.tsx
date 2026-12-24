@@ -31,6 +31,7 @@ export function Search(props: SearchProps) {
   return (
     <>
       <Button
+        onlyIcon
         size="l"
         aria-label="Поиск"
         mode="secondary"

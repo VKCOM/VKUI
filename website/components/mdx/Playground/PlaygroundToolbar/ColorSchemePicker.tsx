@@ -19,6 +19,7 @@ export function ColorSchemePicker() {
 
   return (
     <Button
+      onlyIcon
       size="s"
       mode="secondary"
       appearance="neutral"
