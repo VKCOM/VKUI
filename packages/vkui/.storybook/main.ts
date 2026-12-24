@@ -61,9 +61,21 @@ const config: StorybookConfig = {
   framework: getGlobalAddonPath('@storybook/react-vite'),
   viteFinal: async (config) => {
     const { mergeConfig } = await import('vite');
+    const { default: reactDocgenTypescript } = await import(
+      '@joshwooding/vite-plugin-react-docgen-typescript'
+    );
     const packageJSON = JSON.parse(readFileSync('./package.json', 'utf-8'));
 
     return mergeConfig(config, {
+      plugins: [
+        reactDocgenTypescript({
+          tsconfigPath: fileURLToPath(new URL('../tsconfig.docgen.json', import.meta.url)),
+          include: ['src/**/*.tsx', 'website/**/*.tsx', '../storybook-addons/src/**/*.tsx'],
+          shouldExtractLiteralValuesFromEnum: true,
+          shouldRemoveUndefinedFromOptional: true,
+          savePropValueAsString: true,
+        }),
+      ],
       define: {
         __DOCS_BASE_URL__: JSON.stringify(packageJSON.homepage),
         __COMPONENTS_SOURCE_BASE_URL__: JSON.stringify(
@@ -73,17 +85,12 @@ const config: StorybookConfig = {
     });
   },
   features: {
-    // Storybook 11.0 needs builder docgen for snippets to update when args change.
+    // Keep snippets reactive to args changes by generating docgen metadata in Vite.
     docgenServer: false,
   },
   typescript: {
-    reactDocgen: 'react-docgen-typescript',
-    reactDocgenTypescriptOptions: {
-      tsconfigPath: fileURLToPath(new URL('../tsconfig.docgen.json', import.meta.url)),
-      include: ['src/**/*.tsx', 'website/**/*.tsx', '../storybook-addons/src/**/*.tsx'],
-      shouldExtractLiteralValuesFromEnum: true,
-      shouldRemoveUndefinedFromOptional: true,
-    },
+    // Storybook 11.0 only accepts plugin 0.7.x. Register the newer plugin in viteFinal.
+    reactDocgen: false,
   },
 };
 
