@@ -51,31 +51,31 @@ const densityClassNames = {
 
 export type DateInputPropsTestsProps = {
   /**
-   * Передает атрибут `data-testid` для поля ввода дня.
+   * Передаёт атрибут `data-testid` для поля ввода дня.
    */
   dayFieldTestId?: string | undefined;
   /**
-   * Передает атрибут `data-testid` для поля ввода месяца.
+   * Передаёт атрибут `data-testid` для поля ввода месяца.
    */
   monthFieldTestId?: string | undefined;
   /**
-   * Передает атрибут `data-testid` для поля ввода года.
+   * Передаёт атрибут `data-testid` для поля ввода года.
    */
   yearFieldTestId?: string | undefined;
   /**
-   * Передает атрибут `data-testid` для поля ввода часа.
+   * Передаёт атрибут `data-testid` для поля ввода часа.
    */
   hourFieldTestId?: string | undefined;
   /**
-   * Передает атрибут `data-testid` для поля ввода минут.
+   * Передаёт атрибут `data-testid` для поля ввода минут.
    */
   minuteFieldTestId?: string | undefined;
   /**
-   * Передает атрибут `data-testid` для кнопки показа календаря.
+   * Передаёт атрибут `data-testid` для кнопки показа календаря.
    */
   showCalendarButtonTestId?: string | undefined;
   /**
-   * Передает атрибут `data-testid` для кнопки очистки даты.
+   * Передаёт атрибут `data-testid` для кнопки очистки даты.
    */
   clearButtonTestId?: string | undefined;
 };
@@ -123,7 +123,7 @@ export interface DateInputProps
    */
   onChange?: ((value: Date | null) => void) | undefined;
   /**
-   * Передает атрибуты `data-testid` для интерактивных элементов в календаре.
+   * Передаёт атрибуты `data-testid` для интерактивных элементов в календаре.
    */
   calendarTestsProps?: CalendarTestsProps | undefined;
   /**
@@ -139,15 +139,15 @@ export interface DateInputProps
    */
   calendarLabel?: string | undefined;
   /**
-   * Label для кнопки очистки. Делает доступным для ассистивных технологий.
+   * Подпись кнопки очистки для ассистивных технологий.
    */
   clearFieldLabel?: string | undefined;
   /**
-   * Label для кнопки открытия календаря. Делает доступным для ассистивных технологий.
+   * Подпись кнопки открытия календаря для ассистивных технологий.
    */
   showCalendarLabel?: string | undefined;
   /**
-   * Отключение открытия календаря.
+   * Запрещает открывать календарь.
    */
   disableCalendar?: boolean | undefined;
   /**
@@ -159,7 +159,7 @@ export interface DateInputProps
    */
   changeDayLabel?: string | undefined;
   /**
-   * Обработчик нажатия на кнопку `"Done"`. Используется совместно с флагом `enableTime`.
+   * Обработчик нажатия на кнопку «Готово». Используйте вместе с `enableTime`.
    */
   onApply?: ((value?: Date) => void) | undefined;
   /**
@@ -174,14 +174,12 @@ export interface DateInputProps
   /**
    * @deprecated Since 8.0.0. Будет удалено в 9.0.0.
    *
-   * Включает режим в котором DateInput доступен
-   * для ассистивных технологий.
-   * В этом режиме:
-   * - календарь больше не открывает при фокусе на DateInput;
-   * - иконка календаря видна всегда, чтобы пользователи
-   * ассистивных технологий могли открыть календарь по клику на иконку;
-   * - календарь при открытии получает фокус, клавиатурный
-   * фокус зациклен и не выходит за пределы календаря пока календарь не закрыт.
+   * Включает режим доступности `DateInput` для ассистивных технологий.
+   * - Календарь не открывается при переходе фокуса на `DateInput`.
+   * - Иконка календаря всегда видна. Пользователи ассистивных технологий
+   *   могут открыть календарь нажатием на неё.
+   * - При открытии календарь получает фокус.
+   *   Пока календарь открыт, фокус клавиатуры остаётся в его пределах.
    */
   accessible?: boolean | undefined /* TODO [>=v9] удалить свойство */;
   /**
@@ -189,7 +187,7 @@ export interface DateInputProps
    */
   disableFocusTrap?: boolean | undefined;
   /**
-   * Управление поведением возврата фокуса при закрытии всплывающего окна.
+   * Управляет возвратом фокуса при закрытии всплывающего окна.
    * @default true
    */
   restoreFocus?: boolean | (() => boolean | HTMLElement) | undefined;

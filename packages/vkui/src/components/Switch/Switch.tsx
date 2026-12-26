@@ -42,9 +42,9 @@ export interface SwitchProps
     Omit<React.LabelHTMLAttributes<HTMLLabelElement>, 'onChange' | 'onFocus' | 'onBlur'>,
     HasRootRef<HTMLLabelElement> {
   /**
-   * Свойства, которые можно прокинуть внутрь компонента:
-   * - `root`: свойства для прокидывания в корень компонента;
-   * - `input`: свойства для прокидывания в скрытый `input`.
+   * Свойства вложенных элементов.
+   * - `root` — свойства корневого элемента.
+   * - `input` — свойства скрытого поля `input`.
    */
   slotProps?:
     | {

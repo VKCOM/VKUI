@@ -20,7 +20,7 @@ export interface CustomSelectOptionInterface {
    */
   label: React.ReactElement | string;
   /**
-   * Блокировка взаимодействия с компонентом.
+   * Блокирует взаимодействие с компонентом.
    */
   disabled?: boolean | undefined;
   [index: string]: any;

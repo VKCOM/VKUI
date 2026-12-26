@@ -28,7 +28,7 @@ export interface SelectMimicryProps
    */
   multiline?: boolean | undefined;
   /**
-   * Блокировка взаимодействия с компонентом.
+   * Блокирует взаимодействие с компонентом.
    */
   disabled?: boolean | undefined;
   /**

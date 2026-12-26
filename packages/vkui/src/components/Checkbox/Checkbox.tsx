@@ -51,9 +51,9 @@ export interface CheckboxProps
       'hoverMode' | 'activeMode' | 'hasHover' | 'hasActive' | 'focusVisibleMode'
     > {
   /**
-   * Свойства, которые можно прокинуть внутрь компонента:
-   * - `root`: свойства для прокидывания в корень компонента;
-   * - `input`: свойства для прокидывания в скрытый `input`.
+   * Свойства вложенных элементов.
+   * - `root` — свойства корневого элемента.
+   * - `input` — свойства скрытого поля `input`.
    */
   slotProps?:
     | {
@@ -73,11 +73,11 @@ export interface CheckboxProps
    */
   description?: React.ReactNode | undefined;
   /**
-   * Контент, идущий за основным текстом.
+   * Содержимое после основного текста.
    */
   titleAfter?: React.ReactNode | undefined;
   /**
-   * Отключает отступы у чекбокса. При использовании этого свойства, значение по умолчанию для свойств `hoverMode` и `activeMode` становится `"opacity"`.
+   * Убирает отступы у чекбокса. При этом `hoverMode` и `activeMode` по умолчанию принимают значение `"opacity"`.
    */
   noPadding?: boolean | undefined;
 }

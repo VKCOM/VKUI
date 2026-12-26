@@ -129,10 +129,10 @@ export interface SelectProps<
     Pick<CustomSelectDropdownProps, 'overscrollBehavior'>,
     Pick<CustomSelectInputProps, 'minLength' | 'maxLength' | 'pattern' | 'form' | 'readOnly'> {
   /**
-   * Свойства, которые можно прокинуть внутрь компонента:
-   * - `root`: свойства для прокидывания в корень компонента;
-   * - `select`: свойства для прокидывания в нативный `select`;
-   * - `input`: свойства для прокидывания в нативный `input`.
+   * Свойства вложенных элементов.
+   * - `root` — свойства корневого элемента.
+   * - `select` — свойства нативного элемента `select`.
+   * - `input` — свойства нативного элемента `input`.
    */
   slotProps?:
     | (NativeSelectProps['slotProps'] & {
@@ -146,16 +146,16 @@ export interface SelectProps<
   /**
    * @deprecated Since 7.9.0. Вместо этого используйте `slotProps={ input: { getRootRef: ... } }`.
    *
-   * Ref на внутрений компонент input.
+   * Ссылка на внутренний элемент `input`.
    */
   getSelectInputRef?: React.Ref<HTMLInputElement> | undefined;
   /**
-   * Если `true`, то при нажатии на `CustomSelect` в нём появится текстовое поле для поиска по `options`. По умолчанию поиск
-   * производится по `option.label`.
+   * При `true` нажатие на `CustomSelect` открывает поле поиска по `options`.
+   * По умолчанию поиск идёт по `option.label`.
    */
   searchable?: boolean | undefined;
   /**
-   * Текст, который будет отображен, если приходит пустой `options`.
+   * Текст, который отображается, если массив `options` пуст.
    */
   emptyText?: string | undefined;
   /**
@@ -163,11 +163,11 @@ export interface SelectProps<
    */
   onInputChange?: ((e: React.ChangeEvent<HTMLInputElement>) => void) | undefined;
   /**
-   * Список опций в списке.
+   * Список опций.
    */
   options: OptionInterfaceT[];
   /**
-   * Функция для кастомной фильтрации. По умолчанию поиск производится по `option.label`.
+   * Функция фильтрации опций. По умолчанию поиск идёт по `option.label`.
    */
   filterFn?: false | FilterFn<OptionInterfaceT> | undefined;
   /**
@@ -175,17 +175,16 @@ export interface SelectProps<
    */
   popupDirection?: PopupDirection | undefined;
   /**
-   * Рендер-проп для кастомного рендера опции.
-   * В объекте аргумента приходят [свойства опции](https://vkui.io/components/custom-select#custom-select-option-api).
+   * Функция отрисовки опции.
+   * Принимает объект со [свойствами опции](https://vkui.io/components/custom-select#custom-select-option-api).
    *
-   * > ⚠️  Важно: свойство опции `disabled` должно выставляться только через проп `options`.
-   * > Запрещается выставлять `disabled` проп опциям в обход `options`, иначе `CustomSelect` не будет знать об актуальном состоянии
-   * опции.
+   * > ⚠️ Задавайте `disabled` только через `options`.
+   * > Иначе `CustomSelect` не сможет определить текущее состояние опции.
    */
   renderOption?: (props: CustomSelectRenderOption<OptionInterfaceT>) => React.ReactNode | undefined;
   /**
-   * Рендер-проп для кастомного рендера содержимого дропдауна.
-   * В `defaultDropdownContent` содержится список опций в виде скроллящегося блока.
+   * Функция отрисовки содержимого выпадающего списка.
+   * В `defaultDropdownContent` находится прокручиваемый список опций.
    */
   renderDropdown?: ({
     defaultDropdownContent,
@@ -193,8 +192,8 @@ export interface SelectProps<
     defaultDropdownContent: React.ReactNode;
   }) => React.ReactNode;
   /**
-   * Если `true`, то в дропдауне вместо списка опций рисуется спиннер. При переданных `renderDropdown` и `fetching: true`
-   * "победит" `renderDropdown`.
+   * При `true` вместо списка опций отображается спиннер. Если заданы и `renderDropdown`, и `fetching={true}`,
+   * приоритет имеет `renderDropdown`.
    */
   fetching?: boolean | undefined;
   /**
@@ -215,7 +214,7 @@ export interface SelectProps<
    */
   allowClearButton?: boolean | undefined;
   /**
-   * Передает атрибут `data-testid` для кнопки очистки.
+   * Передаёт атрибут `data-testid` для кнопки очистки.
    */
   clearButtonTestId?: string | undefined;
   /**
@@ -235,13 +234,13 @@ export interface SelectProps<
    */
   noMaxHeight?: boolean | undefined;
   /**
-   * Передает атрибут `data-testid` для элемента, внутри которого отображается текст выбранной опции `CustomSelect` или плейсхолдер.
+   * Передаёт атрибут `data-testid` для элемента, внутри которого отображается текст выбранной опции `CustomSelect` или плейсхолдер.
    */
   labelTextTestId?: string | undefined;
   /**
    * @deprecated Since 7.9.0. Вместо этого используйте `slotProps={ select: { 'data-testid': ... } }`.
    *
-   * Передает атрибут `data-testid` для нативного элемента `select`.
+   * Передаёт атрибут `data-testid` для нативного элемента `select`.
    */
   nativeSelectTestId?: string | undefined;
   /**
@@ -251,20 +250,20 @@ export interface SelectProps<
   /**
    * @deprecated Since 8.0.0. Будет удалено в 9.0.0.
    *
-   * Включает режим в котором выбранное значение `CustomSelect` читается скринридерами корректно.
-   * В данном режиме введенное в поле ввода значение не сбрасывается при потере фокуса.
+   * Включает режим, в котором скринридеры корректно озвучивают выбранное значение `CustomSelect`.
+   * В этом режиме поле сохраняет введённое значение при потере фокуса.
    */
   accessible?: boolean | undefined /* TODO [>=v9] удалить свойство */;
   /**
-   * Текстовая метка для индикации процесса загрузки данных для пользователей скринридерами. По умолчанию: `"Список опций загружается..."`.
+   * Сообщение скринридера о начале загрузки. По умолчанию — `"Список опций загружается..."`.
    */
   fetchingInProgressLabel?: string | undefined;
   /**
-   * Текстовая метка для индикации завершения процесса загрузки данных для пользователей скринридерами. По умолчанию: `"Загружено опций: ${options.length}"`.
+   * Сообщение скринридера о завершении загрузки. По умолчанию — `"Загружено опций: ${options.length}"`.
    */
   fetchingCompletedLabel?: string | ((optionsCount: number) => string) | undefined;
   /**
-   * @deprecated Будет удалено в 10.0.0, используйте `selectType`.
+   * @deprecated Будет удалено в 10.0.0. Используйте `selectType`.
    *
    * Режим отображения.
    *
@@ -613,8 +612,8 @@ export function CustomSelect<OptionInterfaceT extends CustomSelectOptionInterfac
         <React.Fragment key={`${typeof option.value}-${option.value}`}>
           {renderOptionProp({
             /**
-             * Компилятор сходит с ума из-за рефа внутри focusOptionOnMouseMove.
-             * Обходной путь прокидывать ref в свойства для рендер пропов.
+             * Компилятор некорректно обрабатывает `ref` внутри `focusOptionOnMouseMove`.
+             * Чтобы обойти ограничение, передаём `ref` в свойствах функции отрисовки.
              */
             ...(false
               ? {

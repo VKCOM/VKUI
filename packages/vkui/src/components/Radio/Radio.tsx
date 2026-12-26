@@ -37,9 +37,9 @@ export interface RadioProps
       'hoverMode' | 'activeMode' | 'hasHover' | 'hasActive' | 'focusVisibleMode'
     > {
   /**
-   * Свойства, которые можно прокинуть внутрь компонента:
-   * - `root`: свойства для прокидывания в корень компонента;
-   * - `input`: свойства для прокидывания в скрытый `input`.
+   * Свойства вложенных элементов.
+   * - `root` — свойства корневого элемента.
+   * - `input` — свойства скрытого поля `input`.
    */
   slotProps?:
     | {
@@ -68,7 +68,7 @@ export interface RadioProps
   /**
    * @deprecated Since 7.9.0. Вместо этого используйте `slotProps={ root: {...} }`.
    *
-   * Позволяет передавать data-* аттрибуты элементу label.
+   * Передаёт атрибуты `data-*` элементу `label`.
    **/
   labelProps?: HasDataAttribute | undefined;
 }

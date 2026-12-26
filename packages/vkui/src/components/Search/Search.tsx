@@ -61,10 +61,10 @@ export interface SearchProps
    */
   getRef?: React.Ref<HTMLInputElement> | undefined;
   /**
-   * Свойства, которые можно прокинуть внутрь компонента:
-   * - `root`: свойства для прокидывания в корень компонента;
-   * - `input`: свойства для прокидывания в поле ввода;
-   * - `clearButton`: свойства для прокидывания в кнопку очистки.
+   * Свойства вложенных элементов.
+   * - `root` — свойства корневого элемента.
+   * - `input` — свойства поля ввода.
+   * - `clearButton` — свойства кнопки очистки.
    */
   slotProps?:
     | {
@@ -80,7 +80,7 @@ export interface SearchProps
       }
     | undefined;
   /**
-   * Only iOS. Текст кнопки "отмена", которая чистит текстовое поле и убирает фокус.
+   * Только на iOS. Текст кнопки «Отмена», которая очищает поле ввода и снимает с него фокус.
    */
   after?: React.ReactNode | undefined;
   /**
@@ -110,7 +110,7 @@ export interface SearchProps
   /**
    * @deprecated Since 8.1.0. Будет удалено в **VKUI v10**. Вместо этого используйте `slotProps={ clearButton: { 'data-testid': ... } }`.
    *
-   * Передает атрибут `data-testid` для кнопки очистки.
+   * Передаёт атрибут `data-testid` для кнопки очистки.
    */
   clearButtonTestId?: string | undefined;
   /**
@@ -122,11 +122,11 @@ export interface SearchProps
    */
   findButtonText?: string | undefined;
   /**
-   * Обработчик, при нажатии на кнопку "Найти".
+   * Обработчик нажатия на кнопку «Найти».
    */
   onFindButtonClick?: React.MouseEventHandler<HTMLElement> | undefined;
   /**
-   * Передает атрибут `data-testid` для кнопки поиска.
+   * Передаёт атрибут `data-testid` для кнопки поиска.
    */
   findButtonTestId?: string | undefined;
   /**
