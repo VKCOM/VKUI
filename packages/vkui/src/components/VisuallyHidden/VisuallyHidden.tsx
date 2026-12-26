@@ -5,7 +5,7 @@ import styles from './VisuallyHidden.module.css';
 export type VisuallyHiddenProps<T> = RootComponentProps<T>;
 
 /**
- * Компонент-обертка. Позволяет скрыть контент визуально, но оставить его
+ * Визуально скрывает содержимое, но сохраняет его
  * доступным для ассистивных технологий. По умолчанию — `span`.
  *
  * @since 5.4.0

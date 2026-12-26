@@ -23,22 +23,22 @@ const avatarsPositionStyles = {
 
 export type UsersStackRenderWrapperProps = {
   /**
-   * Контент для обертки.
+   * Контент для обёртки.
    */
   children: React.ReactElement;
   /**
-   * Путь до фотографии.
+   * Путь к фотографии.
    */
   ['data-src']: string;
 };
 
 export type UsersStackPhoto = {
   /**
-   * Путь до фотографии.
+   * Путь к фотографии.
    */
   src: string;
   /**
-   * Функция для рендера обертки над фотографией.
+   * Функция отрисовки обёртки для фотографии.
    */
   renderWrapper?: ((props: UsersStackRenderWrapperProps) => React.ReactElement) | undefined;
 };
@@ -53,18 +53,18 @@ export interface UsersStackProps extends HTMLAttributesWithRootRef<HTMLDivElemen
    */
   size?: 's' | 'm' | 'l' | undefined;
   /**
-   * Количество аватарок, которые будут показаны.
-   * Если в массиве `photos` больше элементов и не используется размер `s`, то будет показано количество остальных элементов.
+   * Количество видимых аватаров.
+   * Если в `photos` больше элементов и размер отличается от `s`, компонент показывает количество остальных аватаров.
    */
   visibleCount?: number | undefined;
   /**
-   * Число, которое будет указано в счетчике.
+   * Число, которое будет указано в счётчике.
    * По умолчанию высчитывается по формуле `photos.length - visibleCount`.
-   * Если число больше 99, то счетчик скроется.
+   * Если число больше 99, то счётчик скроется.
    */
   count?: number | undefined;
   /**
-   * Определяет положение аватаров
+   * Задаёт расположение аватаров.
    * Режим `block-start` рекомендуется использовать с размером `m`.
    */
   avatarsPosition?: 'inline-start' | 'block-start' | 'inline-end' | undefined;

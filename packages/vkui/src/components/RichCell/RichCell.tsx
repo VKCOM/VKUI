@@ -51,7 +51,7 @@ export interface RichCellProps extends TappableOmitProps {
    */
   extraSubtitle?: React.ReactNode | undefined;
   /**
-   * Контейнер для контента под `caption`. Например `<UsersStack size="m" />`.
+   * Контейнер для содержимого под `caption`. Например, `<UsersStack size="m" />`.
    */
   bottom?: React.ReactNode | undefined;
   /**
@@ -76,7 +76,7 @@ export interface RichCellProps extends TappableOmitProps {
   /**
    * Текст под `after`.
    *
-   * @deprecated Since 8.0.0. Будет удален в **VKUI v10**.
+   * @deprecated Since 8.0.0. Будет удалён в **VKUI v10**.
    * Используйте вместо этого свойство `submeta`.
    */
   afterCaption?: React.ReactNode | undefined;
@@ -89,7 +89,7 @@ export interface RichCellProps extends TappableOmitProps {
    */
   submeta?: React.ReactNode | undefined;
   /**
-   * Выравнивание before компонента по вертикали.
+   * Вертикальное выравнивание элемента `before`.
    */
   beforeAlign?: Align | undefined;
   /**
@@ -97,13 +97,13 @@ export interface RichCellProps extends TappableOmitProps {
    */
   contentAlign?: Align | undefined;
   /**
-   * Выравнивание after компонента по вертикали.
+   * Вертикальное выравнивание элемента `after`.
    *
    * > Работает только для `after` и `afterCaption`.
    */
   afterAlign?: Align | undefined;
   /**
-   * Блокировка взаимодействия с компонентом. Убирает анимацию нажатия.
+   * Блокирует взаимодействие с компонентом и отключает анимацию нажатия.
    */
   disabled?: boolean | undefined;
   /**

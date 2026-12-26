@@ -56,7 +56,7 @@ export interface CellCheckboxProps
     HasRootRef<HTMLSpanElement>,
     HasRef<HTMLInputElement> {
   /**
-   * Вид чекбокса. Если auto, то зависит от платформы.
+   * Вид чекбокса. При `auto` зависит от платформы.
    */
   type?: 'auto' | 'circle' | 'square' | undefined;
 }

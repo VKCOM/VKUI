@@ -12,7 +12,7 @@ export type ImageBaseExpectedIconProps = {
    */
   height?: number | undefined;
   /**
-   * ClassName для иконки.
+   * `className` для иконки.
    */
   className?: string | undefined;
 };

@@ -1,5 +1,5 @@
 /**
- * Возвращает размер иконки основанный на дизайн-системы.
+ * Возвращает размер иконки по правилам дизайн-системы.
  *
  * @param imageSize Наименьшая сторона изображения.
  */
@@ -24,7 +24,7 @@ export declare namespace getFallbackIconSizeByImageBaseSize {
 getFallbackIconSizeByImageBaseSize.MAX_SIZE = 36;
 
 /**
- * Возвращает размер иконки основанный на дизайн-системы.
+ * Возвращает размер иконки по правилам дизайн-системы.
  *
  * @param imageSize Наименьшая сторона изображения.
  */
@@ -45,7 +45,7 @@ export declare namespace getBadgeIconSizeByImageBaseSize {
 getBadgeIconSizeByImageBaseSize.MAX_SIZE = 24 as const;
 
 /**
- * Возвращает размер иконки основанный на дизайн-системы.
+ * Возвращает размер иконки по правилам дизайн-системы.
  *
  * @param imageSize Наименьшая сторона изображения.
  */

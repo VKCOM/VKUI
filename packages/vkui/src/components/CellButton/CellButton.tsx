@@ -67,14 +67,14 @@ interface CellButtonOwnProps extends HasComponent {
    */
   after?: React.ReactNode | undefined;
   /**
-   * Блокировка взаимодействия с компонентом.
+   * Блокирует взаимодействие с компонентом.
    */
   disabled?: boolean | undefined;
   /**
    * Управляет видимостью иконки шеврона `›`.
    *
-   * - `auto` - добавляет шеврон справа только для платформы `ios`;
-   * - `always` - всегда показывает шеврон.
+   * - `auto` — добавляет шеврон справа только для платформы `ios`;
+   * - `always` — всегда показывает шеврон.
    */
   chevron?: 'auto' | 'always' | undefined;
   /**
@@ -90,7 +90,7 @@ interface CellButtonOwnProps extends HasComponent {
    */
   appearance?: 'accent' | 'neutral' | 'negative' | undefined;
   /**
-   * Возможность центрирования содержимого компонента.
+   * Центрирует содержимое компонента.
    */
   centered?: boolean | undefined;
 }

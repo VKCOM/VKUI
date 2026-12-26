@@ -62,14 +62,14 @@ export interface SimpleCellOwnProps extends HasComponent {
    */
   after?: React.ReactNode | undefined;
   /**
-   * Блокировка взаимодействия с компонентом.
+   * Блокирует взаимодействие с компонентом.
    */
   disabled?: boolean | undefined;
   /**
    * Управляет видимостью иконки шеврона `›`.
    *
-   * - `auto` - добавляет шеврон справа только для платформы `ios`;
-   * - `always` - всегда показывает шеврон.
+   * - `auto` — добавляет шеврон справа только для платформы `ios`;
+   * - `always` — всегда показывает шеврон.
    */
   chevron?: 'auto' | 'always' | undefined;
   /**

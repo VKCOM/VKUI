@@ -63,9 +63,9 @@ export interface ImageBaseProps
   /**
    * Задаёт размер картинки.
    *
-   * Используйте размеры заданные дизайн-системой `16 | 20 | 24 | 28 | 32 | 36 | 40 | 44 | 48 | 56 | 64 | 72 | 80 | 88 | 96`.
+   * Используйте размеры, заданные дизайн-системой `16 | 20 | 24 | 28 | 32 | 36 | 40 | 44 | 48 | 56 | 64 | 72 | 80 | 88 | 96`.
    *
-   * > ⚠️ Использование кастомного размера – это пограничный кейс.
+   * > ⚠️ Задавайте другой размер только в исключительных случаях.
    */
   size?: LiteralUnion<ImageBaseSize, number> | undefined;
   /**
@@ -81,53 +81,53 @@ export interface ImageBaseProps
    */
   noBorder?: boolean | undefined;
   /**
-   * Фолбек на случай, если картинка не прогрузилась.
+   * Заглушка на случай, если изображение не загрузится.
    *
    * > 📝 Нужный для `<ImageBase size={...} />` размер можно узнать из функции `getFallbackIconSizeByImageBaseSize()`.
    *
-   * > Предпочтительней использовать иконки из `@vkontakte/icons`.
+   * > Рекомендуем использовать иконки из `@vkontakte/icons`.
    *
-   * > 📊️ Если вы хотите передать кастомную иконку, то следует именовать её по шаблону `Icon<size><name>`. Или же
-   * > чтобы в неё был передан параметр `width`. Тогда мы сможем выводить в консоль подсказку правильного ли размера вы
-   * > использовали иконку.
+   * > 📊️ Если используете свою иконку, назовите её по шаблону `Icon<size><name>`
+   * > или передайте ей параметр `width`. Тогда VKUI сможет проверить размер иконки
+   * > и вывести подсказку в консоль.
    *
    * > ⚠️ Может перекрывать `children`.
    */
   fallbackIcon?: React.ReactElement<ImageBaseExpectedIconProps> | undefined;
   /**
-   * Отключает фон, заданный по умолчанию. Полезен для отображения картинок с прозрачностью.
+   * Отключает стандартный фон. Подходит для изображений с прозрачностью.
    * @since 5.10.0
    */
   withTransparentBackground?: boolean | undefined;
   /**
-   * Пользовательское значения стиля object-fit
-   * Подробнее можно почитать в [документации](https://developer.mozilla.org/ru/docs/Web/CSS/object-fit).
+   * Значение CSS-свойства `object-fit`.
+   * Подробнее см. в [документации](https://developer.mozilla.org/ru/docs/Web/CSS/object-fit).
    */
   objectFit?: React.CSSProperties['objectFit'] | undefined;
   /**
-   * Пользовательское значения стиля object-position
-   * Подробнее можно почитать в [документации](https://developer.mozilla.org/ru/docs/Web/CSS/object-position).
+   * Значение CSS-свойства `object-position`.
+   * Подробнее см. в [документации](https://developer.mozilla.org/ru/docs/Web/CSS/object-position).
    */
   objectPosition?: React.CSSProperties['objectPosition'] | undefined;
   /**
    * Флаг для сохранения пропорций картинки.
-   * Для корректной работы необходимо задать размеры хотя бы одной стороны картинки.
+   * Задайте хотя бы один размер изображения — ширину или высоту.
    */
   keepAspectRatio?: boolean | undefined;
   /**
-   * Смотри https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/elementtiming.
+   * См. https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/elementtiming.
    */
   elementTiming?: string | undefined;
   /**
-   * Пользовательское значения стиля filter.
-   * Подробнее можно почитать в [документации](https://developer.mozilla.org/ru/docs/Web/CSS/filter).
+   * Значение CSS-свойства `filter`.
+   * Подробнее см. в [документации](https://developer.mozilla.org/ru/docs/Web/CSS/filter).
    *
    * При передаче этого свойства `<img />` будет обёрнут в дополнительный контейнер.
    */
   filter?: React.CSSProperties['filter'] | undefined;
   /**
-   * Свойства, которые можно прокинуть внутрь компонента:
-   * - `img`: свойства для прокидывания в тег `<img>`;.
+   * Свойства вложенных элементов.
+   * - `img` — свойства элемента `<img>`.
    */
   slotProps?:
     | {
