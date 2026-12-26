@@ -65,21 +65,21 @@ export interface PopperCommonProps
   extends AllowedFloatingComponentProps,
     Omit<HTMLAttributesWithRootRef<HTMLDivElement>, keyof AllowedFloatingComponentProps> {
   /**
-   * Позволяет набросить на стрелку пользовательские атрибуты.
+   * Задаёт дополнительные атрибуты стрелки.
    */
   arrowProps?: FloatingArrowProps | undefined;
   /**
-   * Пользовательская SVG иконка.
+   * Собственная SVG-иконка.
    *
    * Требования:
    *
-   * 1. Иконка по умолчанию должна быть направлена вверх (a.k.a `IconUp`).
+   * 1. По умолчанию иконка должна указывать вверх (`IconUp`).
    * 2. Чтобы избежать проблемы с пространством между стрелкой и контентом на некоторых экранах,
    *    растяните кривую по высоте на `1px` и увеличьте на этот размер `height` и `viewBox` SVG.
    *    (смотри https://github.com/VKCOM/VKUI/pull/4496).
-   * 3. Передайте высоту иконки в параметр `arrowHeight`. В значении высоты можно исключить хак с `1px` из п.2.
+   * 3. Передайте высоту иконки в `arrowHeight`. Дополнительный пиксель из пункта 2 можно не учитывать.
    * 4. Убедитесь, что компонент принимает все валидные для SVG параметры.
-   * 5. Убедитесь, что SVG и её элементы наследует цвет через `fill="currentColor"`.
+   * 5. Убедитесь, что SVG и его элементы наследуют цвет через `fill="currentColor"`.
    */
   ArrowIcon?: FloatingArrowPropsPrivate['Icon'] | undefined;
   /**
@@ -87,7 +87,7 @@ export interface PopperCommonProps
    */
   autoUpdateOnTargetResize?: boolean | undefined;
   /**
-   * Пытаться обновлять позицию всплывающего элемента каждый фрейм.
+   * Обновлять ли положение всплывающего элемента в каждом кадре.
    */
   autoUpdateOnAnimationFrame?: boolean | undefined;
 }

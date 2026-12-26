@@ -10,11 +10,11 @@ import styles from './VisuallyHiddenModalOverlay.module.css';
 export type VisuallyHiddenModalOverlayProps = ModalOverlayProps;
 
 /**
- * `ModalRoot` выставляет общий `ModalOverlay` для всех потомков, и чтобы не нарушить логику
- * в `ModalPage` и `ModalCard`, в них прокидывается данный компонент, который визуально не виден,
- * но при этом на нём сохраняется возможность взаимодействия.
+ * `ModalRoot` создаёт общий `ModalOverlay` для всех дочерних компонентов.
+ * Чтобы сохранить поведение `ModalPage` и `ModalCard`, передаём им этот компонент.
+ * Он невидим, но по-прежнему реагирует на действия пользователя.
  *
- * В `getRooRef` отдаёт ссылку на DOM общего `ModalOverlay`.
+ * Передаёт в `getRootRef` ссылку на DOM-элемент общего `ModalOverlay`.
  *
  * @private
  */

@@ -13,7 +13,7 @@ export interface ScreenSpinnerContextProps {
    */
   label?: ScreenSpinnerProps['label'] | undefined;
   /**
-   * Кастомная иконка, работает совместно со `state="custom"`.
+   * Собственная иконка для `state="custom"`.
    */
   customIcon?: ScreenSpinnerProps['customIcon'] | undefined;
 }

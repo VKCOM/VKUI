@@ -9,11 +9,11 @@ export type ScreenSpinnerProps = Omit<SpinnerProps, 'size'> &
      */
     state?: 'loading' | 'cancelable' | 'done' | 'error' | 'custom' | undefined;
     /**
-     * Кастомная иконка, работает совместно со `state="custom"`.
+     * Собственная иконка для `state="custom"`.
      */
     customIcon?: React.ReactNode | undefined;
     /**
-     * Внешний вид отображения спиннера.
+     * Внешний вид спиннера.
      */
     mode?: 'shadow' | 'overlay' | undefined;
     /**
@@ -21,7 +21,7 @@ export type ScreenSpinnerProps = Omit<SpinnerProps, 'size'> &
      */
     label?: React.ReactNode | undefined;
     /**
-     * Используется при `state='cancelable'`. Делает доступным для ассистивных технологий.
+     * Подпись кнопки отмены для ассистивных технологий. Используется при `state='cancelable'`.
      */
     cancelLabel?: string | undefined;
   };

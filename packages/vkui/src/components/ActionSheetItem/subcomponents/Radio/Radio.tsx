@@ -19,7 +19,7 @@ interface ActionSheetItemCheckedProps
     HasRootRef<HTMLDivElement>,
     HasRef<HTMLInputElement> {
   /**
-   * Иконка для `checked` режима.
+   * Иконка для режима `checked`.
    */
   children?: React.ReactNode | undefined;
 }
