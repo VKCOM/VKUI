@@ -48,9 +48,9 @@ export interface FormItemProps
    */
   topMultiline?: boolean | undefined;
   /**
-   * Позволяет поменять тег используемый для top
-   * Если оставить пустым, то тег top будет span.
-   * Если оставить пустым и использовать htmlFor, то тег top будет label.
+   * Задаёт тег для `top`.
+   * По умолчанию используется `span`.
+   * Если тег не задан, но передан `htmlFor`, используется `label`.
    */
   topComponent?: React.ElementType | undefined;
   /**
@@ -68,7 +68,7 @@ export interface FormItemProps
    */
   status?: 'default' | 'error' | 'valid' | undefined;
   /**
-   * Дает возможность удалить `FormItem`. Рекомендуется использовать только для `Input` или `Select`.
+   * Позволяет удалить `FormItem`. Рекомендуем использовать только для `Input` или `Select`.
    *
    * Режим `indent` предназначен для визуального отступа.
    */

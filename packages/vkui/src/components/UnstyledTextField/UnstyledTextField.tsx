@@ -6,7 +6,7 @@ import styles from './UnstyledTextField.module.css';
 
 export interface UnstyledTextFieldBaseProps {
   /**
-   * Задаёт какой из DOM-элементов для ввода текста использовать.
+   * Определяет, какой DOM-элемент использовать для ввода текста.
    */
   as: 'input' | 'textarea';
   /**
@@ -20,7 +20,7 @@ export interface UnstyledTextFieldAsInputProps
     React.InputHTMLAttributes<HTMLInputElement>,
     HasRootRef<HTMLInputElement> {
   /**
-   * Тег используемый в компоненте.
+   * Тег компонента.
    */
   as: 'input';
 }
@@ -30,7 +30,7 @@ export interface UnstyledTextFieldAsTextareaProps
     React.TextareaHTMLAttributes<HTMLTextAreaElement>,
     HasRootRef<HTMLTextAreaElement> {
   /**
-   * Тег используемый в компоненте.
+   * Тег компонента.
    */
   as: 'textarea';
 }

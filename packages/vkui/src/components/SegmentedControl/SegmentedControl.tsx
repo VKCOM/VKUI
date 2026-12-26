@@ -28,7 +28,7 @@ export interface SegmentedControlOptionInterface<
 > extends Omit<React.HTMLAttributes<HTMLElement>, 'label'> {
   /**
    * Вставляет элемент перед основным контентом.
-   * Рекомендуется использовать только иконки с размером 20.
+   * Рекомендуется использовать только иконки размером 20.
    */
   before?: React.ReactNode | undefined;
   /**
@@ -52,7 +52,7 @@ export interface SegmentedControlProps<T extends SegmentedControlValue = Segment
    */
   size?: 'm' | 'l' | undefined;
   /**
-   * Имя для input-элементов внутри компонента.
+   * Имя элементов `input` внутри компонента.
    */
   name?: string | undefined;
   /**

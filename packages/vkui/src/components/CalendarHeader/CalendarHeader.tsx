@@ -47,19 +47,19 @@ type ArrowMonthProps = Omit<React.AllHTMLAttributes<HTMLElement>, 'onClick' | 'a
 
 export type CalendarHeaderTestsProps = {
   /**
-   * Передает атрибут `data-testid` для дропдауна выбора месяца в заголовке календаря.
+   * Передаёт атрибут `data-testid` для списка выбора месяца в заголовке календаря.
    */
   monthDropdownTestId?: string | ((monthIndex: number) => string) | undefined;
   /**
-   * Передает атрибут `data-testid` для дропдауна выбора года в заголовке календаря.
+   * Передаёт атрибут `data-testid` для списка выбора года в заголовке календаря.
    */
   yearDropdownTestId?: string | ((year: number) => string) | undefined;
   /**
-   * Передает атрибут `data-testid` для кнопки перехода к следующему месяцу в заголовке календаря.
+   * Передаёт атрибут `data-testid` для кнопки перехода к следующему месяцу в заголовке календаря.
    */
   nextMonthButtonTestId?: string | undefined;
   /**
-   * Передает атрибут `data-testid` для кнопки перехода к предыдущему месяцу в заголовке календаря.
+   * Передаёт атрибут `data-testid` для кнопки перехода к предыдущему месяцу в заголовке календаря.
    */
   prevMonthButtonTestId?: string | undefined;
 };
@@ -80,7 +80,7 @@ export interface CalendarHeaderProps
    */
   nextMonthHidden?: boolean | undefined;
   /**
-   * Отключает селекторы выбора месяца/года.
+   * Отключает выбор месяца и года через выпадающие списки.
    */
   disablePickers?: boolean | undefined;
   /**
@@ -128,11 +128,11 @@ export interface CalendarHeaderProps
    */
   onChange: (viewDate: Date) => void;
   /**
-   * Нажатие на кнопку переключения на следующий месяц.
+   * Обработчик перехода к следующему месяцу по нажатию кнопки.
    */
   onNextMonth?: (() => void) | undefined;
   /**
-   * Нажатие на кнопку переключения на предыдущий месяц.
+   * Обработчик перехода к предыдущему месяцу по нажатию кнопки.
    */
   onPrevMonth?: (() => void) | undefined;
 }

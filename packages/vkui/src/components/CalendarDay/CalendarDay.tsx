@@ -28,7 +28,7 @@ export type CalendarDayElementProps = Omit<
 
 export type CalendarDayTestsProps = {
   /**
-   * Передает атрибут `data-testid` для дня в календаре.
+   * Передаёт атрибут `data-testid` для дня в календаре.
    */
   testId?: string | ((day: Date) => string) | undefined;
 };
@@ -71,7 +71,7 @@ export interface CalendarDayProps extends CalendarDayElementProps, CalendarDayTe
    */
   hidden?: boolean | undefined;
   /**
-   * Блокировка взаимодействия с компонентом.
+   * Блокирует взаимодействие с компонентом.
    */
   disabled?: boolean | undefined;
   /**
@@ -79,11 +79,11 @@ export interface CalendarDayProps extends CalendarDayElementProps, CalendarDayTe
    */
   focused?: boolean | undefined;
   /**
-   * Подсвечен ли день (ховер).
+   * Подсвечен ли день при наведении.
    */
   hinted?: boolean | undefined;
   /**
-   * Принадлежит ли день текущему отображаемому месяцу.
+   * Относится ли день к отображаемому месяцу.
    */
   sameMonth?: boolean | undefined;
   /**
@@ -91,7 +91,7 @@ export interface CalendarDayProps extends CalendarDayElementProps, CalendarDayTe
    */
   size?: 's' | 'm' | undefined;
   /**
-   * Обработчик выбора/изменения дня.
+   * Обработчик выбора или изменения дня.
    */
   onChange: (value: Date) => void;
   /**
@@ -99,15 +99,15 @@ export interface CalendarDayProps extends CalendarDayElementProps, CalendarDayTe
    */
   onEnter?: ((value: Date) => void) | undefined;
   /**
-   * Обработчик снятия ховера с дня.
+   * Обработчик ухода указателя с элемента дня.
    */
   onLeave?: ((value: Date) => void) | undefined;
   /**
-   * Обработчик фокуса на дне.
+   * Обработчик получения фокуса элементом дня.
    */
   onFocus?: ((value: Date) => void) | undefined;
   /**
-   * Кастомизация отображения содержимого дня.
+   * Настройка содержимого ячейки дня.
    */
   renderDayContent?: ((day: Date) => React.ReactNode) | undefined;
 }

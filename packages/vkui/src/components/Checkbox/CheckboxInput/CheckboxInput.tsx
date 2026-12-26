@@ -50,9 +50,9 @@ export interface CheckboxInputProps
    */
   getRef?: React.Ref<HTMLInputElement> | undefined;
   /**
-   * Свойства, которые можно прокинуть внутрь компонента:
-   * - `root`: свойства для прокидывания в корень компонента;
-   * - `input`: свойства для прокидывания в скрытый `input`.
+   * Свойства вложенных элементов.
+   * - `root` — свойства корневого элемента.
+   * - `input` — свойства скрытого поля `input`.
    */
   slotProps?:
     | {
@@ -67,31 +67,31 @@ export interface CheckboxInputProps
       }
     | undefined;
   /**
-   * Неопределенное состояние чекбокса.
+   * Неопределённое состояние чекбокса.
    */
   indeterminate?: boolean | undefined;
   /**
-   * Неопределенное состояние чекбокса по умолчанию.
+   * Неопределённое состояние чекбокса по умолчанию.
    */
   defaultIndeterminate?: boolean | undefined;
   /**
-   * Иконка для включенного состояния в компактном режиме.
+   * Иконка для включённого состояния в компактном режиме.
    */
   IconOnCompact?: CheckboxInputIconType | undefined;
   /**
-   * Иконка для включенного состояния в обычном режиме.
+   * Иконка для включённого состояния в обычном режиме.
    */
   IconOnRegular?: CheckboxInputIconType | undefined;
   /**
-   * Иконка для выключенного состояния в компактном режиме.
+   * Иконка для выключённого состояния в компактном режиме.
    */
   IconOffCompact?: CheckboxInputIconType | undefined;
   /**
-   * Иконка для выключенного состояния в обычном режиме.
+   * Иконка для выключённого состояния в обычном режиме.
    */
   IconOffRegular?: CheckboxInputIconType | undefined;
   /**
-   * Иконка для неопределенного состояния.
+   * Иконка для неопределённого состояния.
    */
   IconIndeterminate?: CheckboxInputIconType | undefined;
 }
