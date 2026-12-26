@@ -13,7 +13,7 @@ const densityClassNames = {
 export type SubheadProps = TypographyProps;
 
 /**
- * Используется для подзаголовков 2 уровня.
+ * Используется для подзаголовков второго уровня.
  *
  * @see https://vkui.io/components/typography#subhead
  */

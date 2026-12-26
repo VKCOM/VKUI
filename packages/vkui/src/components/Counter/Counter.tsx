@@ -30,25 +30,25 @@ const sizeClassNames = {
 
 export interface CounterProps extends HTMLAttributesWithRootRef<HTMLSpanElement> {
   /**
-   * Режим отображения счетчика.
+   * Режим отображения счётчика.
    */
   mode?: 'primary' | 'contrast' | 'tertiary' | 'inherit' | undefined;
 
   /**
-   * Внешний вид счетчика.
+   * Внешний вид счётчика.
    */
   appearance?: 'accent' | 'neutral' | 'accent-green' | 'accent-red' | 'custom' | undefined;
 
   /**
-   * Пользовательский цвет (работает только при appearance="custom")
-   * - При mode="primary" - изменяет фон
-   * - При mode="contrast" - изменяет цвет текста
-   * - При mode="tertiary" - изменяет цвет текста
-   * - При mode="inherit" - не работает.
+   * Собственный цвет. Работает только при `appearance="custom"`.
+   * - При `mode="primary"` меняет цвет фона.
+   * - При `mode="contrast"` меняет цвет текста.
+   * - При `mode="tertiary"` меняет цвет текста.
+   * - При `mode="inherit"` игнорируется.
    */
   color?: string | undefined;
   /**
-   * Размер счетчика.
+   * Размер счётчика.
    */
   size?: 's' | 'm' | undefined;
 }

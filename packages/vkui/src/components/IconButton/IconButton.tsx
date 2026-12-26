@@ -18,7 +18,7 @@ const densityClassNames = {
 
 export interface IconButtonProps extends TappableOmitProps {
   /**
-   * Текст кнопки-иконки. Делает ее доступной для ассистивных технологий.
+   * Текст кнопки с иконкой для ассистивных технологий.
    */
   label?: string | undefined;
 }

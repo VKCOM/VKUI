@@ -41,7 +41,7 @@ function hasPointerClassName(hasPointer: boolean | undefined) {
 
 export interface TappableProps extends ClickableProps, StateProps {
   /**
-   * Задает border-radius элементу
+   * Задаёт элементу свойство `border-radius`.
    * В режиме `auto` на маленьких экранах `border-radius: 0`, иначе определяется токеном `--vkui--size_border_radius--regular`.
    */
   borderRadiusMode?: 'auto' | 'inherit' | undefined;
@@ -62,7 +62,7 @@ export interface TappableProps extends ClickableProps, StateProps {
 /**
  * @deprecated Не наследуйтесь от этого типа и от TappableProps.
  *
- * Компонентам не нужны лишние свойства Tappable компонента.
+ * Компонентам не нужны дополнительные свойства `Tappable`.
  */
 export type TappableOmitProps = Omit<
   TappableProps,

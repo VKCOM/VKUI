@@ -8,16 +8,16 @@ export interface EllipsisTextProps
   extends Omit<RootComponentProps<HTMLElement>, 'title'>,
     HasRootRef<HTMLElement> {
   /**
-   * Пользовательская маскимальная ширина.
+   * Максимальная ширина, заданная пользователем.
    *
-   * Используйте в случаях, когда у контейнера ширина зависит от размера контента,
-   * другими словами, когда ширина не ограничена.
+   * Используйте, если ширина контейнера не ограничена
+   * и зависит от размера содержимого.
    */
   maxWidth?: number | undefined;
   /**
    * Максимальное количество видимых строк.
    *
-   * > При `maxLines > 1` используется свойство line-clamp, которое поддерживается не всеми версиями браузеров. Используйте с осторожностью
+   * > При `maxLines > 1` используется свойство `line-clamp`. Учитывайте, что его поддерживают не все версии браузеров.
    * > @see [line-clamp](https://developer.mozilla.org/en-US/docs/Web/CSS/-webkit-line-clamp).
    */
   maxLines?: number | undefined;
@@ -27,7 +27,7 @@ export interface EllipsisTextProps
   disableNativeTitle?: boolean | undefined;
 }
 
-/** Компонент ограничивает текстовый контент, убирая его в многоточие.
+/** Обрезает текст и добавляет многоточие.
  *
  * @since 6.1.0
  * @see https://vkui.io/components/ellipsis-text

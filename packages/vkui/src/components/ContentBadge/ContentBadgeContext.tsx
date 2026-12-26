@@ -10,7 +10,7 @@ type ContentBadgeContextValue = {
 };
 
 /**
- * Контекст для внутреннего использовния.
+ * Контекст для внутреннего использования.
  * @private
  */
 export const ContentBadgeContext: React.Context<ContentBadgeContextValue> =

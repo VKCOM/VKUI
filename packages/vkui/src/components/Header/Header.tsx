@@ -24,39 +24,39 @@ export interface HeaderProps
    */
   subtitle?: React.ReactNode | undefined;
   /**
-   * Позволяет задать тип элемента в который будет обёрнут subtitle.
+   * Задаёт тег контейнера для `subtitle`.
    */
   subtitleComponent?: React.ElementType | undefined;
   /**
-   * Допускаются иконки, текст, Link.
+   * Можно передать иконки, текст или `Link`.
    */
   after?: React.ReactNode | undefined;
   /**
-   * Допускаются текст, Indicator.
+   * Можно передать текст или `Indicator`.
    */
   indicator?: React.ReactNode | undefined;
   /**
-   * Возможность отображения текста в несколько строк.
+   * Разрешает перенос текста на несколько строк.
    */
   multiline?: boolean | undefined;
   /**
-   * Иконка слева (рекомендуется использовать размер 28px).
+   * Иконка слева (рекомендуется использовать размер 28 px).
    */
   before?: React.ReactNode | undefined;
   /**
-   * Иконка слева от title (рекомендуется использовать размер 16px).
+   * Иконка слева от `title` (рекомендуется использовать размер 16 px).
    */
   beforeTitle?: React.ReactNode | undefined;
   /**
-   * Иконка справа от title (рекомендуется использовать размер 16px).
+   * Иконка справа от `title` (рекомендуется использовать размер 16 px).
    */
   afterTitle?: React.ReactNode | undefined;
   /**
-   * Иконка слева от subtitle (рекомендуется использовать размер 12px).
+   * Иконка слева от `subtitle` (рекомендуется использовать размер 12 px).
    */
   beforeSubtitle?: React.ReactNode | undefined;
   /**
-   * Иконка справа от subtitle (рекомендуется использовать размер 12px).
+   * Иконка справа от `subtitle` (рекомендуется использовать размер 12 px).
    */
   afterSubtitle?: React.ReactNode | undefined;
 }

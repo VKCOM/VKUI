@@ -7,7 +7,7 @@ import { useStateWithDelay } from './useStateWithDelay';
 
 export interface StateProps {
   /**
-   * Указывает, должен ли компонент реагировать на `hover`-состояние.
+   * Реагирует ли компонент на наведение.
    */
   hasHover?: boolean | undefined;
   /**
@@ -19,7 +19,7 @@ export interface StateProps {
    */
   activated?: boolean | undefined;
   /**
-   * Указывает, должен ли компонент реагировать на `active`-состояние.
+   * Реагирует ли компонент на нажатие.
    */
   hasActive?: boolean | undefined;
 
@@ -33,11 +33,11 @@ export interface StateProps {
 
   /**
    * Позволяет родительскому компоненту
-   * иметь `hovered`-cостояние при наведении
+   * сохранять состояние `hovered` при наведении
    * на любой дочерний элемент.
-   * По умолчанию состояние hovered у родителя сбрасывается.
+   * По умолчанию состояние `hovered` у родителя сбрасывается.
    *
-   * Присваивается родителькому компоненту.
+   * Задаётся родительскому компоненту.
    *
    * @example
    * <Tappable hasHoverWithChildren>
@@ -49,7 +49,7 @@ export interface StateProps {
   hasHoverWithChildren?: boolean | undefined;
 
   /**
-   * Позволяет родительскому компоненту показывать hovered-состояние при наведении
+   * Позволяет родительскому компоненту сохранять состояние `hovered` при наведении
    * на текущий дочерний компонент.
    *
    * Присваивается дочернему компоненту.
@@ -92,7 +92,7 @@ interface UseHoverProps extends Pick<StateProps, 'hovered' | 'hasHover' | 'disab
 }
 
 /**
- * Управляет наведением на компонент, игнорирует тач события.
+ * Управляет состоянием наведения и игнорирует касания.
  */
 export function useHover({
   hovered,
