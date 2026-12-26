@@ -18,13 +18,18 @@ class PreviewBoundary extends React.Component<React.PropsWithChildren, { error: 
 
 export function CompiledPreview({ previewId }: { previewId: string }) {
   const Preview = previews[previewId];
+  const fallback = <PanelSpinner visibilityDelay={250} />;
   if (!Preview) {
+    // In development the MDX and preview registry can reload in either order.
+    if (process.env.NODE_ENV === 'development') {
+      return fallback;
+    }
     throw new Error(`Missing compiled Playground: ${previewId}`);
   }
 
   return (
     <PreviewBoundary key={previewId}>
-      <React.Suspense fallback={<PanelSpinner visibilityDelay={250} />}>
+      <React.Suspense fallback={fallback}>
         <Preview />
       </React.Suspense>
     </PreviewBoundary>

@@ -4,7 +4,7 @@
   "name": "@project-docs/website",
   "version": "1.0.0",
   "scripts": {
-    "dev": "node --run generate && next dev --webpack",
+    "dev": "node ./scripts/dev.ts --webpack",
     "build": "node --run generate && next build --webpack && node --run tsc && node --run pagefind",
     "start": "serve out",
     "pagefind": "pagefind --site out/ --output-path ./public/_pagefind && cp -r ./public/_pagefind ./out",

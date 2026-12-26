@@ -39,7 +39,11 @@ export interface PlaygroundProps extends PlaygroundPreviewProps {
   defaultExpanded?: boolean | undefined;
 }
 
-export function Playground({
+export function Playground(props: PlaygroundProps) {
+  return <PlaygroundExample key={props.code} {...props} />;
+}
+
+function PlaygroundExample({
   code: defaultCode = '',
   defaultExpanded = false,
   previewId,
