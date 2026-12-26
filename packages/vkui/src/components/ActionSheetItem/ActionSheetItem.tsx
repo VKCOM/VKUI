@@ -25,7 +25,7 @@ export interface ActionSheetItemProps
     HasDataAttribute,
     Pick<React.InputHTMLAttributes<HTMLInputElement>, 'name' | 'checked' | 'value'> {
   /**
-   * Свойство, определяющее внешний вид элемента действия.
+   * Внешний вид элемента действия.
    *
    * > Since 8.0.0. Значение `"cancel"` устарело и будет удалено в **VKUI v10**.
    * > Используйте компонент `ActionSheetDefaultIosCloseItem` или передайте пропсы через `slotProps.iosCloseItem` в `ActionSheet`.
@@ -56,16 +56,16 @@ export interface ActionSheetItemProps
    */
   subtitle?: React.ReactNode | undefined;
   /**
-   * По умолчанию нажатие на опцию вызывает переданную в `ActionSheet` функцию `onClose`, данное свойство
-   * позволяет отключить такое поведение.
+   * По умолчанию при выборе пункта `ActionSheet` вызывает `onClose`.
+   * Это свойство отключает автоматическое закрытие.
    */
   autoCloseDisabled?: boolean | undefined;
   /**
-   * Включает возможность выбрать элемент (отображает радиокнопку).
+   * Показывает радиокнопку для выбора элемента.
    */
   selectable?: boolean | undefined;
   /**
-   * Блокировка взаимодействия с компонентом.
+   * Блокирует взаимодействие с компонентом.
    */
   disabled?: boolean | undefined;
   /**
@@ -73,22 +73,22 @@ export interface ActionSheetItemProps
    */
   multiline?: boolean | undefined;
   /**
-   * По умолчанию `onClick` будет вызван после завершения анимации скрытия и после вызова `onClose`.
-   * Из этого следует, что в объекте события значения полей типа `currentTarget` будут не определены.
-   * Если вам нужен объект события именно на момент нажатия, используйте `onImmediateClick`.
+   * По умолчанию `onClick` вызывается после завершения анимации скрытия и вызова `onClose`.
+   * К этому моменту значения некоторых полей объекта события, например `currentTarget`, уже не определены.
+   * Если нужен объект события на момент нажатия, используйте `onImmediateClick`.
    */
   onClick?: React.MouseEventHandler<HTMLElement> | undefined;
   /**
-   * Обработчик нажатия, вызывающийся непосредственно в момент нажатия (в отличие от `onClick`).
+   * В отличие от `onClick`, срабатывает в момент нажатия.
    */
   onImmediateClick?: React.MouseEventHandler<HTMLElement> | undefined;
   /**
-   * Иконка для `selectable` режима.
+   * Иконка для режима `selectable`.
    */
   iconChecked?: React.ReactNode | undefined;
   /**
-   * Позволяет отделить `ActionItem` от `CancelItem` для определении того,
-   * кто вызвал закрытие `ActionSheet`. Используется в `ActionSheet.onClose()`.
+   * Помогает определить, какой элемент закрыл `ActionSheet` —
+   * `ActionItem` или `CancelItem`. Используется в `ActionSheet.onClose()`.
    *
    * @deprecated Since 8.0.0. Свойство устарело и будет удалено в **VKUI v10**.
    * Используйте компонент `ActionSheetDefaultIosCloseItem` или передайте пропсы через `slotProps.iosCloseItem` в `ActionSheet`.

@@ -31,15 +31,15 @@ export type ActionSheetOnCloseReason =
 export type ActionSheetOnClosedReason = 'action-item' | 'cancel-item' | 'other';
 
 /**
- * @deprecated Since 8.0.0 аргумент, переданный в функцию `onClosed`, устарел и будет удален в **VKUI v10**.
- * Для получения причины закрытия всплывающего окна используйте свойство `onClose`.
+ * @deprecated Since 8.0.0. Аргумент функции `onClosed` устарел и будет удалён в **VKUI v10**.
+ * Чтобы узнать причину закрытия окна, используйте `onClose`.
  */
 export interface ActionSheetOnCloseOptions {
   /**
    * Причина закрытия всплывающего элемента.
    *
-   * @deprecated Since 8.0.0 аргумент, переданный в функцию `onClosed`, устарел и будет удален в **VKUI v10**.
-   * Для получения причины закрытия всплывающего окна используйте свойство `onClose`.
+   * @deprecated Since 8.0.0. Аргумент функции `onClosed` устарел и будет удалён в **VKUI v10**.
+   * Чтобы узнать причину закрытия окна, используйте `onClose`.
    */
   closedBy: ActionSheetOnClosedReason;
 }
@@ -62,7 +62,7 @@ export interface ActionSheetProps
    */
   title?: React.ReactNode | undefined;
   /**
-   * Описание всплывающего окна, под заголовком.
+   * Описание всплывающего окна под заголовком.
    */
   description?: React.ReactNode | undefined;
   /**
@@ -70,20 +70,20 @@ export interface ActionSheetProps
    */
   onClose?: ((reason: ActionSheetOnCloseReason) => void) | undefined;
   /**
-   * Обработчик закрытия всплывающего окна срабатывающий после завершения анимации закрытия.
+   * Обработчик закрытия всплывающего окна. Срабатывает после завершения анимации.
    *
-   * > Since 8.0.0 аргумент, переданный в данную функцию, устарел и будет удален в **VKUI v10**.
-   * > Для получения причины закрытия всплывающего окна используйте свойство `onClose`.
+   * > Since 8.0.0. Аргумент этой функции устарел и будет удалён в **VKUI v10**.
+   * > Чтобы узнать причину закрытия окна, используйте `onClose`.
    */
   onClosed: (options: ActionSheetOnCloseOptions) => void;
   /**
-   * Только мобильный iOS.
+   * Только на мобильных устройствах с iOS.
    */
   iosCloseItem?: React.ReactNode | undefined;
   /**
-   * Свойства, которые можно прокинуть внутрь компонента:
-   * - `dropdown`: стили и класс всплывающей панели в режимах `menu` и `sheet`.
-   * - `iosCloseItem`: свойства для прокидывания в кнопку отмены на iOS.
+   * Свойства вложенных элементов.
+   * - `dropdown` — стили и класс всплывающей панели в режимах `menu` и `sheet`.
+   * - `iosCloseItem` — свойства кнопки отмены на iOS.
    */
   slotProps?:
     | {
@@ -96,12 +96,12 @@ export interface ActionSheetProps
   /**
    * Режим отображения компонента:
    *
-   * - `sheet` – отображение снизу экрана в виде всплывающего окна, подходит для мобильных устройств
-   * - `menu` – отображение в виде всплывающего элемента, относительно якорного элемента.
+   * - `sheet` — окно внизу экрана. Подходит для мобильных устройств.
+   * - `menu` — меню рядом с элементом, к которому оно привязано.
    */
   mode?: 'sheet' | 'menu' | undefined;
   /**
-   * @deprecated Since 7.3.0.  Будет удалено в **VKUI v9**.
+   * @deprecated Since 7.3.0. Будет удалено в **VKUI v9**.
    */
   mount?: boolean | undefined; // TODO [>=9]: удалить неиспользуемое свойство
   /**

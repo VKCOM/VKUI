@@ -8,7 +8,7 @@ export type ModalRootCallbackFunction = (modalId: string) => void;
 
 type ModalRootBaseProps = {
   /**
-   * Открывает модальное окно с переданным id.
+   * Открывает модальное окно с указанным `id`.
    */
   activeModal?: ModalRootActiveModal | undefined;
 
@@ -18,44 +18,44 @@ type ModalRootBaseProps = {
   modalOverlayTestId?: string | undefined;
 
   /**
-   * Отключает фокус на контейнер диалогового окна при открытии.
+   * Отключает автоматический перевод фокуса на контейнер диалогового окна при открытии.
    *
-   * > Важно установить фокус после открытия в любое место модалки используя событие `onOpened`, иначе не будет работать закрытие по нажатию `Esc`.
+   * > В обработчике `onOpened` переведите фокус внутрь окна, иначе клавиша `Esc` не закроет его.
    */
   noFocusToDialog?: boolean | undefined;
 
   usePortal?: AppRootPortalProps['usePortal'] | undefined;
   /**
-   * Будет вызвано при начале открытия активной модалки с её id.
+   * Вызывается в начале открытия активного модального окна. Получает его `id`.
    */
   onOpen?: ModalRootCallbackFunction | undefined;
 
   /**
-   * Будет вызвано при окончательном открытии активной модалки с её id.
+   * Вызывается после открытия активного модального окна. Получает его `id`.
    */
   onOpened?: ModalRootCallbackFunction | undefined;
 
   /**
-   * Будет вызвано при начале закрытия активной модалки с её id.
+   * Вызывается в начале закрытия активного модального окна. Получает его `id`.
    */
   onClose?: ModalRootCallbackFunction | undefined;
 
   /**
-   * Будет вызвано при окончательном закрытии активной модалки с её id.
+   * Вызывается после закрытия активного модального окна. Получает его `id`.
    */
   onClosed?: ModalRootCallbackFunction | undefined;
 
   /**
-   * Отключает отображение и взаимодействие с фоном модалки.
+   * Скрывает фон модального окна и отключает взаимодействие с ним.
    */
   disableModalOverlay?: boolean | undefined;
 
   /**
-   * Отключает анимацию появления .
+   * Отключает анимацию появления.
    */
   disableOpenAnimation?: boolean | undefined;
   /**
-   * Отключает анимацию закрытия модалки.
+   * Отключает анимацию закрытия модального окна.
    */
   disableCloseAnimation?: boolean | undefined;
 };
@@ -68,7 +68,7 @@ export interface ModalRootProps extends ModalRootBaseProps {
 
 type ModalRootContextBaseInterface = {
   /**
-   * Обозначает, в контексте ли модального окна мы сейчас.
+   * Указывает, находится ли компонент внутри модального окна.
    */
   isInsideModal: boolean;
 };
