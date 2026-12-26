@@ -12,11 +12,11 @@ import stylesGlobal from '../TabbarItem/TabbarItem.global.module.css';
 
 export interface TabbarProps extends HTMLAttributesWithRootRef<HTMLDivElement> {
   /**
-   * Флаг, который скрывает тень (Android) или границы (iOS).
+   * Скрывает тень на Android или границы на iOS.
    */
   plain?: boolean | undefined;
   /**
-   * Задает расположение элементов (вертикальное/горизонтальное).
+   * Располагает элементы по вертикали или горизонтали.
    */
   mode?: 'vertical' | 'horizontal' | 'auto' | undefined;
 }

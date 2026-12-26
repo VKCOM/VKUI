@@ -47,7 +47,7 @@ const stylesPadding = {
 type GroupMode = 'plain' | 'card' | 'none';
 
 /**
- * Вычисляем layoutMode для Group.
+ * Вычисляем `layoutMode` для `Group`.
  */
 function useGroupMode(
   forcedLayoutMode: GroupContainerProps['layoutMode'],
@@ -92,9 +92,9 @@ export type GroupContainerProps = HTMLAttributesWithRootRef<HTMLElement> &
    */
     separator?: 'show' | 'hide' | 'auto' | undefined;
     /**
-     * Режим отображения. Если установлен `card`, выглядит как карточка c
-     * обводкой и внешними отступами. Если `plain` — без отступов и обводки.
-     * По умолчанию режим отображения зависит от `viewWidth` (`card` при `SMALL_TABLET` и `plain` при `MOBILE`)
+     * Режим отображения. При `card` группа выглядит как карточка
+     * с рамкой и внешними отступами. При `plain` у группы нет рамки и отступов.
+     * По умолчанию режим зависит от `viewWidth` — `card` при `SMALL_TABLET` и `plain` при `MOBILE`.
      * В модальных окнах по умолчанию `plain`.
      */
     layoutMode?: 'plain' | 'card' | undefined;

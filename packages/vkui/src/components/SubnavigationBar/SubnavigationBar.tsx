@@ -20,7 +20,7 @@ export interface SubnavigationBarProps
       | 'scrollAnimationDuration'
     > {
   /**
-   * Отключение возможности прокручивания компонента по горизонтали.
+   * Отключает горизонтальную прокрутку компонента.
    */
   fixed?: boolean | undefined;
   /**

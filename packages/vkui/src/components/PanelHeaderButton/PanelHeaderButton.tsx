@@ -31,7 +31,7 @@ const defaultActiveMode = {
 
 export interface PanelHeaderButtonProps extends Omit<TappableOmitProps, 'label'> {
   /**
-   * Флаг для обозначения первичной кнопки
+   * Является ли кнопка основной.
    * Влияет на стилизацию кнопки.
    */
   primary?: boolean | undefined;
@@ -43,8 +43,8 @@ export interface PanelHeaderButtonProps extends Omit<TappableOmitProps, 'label'>
 
 interface ButtonTypographyProps extends React.AllHTMLAttributes<HTMLElement> {
   /**
-   * Флаг для обозначения первичной кнопки
-   * Наследуется от PanelHeaderButtonProps['primary'].
+   * Является ли кнопка основной.
+   * Наследуется от `PanelHeaderButtonProps['primary']`.
    */
   primary?: PanelHeaderButtonProps['primary'] | undefined;
 }

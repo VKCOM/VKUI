@@ -17,15 +17,15 @@ import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden';
 
 export interface PanelHeaderEditProps extends Omit<PanelHeaderButtonProps, 'label' | 'children'> {
   /**
-   * Включен ли режим редактирования.
+   * Включён ли режим редактирования.
    */
   isActive?: boolean | undefined;
   /**
-   * Текст кнопки, когда режим редактирования не активен. Визуально скрыт везде, кроме iOS.
+   * Текст кнопки входа в режим редактирования. Визуально скрыт везде, кроме iOS.
    */
   editLabel?: string | undefined;
   /**
-   * Текст кнопки при активном режиме редактирования для выхода из него. Визуально скрыт везде, кроме iOS.
+   * Текст кнопки выхода из режима редактирования. Визуально скрыт везде, кроме iOS.
    */
   doneLabel?: string | undefined;
 }

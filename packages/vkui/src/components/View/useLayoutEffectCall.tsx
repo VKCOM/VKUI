@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useIsomorphicLayoutEffect } from '../../lib/useIsomorphicLayoutEffect';
 
 /**
- * Возвращает функцию которая вызывает callback после изменения DOM, но до того
+ * Возвращает функцию, которая вызывает обработчик после изменения DOM, но до того,
  * как пользователь увидит изменения.
  */
 export function useLayoutEffectCall() {

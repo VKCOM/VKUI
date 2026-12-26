@@ -14,11 +14,11 @@ export interface AppRootPortalProps extends HasChildren {
   /**
    * Настройка портала для рендеринга компонента.
    *
-   * `true` - использует `portalRoot` из контекста `AppRoot` (если доступен) или `document.body`;
-   * `false` - отключает использование портала;
-   * `HTMLElement` - указывает конкретный DOM-элемент для использования в качестве портала;
-   * `React.RefObject<HTMLElement | null>` - ссылка на DOM-элемент для использования в качестве портала;
-   * `null` - эквивалентно `false`, отключает использование портала.
+   * `true` — использует `portalRoot` из контекста `AppRoot` (если доступен) или `document.body`;
+   * `false` — отключает использование портала;
+   * `HTMLElement` — DOM-элемент, который служит порталом.
+   * `React.RefObject<HTMLElement | null>` — ссылка на DOM-элемент, который служит порталом.
+   * `null` — эквивалентно `false`, отключает использование портала.
    *
    * @default true (использует `document.body` как портал по умолчанию)
    */

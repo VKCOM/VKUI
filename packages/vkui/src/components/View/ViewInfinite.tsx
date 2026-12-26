@@ -59,11 +59,11 @@ export interface ViewInfiniteProps
    */
   onSwipeBackStart?: ((activePanel: string | null) => void | 'prevent') | undefined;
   /**
-   * Обработчик завершения анимации отмененного пользователем свайпа.
+   * Обработчик завершения анимации отменённого пользователем свайпа.
    */
   onSwipeBackCancel?: (() => void) | undefined;
   /**
-   * Массив из id панелей в порядке открытия.
+   * Массив идентификаторов панелей в порядке открытия.
    */
   history?: string[] | undefined;
   /**

@@ -43,25 +43,25 @@ type FlexContentProps =
 
 export interface FlexProps extends RootComponentProps<HTMLElement>, Omit<LayoutProps, 'margin'> {
   /**
-   * Направление осей, эквивалентно `flex-direction`.
+   * Направление осей. Соответствует `flex-direction`.
    */
   direction?: 'row' | 'column' | undefined;
   /**
    * Отступы между элементами.
-   * Значение из списка предопределённых пресетов или число, которое будет приведено к пикселям.
-   * Через массив можно задать отступ между столбцами и строками [row, column], если они отличаются.
+   * Готовое значение или число в пикселях.
+   * Чтобы задать разные отступы между строками и столбцами, передайте массив `[row, column]`.
    */
   gap?: GapsProp | undefined;
   /**
-   * Отключает перенос контента, эквивалентно `flex-wrap=nowrap`.
+   * Отключает перенос содержимого. Соответствует `flex-wrap: nowrap`.
    */
   noWrap?: boolean | undefined;
   /**
-   * Выравнивание элементов по вспомогательной оси, эквивалентно `align-items`.
+   * Выравнивание элементов по вспомогательной оси. Соответствует `align-items`.
    */
   align?: 'start' | 'end' | 'center' | 'stretch' | 'baseline' | undefined;
   /**
-   * Выравнивание элементов по главной оси, эквивалентно `justify-content`.
+   * Выравнивание элементов по главной оси. Соответствует `justify-content`.
    */
   justify?: FlexContentProps | undefined;
   /**
@@ -72,11 +72,11 @@ export interface FlexProps extends RootComponentProps<HTMLElement>, Omit<LayoutP
    */
   margin?: 'none' | 'auto' | MarginProp | undefined;
   /**
-   * Для инвертирования направления, эквивалентно `row-reverse` `column-reverse`.
+   * Меняет направление на обратное. Соответствует `row-reverse` или `column-reverse`.
    */
   reverse?: boolean | undefined;
   /**
-   * Возможность задать css-свойство `display`.
+   * Задаёт CSS-свойство `display`.
    */
   display?: 'none' | 'flex' | 'inline-flex' | undefined;
 }

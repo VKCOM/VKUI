@@ -41,9 +41,9 @@ export function useAppRootStyles() {
 type AppRootStyleContainerProps = RootComponentProps<HTMLDivElement>;
 
 /**
- * Специальный контейнер для переиспользования стилей, токенов и safe-area-inset в:
- * - точке монтирования приложения – `AppRoot`;
- * - точке монтирования порталов для модальных окон – `AppRootPortal`.
+ * Общий контейнер для стилей, токенов и `safe-area-inset` в двух точках монтирования.
+ * - `AppRoot` — приложение.
+ * - `AppRootPortal` — порталы для модальных окон.
  *
  * @private
  */

@@ -14,7 +14,7 @@ export interface DirectionProviderProps {
 }
 
 /**
- * Компонент, прокидывающий направление контента.
+ * Передаёт направление содержимого дочерним компонентам.
  * @see https://vkui.io/components/direction-provider
  * @since 7.2.0
  */

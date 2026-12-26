@@ -62,11 +62,12 @@ export interface SplitColProps extends HTMLAttributesWithRootRef<HTMLDivElement>
    */
   minWidth?: number | string | undefined;
   /**
-   * Если false, то переходы между Panel происходят без анимации.
+   * При `false` переходы между компонентами `Panel` происходят без анимации.
    */
   animate?: boolean | undefined;
   /**
-   * Если true, то добавляются боковые отступы фиксированной величины при ширине больше чем `smallTablet`.
+   * Добавляет фиксированные боковые отступы при `viewWidth >= ViewWidth.SMALL_TABLET`.
+   * Если `viewWidth` не задано, ширину окна проверяет медиазапрос.
    */
   autoSpaced?: boolean | undefined;
   /**
@@ -74,7 +75,8 @@ export interface SplitColProps extends HTMLAttributesWithRootRef<HTMLDivElement>
    */
   fixed?: boolean | undefined;
   /**
-   * Если true, то ширина контейнера становится 100% при ширине меньше чем `tablet`.
+   * Растягивает колонку на всю доступную ширину при `viewWidth < ViewWidth.TABLET`.
+   * Если `viewWidth` не задано, ширину окна проверяет медиазапрос.
    */
   stretchedOnMobile?: boolean | undefined;
 }

@@ -30,7 +30,7 @@ interface ScrollContext {
   onScrollStart: VoidFunction;
   /**
    * Начальная ширина прокрутки.
-   * В некоторых случаях может отличаться от текущей ширины прокрутки из-за transforms: translate.
+   * Может отличаться от текущей ширины прокрутки из-за CSS-трансформации `translate`.
    */
   initialScrollWidth: number;
   textDirection: 'ltr' | 'rtl';
@@ -71,43 +71,43 @@ export interface HorizontalScrollProps
    */
   showArrows?: boolean | 'always' | undefined;
   /**
-   * Свойства, которые можно прокинуть внутрь компонента:
-   * - `prevArrow`: свойства для прокидывания в стрелку "назад";
-   * - `nextArrow`: свойства для прокидывания в стрелку "вперед".
+   * Свойства вложенных элементов.
+   * - `prevArrow` — свойства стрелки «Назад».
+   * - `nextArrow` — свойства стрелки «Вперёд».
    */
   slotProps?: {
     prevArrow?: Partial<ScrollArrowProps> & HasDataAttribute;
     nextArrow?: Partial<ScrollArrowProps> & HasDataAttribute;
   };
   /**
-   * Длительность анимации скролла.
+   * Длительность анимации прокрутки.
    */
   scrollAnimationDuration?: number | undefined;
   /**
-   * Добавляет возможность прокручивать контент на любое колесо мыши.
-   * По умолчанию прокручивается как любой горизонтальный контент через shift.
+   * Позволяет прокручивать содержимое по горизонтали вертикальным колесом мыши
+   * без нажатия `Shift`. По умолчанию прокруткой управляет браузер.
    */
   scrollOnAnyWheel?: boolean | undefined;
   /**
    * @deprecated Since 8.0.0. Вместо этого используйте `slotProps={ prevArrow: { 'data-testid': ... } }`.
-   * Передает атрибут `data-testid` для кнопки прокрутки горизонтального скролла в направлении предыдущего элемента.
+   * Атрибут `data-testid` кнопки прокрутки к предыдущему элементу.
    */
   prevButtonTestId?: string | undefined;
   /**
    * @deprecated Since 8.0.0. Вместо этого используйте `slotProps={ nextArrow: { 'data-testid': ... } }`.
-   * Передает атрибут `data-testid` для кнопки прокрутки горизонтального скролла в направлении следующего элемента.
+   * Атрибут `data-testid` кнопки прокрутки к следующему элементу.
    */
   nextButtonTestId?: string | undefined;
   /**
-   * Позволяет поменять тег используемый для обертки над контентом, прокинутым в `children`.
+   * Задаёт тег контейнера для `children`.
    */
   ContentWrapperComponent?: React.ElementType | undefined;
   /**
-   * `ref` для обертки над контентом, прокинутым в `children`.
+   * Ссылка на контейнер для `children`.
    */
   contentWrapperRef?: React.Ref<HTMLElement> | undefined;
   /**
-   * Специфичный `className` для обертки над контентом, прокинутым в `children`.
+   * CSS-класс контейнера для `children`.
    */
   contentWrapperClassName?: string | undefined;
   /**
@@ -140,15 +140,15 @@ function roundingAwayFromZero(value: number): number {
 }
 
 /**
- * Округляем el.scrollLeft
+ * Округляем `el.scrollLeft`.
  * https://github.com/VKCOM/VKUI/pull/2445.
  */
 const roundUpElementScrollLeft = (el: HTMLElement) => roundingAwayFromZero(el.scrollLeft);
 
 /**
- * Код анимации скрола, на основе полифила: https://github.com/iamdustan/smoothscroll
- * Константа взята из полифила (468), на дизайн-ревью уточнили до 250.
- * @var {number} SCROLL_ONE_FRAME_TIME время анимации скролла
+ * Анимация прокрутки основана на полифиле https://github.com/iamdustan/smoothscroll
+ * После обсуждения с дизайнерами уменьшили значение константы с 468 до 250.
+ * @var {number} SCROLL_ONE_FRAME_TIME время анимации прокрутки
  */
 const SCROLL_ONE_FRAME_TIME = 250;
 

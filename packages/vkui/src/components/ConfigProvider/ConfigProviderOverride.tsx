@@ -17,7 +17,7 @@ export interface ConfigProviderOverrideProps extends Partial<ConfigProviderConte
 }
 
 /**
- * Компонент предназначен для перебивания одного из значений контекста.
+ * Переопределяет одно из значений контекста.
  */
 export function ConfigProviderOverride({
   children,

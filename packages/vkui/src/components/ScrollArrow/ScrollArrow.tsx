@@ -59,7 +59,7 @@ export interface ScrollArrowProps
    */
   offsetX?: number | string | undefined;
   /**
-   * [a11y]: Используется для ассистивных технологий.
+   * [a11y] Подпись для ассистивных технологий.
    */
   label?: string | undefined;
 }
