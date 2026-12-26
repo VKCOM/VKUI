@@ -42,7 +42,7 @@ export interface ControlElementsState {
    */
   canSlideRight: boolean;
   /**
-   * Возможность листать слайды drag'ом.
+   * Разрешает листать слайды перетаскиванием.
    */
   isDraggable: boolean;
 }
@@ -71,7 +71,7 @@ export interface SlidesManagerState {
    */
   slides: GallerySlidesState[];
   /**
-   * Все слайды видимы без скрола.
+   * Все слайды видны без прокрутки.
    */
   isFullyVisible: boolean;
   min: number | null;
@@ -109,7 +109,7 @@ export interface BaseGalleryProps
   onNextClick?: ((event: React.MouseEvent) => void) | undefined;
   bullets?: 'dark' | 'light' | 'overlay' | false | undefined;
   /**
-   * Позволяет отключить реагирование на тач-события.
+   * Отключает обработку касаний.
    */
   dragDisabled?: boolean | undefined;
   showArrows?: boolean | 'always' | undefined;
@@ -121,34 +121,34 @@ export interface BaseGalleryProps
   hasPointer?: boolean | undefined;
   arrowSize?: ScrollArrowProps['size'] | undefined;
   /**
-   * Текст для кнопки-стрелки влево (назад). Делает ее доступной для ассистивных технологий.
+   * Текст кнопки перехода назад для ассистивных технологий.
    */
   arrowPrevLabel?: string | undefined;
   /**
-   * Текст для кнопки-стрелки вправо (вперед). Делает ее доступной для ассистивных технологий.
+   * Текст кнопки перехода вперёд для ассистивных технологий.
    */
   arrowNextLabel?: string | undefined;
   /**
-   * Текст для слайда. Делает его доступным для ассистивных технологий. Может быть функцией.
+   * Текст слайда для ассистивных технологий. Можно передать функцию.
    * По умолчанию устанавливает `aria-label` вида `${Номер слайда} из ${Количества слайдов}`.
    */
   slideLabel?: string | ((index: number, slidesCount: number) => string) | undefined;
   /**
-   * Описание роли для слайда, для лучше понимания пользователей скринридеров. По умолчанию - `Слайд`.
+   * Описание роли слайда для пользователей скринридеров. По умолчанию — `Слайд`.
    */
   slideRoleDescription?: string | undefined;
   /**
-   * Передает атрибут `data-testid` для слайда.
+   * Передаёт атрибут `data-testid` для слайда.
    */
   slideTestId?: ((index: number) => string) | undefined;
   /**
-   * Включает зацикленность слайдов.
+   * Включает циклическую прокрутку слайдов.
    */
   looped?: boolean | undefined;
   /**
-   * Тип источника для отслеживания размера:
-   * - `window`: пересчет позиции слайдов будет происходить при изменении размеров `window`
-   * - `element`: пересчет позиции слайдов будет происходить при изменении размеров компонента.
+   * Когда пересчитывать положение слайдов:
+   * - `window` — при изменении размеров окна.
+   * - `element` — при изменении размеров компонента.
    */
   resizeSource?: 'window' | 'element' | undefined;
   /**

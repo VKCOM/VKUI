@@ -29,8 +29,8 @@ const triggerResize = () => {
 };
 
 /**
- * Определяем scroll-свойства на элементе, так как jsdom не выполняет реальный layout
- * и scrollHeight/scrollWidth всегда равны 0.
+ * Задаём свойства прокрутки элемента вручную. В jsdom нет расчёта раскладки,
+ * поэтому `scrollHeight` и `scrollWidth` всегда равны нулю.
  */
 const mockScrollMetrics = (
   element: HTMLElement,

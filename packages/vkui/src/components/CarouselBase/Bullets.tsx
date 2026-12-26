@@ -6,7 +6,7 @@ import styles from './CarouselBase.module.css';
 
 export interface BulletsTestIds {
   /**
-   * Передает атрибут `data-testid` для bullets.
+   * Передаёт атрибут `data-testid` индикаторам слайдов.
    */
   bulletTestId?: ((index: number, active: boolean) => string) | undefined;
 }

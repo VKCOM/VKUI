@@ -84,8 +84,8 @@ function getViewWidthClassName(
 
 export interface PanelHeaderContextProps extends HTMLAttributesWithRootRef<HTMLDivElement> {
   /**
-   * Управление состоянием всплывающего элемента
-   * true - элемент открыт, false - элемент закрыт.
+   * Управляет видимостью всплывающего элемента.
+   * При `true` элемент открыт, при `false` — закрыт.
    */
   opened: boolean;
 

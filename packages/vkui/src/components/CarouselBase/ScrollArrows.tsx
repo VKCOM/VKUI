@@ -11,11 +11,11 @@ export { getArrowClassName } from './scrollArrowHelpers';
 
 export interface ScrollArrowsTestIds {
   /**
-   * Передает атрибут `data-testid` для кнопки перехода к следующему слайду.
+   * Передаёт атрибут `data-testid` для кнопки перехода к следующему слайду.
    */
   nextArrowTestId?: string | undefined;
   /**
-   * Передает атрибут `data-testid` для кнопки перехода к предыдущему слайду.
+   * Передаёт атрибут `data-testid` для кнопки перехода к предыдущему слайду.
    */
   prevArrowTestId?: string | undefined;
 }

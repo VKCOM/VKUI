@@ -29,7 +29,7 @@ const stylesVertical = {
 
 export interface FixedLayoutProps extends HTMLAttributesWithRootRef<HTMLDivElement>, HasComponent {
   /**
-   * Положение по вертикали, либо сверху, либо снизу.
+   * Положение по вертикали — сверху или снизу.
    */
   vertical?: 'top' | 'bottom' | undefined;
   /**
@@ -39,7 +39,7 @@ export interface FixedLayoutProps extends HTMLAttributesWithRootRef<HTMLDivEleme
   filled?: boolean | undefined;
   /**
    * Всегда соответствовать ширине родителя.
-   * Ширина пересчитывается по событию `window` `resize`.
+   * Ширина пересчитывается при событии `resize` у `window`.
    */
   useParentWidth?: boolean | undefined;
 }
@@ -48,7 +48,7 @@ export interface FixedLayoutProps extends HTMLAttributesWithRootRef<HTMLDivEleme
  * @see https://vkui.io/components/fixed-layout
  *
  * @deprecated Since 8.0.0. Будет удалён в **VKUI v10**.
- * Используйте компонент `Box` с `position="sticky"` и `insetBlockStart`/`insetBlockEnd`..
+ * Используйте компонент `Box` с `position="sticky"` и `insetBlockStart` или `insetBlockEnd`.
  */
 export const FixedLayout = ({
   children,

@@ -14,8 +14,8 @@ export interface LocaleProviderProps {
 }
 
 /**
- * Компонент, прокидывающий локаль. Список можно найти в
- * [реестре языковых подметок IANA](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry).
+ * Передаёт локаль дочерним компонентам. Подметки для составления языковой метки перечислены в
+ * [реестре IANA](https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry).
  *
  * @since 5.0.0
  * @see https://vkui.io/components/locale-provider

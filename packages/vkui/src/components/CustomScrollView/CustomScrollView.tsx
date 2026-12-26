@@ -19,21 +19,21 @@ export interface CustomScrollViewProps
   extends React.AllHTMLAttributes<HTMLDivElement>,
     HasRootRef<HTMLDivElement> {
   /**
-   * Поведение overscroll, подробнее можно почитать в [документации](https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior).
+   * Поведение при достижении границы прокрутки. См. [документацию](https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior).
    */
   overscrollBehavior?: 'auto' | 'contain' | 'none' | undefined;
   /**
-   * Поведение scroll-behavior, подробнее можно почитать в [документации](https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior).
+   * Поведение при прокрутке. См. [документацию](https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-behavior).
    */
   scrollBehavior?: 'auto' | 'smooth' | undefined;
   /**
-   * Включение отображения горизонтального скролла.
+   * Включает горизонтальную прокрутку.
    */
   enableHorizontalScroll?: boolean | undefined;
   /**
-   * Скрытие скроллбара.
+   * Скрывает полосу прокрутки.
    *
-   * > В версии ниже Firefox 64 будет виден скролл.
+   * > В Firefox до версии 64 полоса прокрутки остаётся видимой.
    */
   scrollbarHidden?: boolean | undefined;
 }

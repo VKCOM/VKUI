@@ -55,7 +55,7 @@ export interface SubnavigationButtonProps extends Omit<TappableOmitProps, 'size'
    */
   textLevel?: '1' | '2' | '3' | undefined;
   /**
-   * Рекомендуется использовать только иконки с размером 24.
+   * Рекомендуется использовать только иконки размером 24.
    */
   before?: React.ReactNode | undefined;
   /**

@@ -65,18 +65,18 @@ export interface PanelHeaderProps
   /**
    * Добавляет элемент справа.
    *
-   * При передаче нескольких элементов, расставляет отступы между ними.
+   * Если элементов несколько, добавляет отступы между ними.
    */
   after?: React.ReactNode | undefined;
   /**
    * Тип разделителя под шапкой.
    *
-   * - `"none"` означает, что разделитель не нужен
-   * - `"separator"` включает сепаратор при условии, что это:
-   *      - либо платформа `vkcom`
-   *      - либо платформа `android`/`ios` при `<AdaptivityProvider viewWidth={ViewWidth.MOBILE} />`
-   * - `"spacing"` включает отступ, если это платформа `android`/`ios` при `<AdaptivityProvider viewWidth={ViewWidth.SMALL_TABLET} />`
-   * - `"auto"` автоматически подбирает либо `"separator"`, либо `"spacing"` по их условиям.
+   * - `"none"` — скрывает разделитель.
+   * - `"separator"` — показывает разделитель в двух случаях:
+   *      - на платформе `vkcom`,
+   *      - на платформах `android` и `ios` при `<AdaptivityProvider viewWidth={ViewWidth.MOBILE} />`.
+   * - `"spacing"` — добавляет отступ на платформах `android` и `ios` при `<AdaptivityProvider viewWidth={ViewWidth.SMALL_TABLET} />`.
+   * - `"auto"` — выбирает между `"separator"` и `"spacing"` по этим условиям.
    */
   delimiter?: 'auto' | 'none' | 'separator' | 'spacing' | undefined;
   /**
@@ -92,7 +92,7 @@ export interface PanelHeaderProps
    */
   float?: boolean | undefined;
   /**
-   * Если `false`, то шапка будет в потоке. По умолчанию `true`, но если платформа vkcom, то по умолчанию `false`.
+   * При `false` шапка остаётся в потоке документа. По умолчанию — `true`, на платформе `vkcom` — `false`.
    */
   fixed?: boolean | undefined;
   /**

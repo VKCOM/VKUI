@@ -33,23 +33,23 @@ export interface TabsProps extends HTMLAttributesWithRootRef<HTMLDivElement> {
    */
   scrollBehaviorToSelectedTab?: ScrollIntoViewOptions['inline'] | undefined;
   /**
-   * При `auto` ширина вкладок определяется контекстом:
-   *  - равномерно занимают всю доступную ширину при вложении в `HorizontalScroll`
-   *  - равномерно занимают всю доступную ширину при `mode=default` и platform !== 'VKCOM'
-   * При `stretched` и `shrinked` вкладки либо равномерно занимают всю ширину,
-   * либо выравниваются по контенту соответственно.
+   * При `auto` вкладки равномерно занимают всю доступную ширину в двух случаях:
+   *  - внутри `HorizontalScroll`,
+   *  - при `mode="default"` и `platform !== 'VKCOM'`.
+   * При `stretched` вкладки равномерно занимают всю ширину,
+   * а при `shrinked` ширина каждой вкладки зависит от её содержимого.
    */
   layoutFillMode?: 'auto' | 'stretched' | 'shrinked' | undefined;
   /**
-   * Идентификатор выбранной вкладки. Чтобы свойство работало корректно, у каждого `TabsItem` должно быть прокинуто свойство `id`.
+   * Идентификатор выбранной вкладки. Задайте `id` каждому компоненту `TabsItem`.
    */
   selectedId?: string | undefined;
   /**
-   * Идентификатор выбранной вкладки по умолчанию. Чтобы свойство работало корректно, у каждого `TabsItem` должно быть прокинуто свойство `id`.
+   * Идентификатор выбранной вкладки по умолчанию. Задайте `id` каждому компоненту `TabsItem`.
    */
   defaultSelectedId?: string | undefined;
   /**
-   * Обработчик изменения выбранной вкладки. Чтобы свойство работало корректно, у каждого `TabsItem` должно быть прокинуто свойство `id`.
+   * Обработчик изменения выбранной вкладки. Задайте `id` каждому компоненту `TabsItem`.
    */
   onSelectedIdChange?: ((id: string) => void) | undefined;
 }

@@ -15,9 +15,9 @@ export const PullToRefreshPlayground = (
               style={{
                 /**
                  * Playwright >= 1.40 (https://github.com/microsoft/playwright/releases/tag/v1.40.0)
-                 * В WebKit начал выделяется текст, поэтому отключаем выделение.
+                 * Отключаем выделение текста в WebKit.
                  *
-                 * > Note: необходимо именно использовать префикс `-webkit-*`, т.к. React не поллифилит.
+                 * > Используем префикс `-webkit-*`, поскольку React не добавляет его автоматически.
                  */
                 WebkitUserSelect: 'none',
               }}

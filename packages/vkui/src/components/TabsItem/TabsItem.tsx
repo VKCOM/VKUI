@@ -57,9 +57,9 @@ export interface TabsItemProps
   /**
    * Добавляет элемент слева от `after`.
    *
-   * - `React.ReactElement` – либо [`Badge`](https://vkui.io/components/badge) с параметром `mode="prominent"`.
-   *   Либо [`Counter`](https://vkui.io/components/counter) с параметрами `mode="prominent" size="s"`.
-   * - `string | number` – для показа текстового блока с переданной строкой или числом.
+   * - `React.ReactElement` — [`Badge`](https://vkui.io/components/badge) с `mode="prominent"`
+   *   или [`Counter`](https://vkui.io/components/counter) с `mode="prominent" size="s"`.
+   * - `string | number` — для показа текстового блока с переданной строкой или числом.
    */
   status?: React.ReactElement | string | number | undefined;
   /**
@@ -73,7 +73,7 @@ export interface TabsItemProps
    */
   selected?: boolean | undefined;
   /**
-   * Блокировка взаимодействия с компонентом.
+   * Блокирует взаимодействие с компонентом.
    */
   disabled?: boolean | undefined;
 }
