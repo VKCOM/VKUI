@@ -83,7 +83,7 @@
     "size-limit": "^14.3.0",
     "storybook": "11.0.7",
     "style-loader": "^4.0.0",
-    "stylelint": "^18.2.0",
+    "stylelint": "^18.3.0",
     "stylelint-config-recess-order": "^7.10.2",
     "stylelint-config-standard": "^41.1.0",
     "stylelint-media-use-custom-media": "^5.0.0",
