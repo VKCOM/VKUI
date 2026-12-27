@@ -3088,7 +3088,7 @@ __metadata:
   dependencies:
     "@next/bundle-analyzer": "npm:^16.5.3"
     "@project-tools/webpack-plugin-compile-hints": "workspace:1.0.0"
-    "@shikijs/transformers": "npm:^4.6.1"
+    "@shikijs/transformers": "npm:^4.8.2"
     "@stackblitz/sdk": "npm:^1.11.1"
     "@typescript/native": "npm:typescript@^7.1.2"
     "@vkontakte/vkui": "workspace:^"
@@ -3578,16 +3578,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@shikijs/core@npm:4.6.1":
-  version: 4.6.1
-  resolution: "@shikijs/core@npm:4.6.1"
+"@shikijs/core@npm:4.8.2":
+  version: 4.8.2
+  resolution: "@shikijs/core@npm:4.8.2"
   dependencies:
-    "@shikijs/primitive": "npm:4.6.1"
-    "@shikijs/types": "npm:4.6.1"
+    "@shikijs/primitive": "npm:4.8.2"
+    "@shikijs/types": "npm:4.8.2"
     "@shikijs/vscode-textmate": "npm:^10.1.0"
     "@types/hast": "npm:^3.0.5"
-    hast-util-to-html: "npm:^9.0.6"
-  checksum: 10/b9a5b564845d7c2496f41f0e4ef2dfbc60b8858dde84937bcc3ddfc9d58926dddc00f6c1c1902a81c7cdf272cf7c0420b2b8b808a7cb99b244d2caaf45462868
+    hast-util-to-html: "npm:^9.0.7"
+  checksum: 10/c778a179ed53ae6efe62a826bf35ad830487220b99459d74b458c585f49ae470660adbb80de618d64ccb2ac5b16691aa622aa242d382b6128f63185c120de25c
   languageName: node
   linkType: hard
 
@@ -3621,14 +3621,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@shikijs/primitive@npm:4.6.1":
-  version: 4.6.1
-  resolution: "@shikijs/primitive@npm:4.6.1"
+"@shikijs/primitive@npm:4.8.2":
+  version: 4.8.2
+  resolution: "@shikijs/primitive@npm:4.8.2"
   dependencies:
-    "@shikijs/types": "npm:4.6.1"
+    "@shikijs/types": "npm:4.8.2"
     "@shikijs/vscode-textmate": "npm:^10.1.0"
     "@types/hast": "npm:^3.0.5"
-  checksum: 10/209328e0132ee2993d1e2555966d1f053b93314245c15e489d87559ce3e07793f57114f737c57256e33211987640ace58d69f4e499f1b0ba133f7191f6f8447c
+  checksum: 10/e68ef374f5ce12d562e139d8f57fed59bf4b22191a570d6fd07a211bfa38b9d43cd4f34dfff4e3c00777799ab324b3657ae96c4e015d461926bb4130c10344c2
   languageName: node
   linkType: hard
 
@@ -3641,13 +3641,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@shikijs/transformers@npm:^4.6.1":
-  version: 4.6.1
-  resolution: "@shikijs/transformers@npm:4.6.1"
+"@shikijs/transformers@npm:^4.8.2":
+  version: 4.8.2
+  resolution: "@shikijs/transformers@npm:4.8.2"
   dependencies:
-    "@shikijs/core": "npm:4.6.1"
-    "@shikijs/types": "npm:4.6.1"
-  checksum: 10/f5c39a5af51689ddb7e16443dd73c06b875ceecb2bdddb0af2471b26807d8a265b6f396df59887f71288ca5993e78f9654c0faf56fbb702047ed5639c261ef3a
+    "@shikijs/core": "npm:4.8.2"
+    "@shikijs/types": "npm:4.8.2"
+  peerDependencies:
+    colorjs.io: ^0.6.0 || ^0.7.0
+  peerDependenciesMeta:
+    colorjs.io:
+      optional: true
+  checksum: 10/f24da2816ce628f6afa4bdeae5a67e045a9ef55e2e6ecfe8666764b45aa04722ca456330c03f020a954b0c56c08449b8414d077b91dcd9a8437229f86119f8cf
   languageName: node
   linkType: hard
 
@@ -3674,13 +3679,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@shikijs/types@npm:4.6.1":
-  version: 4.6.1
-  resolution: "@shikijs/types@npm:4.6.1"
+"@shikijs/types@npm:4.8.2":
+  version: 4.8.2
+  resolution: "@shikijs/types@npm:4.8.2"
   dependencies:
     "@shikijs/vscode-textmate": "npm:^10.1.0"
     "@types/hast": "npm:^3.0.5"
-  checksum: 10/0313cfa27b43874eed840f8bd8d30fc336be2febc76473d8cec7e9235445fc40fea5d9bbe7afe59149f35b7ccd8977f5fec534c8b9efd895105f958106115b1a
+  checksum: 10/032b1088b496ddf3c47fb9e9282a85e0f468bcf151edf9870d405cb2fb6c0f2f5e6333fd8e9079e3f25f592e9fa9a53fc6bb50cfc070bf8e60dd16509eb3c7bb
   languageName: node
   linkType: hard
 
@@ -10473,7 +10478,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"hast-util-to-html@npm:^9.0.5, hast-util-to-html@npm:^9.0.6":
+"hast-util-to-html@npm:^9.0.5":
   version: 9.0.6
   resolution: "hast-util-to-html@npm:9.0.6"
   dependencies:
@@ -10489,6 +10494,25 @@ __metadata:
     stringify-entities: "npm:^4.0.0"
     zwitch: "npm:^2.0.4"
   checksum: 10/2004c7a890f69c5c3a0b12a185a4767bdaef7d282f140be77225ccfd2ca08382dc93a5c2a5d7519a1aa18079f3e8818cabcec25d6202c52ece4df53de1283583
+  languageName: node
+  linkType: hard
+
+"hast-util-to-html@npm:^9.0.7":
+  version: 9.0.7
+  resolution: "hast-util-to-html@npm:9.0.7"
+  dependencies:
+    "@types/hast": "npm:^3.0.0"
+    "@types/unist": "npm:^3.0.0"
+    ccount: "npm:^2.0.0"
+    comma-separated-tokens: "npm:^2.0.0"
+    hast-util-whitespace: "npm:^3.0.0"
+    html-void-elements: "npm:^3.0.0"
+    mdast-util-to-hast: "npm:^13.0.0"
+    property-information: "npm:^7.0.0"
+    space-separated-tokens: "npm:^2.0.0"
+    stringify-entities: "npm:^4.0.0"
+    zwitch: "npm:^2.0.4"
+  checksum: 10/3b201535fb6972522326578ee50de506a252738a8070a43f7690905604a030019c886132c9aee761c83cd5eb9266c5515589ae19e080fba9f3c60cdeaeaa0c79
   languageName: node
   linkType: hard
 
