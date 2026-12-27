@@ -141,7 +141,7 @@ function roundingAwayFromZero(value: number): number {
 
 /**
  * Округляем `el.scrollLeft`.
- * https://github.com/VKCOM/VKUI/pull/2445.
+ * Подробности в [PR #2445](https://github.com/VKCOM/VKUI/pull/2445).
  */
 const roundUpElementScrollLeft = (el: HTMLElement) => roundingAwayFromZero(el.scrollLeft);
 
