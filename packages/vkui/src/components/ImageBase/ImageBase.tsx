@@ -101,12 +101,12 @@ export interface ImageBaseProps
   withTransparentBackground?: boolean | undefined;
   /**
    * Значение CSS-свойства `object-fit`.
-   * Подробнее см. в [документации](https://developer.mozilla.org/ru/docs/Web/CSS/object-fit).
+   * Подробнее в [документации MDN](https://developer.mozilla.org/ru/docs/Web/CSS/object-fit).
    */
   objectFit?: React.CSSProperties['objectFit'] | undefined;
   /**
    * Значение CSS-свойства `object-position`.
-   * Подробнее см. в [документации](https://developer.mozilla.org/ru/docs/Web/CSS/object-position).
+   * Подробнее в [документации MDN](https://developer.mozilla.org/ru/docs/Web/CSS/object-position).
    */
   objectPosition?: React.CSSProperties['objectPosition'] | undefined;
   /**
@@ -115,12 +115,12 @@ export interface ImageBaseProps
    */
   keepAspectRatio?: boolean | undefined;
   /**
-   * См. https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/elementtiming.
+   * Значение атрибута [`elementtiming`](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/elementtiming).
    */
   elementTiming?: string | undefined;
   /**
    * Значение CSS-свойства `filter`.
-   * Подробнее см. в [документации](https://developer.mozilla.org/ru/docs/Web/CSS/filter).
+   * Подробнее в [документации MDN](https://developer.mozilla.org/ru/docs/Web/CSS/filter).
    *
    * При передаче этого свойства `<img />` будет обёрнут в дополнительный контейнер.
    */

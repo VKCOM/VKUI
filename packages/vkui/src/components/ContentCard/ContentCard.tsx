@@ -48,7 +48,7 @@ export interface ContentCardProps
   mode?: CardProps['mode'] | undefined;
   /**
    * Значение CSS-свойства `object-fit` для изображения.
-   * Подробнее см. в [документации](https://developer.mozilla.org/ru/docs/Web/CSS/object-fit).
+   * Подробнее в [документации MDN](https://developer.mozilla.org/ru/docs/Web/CSS/object-fit).
    */
   imageObjectFit?: React.CSSProperties['objectFit'] | undefined;
 }

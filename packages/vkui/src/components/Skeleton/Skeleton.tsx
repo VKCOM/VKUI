@@ -27,7 +27,7 @@ const CUSTOM_PROPERTY_GRADIENT_LEFT = '--vkui_internal--skeleton_gradient_left';
  * на анимацию скелетонов. Если проблема возникнет, нужно обработать
  * событие `visibilitychange` с помощью функции `syncAnimation`.
  *
- * См. https://developer.chrome.com/blog/page-lifecycle-api/.
+ * Подробнее о [жизненном цикле страницы](https://developer.chrome.com/blog/page-lifecycle-api/).
  *
  * @param duration Длительность анимации в секундах.
  */
