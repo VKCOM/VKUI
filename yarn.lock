@@ -1440,6 +1440,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@floating-ui/utils@npm:^0.2.13":
+  version: 0.2.13
+  resolution: "@floating-ui/utils@npm:0.2.13"
+  checksum: 10/3e850f2c661a8fd9c681bb7158c31a0b46a2b7ae9c826e58d59fe56980e671853aa89b31b1ea68efd7bcf1b18d4815147ea643818d8abf40a6feb0bc9d0a1720
+  languageName: node
+  linkType: hard
+
 "@formatjs/intl-localematcher@npm:^0.6.0":
   version: 0.6.2
   resolution: "@formatjs/intl-localematcher@npm:0.6.2"
@@ -5723,7 +5730,7 @@ __metadata:
     "@floating-ui/core": "npm:^1.8.0"
     "@floating-ui/dom": "npm:^1.8.0"
     "@floating-ui/react-dom": "npm:^2.1.9"
-    "@floating-ui/utils": "npm:^0.2.12"
+    "@floating-ui/utils": "npm:^0.2.13"
     "@swc/core": "npm:^1.16.31"
     "@swc/helpers": "npm:^0.5.24"
     react: "npm:^19.3.1"
