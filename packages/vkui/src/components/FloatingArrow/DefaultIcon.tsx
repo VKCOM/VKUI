@@ -20,7 +20,7 @@ const ARROW_HEIGHT_WITH_WHITE_SPACE = DEFAULT_ARROW_HEIGHT + PLATFORM_HEIGHT;
  * 1. Прибавьте высоту основания к `height` и высоте в `viewBox` SVG-контейнера.
  * 2. Сместите SVG-контейнер на высоту основания. В CSS для этого используется `translateY(1px)`.
  *
- * См. https://github.com/VKCOM/VKUI/issues/2123.
+ * Описание проблемы в [задаче #2123](https://github.com/VKCOM/VKUI/issues/2123).
  *
  * @since 7.0.0
  */
