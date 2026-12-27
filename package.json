@@ -98,7 +98,7 @@
     "vitest": "^5.1.2",
     "vitest-axe": "^0.1.0",
     "vitest-fail-on-console": "^0.10.1",
-    "webpack": "^5.113.0",
+    "webpack": "^5.114.3",
     "webpack-cli": "^7.3.3",
     "webpack-merge": "^6.0.1",
     "yargs": "^18.2.1"
