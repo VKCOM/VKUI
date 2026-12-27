@@ -1,22 +1,13 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { API } from '@typescript/native/sync';
-import remarkFrontmatter from 'remark-frontmatter';
-import remarkMdx from 'remark-mdx';
-import remarkParse from 'remark-parse';
-import { unified } from 'unified';
-import { visit } from 'unist-util-visit';
 import { compilePreview, vkuiExportNames } from './common/compilePreview.ts';
+import { parsePlaygrounds } from './common/parsePlaygrounds.ts';
 import { getPreviewId } from './common/previewId.mjs';
 import { runIfMain } from './common/runIfMain.ts';
 import { generateShowcaseData } from './generate-showcase.ts';
 
-const website = path.resolve(import.meta.dirname, '..');
-const output = path.join(website, 'generated');
-const parser = unified().use(remarkParse).use(remarkFrontmatter).use(remarkMdx);
-const cache = new Map<string, { body: string; codes: string[] }>();
 const compiled = new Set<string>();
-let pending: Promise<void> | undefined;
 
 function writeChanged(filename: string, contents: string) {
   if (!fs.existsSync(filename) || fs.readFileSync(filename, 'utf8') !== contents) {
@@ -24,31 +15,41 @@ function writeChanged(filename: string, contents: string) {
   }
 }
 
-async function generate() {
+export async function generatePreviews({
+  website = path.resolve(import.meta.dirname, '..'),
+  dev = false,
+}: {
+  website?: string;
+  dev?: boolean;
+} = {}) {
+  const output = path.join(website, 'generated');
   fs.mkdirSync(path.join(output, 'previews'), { recursive: true });
   const examples = new Map<string, { code: string; filename: string }>();
   const content = path.join(website, 'content');
+  const sources = new Map<string, string>();
   for (const relative of fs
     .readdirSync(content, { recursive: true, encoding: 'utf8' })
     .filter((name) => name.endsWith('.mdx'))
     .sort()) {
     const filename = path.join(content, relative);
-    const body = fs.readFileSync(filename, 'utf8');
-    let entry = cache.get(filename);
-    if (entry?.body !== body) {
-      const codes: string[] = [];
-      visit(parser.parse(body), 'mdxJsxFlowElement', (node) => {
-        if (node.name === 'Playground') {
-          visit(node, 'code', (code) => {
-            codes.push(code.value);
-          });
-        }
-      });
-      entry = { body, codes };
-      cache.set(filename, entry);
+    let entries: ReturnType<typeof parsePlaygrounds>;
+    try {
+      const body = fs.readFileSync(filename, 'utf8');
+      entries = parsePlaygrounds(body, filename);
+      sources.set(filename, body);
+    } catch (cause) {
+      if (!dev) {
+        throw new Error(`Could not read MDX in ${filename}: ${String(cause)}`);
+      }
+      // Черновик пропускаем и в реестре, и на витрине до следующего сохранения.
+      process.emitWarning(`${filename}: ${String(cause)}`);
+      continue;
     }
-    for (const code of entry.codes) {
-      examples.set(getPreviewId(code), { code, filename });
+    for (const example of entries) {
+      if (typeof example !== 'string' && 'code' in example) {
+        const { code } = example;
+        examples.set(getPreviewId(code), { code, filename });
+      }
     }
   }
 
@@ -57,11 +58,26 @@ async function generate() {
     const filename = path.join(output, 'previews', `${id}.js`);
     // Recompile on each process start; subsequent dev compilations reuse identical examples.
     if (!fs.existsSync(filename) || !compiled.has(id)) {
+      let source: string;
       try {
-        writeChanged(filename, compilePreview(code, api));
+        source = compilePreview(code, api);
       } catch (cause) {
-        throw new Error(`Could not compile Playground in ${sourceFile}: ${String(cause)}`);
+        if (!dev) {
+          throw new Error(`Could not compile Playground in ${sourceFile}: ${String(cause)}`);
+        }
+        // Ошибка одного примера не должна прерывать обновление остальных.
+        const message = `${path.relative(website, sourceFile)}\n${String(cause)}`;
+        writeChanged(
+          filename,
+          `'use client';
+import { createElement } from 'react';
+export default function PreviewError() {
+  return createElement('pre', { role: 'alert' }, ${JSON.stringify(message)});
+}`,
+        );
+        continue;
       }
+      writeChanged(filename, source);
       compiled.add(id);
     }
   }
@@ -97,14 +113,13 @@ async function generate() {
   );
   writeChanged(path.join(output, 'vkui-export-names.json'), JSON.stringify(vkuiExportNames));
   writeChanged(path.join(output, 'preview-ids.json'), JSON.stringify([...examples.keys()]));
-  await generateShowcaseData({ silent: true });
-}
-
-export function generatePreviews() {
-  pending ||= generate().finally(() => {
-    pending = undefined;
+  // Пока компилировались примеры, содержимое файлов могло измениться.
+  await generateShowcaseData({
+    silent: true,
+    sources,
+    website,
+    previewIds: new Set(examples.keys()),
   });
-  return pending;
 }
 
 void runIfMain(import.meta.url, generatePreviews);

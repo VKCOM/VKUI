@@ -1,20 +1,14 @@
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import remarkParse from 'remark-parse';
-import { unified } from 'unified';
 import { collectMdxFiles } from './common/collectMdxFiles.ts';
+import { type Overview, parsePlaygrounds } from './common/parsePlaygrounds.ts';
 import { getPreviewId } from './common/previewId.mjs';
-import { resolvePartials } from './common/resolvePartials.ts';
 import { runIfMain } from './common/runIfMain.ts';
 
 const SCRIPT_FILE = fileURLToPath(import.meta.url);
 const SCRIPT_DIR = path.dirname(SCRIPT_FILE);
 const WEBSITE_DIR = path.resolve(SCRIPT_DIR, '..');
-const COMPONENTS_DIR = path.join(WEBSITE_DIR, 'content', 'components');
-const OUT_DIR = path.join(WEBSITE_DIR, 'generated');
-const OUT_FILE = path.join(OUT_DIR, 'showcase-data.json');
-
 const IGNORED_COMPONENTS = new Set(['fixed-layout', 'modal-root', 'focus-trap']);
 
 const GROUP_TITLES: Record<string, string> = {
@@ -77,10 +71,10 @@ function ensureDir(dirPath: string) {
   fs.mkdirSync(dirPath, { recursive: true });
 }
 
-function parseFrontmatter(content: string): { data: ShowcaseFrontmatter; body: string } {
+function parseFrontmatter(content: string): ShowcaseFrontmatter {
   const match = content.match(/^---\s*\n([\s\S]*?)\n---\s*\n?/);
   if (!match) {
-    return { data: {}, body: content };
+    return {};
   }
   const block = match[1];
   const data: ShowcaseFrontmatter = {};
@@ -110,63 +104,70 @@ function parseFrontmatter(content: string): { data: ShowcaseFrontmatter; body: s
       currentParent = null;
     }
   }
-  const body = content.slice(match[0].length);
-  return { data, body };
+  return data;
 }
 
-function extractOverviewMeta(body: string): {
-  group: string | undefined;
-  type: string | undefined;
-} {
-  // Ищем: <Overview group="..." type="..." ...>
-  const match = body.match(/<Overview\b([^>]*)>/);
-  if (!match) {
-    return { group: undefined, type: undefined };
-  }
-  const attrs = match[1];
-  const groupMatch = attrs.match(/group="([^"]+)"/);
-  const typeMatch = attrs.match(/type="([^"]+)"/);
-  return {
-    group: groupMatch ? groupMatch[1] : undefined,
-    type: typeMatch ? typeMatch[1] : undefined,
-  };
-}
-
-function slugFromPath(filePath: string): string {
-  const relative = path.relative(COMPONENTS_DIR, filePath);
+function slugFromPath(filePath: string, componentsDir: string): string {
+  const relative = path.relative(componentsDir, filePath);
   return relative.replace(/\\/g, '/').replace(/\.mdx$/, '');
 }
 
-export function extractFirstPlayground(body: string): Playground | null {
-  const regex =
-    /<Playground\b([\s\S]*?)>\s*```jsx[^\n]*\r?\n([\s\S]*?)\r?\n\s*```\s*<\/Playground>/;
+interface ShowcaseContent {
+  overview?: Overview;
+  playground?: Playground;
+}
 
-  const match = body.match(regex);
-  if (!match) {
-    return null;
+function extractShowcaseContent(
+  body: string,
+  filename = '',
+  sources?: ReadonlyMap<string, string>,
+  visited = new Set<string>(),
+): ShowcaseContent {
+  const content: ShowcaseContent = {};
+  if (visited.has(filename)) {
+    return content;
   }
-
-  const attrsRaw = match[1] || '';
-  const fenceStart = body.indexOf('```jsx', match.index);
-  const lineStart = body.lastIndexOf('\n', fenceStart) + 1;
-  const fenceEnd = (match.index || 0) + match[0].lastIndexOf('```') + 3;
-  const codeNode = unified()
-    .use(remarkParse)
-    .parse(body.slice(lineStart, fenceEnd))
-    .children.find((node) => node.type === 'code');
-  if (!codeNode || codeNode.type !== 'code') {
-    return null;
+  visited.add(filename);
+  for (const example of parsePlaygrounds(body, filename)) {
+    if (typeof example === 'string') {
+      // Части страницы разбираем отдельно, чтобы импорты из разных MDX не конфликтовали.
+      const file = path.resolve(path.dirname(filename), example);
+      const source = sources
+        ? sources.get(file)
+        : fs.existsSync(file)
+          ? fs.readFileSync(file, 'utf8')
+          : undefined;
+      if (source) {
+        const nested = extractShowcaseContent(source, file, sources, visited);
+        if (nested.overview) {
+          content.overview ??= nested.overview;
+        }
+        if (nested.playground) {
+          content.playground ??= nested.playground;
+        }
+      }
+    } else if ('group' in example) {
+      content.overview ??= example;
+    } else if (example.language === 'jsx') {
+      content.playground ??= {
+        code: example.code.trim(),
+        direction: example.direction,
+        wrapper: example.wrapper,
+      };
+    }
+    if (content.overview && content.playground) {
+      break;
+    }
   }
-  const code = codeNode.value.trim();
+  return content;
+}
 
-  const directionMatch = attrsRaw.match(/direction="([^"]+)"/);
-  const wrapperMatch = attrsRaw.match(/Wrapper=\{([A-Za-z0-9_$]+)\}/);
-
-  return {
-    code,
-    direction: directionMatch ? directionMatch[1] : undefined,
-    wrapper: wrapperMatch ? wrapperMatch[1] : undefined,
-  };
+export function extractFirstPlayground(
+  body: string,
+  filename = '',
+  sources?: ReadonlyMap<string, string>,
+) {
+  return extractShowcaseContent(body, filename, sources).playground ?? null;
 }
 
 function isHookSlug(slug: string): boolean {
@@ -195,23 +196,41 @@ function buildDocsUrl(name: string, parent?: string): string {
   return `/components/${toKebabCase(name)}`;
 }
 
-export async function generateShowcaseData({ silent = false }: { silent?: boolean } = {}) {
+export async function generateShowcaseData({
+  silent = false,
+  sources,
+  previewIds,
+  website = WEBSITE_DIR,
+}: {
+  website?: string;
+  silent?: boolean;
+  sources?: ReadonlyMap<string, string>;
+  previewIds?: ReadonlySet<string>;
+} = {}) {
   if (!silent) {
     // eslint-disable-next-line no-console
     console.log('🔄 Генерация данных витрины компонентов...');
   }
 
-  ensureDir(OUT_DIR);
+  const componentsDir = path.join(website, 'content', 'components');
+  const output = path.join(website, 'generated');
+  const outFile = path.join(output, 'showcase-data.json');
+  ensureDir(output);
 
-  const mdxFiles = collectMdxFiles(COMPONENTS_DIR);
+  const mdxFiles = sources
+    ? [...sources.keys()].filter(
+        (file) =>
+          file.startsWith(componentsDir + path.sep) &&
+          !path.relative(componentsDir, file).split(path.sep).includes('_partials'),
+      )
+    : collectMdxFiles(componentsDir);
   const items: ShowcaseItem[] = [];
   const skipped: SkippedItem[] = [];
 
   for (const filePath of mdxFiles) {
-    const raw = fs.readFileSync(filePath, 'utf8');
-    const { data, body } = parseFrontmatter(raw);
-    const resolvedBody = await resolvePartials(body, filePath);
-    const slug = slugFromPath(filePath);
+    const raw = sources ? sources.get(filePath)! : fs.readFileSync(filePath, 'utf8');
+    const data = parseFrontmatter(raw);
+    const slug = slugFromPath(filePath, componentsDir);
 
     if (IGNORED_COMPONENTS.has(slug) || isHookSlug(slug)) {
       continue;
@@ -219,13 +238,13 @@ export async function generateShowcaseData({ silent = false }: { silent?: boolea
 
     const other = typeof data.other === 'object' ? data.other : {};
 
-    const { group, type } = extractOverviewMeta(resolvedBody);
+    const { overview, playground } = extractShowcaseContent(raw, filePath, sources);
+    const { group, type } = overview ?? {};
     if (type === 'hook') {
       continue;
     }
 
     const name = componentNameFromSlug(slug);
-    const playground = extractFirstPlayground(resolvedBody);
 
     if (!name) {
       skipped.push({ slug, reason: 'no-name' });
@@ -245,6 +264,10 @@ export async function generateShowcaseData({ silent = false }: { silent?: boolea
       .trim();
     const docsUrl = buildDocsUrl(name, typeof other.parent === 'string' ? other.parent : undefined);
 
+    const previewId = getPreviewId(playground.code);
+    if (previewIds && !previewIds.has(previewId)) {
+      throw new Error(`Missing compiled Showcase preview: ${name} (${previewId})`);
+    }
     items.push({
       name,
       slug,
@@ -252,7 +275,7 @@ export async function generateShowcaseData({ silent = false }: { silent?: boolea
       direction: playground.direction,
       wrapper: playground.wrapper,
       description,
-      previewId: getPreviewId(playground.code),
+      previewId,
       docsUrl,
     });
   }
@@ -270,9 +293,9 @@ export async function generateShowcaseData({ silent = false }: { silent?: boolea
     groups,
   };
 
-  const previous = fs.existsSync(OUT_FILE) ? JSON.parse(fs.readFileSync(OUT_FILE, 'utf8')) : null;
+  const previous = fs.existsSync(outFile) ? JSON.parse(fs.readFileSync(outFile, 'utf8')) : null;
   if (JSON.stringify(previous?.groups) !== JSON.stringify(groups)) {
-    fs.writeFileSync(OUT_FILE, JSON.stringify(payload, null, 2));
+    fs.writeFileSync(outFile, JSON.stringify(payload, null, 2));
   }
 
   if (!silent) {

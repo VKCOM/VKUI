@@ -1,19 +1,20 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { type ReactElement, useEffect, useState } from 'react';
 import { Paragraph, Spinner } from '@vkontakte/vkui';
-import { IconsCatalog } from '../../../../packages/vkui/website/icons-overview/IconsCatalog';
-import type { ConfigData } from '../../../../packages/vkui/website/icons-overview/config';
 import { loadIcons } from './loadIcons';
 
 export const Icons = () => {
-  const [config, setConfig] = useState<ConfigData[]>();
+  const [catalog, setCatalog] = useState<ReactElement>();
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let active = true;
-    void loadIcons().then(
-      (config) => active && setConfig(config),
+    void Promise.all([
+      import('../../../../packages/vkui/website/icons-overview/IconsCatalog'),
+      loadIcons(),
+    ]).then(
+      ([{ IconsCatalog }, config]) => active && setCatalog(<IconsCatalog config={config} />),
       () => active && setFailed(true),
     );
     return () => {
@@ -25,5 +26,5 @@ export const Icons = () => {
     return <Paragraph role="alert">Не удалось загрузить иконки. Обновите страницу.</Paragraph>;
   }
 
-  return config ? <IconsCatalog config={config} /> : <Spinner aria-label="Загрузка иконок" />;
+  return catalog ?? <Spinner aria-label="Загрузка иконок" />;
 };
