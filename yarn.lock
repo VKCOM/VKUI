@@ -844,10 +844,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@colordx/core@npm:^7.5.0":
-  version: 7.5.0
-  resolution: "@colordx/core@npm:7.5.0"
-  checksum: 10/ee871670c15a71c0ba4ab0b7dabbff4b1f45349f5b4bc53380511c6b71d613346d6a241485f5297f362b48a78cac1c7616fd499902874685deb87627db0666bb
+"@colordx/core@npm:^7.6.0":
+  version: 7.6.1
+  resolution: "@colordx/core@npm:7.6.1"
+  checksum: 10/2685a4d54aec424d80c958b17f681618ce7fb3c9d66324df114fe0d23aabff530bf07de518e0b4b7825cfb4e2dfe7a5797149f882acd7b2a87a3bcc13139687a
   languageName: node
   linkType: hard
 
@@ -5837,7 +5837,7 @@ __metadata:
     cross-env: "npm:^10.1.0"
     css-loader: "npm:^7.1.5"
     css-minimizer-webpack-plugin: "npm:^8.0.0"
-    cssnano: "npm:^10.1.1"
+    cssnano: "npm:^10.2.0"
     diff2html-cli: "npm:^6.2.4"
     dotenv: "npm:^18.0.10"
     eslint: "npm:^10.17.0"
@@ -7050,10 +7050,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"caniuse-lite@npm:^1.0.30001832":
-  version: 1.0.30001832
-  resolution: "caniuse-lite@npm:1.0.30001832"
-  checksum: 10/076944aa5a800842028be5c54540be4825d083807e1a5c8d2b8f6adc4c1cc6d9e1b382c582148bba3d5e75de447cd4f694276b77653332577d2306ff8a9066e2
+"caniuse-lite@npm:^1.0.30001835":
+  version: 1.0.30001835
+  resolution: "caniuse-lite@npm:1.0.30001835"
+  checksum: 10/ed977261c5fb5b214544656f2eed853858912b3cbbe34bae65e39ea451f9e87593a4de8b2ae146331de80e04f385e08ad8b0bc306872b766b93e978b23de8d83
   languageName: node
   linkType: hard
 
@@ -7789,18 +7789,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"cssnano@npm:^10.1.1":
-  version: 10.1.1
-  resolution: "cssnano@npm:10.1.1"
+"cssnano@npm:^10.2.0":
+  version: 10.2.0
+  resolution: "cssnano@npm:10.2.0"
   dependencies:
-    "@colordx/core": "npm:^7.5.0"
+    "@colordx/core": "npm:^7.6.0"
     "@csstools/css-tokenizer": "npm:^4.0.3"
     browserslist: "npm:^4.29.6"
-    caniuse-lite: "npm:^1.0.30001832"
+    caniuse-lite: "npm:^1.0.30001835"
     postcss-calc: "npm:^11.3.0"
   peerDependencies:
-    postcss: ^8.5.34
-  checksum: 10/318ad94b09b84a96eed31da18188c171bdc61986874325d80c0e1b72535553d7846fcc67ae30eaaac4c5baead3e0b6852d0abc6913b18e584e6e469332266004
+    postcss: ^8.5.35
+  checksum: 10/4930f95bfecb57b4f9a245d4f9cb1bab9866155ae770e17717160b14592963a8e37cf170ca8b78c960c5518e6ee1b5dd9b5a9b28ea272c29f8146ab65b1bf007
   languageName: node
   linkType: hard
 
