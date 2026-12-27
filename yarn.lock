@@ -5875,7 +5875,7 @@ __metadata:
     size-limit: "npm:^14.3.0"
     storybook: "npm:11.0.7"
     style-loader: "npm:^4.0.0"
-    stylelint: "npm:^18.2.0"
+    stylelint: "npm:^18.3.0"
     stylelint-config-recess-order: "npm:^7.10.2"
     stylelint-config-standard: "npm:^41.1.0"
     stylelint-media-use-custom-media: "npm:^5.0.0"
@@ -7290,7 +7290,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"colord@npm:^2.13.0":
+"colord@npm:^2.14.1":
   version: 2.14.1
   resolution: "colord@npm:2.14.1"
   checksum: 10/344068c656c978b39432102e1277aa29aad9fd3878e356af401ae4a6f1eb37fb1775f230e9cdc17b4e04af9304b4e57b39c44bbaace6ebefd33cee13bd72cb9c
@@ -10792,7 +10792,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ignore@npm:^7.0.14, ignore@npm:^7.0.5":
+"ignore@npm:^7.0.18":
+  version: 7.0.18
+  resolution: "ignore@npm:7.0.18"
+  checksum: 10/35022d570b1e2c6300224711c05294c4a892d77fd7b7fa9e2ed53799a26f4ae40ac739a1842456b48082e42565478c4c0ea52cb22280a92e4647f6f12bf1e740
+  languageName: node
+  linkType: hard
+
+"ignore@npm:^7.0.5":
   version: 7.0.14
   resolution: "ignore@npm:7.0.14"
   checksum: 10/47ed87f5943d538b5320a8aff31e09e5b7a87505fbddf254f86604f222486b0fa36993269acab5697d5b707d336d0c26b8fb24b0adb2ddbea0aa7ce225757458
@@ -14906,7 +14913,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss@npm:^8.0.0, postcss@npm:^8.4.40, postcss@npm:^8.5.16, postcss@npm:^8.5.33, postcss@npm:^8.5.34, postcss@npm:^8.5.35":
+"postcss@npm:^8.0.0, postcss@npm:^8.4.40, postcss@npm:^8.5.16, postcss@npm:^8.5.33, postcss@npm:^8.5.35":
   version: 8.5.35
   resolution: "postcss@npm:8.5.35"
   dependencies:
@@ -17036,9 +17043,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"stylelint@npm:^18.2.0":
-  version: 18.2.0
-  resolution: "stylelint@npm:18.2.0"
+"stylelint@npm:^18.3.0":
+  version: 18.3.0
+  resolution: "stylelint@npm:18.3.0"
   dependencies:
     "@csstools/css-calc": "npm:^3.4.4"
     "@csstools/css-parser-algorithms": "npm:^4.0.2"
@@ -17047,13 +17054,13 @@ __metadata:
     "@csstools/media-query-list-parser": "npm:^5.0.3"
     "@csstools/selector-resolve-nested": "npm:^4.0.2"
     "@csstools/selector-specificity": "npm:^6.0.1"
-    colord: "npm:^2.13.0"
+    colord: "npm:^2.14.1"
     cosmiconfig: "npm:^10.0.1"
     css-tree: "npm:^3.2.1"
-    ignore: "npm:^7.0.14"
+    ignore: "npm:^7.0.18"
     import-meta-resolve: "npm:^4.2.0"
     picomatch: "npm:^4.0.7"
-    postcss: "npm:^8.5.34"
+    postcss: "npm:^8.5.35"
     postcss-safe-parser: "npm:^7.1.0"
     postcss-selector-parser: "npm:^7.2.1"
     postcss-value-parser: "npm:^4.2.0"
@@ -17061,7 +17068,7 @@ __metadata:
     write-file-atomic: "npm:^8.0.0"
   bin:
     stylelint: bin/stylelint.mjs
-  checksum: 10/b79524927c02ac51979e84543987127d6989a2f93690bbe04e82375f9c08ff89188132188bd3bb2846dc449169ebceaa7d67ada6045016ac627726108ee13709
+  checksum: 10/765a1030169f2482c362f8fd37787e28b5c7e30fafafded503314645e70ff4980928af7261470e5d2c14fef753894bf02e015ebfd0957ba089ce6434a15e5d48
   languageName: node
   linkType: hard
 
