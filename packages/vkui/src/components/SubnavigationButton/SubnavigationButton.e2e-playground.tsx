@@ -23,7 +23,7 @@ export const SubnavigationButtonPlayground = (props: ComponentPlaygroundProps) =
         },
         {
           after: [
-            <Counter key="counter" mode="primary" appearance="accent-red" size="s">
+            <Counter key="counter" mode="primary" priority="high" size="s">
               3
             </Counter>,
           ],

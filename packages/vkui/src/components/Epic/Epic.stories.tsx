@@ -139,7 +139,7 @@ export const Example: StoryFn<EpicProps> = () => {
                   selected={activeStory === 'messages'}
                   data-story="messages"
                   indicator={
-                    <Counter size="s" mode="primary" appearance="accent-red">
+                    <Counter size="s" mode="primary" priority="high">
                       12
                     </Counter>
                   }

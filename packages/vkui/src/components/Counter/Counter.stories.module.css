@@ -1,0 +1,121 @@
+.scrollContainer {
+  inline-size: 100%;
+  overflow: auto;
+}
+
+.frame {
+  --documentation-priority-width: 66px;
+
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- Figma annotation color. */
+  --documentation-label-color: rgb(102, 79, 221);
+
+  inline-size: max-content;
+  padding: 40px;
+  background-color: var(--vkui--color_background_content);
+  border-radius: 32px;
+}
+
+.table {
+  inline-size: 966px;
+  table-layout: fixed;
+  border-spacing: 0;
+  border-collapse: separate;
+}
+
+.priorityColumn {
+  inline-size: var(--documentation-priority-width);
+}
+
+.cornerHeader,
+.sizeHeader,
+.modeHeader {
+  padding: 0;
+}
+
+.sizeHeader,
+.modeHeader,
+.rowHeader {
+  font-size: 13px;
+  font-weight: var(--vkui--font_weight_base2);
+  line-height: 18px;
+  color: var(--documentation-label-color);
+}
+
+.sizeHeader,
+.modeHeader {
+  box-sizing: border-box;
+  padding-block-start: 4px;
+  vertical-align: top;
+  text-align: center;
+}
+
+.sizeHeader {
+  position: relative;
+  block-size: 48px;
+}
+
+.sizeHeader::after {
+  position: absolute;
+  inset-block-start: 30px;
+  inset-inline: 4px;
+  box-sizing: border-box;
+  block-size: 14px;
+  content: '';
+  border-block-start: 1px solid var(--documentation-label-color);
+  border-inline: 1px solid var(--documentation-label-color);
+  border-start-start-radius: 5px;
+  border-start-end-radius: 5px;
+}
+
+.sizeHeader:nth-child(2)::after {
+  inset-inline-start: 0;
+}
+
+.sizeHeader:last-child::after {
+  inset-inline-end: 0;
+}
+
+.modeHeader {
+  block-size: 34px;
+}
+
+.body {
+  position: relative;
+}
+
+.body::after {
+  position: absolute;
+  inset: 0;
+  inset-inline-start: var(--documentation-priority-width);
+  pointer-events: none;
+  content: '';
+  border: 1px dashed var(--documentation-label-color);
+  border-start-start-radius: 5px;
+  border-start-end-radius: 5px;
+}
+
+.rowHeader {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  padding-block: 0 8px;
+  padding-inline: 4px 12px;
+  text-align: end;
+  background-color: var(--vkui--color_background_content);
+}
+
+.cell,
+.contrastCell {
+  block-size: 100px;
+  padding: 0;
+  text-align: center;
+}
+
+.contrastCell {
+  background-color: #000;
+}
+
+.example {
+  display: inline-flex;
+  vertical-align: middle;
+}

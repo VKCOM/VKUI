@@ -19,7 +19,12 @@ describe('Counter', () => {
 
     it('applies background color in primary mode', () => {
       render(
-        <Counter mode="primary" appearance="custom" color={testColor} data-testid="counter">
+        <Counter
+          mode="primary"
+          priority="custom"
+          priorityCustomColor={testColor}
+          data-testid="counter"
+        >
           10
         </Counter>,
       );
@@ -32,7 +37,12 @@ describe('Counter', () => {
 
     it('applies foreground color in contrast mode', () => {
       render(
-        <Counter mode="contrast" appearance="custom" color={testColor} data-testid="counter">
+        <Counter
+          mode="contrast"
+          priority="custom"
+          priorityCustomColor={testColor}
+          data-testid="counter"
+        >
           10
         </Counter>,
       );
@@ -45,7 +55,12 @@ describe('Counter', () => {
 
     it('applies foreground color in tertiary mode', () => {
       render(
-        <Counter mode="tertiary" appearance="custom" color={testColor} data-testid="counter">
+        <Counter
+          mode="tertiary"
+          priority="custom"
+          priorityCustomColor={testColor}
+          data-testid="counter"
+        >
           10
         </Counter>,
       );
@@ -58,7 +73,12 @@ describe('Counter', () => {
 
     it('does not apply color in inherit mode', () => {
       render(
-        <Counter mode="inherit" appearance="custom" color={testColor} data-testid="counter">
+        <Counter
+          mode="inherit"
+          priority="custom"
+          priorityCustomColor={testColor}
+          data-testid="counter"
+        >
           10
         </Counter>,
       );

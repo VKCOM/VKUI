@@ -3,105 +3,50 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  min-inline-size: var(--vkui_internal--counter_size);
+  block-size: var(--vkui_internal--counter_size);
   padding-inline: 5px;
   color: var(--vkui_internal--counter_foreground);
   text-align: center;
   background: var(--vkui_internal--counter_background);
+  border-radius: calc(var(--vkui_internal--counter_size) / 2);
 
   --vkui_internal--counter_background: transparent;
   --vkui_internal--counter_foreground: var(--vkui--color_text_contrast);
 }
-
-/* -------- Mode Primary --------- */
-.modePrimary {
-  --vkui_internal--counter_foreground: var(--vkui--color_text_contrast);
-}
-
-.modePrimary.appearanceAccent {
-  --vkui_internal--counter_background: var(--vkui--color_background_accent_themed);
-  --vkui_internal--counter_foreground: var(--vkui--color_text_contrast_themed);
-}
-
-.modePrimary.appearanceNeutral {
-  --vkui_internal--counter_background: var(--vkui--color_icon_secondary);
-}
-
-.modePrimary.appearanceAccentGreen {
-  --vkui_internal--counter_background: var(--vkui--color_accent_green);
-}
-
-.modePrimary.appearanceAccentRed {
-  --vkui_internal--counter_background: var(--vkui--color_accent_red);
-}
-
-.modePrimary.appearanceCustom {
-  --vkui_internal--counter_background: transparent;
-}
-
-/* -------- Mode Contrast --------- */
 
 .modeContrast {
   --vkui_internal--counter_background: var(--vkui--color_background_contrast);
 }
 
-.modeContrast.appearanceAccent {
-  --vkui_internal--counter_foreground: var(--vkui--color_text_accent);
+.modePrimary.priorityHigh {
+  --vkui_internal--counter_background: var(--vkui--color_accent_red);
 }
 
-.modeContrast.appearanceNeutral {
-  --vkui_internal--counter_foreground: var(--vkui--color_text_tertiary);
-}
-
-.modeContrast.appearanceAccentGreen {
-  --vkui_internal--counter_foreground: var(--vkui--color_accent_green);
-}
-
-.modeContrast.appearanceAccentRed {
+:is(.modeContrast, .modeTertiary).priorityHigh {
   --vkui_internal--counter_foreground: var(--vkui--color_accent_red);
 }
 
-.modeContrast.appearanceCustom {
+.modePrimary.priorityMedium {
+  --vkui_internal--counter_background: var(--vkui--color_icon_primary);
+  --vkui_internal--counter_foreground: var(--vkui--color_text_contrast_themed);
+}
+
+.modeContrast.priorityMedium,
+.modeContrast.priorityCustom {
   --vkui_internal--counter_foreground: var(--vkui--color_text_primary_invariably);
 }
 
-/* -------- Mode Tertiary --------- */
-
-.modeTertiary {
-  --vkui_internal--counter_background: transparent;
+.modeTertiary.priorityMedium {
+  --vkui_internal--counter_foreground: var(--vkui--color_text_primary);
 }
 
-.modeTertiary.appearanceAccent {
-  --vkui_internal--counter_foreground: var(--vkui--color_text_accent);
+.modePrimary.priorityLow {
+  --vkui_internal--counter_background: var(--vkui--color_icon_secondary);
 }
 
-.modeTertiary.appearanceNeutral {
-  --vkui_internal--counter_foreground: var(--vkui--color_text_subhead);
-}
-
-.modeTertiary.appearanceAccentGreen {
-  --vkui_internal--counter_foreground: var(--vkui--color_accent_green);
-}
-
-.modeTertiary.appearanceAccentRed {
-  --vkui_internal--counter_foreground: var(--vkui--color_accent_red);
-}
-
-.modeTertiary.appearanceCustom {
-  --vkui_internal--counter_foreground: var(--vkui--color_text_contrast);
-}
-
-/*----------------------------------*/
-
-.sizeM {
-  min-inline-size: 24px;
-  block-size: 24px;
-  border-radius: 12px;
-}
-
-.sizeS {
-  min-inline-size: 18px;
-  block-size: 18px;
-  border-radius: 9px;
+:is(.modeContrast, .modeTertiary).priorityLow {
+  --vkui_internal--counter_foreground: var(--vkui--color_text_secondary);
 }
 
 .modeInherit {
@@ -113,4 +58,24 @@
     --vkui_internal--counter_inherit_color,
     var(--vkui--color_text_contrast_themed)
   );
+}
+
+.host.sizeS {
+  --vkui_internal--counter_size: 18px;
+
+  padding-inline: 4px;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 15px;
+}
+
+.sizeM {
+  --vkui_internal--counter_size: 22px;
+}
+
+.host.sizeL {
+  --vkui_internal--counter_size: 24px;
+
+  font-size: var(--vkui--font_text--font_size--regular);
+  font-weight: 700;
 }

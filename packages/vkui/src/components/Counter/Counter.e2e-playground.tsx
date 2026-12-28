@@ -9,14 +9,15 @@ export const CounterPlayground = (props: ComponentPlaygroundProps) => {
         {
           children: ['3'],
           mode: ['primary'],
-          appearance: ['accent'],
-          size: ['m', 's'],
+          priority: ['medium'],
+          size: ['s', 'm', 'l'],
           $adaptivity: 'y',
         },
         {
           children: ['3'],
           mode: ['primary', 'contrast', 'tertiary'],
-          appearance: ['accent', 'neutral', 'accent-green', 'accent-red'],
+          priority: ['high', 'medium', 'low', 'custom'],
+          priorityCustomColor: ['var(--vkui--color_accent_purple)'],
         },
       ]}
     >

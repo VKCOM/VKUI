@@ -1,0 +1,37 @@
+В [`Counter`](/components/counter) замените `appearance` на `priority`, а `color` на `priorityCustomColor`.
+Если вы не указывали `mode` или использовали `mode="inherit"`, удалите оба старых свойства.
+В этом режиме цвет по-прежнему задаёт родительский компонент.
+
+В режимах `primary`, `contrast` и `tertiary` проверьте счётчики без `appearance`.
+В VKUI 8 по умолчанию использовался акцентный цвет темы. В VKUI 9 значение по умолчанию — `priority="high"` (красный цвет).
+
+| `appearance` в VKUI 8 | Что указать в VKUI 9 |
+| --- | --- |
+| `accent-red` | `priority="high"` |
+| `neutral` | `priority="low"`. В режимах `contrast` и `tertiary` оттенок текста изменится. |
+| `accent` или без `appearance` | `priority="medium"` для основного цвета темы. Чтобы сохранить акцентный цвет, используйте `priority="custom"` и токен из примера ниже. |
+| `accent-green` | `priority="custom"` и `priorityCustomColor="var(--vkui--color_accent_green)"` |
+| `custom` | `priority="custom"` и прежнее значение `color` в `priorityCustomColor` |
+
+В режиме `primary` свойство `priorityCustomColor` задаёт цвет фона, а в `contrast` и `tertiary` — цвет текста.
+Для акцентного фона используйте `--vkui--color_background_accent_themed`, для акцентного текста — `--vkui--color_text_accent`.
+
+```diff
+- <Counter mode="primary">5</Counter>
++ <Counter
++   mode="primary"
++   priority="custom"
++   priorityCustomColor="var(--vkui--color_background_accent_themed)"
++ >
++   5
++ </Counter>
+
+- <Counter mode="contrast" appearance="accent-red">5</Counter>
++ <Counter mode="contrast" priority="high">5</Counter>
+
+- <Counter mode="tertiary" appearance="custom" color="#FFA500">5</Counter>
++ <Counter mode="tertiary" priority="custom" priorityCustomColor="#FFA500">5</Counter>
+```
+
+Проверьте размеры счётчиков. Размер `m` по-прежнему используется по умолчанию, но высота и минимальная ширина уменьшились с 24 до 22 пикселей.
+Чтобы сохранить 24 пикселя, укажите `size="l"`. У размера `s` высота осталась прежней (18 пикселей), но изменились шрифт и отступы.

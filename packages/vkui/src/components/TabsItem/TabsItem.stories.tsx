@@ -32,7 +32,7 @@ const story: Meta<TabsItemProps> = {
       additionalPresets: {
         Badge: <Badge mode="prominent">Есть обновления</Badge>,
         Counter: (
-          <Counter mode="primary" appearance="accent-red" size="s">
+          <Counter mode="primary" priority="high" size="s">
             3
           </Counter>
         ),
@@ -89,7 +89,7 @@ WithCounter.args = {
   before: 'Icon20UsersOutline',
   after: 'Icon16Dropdown',
   status: (
-    <Counter mode="primary" appearance="accent-red" size="s">
+    <Counter mode="primary" priority="high" size="s">
       3
     </Counter>
   ),
