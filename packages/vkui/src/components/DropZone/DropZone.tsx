@@ -18,7 +18,7 @@ interface DropZonePropsChildrenProps {
 
 export interface DropZoneProps extends Omit<HTMLAttributesWithRootRef<HTMLDivElement>, 'children'> {
   /**
-   * Содержимое компонента. Можно прокинуть функцию для отрисовки содержимого.
+   * Содержимое компонента. Можно передать функцию отрисовки.
    */
   children?:
     | React.ReactNode
@@ -27,8 +27,8 @@ export interface DropZoneProps extends Omit<HTMLAttributesWithRootRef<HTMLDivEle
 }
 
 /**
- * Компонент позволяет пользователям загружать файлы, перетаскивая файлы в
- * область на странице.
+ * Позволяет загружать файлы, перетаскивая их
+ * в область на странице.
  *
  * @since 6.1.0
  * @see https://vkui.io/components/drop-zone

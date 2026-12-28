@@ -22,7 +22,7 @@ test.describe('Slider with Tooltip', () => {
 });
 
 /**
- * Проверяем клавиатурные события в Playwright, т.к. В `@testing/library` пока не поддерживается
+ * Проверяем события клавиатуры в Playwright, поскольку `@testing/library` пока не поддерживает
  * `onchange` на `<input type="range" />`.
  *
  * см. https://github.com/testing-library/user-event/issues/871.

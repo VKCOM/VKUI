@@ -49,7 +49,7 @@ export interface FormFieldProps {
    *
    * Рекомендации:
    *
-   * - Используйте следующие размеры иконок `12` | `16` | `20` | `24` | `28`.
+   * - Используйте иконки размером 12, 16, 20, 24 или 28.
    * - Используйте [IconButton](https://vkui.io/components/icon-button), если вам нужна иконка, реагирующая на нажатие.
    */
   before?: React.ReactNode | undefined;
@@ -62,8 +62,8 @@ export interface FormFieldProps {
    *
    * Рекомендации:
    *
-   * - Используйте следующие размеры иконок `12` | `16` | `20` | `24` | `28`.
-   * - Используйте [IconButton](https://vkui.io/components/icon-button), если вам нужна иконка, реагируюущая на нажатие.
+   * - Используйте иконки размером 12, 16, 20, 24 или 28.
+   * - Используйте [IconButton](https://vkui.io/components/icon-button), если вам нужна иконка, реагирующая на нажатие.
    */
   after?: React.ReactNode | undefined;
   /**
@@ -89,12 +89,12 @@ export interface FormFieldOwnProps
     HasComponent,
     FormFieldProps {
   /**
-   * Блокировка взаимодействия с компонентом.
+   * Блокирует взаимодействие с компонентом.
    */
   disabled?: boolean | undefined;
   /**
-   * Свойства, которые можно прокинуть внутрь компонента:
-   * - `scrollContainer`: свойства для прокидывания во внутренний контейнер с прокруткой.
+   * Свойства вложенных элементов.
+   * - `scrollContainer` — свойства внутреннего контейнера с прокруткой.
    */
   slotProps?:
     | {

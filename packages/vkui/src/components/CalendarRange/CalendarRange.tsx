@@ -34,11 +34,11 @@ export type { DateRangeType };
 
 export type CalendarRangeTestsProps = CalendarDaysTestsProps & {
   /**
-   * Передает атрибуты `data-testid` для интерактивных элементов в заголовке календаря в левой части.
+   * Передаёт атрибуты `data-testid` для интерактивных элементов в левой части заголовка календаря.
    */
   leftPartHeaderTestsData?: CalendarHeaderTestsProps | undefined;
   /**
-   * Передает атрибуты `data-testid` для интерактивных элементов в заголовке календаря в правой части.
+   * Передаёт атрибуты `data-testid` для интерактивных элементов в правой части заголовка календаря.
    */
   rightPartHeaderTestsData?: CalendarHeaderTestsProps | undefined;
 };
@@ -57,11 +57,11 @@ export interface CalendarRangeProps
     Pick<CalendarDaysProps, 'listenDayChangesForUpdate' | 'renderDayContent'>,
     CalendarRangeTestsProps {
   /**
-   * Текущий выбранный промежуток.
+   * Выбранный диапазон дат.
    */
   value?: DateRangeType | null | undefined;
   /**
-   * Начальный промежуток при монтировании.
+   * Начальный диапазон дат при монтировании.
    */
   defaultValue?: DateRangeType | null | undefined;
   /**
@@ -75,7 +75,7 @@ export interface CalendarRangeProps
    */
   disableFuture?: boolean | undefined;
   /**
-   * Отключает селекторы выбора месяца/года.
+   * Отключает выбор месяца и года через выпадающие списки.
    */
   disablePickers?: boolean | undefined;
   /**
@@ -83,21 +83,21 @@ export interface CalendarRangeProps
    *
    * @deprecated Since 7.4.0. Будет удалено в **VKUI v9**.
    *
-   * Использовалось для задания aria-label для контейнера дней в календаре.
-   * Теперь этот контейнер является таблицей (с помощью role="grid") и
-   * в aria-label рендерится текущий открытый в календаре месяц и год.
+   * Раньше свойство задавало `aria-label` контейнера дней в календаре.
+   * Теперь у контейнера есть роль таблицы (`role="grid"`),
+   * а в `aria-label` указаны месяц и год, которые показывает календарь.
    */
   changeDayLabel?: string | undefined; // TODO [>=9]: удалить неиспользуемое свойство
   /**
-   * День недели, с которого начинается неделя.
+   * Первый день недели.
    */
   weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | undefined;
   /**
-   * Обработчик изменения выбранного промежутка.
+   * Обработчик изменения выбранного диапазона дат.
    */
   onChange?: ((value: DateRangeType) => void) | undefined;
   /**
-   * Функция для проверки запрета выбора даты.
+   * Проверяет, запрещён ли выбор даты.
    */
   shouldDisableDate?: ((value: Date) => boolean) | undefined;
   /**

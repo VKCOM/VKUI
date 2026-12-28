@@ -19,11 +19,11 @@ type Label = {
    */
   value: string;
   /**
-   * Лейбл.
+   * Подпись.
    */
   label: string;
   /**
-   * Disabled состояние.
+   * Отключена ли опция.
    */
   disabled?: boolean;
 };
@@ -135,7 +135,7 @@ export function ComboBox({
     : undefined;
 
   /**
-   * При управлении стрелками необходима правильная очередность элементов в списке.
+   * Для навигации стрелками важен порядок элементов в списке.
    */
   if (popperPlacement.includes('top')) {
     labelsElements?.reverse();
