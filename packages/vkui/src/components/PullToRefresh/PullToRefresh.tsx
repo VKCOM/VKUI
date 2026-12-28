@@ -35,11 +35,11 @@ function cancelEvent(event: CustomTouchEvent) {
 
 export interface PullToRefreshProps extends DOMProps, TouchProps, HasChildren {
   /**
-   * Будет вызвана для обновления контента (прим.: функция должна быть мемоизированным обработчиком).
+   * Вызывается для обновления содержимого. Передайте мемоизированный обработчик.
    */
   onRefresh: AnyFunction;
   /**
-   * Определяет, выполняется ли обновление. Для скрытия спиннера после получения контента необходимо передать `false`.
+   * Выполняется ли обновление. Чтобы скрыть спиннер после получения данных, передайте `false`.
    */
   isFetching?: boolean | undefined;
   /**
@@ -54,8 +54,8 @@ export interface PullToRefreshProps extends DOMProps, TouchProps, HasChildren {
    */
   refreshLabel?: string | undefined;
   /**
-   * Свойства, которые можно прокинуть внутрь компонента:
-   * - `controls`: свойства контейнера спиннера.
+   * Свойства вложенных элементов.
+   * - `controls` — свойства контейнера спиннера.
    */
   slotProps?:
     | {

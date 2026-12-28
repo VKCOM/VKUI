@@ -18,9 +18,9 @@ export interface SplitLayoutProps extends HTMLAttributesWithRootRef<HTMLDivEleme
    */
   getRef?: React.Ref<HTMLDivElement> | undefined;
   /**
-   * Свойства, которые можно прокинуть внутрь компонента:
-   * - `root`: свойства для прокидывания в корень компонента;
-   * - `content`: свойства для прокидывания в контент;.
+   * Свойства вложенных элементов.
+   * - `root` — свойства корневого элемента.
+   * - `content` — свойства содержимого.
    */
   slotProps?:
     | {
@@ -44,7 +44,7 @@ export interface SplitLayoutProps extends HTMLAttributesWithRootRef<HTMLDivEleme
    * Свойство для отрисовки `ModalRoot`.
    *
    * @deprecated Since 7.0.0. Будет удалено в **VKUI v9**.
-   * Начиная с **VKUI v7**  `ModalRoot` можно располагать в любом
+   * Начиная с **VKUI v7** `ModalRoot` можно располагать в любом
    * месте приложения в пределах `AppRoot`.
    */
   modal?: React.ReactNode | undefined;
@@ -59,9 +59,9 @@ export interface SplitLayoutProps extends HTMLAttributesWithRootRef<HTMLDivEleme
   /**
    * Визуально меняет порядок колонок на обратный.
    *
-   * Используется для доступности: позволяет разместить в DOM первой колонку,
-   * важную для скринридеров, но визуально отрисовать её последней. DOM-порядок
-   * при этом не меняется, поэтому порядок чтения скринридерами сохраняется.
+   * Позволяет поставить важную для скринридеров колонку первой в DOM,
+   * а на экране показать её последней. Порядок элементов в DOM сохраняется,
+   * поэтому скринридеры читают их в исходном порядке.
    */
   reverseColumns?: boolean | undefined;
 }

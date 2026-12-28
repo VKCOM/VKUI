@@ -52,13 +52,13 @@ export interface PanelProps extends HTMLAttributesWithRootRef<HTMLDivElement>, N
   /**
    * Тип оформления панели.
    *
-   * Позволяет переопределить тип оформления панели,
-   * заданный через адаптивность или свойство layoutMode у [AppRoot](https://vkui.io/components/app-root),
-   * глобально задающим тип оформления макета.
+   * Переопределяет оформление панели, которое зависит
+   * от настроек адаптивности или свойства `layoutMode` компонента [AppRoot](https://vkui.io/components/app-root).
+   * Это свойство `AppRoot` задаёт оформление всего макета.
    *
-   * Если установлен `card` - Panel имеет фон отличный от фона контента.
-   * Позволяет компоненту [Group](https://vkui.io/components/group) со свойством layoutMode='card' точечно выглядеть как карточка.
-   * Тип `plain` — соответствует фону по умолчанию.
+   * При `card` фон панели отличается от фона содержимого.
+   * На таком фоне [Group](https://vkui.io/components/group) с `layoutMode="card"` выглядит как отдельная карточка.
+   * При `plain` используется стандартный фон.
    */
   layoutMode?: 'plain' | 'card' | undefined;
   /**

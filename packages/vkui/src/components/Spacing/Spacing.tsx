@@ -9,13 +9,13 @@ export const CUSTOM_CSS_TOKEN_FOR_USER_GAP = '--vkui_internal--spacing_size';
 
 export interface SpacingProps extends HTMLAttributesWithRootRef<HTMLDivElement> {
   /**
-   * Высота спэйсинга.
+   * Высота отступа.
    *
-   * Принимает значения дизайн-системы, числовые значения и css-переменные.
+   * Принимает значения из дизайн-системы, числа и CSS-переменные.
    */
   size?: SpacingSizeProp | undefined;
   /**
-   * @deprecated 7.0.0.Будет удалено в **VKUI v9**.
+   * @deprecated 7.0.0. Будет удалено в **VKUI v9**.
    */
   children?: React.ReactNode | undefined; // TODO [>=9]: удалить неиспользуемое свойство
 }

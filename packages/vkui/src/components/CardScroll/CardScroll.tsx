@@ -23,15 +23,15 @@ export interface CardScrollProps
     HasRender<HTMLDivElement>,
     Pick<HorizontalScrollProps, 'showArrows' | 'prevButtonTestId' | 'nextButtonTestId'> {
   /**
-   * При `size=false` ширина `Card` будет регулироваться контентом внутри. В остальных случаях — будет явно задана в процентах.
+   * При `size={false}` ширина `Card` зависит от содержимого. В остальных случаях она задана в процентах.
    */
   size?: 's' | 'm' | 'l' | false | undefined;
   /**
-   * Добавляет отступы по краям слева и справа.
+   * Добавляет отступы слева и справа.
    */
   padding?: boolean | undefined;
   /**
-   * Позволяет поменять тег используемый для обертки над карточками.
+   * Задаёт тег контейнера карточек.
    */
   CardsListComponent?: React.ElementType | undefined;
 }

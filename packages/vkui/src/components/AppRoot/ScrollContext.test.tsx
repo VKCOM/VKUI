@@ -424,7 +424,7 @@ describe(useScrollLock, () => {
 });
 
 /**
- * В Vitest через `el.getAttribute('style')` не получается получить свойство.
+ * В Vitest вызов `el.getAttribute('style')` не возвращает это свойство.
  */
 function vitestWorkaroundGetOverscrollBehaviorPropertyValue(el: HTMLElement) {
   return el.style.overscrollBehavior;

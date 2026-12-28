@@ -14,7 +14,7 @@ const displayClassNames = {
 
 export interface BoxProps extends RootComponentProps<HTMLElement>, LayoutProps {
   /**
-   * Возможность задать css-свойство `display`.
+   * Задаёт CSS-свойство `display`.
    */
   display?: 'none' | 'inline' | 'inline-block' | 'block' | 'contents' | undefined;
 }

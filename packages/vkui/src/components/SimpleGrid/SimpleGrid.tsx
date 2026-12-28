@@ -49,8 +49,8 @@ export interface SimpleGridProps
   columns?: number | undefined;
   /**
    * Отступы между элементами.
-   * Значение из списка предопределённых пресетов или число, которое будет приведено к пикселям.
-   * Через массив можно задать отступ между столбцами и строками [row, column], если они отличаются.
+   * Готовое значение или число в пикселях.
+   * Чтобы задать разные отступы между строками и столбцами, передайте массив `[row, column]`.
    */
   gap?: GapsProp | undefined;
   /**
@@ -63,15 +63,15 @@ export interface SimpleGridProps
    */
   margin?: 'none' | 'auto' | 'auto-inline' | 'auto-block' | MarginProp | undefined;
   /**
-   * Вместо задания количества колонок, можно указать минимальную ширину элементов.
+   * Вместо количества колонок можно задать минимальную ширину элементов.
    */
   minColWidth?: number | undefined;
   /**
-   * Выравнивание элементов по вспомогательной оси, эквивалентно `align-items`.
+   * Выравнивание элементов по вспомогательной оси. Соответствует `align-items`.
    */
   align?: 'start' | 'end' | 'center' | 'stretch' | 'baseline' | undefined;
   /**
-   * Возможность задать css-свойство `display`.
+   * Задаёт CSS-свойство `display`.
    */
   display?: 'none' | 'grid' | 'inline-grid' | undefined;
 }

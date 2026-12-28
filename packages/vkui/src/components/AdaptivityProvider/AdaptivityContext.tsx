@@ -11,12 +11,14 @@ import type {
 export interface DensityProps {
   /**
    * Тип размера экрана по горизонтали.
-   * @deprecated Since 8.0.0. Будет удалено в **VKUI v10** – используйте `sizeX="compact"` → `viewWidth={ViewWidth.MOBILE}` или `sizeX="compact"` → `viewWidth={ViewWidth.SMALL_TABLET}` (https://github.com/VKCOM/VKUI/issues/9015).
+   * @deprecated Since 8.0.0. Будет удалено в **VKUI v10**.
+   * Вместо `sizeX="compact"` используйте `viewWidth={ViewWidth.MOBILE}`,
+   * а вместо `sizeX="regular"` — `viewWidth={ViewWidth.SMALL_TABLET}` (https://github.com/VKCOM/VKUI/issues/9015).
    */
   sizeX?: SizeTypeValues | undefined; // TODO [>=10]: #9015 удалить свойство
   /**
    * Тип размера экрана по вертикали.
-   * @deprecated Since 8.0.0. Будет удалено в **VKUI v10** – используйте `density` (https://github.com/VKCOM/VKUI/issues/9015).
+   * @deprecated Since 8.0.0. Будет удалено в **VKUI v10**. Используйте `density` (https://github.com/VKCOM/VKUI/issues/9015).
    */
   sizeY?: SizeTypeValues | undefined; // TODO [>=10]: #9015 удалить свойство
   /**
@@ -35,7 +37,7 @@ export interface AdaptivityProps extends DensityProps {
    */
   viewHeight?: ViewHeightType | undefined;
   /**
-   * Флаг наличия указателя (например, мыши) на устройстве.
+   * Есть ли у устройства указатель, например мышь.
    */
   hasPointer?: boolean | undefined;
   /**
