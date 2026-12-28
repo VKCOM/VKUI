@@ -26,7 +26,7 @@ export interface SelectionControlProps
       'hoverMode' | 'activeMode' | 'hasHover' | 'hasActive' | 'focusVisibleMode' | 'disabled'
     > {
   /**
-   * Отключает отступы. При использовании этого свойства, значение по умолчанию для свойств `hoverMode` и `activeMode` становится `"opacity"`.
+   * Убирает отступы. При этом `hoverMode` и `activeMode` по умолчанию принимают значение `"opacity"`.
    */
   noPadding?: boolean | undefined;
 }

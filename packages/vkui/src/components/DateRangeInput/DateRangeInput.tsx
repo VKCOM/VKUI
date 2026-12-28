@@ -45,34 +45,34 @@ const densityClassNames = {
 
 type DateTestsProps = {
   /**
-   * Передает атрибут `data-testid` для поля ввода дня.
+   * Передаёт атрибут `data-testid` для поля ввода дня.
    */
   day?: string | undefined;
   /**
-   * Передает атрибут `data-testid` для поля ввода месяца.
+   * Передаёт атрибут `data-testid` для поля ввода месяца.
    */
   month?: string | undefined;
   /**
-   * Передает атрибут `data-testid` для поля ввода года.
+   * Передаёт атрибут `data-testid` для поля ввода года.
    */
   year?: string | undefined;
 };
 
 export type DateRangeInputTestsProps = {
   /**
-   * Передает атрибуты `data-testid` для полей ввода начальной даты.
+   * Передаёт атрибуты `data-testid` для полей ввода начальной даты.
    */
   startDateTestsProps?: DateTestsProps | undefined;
   /**
-   * Передает атрибуты `data-testid` для полей ввода конечной даты.
+   * Передаёт атрибуты `data-testid` для полей ввода конечной даты.
    */
   endDateTestsProps?: DateTestsProps | undefined;
   /**
-   * Передает атрибут `data-testid` для кнопки показа календаря.
+   * Передаёт атрибут `data-testid` для кнопки показа календаря.
    */
   showCalendarButtonTestId?: string | undefined;
   /**
-   * Передает атрибут `data-testid` для кнопки очистки даты.
+   * Передаёт атрибут `data-testid` для кнопки очистки даты.
    */
   clearButtonTestId?: string | undefined;
 };
@@ -101,11 +101,11 @@ export interface DateRangeInputProps
     Omit<FormFieldProps, 'maxHeight'>,
     DateRangeInputTestsProps {
   /**
-   * Обработчик изменения выбранного промежутка.
+   * Обработчик изменения выбранного диапазона дат.
    */
   onChange?: ((value: DateRangeType | null) => void) | undefined;
   /**
-   * Передает атрибуты `data-testid` для интерактивных элементов в календаре.
+   * Передаёт атрибуты `data-testid` для интерактивных элементов в календаре.
    */
   calendarTestsProps?: CalendarRangeTestsProps | undefined;
   /**
@@ -121,43 +121,43 @@ export interface DateRangeInputProps
    */
   onCalendarOpenChanged?: ((opened: boolean) => void) | undefined;
   /**
-   * Label для календаря.
+   * Подпись календаря.
    */
   calendarLabel?: string | undefined;
   /**
-   * Label для кнопки очистки. Делает доступным для ассистивных технологий.
+   * Подпись кнопки очистки для ассистивных технологий.
    */
   clearFieldLabel?: string | undefined;
   /**
-   * Label для кнопки открытия календаря. Делает доступным для ассистивных технологий.
+   * Подпись кнопки открытия календаря для ассистивных технологий.
    */
   showCalendarLabel?: string | undefined;
   /**
-   * Label для ввода дня начальной даты. Делает доступным для ассистивных технологий.
+   * Подпись поля ввода дня начальной даты для ассистивных технологий.
    */
   changeStartDayLabel?: string | undefined;
   /**
-   * Label для ввода месяца начальной даты. Делает доступным для ассистивных технологий.
+   * Подпись поля ввода месяца начальной даты для ассистивных технологий.
    */
   changeStartMonthLabel?: string | undefined;
   /**
-   * Label для ввода года начальной даты. Делает доступным для ассистивных технологий.
+   * Подпись поля ввода года начальной даты для ассистивных технологий.
    */
   changeStartYearLabel?: string | undefined;
   /**
-   * Label для ввода дня конечной даты. Делает доступным для ассистивных технологий.
+   * Подпись поля ввода дня конечной даты для ассистивных технологий.
    */
   changeEndDayLabel?: string | undefined;
   /**
-   * Label для ввода месяца конечной даты. Делает доступным для ассистивных технологий.
+   * Подпись поля ввода месяца конечной даты для ассистивных технологий.
    */
   changeEndMonthLabel?: string | undefined;
   /**
-   * Label для ввода года конечной даты. Делает доступным для ассистивных технологий.
+   * Подпись поля ввода года конечной даты для ассистивных технологий.
    */
   changeEndYearLabel?: string | undefined;
   /**
-   * Отключение открытия календаря.
+   * Запрещает открывать календарь.
    */
   disableCalendar?: boolean | undefined;
   /**
@@ -165,21 +165,19 @@ export interface DateRangeInputProps
    */
   disableFocusTrap?: boolean | undefined;
   /**
-   * Управление поведением возврата фокуса при закрытии всплывающего окна.
+   * Управляет возвратом фокуса при закрытии всплывающего окна.
    * @default true
    */
   restoreFocus?: boolean | (() => boolean | HTMLElement) | undefined;
   /**
    * @deprecated Since 8.0.0. Будет удалено в 9.0.0.
    *
-   * Включает режим в котором DateRangeInput доступен
-   * для ассистивных технологий.
-   * В этом режиме:
-   * - календарь больше не открывает при фокусе на DateRangeInput;
-   * - иконка календаря видна всегда, чтобы пользователи
-   * ассистивных технологий могли открыть календарь по клику на иконку;
-   * - календарь при открытии получает фокус, клавиатурный
-   * фокус зациклен и не выходит за пределы календаря пока календарь не закрыт.
+   * Включает режим доступности `DateRangeInput` для ассистивных технологий.
+   * - Календарь не открывается при переходе фокуса на `DateRangeInput`.
+   * - Иконка календаря всегда видна. Пользователи ассистивных технологий
+   *   могут открыть календарь нажатием на неё.
+   * - При открытии календарь получает фокус.
+   *   Пока календарь открыт, фокус клавиатуры остаётся в его пределах.
    */
   accessible?: boolean /* TODO [>=v9] удалить свойство */ | undefined;
 }

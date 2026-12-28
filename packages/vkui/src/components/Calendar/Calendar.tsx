@@ -61,7 +61,7 @@ export interface CalendarProps
     CalendarDoneButtonProps,
     CalendarTestsProps {
   /**
-   * Текущая выбранная дата.
+   * Выбранная дата.
    */
   value?: Date | null | undefined;
   /**
@@ -83,20 +83,20 @@ export interface CalendarProps
    */
   enableTime?: boolean | undefined;
   /**
-   * Отключает селекторы выбора месяца/года.
+   * Отключает выбор месяца и года через выпадающие списки.
    */
   disablePickers?: boolean | undefined;
   /**
    * `aria-label` для изменения дня.
    *
    * @deprecated Будет удалено в **VKUI v9**.
-   * Использовалось для задания aria-label для контейнера дней в календаре.
-   * Теперь этот контейнер является таблицей (с помощью role="grid") и
-   * в aria-label рендерится текущий открытый в календаре месяц и год.
+   * Раньше свойство задавало `aria-label` контейнера дней в календаре.
+   * Теперь у контейнера есть роль таблицы (`role="grid"`),
+   * а в `aria-label` указаны месяц и год, которые показывает календарь.
    */
   changeDayLabel?: string | undefined; // TODO [>=9]: удалить неиспользуемое свойство
   /**
-   * День недели, с которого начинается неделя.
+   * Первый день недели.
    */
   weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6 | undefined;
   /**
@@ -112,12 +112,12 @@ export interface CalendarProps
    */
   onChange?: ((value: Date) => void) | undefined;
   /**
-   * Функция для проверки запрета выбора даты.
+   * Проверяет, запрещён ли выбор даты.
    */
   shouldDisableDate?: ((value: Date) => boolean) | undefined;
   /**
    * Дата отображаемого месяца.
-   * При использовании обновление даты должно происходить вне компонента.
+   * Если вы используете это свойство, обновляйте дату вне компонента.
    */
   viewDate?: Date | undefined;
   /**
@@ -337,10 +337,9 @@ export const Calendar = ({
   const isFocusableDayInViewDateMonth = focusableDay && isSameMonth(focusableDay, viewDate);
   const isInputValueDateInViewDateMonth = timeZonedValue && isSameMonth(timeZonedValue, viewDate);
   /**
-   * Функция позволяет проверить является ли день в календаре днём на который
-   * можно попасть с помощью Tab.
-   * Единственный день в таблице календаря у которого есть tabIndex="0"
-   * Чтобы на него можно было попасть из заголовка календаря.
+   * Проверяет, можно ли перейти к этому дню клавишей `Tab`.
+   * Только у одного дня в таблице календаря есть атрибут `tabIndex="0"`.
+   * Это позволяет перейти к нему из заголовка календаря.
    */
   const isDayFocusable = React.useCallback(
     (day: Date) => {

@@ -16,7 +16,7 @@ export interface CustomSelectClearButtonProps extends HasDataAttribute {
    */
   onClick: () => void;
   /**
-   * Блокировка взаимодействия с компонентом.
+   * Блокирует взаимодействие с компонентом.
    */
   disabled?: boolean | undefined;
 }

@@ -49,13 +49,13 @@ export interface SliderBaseProps
    */
   step?: number | undefined;
   /**
-   * Блокировка взаимодействия с компонентом.
+   * Блокирует взаимодействие с компонентом.
    */
   disabled?: boolean | undefined;
   /**
-   * Тоже самое, что и `aria-label`, но на вход можно получать индекс текущего ползунка и в зависимости от этого выдавать разный текст.
+   * Задаёт `aria-label` в зависимости от индекса ползунка.
    *
-   * > Перебивает `aria-label`.
+   * > Имеет приоритет над `aria-label`.
    */
   getAriaLabel?: ((index: number) => string) | undefined;
   /**
@@ -63,7 +63,7 @@ export interface SliderBaseProps
    *
    * Полезно при использовании компонента как неконтролируемого.
    *
-   * > Перебивает `aria-valuetext`.
+   * > Имеет приоритет над `aria-valuetext`.
    */
   getAriaValueText?: ((value: number, index: number) => string) | undefined;
   /**
@@ -75,18 +75,18 @@ export interface SliderBaseProps
    */
   size?: 's' | 'm' | 'l' | undefined;
   /**
-   * Передает атрибут `data-testid` для первого ползунка.
+   * Передаёт атрибут `data-testid` для первого ползунка.
    */
   startThumbTestId?: string | undefined;
   /**
-   * Передает атрибут `data-testid` для второго ползунка когда `multiple=true`.
+   * Атрибут `data-testid` второго ползунка при `multiple={true}`.
    */
   endThumbTestId?: string | undefined;
 }
 
 export interface SliderProps extends SliderBaseProps {
   /**
-   * Флаг множественного выбора (должен быть false или не указан).
+   * Для выбора одного значения передайте `false` или опустите свойство.
    */
   multiple?: false | undefined;
   /**
@@ -105,7 +105,7 @@ export interface SliderProps extends SliderBaseProps {
 
 export interface SliderMultipleProps extends SliderBaseProps {
   /**
-   * Флаг множественного выбора (должен быть true).
+   * Для выбора нескольких значений передайте `true`.
    */
   multiple: true;
   /**

@@ -24,14 +24,14 @@ export interface FormLayoutGroupProps
    */
   mode?: 'vertical' | 'horizontal' | undefined;
   /**
-   * Только для режима horizontal. Дает возможность удалить всю группу `FormItem`.
+   * Позволяет удалить всю группу `FormItem`. Работает только в режиме `horizontal`.
    *
    * Режим `indent` предназначен для визуального отступа.
    */
   removable?: boolean | 'indent' | undefined;
 
   /**
-   * Дает возможность склеить несколько `FormItem`.
+   * Объединяет несколько `FormItem`.
    */
   segmented?: boolean | undefined;
   /**

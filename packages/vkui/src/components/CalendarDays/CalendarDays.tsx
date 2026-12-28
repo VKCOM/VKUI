@@ -29,7 +29,7 @@ const labelDateTimeFormat = /*#__PURE__*/ cacheDateTimeFormat();
 
 export type CalendarDaysTestsProps = {
   /**
-   * Передает атрибут `data-testid` для дня в календаре.
+   * Передаёт атрибут `data-testid` для дня в календаре.
    */
   dayTestId?: CalendarDayTestsProps['testId'] | undefined;
 };
@@ -47,7 +47,7 @@ export interface CalendarDaysProps
    */
   viewDate: Date;
   /**
-   * День недели, с которого начинается неделя (0 - воскресенье, 6 - суббота).
+   * Первый день недели (0 — воскресенье, 6 — суббота).
    */
   weekStartsOn: 0 | 1 | 2 | 3 | 4 | 5 | 6;
   /**
@@ -71,7 +71,7 @@ export interface CalendarDaysProps
    */
   onDayChange: (value: Date) => void;
   /**
-   * Проверяет, заблокирован ли день для выбора.
+   * Проверяет, запрещён ли выбор дня.
    */
   isDayDisabled: (value: Date) => boolean;
   /**
@@ -99,7 +99,7 @@ export interface CalendarDaysProps
    */
   isDayHinted?: ((value: Date) => boolean) | undefined;
   /**
-   * Проверяет, возможно ли сфокусироваться на дне с клавиатуры.
+   * Проверяет, можно ли перевести фокус на день с клавиатуры.
    */
   isDayFocusable?: ((value: Date) => boolean) | undefined;
   /**
