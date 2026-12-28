@@ -10,6 +10,14 @@ export async function screenshotWithClipToContent(
 
   await page.evaluate(() => document.fonts.ready);
 
+  if (page.context().browser()?.browserType().name() === 'webkit') {
+    // В WebKit после fonts.ready размеры ещё могут соответствовать запасному шрифту.
+    // Между двумя кадрами браузер успевает отрисовать текст с загруженным шрифтом.
+    await page.evaluate(
+      () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
+    );
+  }
+
   const clip = await page.evaluate((selector) => {
     const size = { right: 0, bottom: 0, x: Infinity, y: Infinity };
     document.querySelectorAll(selector).forEach((node) => {
