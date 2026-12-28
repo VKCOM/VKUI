@@ -38,38 +38,38 @@ const minutes = generateLabels(0, MAX_MINUTES);
 
 export type CalendarTimeTestsProps = {
   /**
-   * Передает атрибут `data-testid` для дропдауна выбора часа в календаре.
+   * Передаёт атрибут `data-testid` для списка выбора часа в календаре.
    */
   hoursTestId?: string | undefined;
   /**
-   * Передает атрибут `data-testid` для дропдауна выбора минут в календаре.
+   * Передаёт атрибут `data-testid` для списка выбора минут в календаре.
    */
   minutesTestId?: string | undefined;
   /**
-   * Передает атрибут `data-testid` для кнопки "Готово" в календаре.
+   * Передаёт атрибут `data-testid` для кнопки «Готово» в календаре.
    */
   doneButtonTestId?: string | undefined;
 };
 
 export type CalendarDoneButtonProps = {
   /**
-   * Кастомное отображение кнопки `"Done"`.
+   * Настройка отображения кнопки «Готово».
    */
   DoneButton?: React.ComponentType<ButtonProps> | undefined;
   /**
-   * Текст отображаемый в кнопке `"Done"`.
+   * Текст кнопки «Готово».
    */
   doneButtonText?: string | undefined;
   /**
-   * Управление отображением кнопки `"Done"`.
+   * Управляет отображением кнопки «Готово».
    */
   doneButtonShow?: boolean | undefined;
   /**
-   * Блокировка взаимодействия с кнопкой "Done".
+   * Блокирует взаимодействие с кнопкой «Готово».
    */
   doneButtonDisabled?: boolean | undefined;
   /**
-   * Обработки нажатия на кнопку `"Done"`.
+   * Обработчик нажатия на кнопку «Готово».
    */
   onDoneButtonClick?: (() => void) | undefined;
 };
@@ -80,11 +80,11 @@ export interface CalendarTimeProps extends CalendarTimeTestsProps, CalendarDoneB
    */
   value: Date;
   /**
-   * Текст выпадающего списка с выбором часов. Делает его доступным для ассистивных технологий.
+   * Подпись списка выбора часов для ассистивных технологий.
    */
   changeHoursLabel?: string | undefined;
   /**
-   * Текст выпадающего списка с выбором минут. Делает его доступным для ассистивных технологий.
+   * Подпись списка выбора минут для ассистивных технологий.
    */
   changeMinutesLabel?: string | undefined;
   /**
@@ -92,11 +92,11 @@ export interface CalendarTimeProps extends CalendarTimeTestsProps, CalendarDoneB
    */
   onChange?: ((value: Date) => void) | undefined;
   /**
-   * Функция установки часа (для таймзонно-зависимого календаря).
+   * Задаёт час с учётом часового пояса календаря.
    */
   setHours?: ((date: Date, hours: number) => Date) | undefined;
   /**
-   * Функция установки минут (для таймзонно-зависимого календаря).
+   * Задаёт минуты с учётом часового пояса календаря.
    */
   setMinutes?: ((date: Date, minutes: number) => Date) | undefined;
   /**

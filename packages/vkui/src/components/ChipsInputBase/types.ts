@@ -20,7 +20,7 @@ export type ChipOption = {
    */
   label: ChipOptionLabel;
   /**
-   * Блокировка взаимодействия с оцией.
+   * Блокирует взаимодействие с опцией.
    */
   disabled?: boolean | undefined;
   [index: string]: any;
@@ -56,7 +56,7 @@ export type OnInputChange = (event: React.ChangeEvent<HTMLInputElement>) => void
  */
 export interface UseChipsInputBaseProps<O extends ChipOption = ChipOption> {
   /**
-   * Блокировка взаимодействия с компонентом.
+   * Блокирует взаимодействие с компонентом.
    */
   disabled?: boolean | undefined;
   /**
@@ -84,20 +84,20 @@ export interface UseChipsInputBaseProps<O extends ChipOption = ChipOption> {
    */
   onInputChange?: OnInputChange | undefined;
   /**
-   * Символ или строка, которая будет использоваться как разделитель для автоматического создания опций из текста, введенного в поле ввода.
+   * Разделитель для автоматического создания опций из введённого текста.
    * Принимает:
-   * - `string` - простая строка
-   * - `RegExp` - регулярное выражение
-   * - `string[]` - массив строк, по которым нужно разелять ввод.
+   * - `string` — строка.
+   * - `RegExp` — регулярное выражение.
+   * - `string[]` — массив строк, каждая из которых служит разделителем.
    *
    * Работает в двух сценариях:
-   * 1. При вводе разделителя - текст до разделителя автоматически преобразуется в новую опцию.
-   *    Например, при `delimiter=","` ввод "опция1," создаст опцию "опция1".
+   * 1. При вводе разделителя текст перед ним превращается в новую опцию.
+   *    Например, при `delimiter=","` ввод «опция1,» создаст опцию «опция1».
    *
-   * 2. При вставке из буфера обмена - если вставляемый текст содержит разделители,
-   *    он будет автоматически разбит на несколько опций.
-   *    Например, при `delimiter=","` вставка "опция1,опция2,опция3" создаст
-   *    три отдельные опции: "опция1", "опция2" и "опция3".
+   * 2. Если в тексте из буфера обмена есть разделители,
+   *    при вставке компонент разобьёт текст на несколько опций.
+   *    Например, при `delimiter=","` вставка строки «опция1,опция2,опция3» создаст
+   *    три опции — «опция1», «опция2» и «опция3».
    */
   delimiter?: string | RegExp | string[] | undefined;
 }
@@ -127,9 +127,9 @@ export interface ChipsInputBaseProps<O extends ChipOption = ChipOption>
    */
   getRef?: React.Ref<HTMLInputElement> | undefined;
   /**
-   * Свойства, которые можно прокинуть внутрь компонента:
-   * - `root`: свойства для прокидывания в корень компонента;
-   * - `input`: свойства для прокидывания в поле ввода.
+   * Свойства вложенных элементов.
+   * - `root` — свойства корневого элемента.
+   * - `input` — свойства поля ввода.
    */
   slotProps?:
     | {
@@ -144,11 +144,11 @@ export interface ChipsInputBaseProps<O extends ChipOption = ChipOption>
       }
     | undefined;
   /**
-   * Добавляет значение в список на событие `onBlur`.
+   * Добавляет значение в список при событии `onBlur`.
    */
   addOnBlur?: boolean | undefined;
   /**
-   * Render prop функция для возврата своего компонента.
+   * Функция отрисовки собственного компонента.
    *
    * @default Используется [Chip](#/Chip)
    */
@@ -158,7 +158,7 @@ export interface ChipsInputBaseProps<O extends ChipOption = ChipOption>
    */
   clearButtonShown?: boolean | undefined;
   /**
-   * (e2e) testId кнопки очистки.
+   * Атрибут `data-testid` кнопки очистки для сквозных тестов.
    */
   clearButtonTestId?: string | undefined;
   /**

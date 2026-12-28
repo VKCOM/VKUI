@@ -1,9 +1,9 @@
 import * as React from 'react';
 
 /**
- * Присваивает `scrollTop` элементу. Вынесено в отдельную функцию, чтобы линтер
- * `react-hooks/immutability` не считал мутацией иммутабельного аргумента хука
- * (контейнер прокрутки приходит из `scrollContainerRef`).
+ * Задаём элементу `scrollTop` в отдельной функции, чтобы правило
+ * `react-hooks/immutability` не считало это изменением аргумента хука.
+ * Контейнер прокрутки получаем из `scrollContainerRef`.
  */
 function applyScrollTop(el: HTMLElement, value: number) {
   el.scrollTop = value;

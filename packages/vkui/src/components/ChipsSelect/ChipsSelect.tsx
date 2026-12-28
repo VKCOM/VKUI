@@ -83,7 +83,7 @@ export interface ChipsSelectProps<O extends ChipOption>
    */
   placement?: 'top' | 'bottom' | undefined;
   /**
-   * Отрисовка Spinner вместо списка опций в выпадающем списке.
+   * Показывает `Spinner` вместо списка опций.
    */
   fetching?: boolean | undefined;
   /**
@@ -99,7 +99,7 @@ export interface ChipsSelectProps<O extends ChipOption>
    */
   forceDropdownPortal?: boolean | undefined;
   /**
-   * Передает атрибут `data-testid` для дропдауна.
+   * Передаёт атрибут `data-testid` для дропдауна.
    */
   dropdownTestId?: string | undefined;
   /**
@@ -107,7 +107,7 @@ export interface ChipsSelectProps<O extends ChipOption>
    */
   icon?: React.ReactNode | undefined;
   /**
-   * Добавляет значение в список на событие `onBlur` (использовать вместе с `creatable`).
+   * Добавляет значение в список при событии `onBlur`. Используйте вместе с `creatable`.
    */
   addOnBlur?: boolean | undefined;
   /**
@@ -115,11 +115,11 @@ export interface ChipsSelectProps<O extends ChipOption>
    */
   noMaxHeight?: boolean | undefined;
   /**
-   * Функция для отрисовки кастомной опции в выпадающем списке.
+   * Функция отрисовки опции в выпадающем списке.
    */
   renderOption?: ((props: CustomSelectOptionProps, option: O) => React.ReactNode) | undefined;
   /**
-   * Рендер-проп для кастомного рендера содержимого дропдауна.
+   * Функция отрисовки содержимого выпадающего списка.
    * В `defaultDropdownContent` содержится список опций.
    */
   renderDropdown?: ({
@@ -128,7 +128,7 @@ export interface ChipsSelectProps<O extends ChipOption>
     defaultDropdownContent: React.ReactNode;
   }) => React.ReactNode;
   /**
-   * Событие срабатывающее перед `onChange`.
+   * Событие, которое срабатывает перед `onChange`.
    */
   onChangeStart?: ((event: React.MouseEvent | React.KeyboardEvent, option: O) => void) | undefined;
 
@@ -511,8 +511,8 @@ export const ChipsSelect = <Option extends ChipOption>({
           {renderOption(
             {
               /**
-               * Компилятор сходит с ума из-за рефа внутри getRootRef.
-               * Обходной путь прокидывать ref в свойства для рендер пропов.
+               * Компилятор некорректно обрабатывает `ref` внутри `getRootRef`.
+               * Чтобы обойти ограничение, передаём `ref` в свойствах функции отрисовки.
                */
               ...(false
                 ? { '__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED': chipsSelectOptions }
