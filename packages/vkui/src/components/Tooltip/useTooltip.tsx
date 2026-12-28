@@ -26,7 +26,7 @@ export type UseTooltipResult<ElementType extends HTMLElement = HTMLElement> = {
    */
   anchorRef: Ref<ElementType>;
   /**
-   * Свойства для якорного элемента, содержит необходимые обработчики.
+   * Свойства якорного элемента, включая необходимые обработчики.
    */
   anchorProps: ReferenceProps<ElementType>;
   /**

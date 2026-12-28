@@ -48,11 +48,11 @@ export interface PopoutWrapperProps extends HTMLAttributesWithRootRef<HTMLDivEle
    */
   alignY?: 'top' | 'center' | 'bottom' | undefined;
   /**
-   * Спрячет компонент через fade-out анимацию.
+   * Плавно скрывает компонент.
    */
   closing?: boolean | undefined;
   /**
-   * Позволяет задать z-index через токен или числом.
+   * Задаёт `z-index` с помощью токена или числа.
    */
   zIndex?: number | string | undefined;
 }

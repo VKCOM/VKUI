@@ -31,11 +31,11 @@ export interface ModalCardBaseProps
    */
   title?: React.ReactNode | undefined;
   /**
-   * Позволяет поменять тег используемый для заголовка.
+   * Задаёт тег заголовка.
    */
   titleComponent?: React.ElementType | undefined;
   /**
-   * Позволяет задать id для заголовка. Используется, чтобы связать модальное окно и title через aria-labelledby, тем самым задав модальному окну имя через title.
+   * Задаёт `id` заголовка. Атрибут `aria-labelledby` связывает окно с заголовком, чтобы скринридеры использовали его как имя окна.
    */
   titleId?: string | undefined;
 
@@ -44,7 +44,7 @@ export interface ModalCardBaseProps
    */
   description?: React.ReactNode | undefined;
   /**
-   * Позволяет поменять тег используемый для описания.
+   * Задаёт тег описания.
    */
   descriptionComponent?: React.ElementType | undefined;
 
@@ -66,7 +66,7 @@ export interface ModalCardBaseProps
   onClose?: VoidFunction | undefined;
 
   /**
-   * Текст кнопки закрытия. Делает ее доступной для ассистивных технологий.
+   * Текст кнопки закрытия для ассистивных технологий.
    */
   dismissLabel?: string | undefined;
 
@@ -76,29 +76,29 @@ export interface ModalCardBaseProps
   size?: number | undefined;
 
   /**
-   * Передает атрибут `data-testid` для кнопки закрытия.
+   * Передаёт атрибут `data-testid` для кнопки закрытия.
    */
   modalDismissButtonTestId?: string | undefined;
   /**
-   * Расположение кнопки закрытия (внутри и вне `popout'a`).
+   * Расположение кнопки закрытия внутри или снаружи всплывающего окна.
    *
-   * Доступно только в `compact`-режиме.
+   * Доступно только в режиме `compact`.
    *
-   * На `iOS` в `regular`-режиме всегда включен `inside`.
+   * На iOS в режиме `regular` всегда используется `inside`.
    *
-   * ⚠️ ВНИМАНИЕ: использование `none` скрывает крестик, это негативно сказывается на пользовательском опыте.
+   * ⚠️ Значение `none` скрывает кнопку закрытия. Пользователю будет сложнее закрыть окно.
    */
   dismissButtonMode?: 'inside' | 'outside' | 'none' | undefined;
   /**
-   * Позволяет отключить возможность закрытия модальной страницы (смахивание, клавиша `ESC`, нажатие на подложку).
+   * Запрещает закрывать модальную страницу смахиванием, клавишей `Esc` или нажатием на подложку.
    *
-   * ⚠️ ВНИМАНИЕ: использование этой опции негативно сказывается на пользовательском опыте.
+   * ⚠️ Пользователю может быть сложнее закрыть окно.
    */
   preventClose?: boolean | undefined;
   /**
    * Управляющие элементы под кнопкой закрытия.
    *
-   * Доступно только в `compact`-режиме. Рекомендуется размещать иконки размера 20, обернутые в ModalOutsideButton.
+   * Доступно только в режиме `compact`. Рекомендуем размещать иконки размером 20 внутри `ModalOutsideButton`.
    *
    */
   outsideButtons?: React.ReactNode | undefined;
