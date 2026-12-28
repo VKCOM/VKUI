@@ -130,7 +130,6 @@ export const Root = ({
       {...restProps}
       baseClassName={classNames(
         styles.host,
-        platform === 'android' && styles.android,
         platform === 'ios' && styles.ios,
         transition && styles.transition,
       )}

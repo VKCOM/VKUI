@@ -46,27 +46,27 @@
   block-size: 100%;
 }
 
-/* Android — Shared Axis Z */
+/* Shared Axis Z */
 @media (prefers-reduced-motion: no-preference) {
-  .android > .viewHideForward,
-  .android > .viewHideBack {
+  .host:not(.ios) > .viewHideForward,
+  .host:not(.ios) > .viewHideBack {
     animation: animationRootExit var(--vkui_internal--root_animation_duration)
       var(--vkui--animation_easing_platform) forwards;
   }
 
-  .android > .viewShowForward,
-  .android > .viewShowBack {
+  .host:not(.ios) > .viewShowForward,
+  .host:not(.ios) > .viewShowBack {
     animation: animationRootEnter var(--vkui_internal--root_animation_duration)
       var(--vkui--animation_easing_platform);
   }
 
-  .android > .viewHideForward,
-  .android > .viewShowBack {
+  .host:not(.ios) > .viewHideForward,
+  .host:not(.ios) > .viewShowBack {
     --vkui_internal--root_scale: 1.1;
   }
 
-  .android > .viewShowForward,
-  .android > .viewHideBack {
+  .host:not(.ios) > .viewShowForward,
+  .host:not(.ios) > .viewHideBack {
     --vkui_internal--root_scale: 0.8;
   }
 }
