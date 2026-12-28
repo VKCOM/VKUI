@@ -1,0 +1,48 @@
+name: 'Deploy master package'
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-master-package-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build_and_deploy_package:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    name: Build and deploy package
+    env:
+      PACKAGE_PATH: master/pkg/@vkontakte/vkui
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Node setup
+        uses: ./.github/actions/node-setup
+
+      - name: Generate archive
+        run: yarn workspace @vkontakte/vkui pack --out ../../out/_pkg.tgz
+
+      - name: Upload to S3
+        uses: VKCOM/gh-actions/VKUI/s3@main
+        with:
+          awsAccessKeyId: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          awsSecretAccessKey: ${{ secrets.AWS_SECRET_KEY }}
+          awsBucket: ${{ vars.AWS_BUCKET }}
+          awsEndpoint: https://${{ vars.AWS_ENDPOINT }}
+          command: upload
+          commandUploadSrc: out/
+          commandUploadDist: ${{ env.PACKAGE_PATH }}
+
+      - name: Show install command
+        env:
+          AWS_S3_URL: https://${{ vars.AWS_BUCKET }}.${{ vars.AWS_ENDPOINT }}
+        run: |
+          echo "\`yarn add @vkontakte/vkui@${AWS_S3_URL}/${PACKAGE_PATH}/_pkg.tgz\`" >> "$GITHUB_STEP_SUMMARY"
