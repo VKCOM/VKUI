@@ -4,8 +4,8 @@ import { createContext, type RefObject } from 'react';
 import type { ModalRootContextInterface } from './types';
 
 /**
- * Сохраняем `ref` компонента `ModalOverlay` из `ModalRoot` в контекст, чтобы можно было пробросить
- * его до `ModalPage` и `ModalCard`.
+ * Сохраняем `ref` компонента `ModalOverlay` из `ModalRoot` в контексте,
+ * чтобы передать его в `ModalPage` и `ModalCard`.
  *
  * @private
  */

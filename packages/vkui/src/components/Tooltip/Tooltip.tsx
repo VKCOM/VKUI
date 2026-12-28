@@ -48,18 +48,18 @@ export type TooltipOnShownChange = OnShownChange;
 
 export interface TooltipProps extends AllowedFloatingComponentProps, AllowedTooltipBaseProps {
   /**
-   * Передача `boolean` позволяет контролировать состояния показа и скрытия вручную. Используйте
-   * совместно с `onShownChange`.
+   * Передайте логическое значение, чтобы управлять видимостью подсказки вручную.
+   * Используйте вместе с `onShownChange`.
    *
-   * > Если нужно разово инициировать показ тултипа при первом рендере, то используйте `defaultShown`.
+   * > Чтобы открыть подсказку при первом рендере, передайте `defaultShown={true}` и не задавайте `shown`.
    */
   shown?: boolean | undefined;
   /**
-   * Добавляет возможность наводить на тултип.
+   * Разрешает наводить указатель на подсказку.
    */
   enableInteractive?: boolean | undefined;
   /**
-   * Добавляет возможность закрыть тултип через иконку-крестик.
+   * Добавляет кнопку закрытия подсказки с иконкой крестика.
    *
    * > Работает в сочетании с `enableInteractive` или при использовании `shown` и `onShownChange`.
    */
