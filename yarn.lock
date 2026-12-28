@@ -5767,7 +5767,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@vkontakte/vkui-floating-ui@workspace:packages/vkui-floating-ui"
   dependencies:
-    "@floating-ui/core": "npm:^1.8.0"
+    "@floating-ui/core": "npm:^1.8.1"
     "@floating-ui/dom": "npm:^1.8.1"
     "@floating-ui/react-dom": "npm:^2.1.9"
     "@floating-ui/utils": "npm:^0.2.13"
