@@ -46,6 +46,31 @@
   block-size: 100%;
 }
 
+/* Android — Shared Axis Z */
+@media (prefers-reduced-motion: no-preference) {
+  .android > .viewHideForward,
+  .android > .viewHideBack {
+    animation: animationRootExit var(--vkui_internal--root_animation_duration)
+      var(--vkui--animation_easing_platform) forwards;
+  }
+
+  .android > .viewShowForward,
+  .android > .viewShowBack {
+    animation: animationRootEnter var(--vkui_internal--root_animation_duration)
+      var(--vkui--animation_easing_platform);
+  }
+
+  .android > .viewHideForward,
+  .android > .viewShowBack {
+    --vkui_internal--root_scale: 1.1;
+  }
+
+  .android > .viewShowForward,
+  .android > .viewHideBack {
+    --vkui_internal--root_scale: 0.8;
+  }
+}
+
 /**
  * iOS
  */
@@ -83,6 +108,36 @@
   }
 }
 
+@keyframes animationRootExit {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+
+  35% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(var(--vkui_internal--root_scale));
+  }
+}
+@keyframes animationRootEnter {
+  0% {
+    opacity: 0;
+    transform: scale(var(--vkui_internal--root_scale));
+  }
+
+  35% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
 @keyframes animationRootAnimationHideBack {
   from {
     opacity: 1;
