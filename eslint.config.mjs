@@ -347,7 +347,6 @@ export default [
       '**/out/**',
       '**/.next/**',
       '**/next-env.d.ts',
-      '**/*.css.d.ts',
       '**/*.mjs',
       '**/*.cjs',
       '**/vitest.d.ts',

@@ -8,6 +8,7 @@
     "src/**/*.e2e*.ts*",
     "src/**/*.stories.ts*"
   ],
+  "contentMappers": [{ "package": "css-modules-content-mapper" }],
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.web.tsbuildinfo",
     "target": "esnext",

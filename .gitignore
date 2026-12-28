@@ -74,7 +74,6 @@ __diff_output__
 !.yarn/sdks
 !.yarn/versions
 
-*.css.d.ts
 *.d.ts.map
 
 # Локальные файлы Claude; команды и skills хранятся в репозитории
