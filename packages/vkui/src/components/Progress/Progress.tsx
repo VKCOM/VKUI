@@ -22,7 +22,7 @@ function progressCustomHeightStyle(height: number | undefined): React.CSSPropert
 
 export interface ProgressProps extends HTMLAttributesWithRootRef<HTMLDivElement> {
   /**
-   * Стиль отображения прогрессбара.
+   * Стиль индикатора прогресса.
    */
   appearance?: 'accent' | 'positive' | 'negative' | `var(--${string})` | `#${string}` | undefined;
   /**
@@ -34,7 +34,7 @@ export interface ProgressProps extends HTMLAttributesWithRootRef<HTMLDivElement>
    */
   height?: number | undefined;
   /**
-   * Сделать прогрессбар прозрачным.
+   * Сделать индикатор прогресса прозрачным.
    */
   trackDisable?: boolean | undefined;
 }

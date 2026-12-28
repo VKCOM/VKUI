@@ -31,7 +31,7 @@ const COLORS_NUMBER_TO_TEXT_MAP = {
 } as const;
 
 /**
- * Градиенты, которые можно использовать в алгоритме поиска градиентов по числовому идентификатору пользователя.
+ * Градиенты для подбора фона по числовому идентификатору пользователя.
  * @example user.id % 6 + 1
  */
 export type InitialsAvatarNumberGradients = keyof typeof COLORS_NUMBER_TO_TEXT_MAP;
@@ -53,15 +53,15 @@ export interface AvatarProps extends Omit<ImageBaseProps, 'widthSize' | 'heightS
   /**
    * Инициалы пользователя.
    *
-   * > Note: Если аватарка не прогрузится, то пользователь увидит инициалы.
+   * > Если изображение не загрузится, вместо него появятся инициалы.
    *
-   * > ⚠️ Перебивает `fallbackIcon`.
+   * > ⚠️ Инициалы имеют приоритет над `fallbackIcon`.
    */
   initials?: string | undefined;
   /**
    * Задаёт градиент для фона.
    *
-   * Если передано число, то оно будет сконвертировано в строчное представление цвета по следующей схеме:
+   * Если передать число, компонент преобразует его в строковое название цвета по следующей схеме:
    *
    * 1: 'red'
    * 2: 'orange'
@@ -70,8 +70,8 @@ export interface AvatarProps extends Omit<ImageBaseProps, 'widthSize' | 'heightS
    * 5: 'l-blue'
    * 6: 'violet'.
    *
-   * > Если необходимо задать свой градиент, то используйте значение `"custom"` и определите цвет градиента либо через
-   * > свой класс в `className`, либо через `style={{ backgroundImage: "..." }}`.
+   * > Чтобы задать свой градиент, выберите `"custom"` и укажите фон через
+   * > класс в `className` или через `style={{ backgroundImage: "..." }}`.
    */
   gradientColor?:
     | InitialsAvatarNumberGradients

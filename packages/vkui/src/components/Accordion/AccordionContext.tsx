@@ -4,20 +4,20 @@ import { noop } from '@vkontakte/vkjs';
 
 export interface AccordionContextProps {
   /**
-   * [a11y] Id для `Accordion.Summary`.
+   * [a11y] Идентификатор `Accordion.Summary`.
    */
   labelId: string;
   /**
-   * [a11y] Id для свойства `Accordion.Content`.
+   * [a11y] Идентификатор `Accordion.Content`.
    */
   contentId: string;
   /**
-   * Состояние аккордеона
-   * `true` - аккордеон развернут, `false` - аккордеон свернут.
+   * Состояние аккордеона.
+   * `true` — аккордеон развёрнут, `false` — свёрнут.
    */
   expanded: boolean;
   /**
-   * Нужно ли удалять из DOM контент при сворачивании.
+   * Удалять ли содержимое из DOM при сворачивании.
    */
   unmountOnCollapsed: boolean;
   /**

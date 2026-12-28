@@ -13,11 +13,11 @@ export interface LinkProps extends TappableOmitProps {
    */
   after?: ReactElement | undefined;
   /**
-   * Выключает появления нижнего подчеркивания при наведении.
+   * Отключает подчёркивание ссылки при наведении.
    */
   noUnderline?: boolean | undefined;
   /**
-   * Включает состояние `visited`, которое позволяет пользователю понять посещал ли он ссылку или нет.
+   * Включает состояние `visited`, чтобы пользователь мог отличить посещённую ссылку.
    */
   hasVisited?: boolean | undefined;
 }

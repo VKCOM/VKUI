@@ -19,11 +19,11 @@ function useAccordionId(id: AccordionProps['id']) {
 
 export interface AccordionProps extends HasChildren {
   /**
-   * Используется для генерации id для заголовка и контента(a11y).
+   * Идентификатор заголовка. На его основе компонент создаёт идентификатор содержимого для ассистивных технологий.
    */
   id?: string | undefined;
   /**
-   * Управляет раскрытием и скрытием контента.
+   * Управляет раскрытием и сворачиванием аккордеона.
    */
   expanded?: boolean | undefined;
   /**
@@ -31,15 +31,15 @@ export interface AccordionProps extends HasChildren {
    */
   defaultExpanded?: boolean | undefined;
   /**
-   * Возвращает новое значение при изменении раскрытия/сворачивания контента.
+   * Обработчик получает новое значение при раскрытии или сворачивании аккордеона.
    */
   onChange?: ((newValue: boolean) => void) | undefined;
   /**
-   * Блокировка взаимодействия с компонентом.
+   * Блокирует взаимодействие с компонентом.
    */
   disabled?: boolean | undefined;
   /**
-   * Нужно ли удалять из DOM контент при сворачивании.
+   * Удалять ли содержимое из DOM при сворачивании.
    */
   unmountOnCollapsed?: boolean | undefined;
 }

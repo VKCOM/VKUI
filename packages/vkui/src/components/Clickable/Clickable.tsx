@@ -161,18 +161,19 @@ export interface ClickableProps<T = HTMLElement>
     FocusVisibleModeProps,
     StateProps {
   /**
-   * Компонент который будет при передаче `onClick`. По умолчанию `"div"`.
+   * Компонент, который используется, если не заданы `Component` и `href`. По умолчанию — `"div"`.
    */
   DefaultComponent?: React.ElementType | undefined;
 }
 
 /**
- * Определяет правильный компонент и его свойства.
+ * Выбирает компонент и его свойства.
  *
- * - если передан Component, используем его
- * - при передаче `href` превратится в `a`,
- * - при передаче `onClick` превратится в `div` c `role="button"` и `tabIndex="0"`.
- * - иначе используется `div`.
+ * - Если передан `Component`, используется он.
+ * - Если передан `href`, используется `a`.
+ * - Если передан `onClick` или `onClickCapture`, используется `DefaultComponent` с `role="button"`.
+ *   Для отключённого элемента задаётся `aria-disabled="true"`, для остальных — `tabIndex="0"`.
+ * - В остальных случаях функция возвращает пустой объект.
  */
 function component<T>({
   Component,
@@ -191,7 +192,7 @@ function component<T>({
       /**
        * Если ссылка отключена, добавляем атрибуты для доступности.
        *
-       * - Тег `a` не поддерживает атрибут disabled, поэтому используем `aria-disabled`
+       * - Тег `a` не поддерживает атрибут `disabled`, поэтому используем `aria-disabled`.
        * - Тег `a` без `href` не является ссылкой, поэтому добавляем `role="link"`.
        *
        * @see см. https://w3c.github.io/html-aria/#example-communicate-a-disabled-link-with-aria.
@@ -216,14 +217,14 @@ function component<T>({
 /**
  * Базовый кликабельный корневой компонент.
  *
- * - при передаче `href` превратится в `a`,
- * - при передаче `onClick` превратится в `div` c `role="button"` и `tabIndex="0"`.
- * - иначе используется `div`.
+ * Если задан `Component`, используется он. Иначе при наличии `href` используется `a`.
+ * Если оба свойства не заданы, используется `DefaultComponent` (по умолчанию — `div`).
+ * В этом случае при передаче `onClick` или `onClickCapture` элемент получает роль кнопки.
  *
  * Отвечает за:
  *
- * - стейты наведения и нажатия
- * - a11y компонентов.
+ * - состояния наведения и нажатия,
+ * - доступность компонентов.
  */
 export const Clickable = <T,>(props: ClickableProps<T>): React.ReactNode => {
   const { lockStateContextValue, children, ...restProps } = useProps(props);

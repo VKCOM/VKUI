@@ -30,7 +30,7 @@ const defaultShapesList = [
 
 export interface MaterialSpinnerProps extends SpinnerProps {
   /**
-   * Последовательность форм между которыми будет происходить анимация.
+   * Последовательность форм для анимации переходов между ними.
    */
   polygons?: readonly [shapes.ShapeParameters, shapes.ShapeParameters, ...shapes.ShapeParameters[]];
 }

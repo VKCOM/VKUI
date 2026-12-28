@@ -15,9 +15,9 @@ import styles from './AvatarBadge.module.css';
 export interface AvatarBadgeWithPresetProps
   extends Omit<ImageBaseBadgeProps, 'background' | 'children'> {
   /**
-   * Использует предзаданные настройки.
+   * Применяет готовые настройки.
    *
-   * За каждым пресетом закреплена своя иконка и стили.
+   * У каждого набора настроек свои иконка и стили.
    */
   preset?: 'online' | 'online-mobile' | undefined;
 }

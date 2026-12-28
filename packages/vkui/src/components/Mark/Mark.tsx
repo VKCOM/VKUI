@@ -6,8 +6,8 @@ import styles from './Mark.module.css';
 export type MarkProps = HTMLAttributesWithRootRef<HTMLDivElement>;
 
 /**
- * Компонент используется для выделения фрагментов текста,
- * например при поиске определенных слов или выделения текста в цитате.
+ * Выделяет фрагменты текста,
+ * например найденные слова или часть цитаты.
  *
  * @since 6.1.0
  * @see https://vkui.io/components/mark

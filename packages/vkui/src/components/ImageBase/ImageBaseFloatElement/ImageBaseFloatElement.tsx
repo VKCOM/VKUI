@@ -75,8 +75,8 @@ export interface ImageBaseFloatElementProps extends HTMLAttributesWithRootRef<HT
   /**
    * Режим отображения компонента:
    *
-   * - `"always"`: Всегда
-   * - `"on-hover"`: При наведении на картинку.
+   * - `"always"` — всегда.
+   * - `"on-hover"` — при наведении на изображение.
    */
   visibility?: 'always' | 'on-hover' | undefined;
 }
