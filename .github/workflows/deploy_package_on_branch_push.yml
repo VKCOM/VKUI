@@ -4,16 +4,18 @@ on:
   push:
     branches:
       - master
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: deploy-master-package
+  group: deploy-master-package-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   build_and_deploy_package:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     name: Build and deploy package
     env:
