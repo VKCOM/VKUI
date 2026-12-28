@@ -25,11 +25,11 @@ const densityClassNames = {
 
 export interface PanelHeaderContentProps extends HTMLAttributesWithRootRef<HTMLDivElement> {
   /**
-   * Компонент отображаемый после содержимого.
+   * Компонент после основного содержимого.
    */
   aside?: React.ReactNode | undefined;
   /**
-   * Компонент отображаемый до содержимого.
+   * Компонент перед основным содержимым.
    */
   before?: React.ReactNode | undefined;
   /**

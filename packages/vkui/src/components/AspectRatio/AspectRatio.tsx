@@ -10,14 +10,14 @@ export interface AspectRatioProps extends Omit<RootComponentProps<HTMLElement>, 
    */
   className?: string | undefined;
   /**
-   * По умолчанию, вложенный контент будет растягиваться и заполнять весь блок.
+   * По умолчанию содержимое растягивается на весь блок.
    */
   mode?: 'stretch' | 'none' | undefined;
   /**
    * Например:
-   * - в виде числа: 16 / 9, 4 / 3, 1920 / 1080,
-   * - в виде css переменной: `var(--css-aspect-ratio-var)`
-   * - в виде сложного выражения: `calc(<какие-то вычисления>)`.
+   * - Число, например `16 / 9`, `4 / 3` или `1920 / 1080`.
+   * - CSS-переменная, например `var(--css-aspect-ratio-var)`.
+   * - Выражение вида `calc(<выражение>)`.
    */
   ratio: number | string;
 }
