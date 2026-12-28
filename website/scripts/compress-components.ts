@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { promisify } from 'node:util';
 import { brotliCompress, constants } from 'node:zlib';
 import { runIfMain } from './common/runIfMain.ts';
+import { prepareCss } from './prepare-css.ts';
 
 const compress = promisify(brotliCompress);
 const magic = Buffer.from('ff444342', 'hex'); // RFC 9842 §4
@@ -37,4 +38,8 @@ export async function compressComponents(root: string) {
   }
 }
 
-await runIfMain(import.meta.url, () => compressComponents('website/tmp/latest'));
+await runIfMain(import.meta.url, async () => {
+  const root = 'website/tmp/latest';
+  prepareCss(root);
+  await compressComponents(root);
+});

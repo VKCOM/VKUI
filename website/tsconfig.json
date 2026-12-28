@@ -17,6 +17,7 @@
     "out/dev/types/**/*.ts"
   ],
   "exclude": [
+    "out/dev/types/validator.ts",
     "inline/text.*.d.ts",
     "**/node_modules",
     "**/dist",

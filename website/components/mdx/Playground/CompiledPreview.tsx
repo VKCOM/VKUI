@@ -16,8 +16,26 @@ class PreviewBoundary extends React.Component<React.PropsWithChildren, { error: 
   }
 }
 
+function PendingPreview() {
+  const [delayed, setDelayed] = React.useState(false);
+  React.useEffect(() => {
+    const timer = setTimeout(() => setDelayed(true), 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  return delayed ? (
+    <pre role="alert">Превью ещё не готово. Проверьте ошибки генерации в терминале.</pre>
+  ) : (
+    <PanelSpinner visibilityDelay={250} />
+  );
+}
+
 export function CompiledPreview({ previewId }: { previewId: string }) {
   const Preview = previews[previewId];
+  // В dev обновления MDX и реестра превью приходят отдельно.
+  if (process.env.NODE_ENV === 'development' && !Preview) {
+    return <PendingPreview key={previewId} />;
+  }
   if (!Preview) {
     throw new Error(`Missing compiled Playground: ${previewId}`);
   }

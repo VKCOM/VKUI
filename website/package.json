@@ -4,10 +4,10 @@
   "name": "@project-docs/website",
   "version": "1.0.0",
   "scripts": {
-    "dev": "node --run generate && next dev --webpack",
-    "build": "node --run generate && next build --webpack && node --run tsc && node --run pagefind",
+    "dev": "node ./scripts/dev.ts",
+    "build": "node --run generate && next build && node --run tsc && node --run pagefind",
     "start": "serve out",
-    "pagefind": "pagefind --site out/ --output-path ./public/_pagefind && cp -r ./public/_pagefind ./out",
+    "pagefind": "pagefind --site \"${NEXT_PUBLIC_VKUI_DOCS_DIST_DIR:-out}\" --output-path ./public/_pagefind && cp -r ./public/_pagefind \"${NEXT_PUBLIC_VKUI_DOCS_DIST_DIR:-out}\"",
     "next-sitemap": "next-sitemap",
     "generate": "node ./scripts/index.ts",
     "test": "node ./scripts/generate-previews.ts && yarn run -T vitest run",
@@ -17,8 +17,6 @@
     "tsc": "node ../node_modules/@typescript/native/bin/tsc -p tsconfig.native.json"
   },
   "devDependencies": {
-    "@next/bundle-analyzer": "^16.5.3",
-    "@project-tools/webpack-plugin-compile-hints": "workspace:1.0.0",
     "@shikijs/transformers": "^4.8.2",
     "@typescript/native": "npm:typescript@^7.1.2",
     "@vkontakte/vkui": "workspace:^",

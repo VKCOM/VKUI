@@ -386,6 +386,7 @@ export const Search = ({
           {before}
           <Headline
             Component="input"
+            normalize={false}
             type="search"
             level="1"
             weight="3"

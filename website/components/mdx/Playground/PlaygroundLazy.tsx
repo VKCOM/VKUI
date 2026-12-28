@@ -23,7 +23,7 @@ export function PlaygroundLazy(props: PlaygroundProps) {
   }
 
   return shouldMount ? (
-    <PlaygroundDynamic {...props} />
+    <PlaygroundDynamic key={props.previewId} {...props} />
   ) : (
     <Placeholder getRootRef={placeholderRef} className={styles.skeleton} />
   );

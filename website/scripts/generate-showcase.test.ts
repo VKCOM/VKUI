@@ -1,6 +1,7 @@
 // @vitest-environment node
 
 import * as fs from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { getPreviewId } from './common/previewId.mjs';
 import { extractFirstPlayground, generateShowcaseData } from './generate-showcase';
@@ -29,5 +30,40 @@ describe(extractFirstPlayground, () => {
       '<Playground>\n\n```jsx\nconst text = `a\n    b`;\nreturn <Text>{text}</Text>;\n```\n</Playground>',
     );
     expect(result?.code).toContain('`a\n    b`');
+  });
+});
+
+it('resolves nested examples from the same snapshot as the preview registry', () => {
+  const directory = import.meta.dirname;
+  const sources = new Map([
+    [join(directory, 'example.mdx'), "import Inner from './inner.mdx';\n\n<Inner />"],
+    [join(directory, 'inner.mdx'), '<Playground>\n```jsx\n<Button />\n```\n</Playground>'],
+  ]);
+  const resolved = extractFirstPlayground(
+    "import Example from './example.mdx';\n\n<Example />",
+    join(directory, 'page.mdx'),
+    sources,
+  );
+  expect(resolved?.code).toBe('<Button />');
+});
+
+it('skips a commented Playground and reads attributes from the first live example', () => {
+  const body = [
+    '{/* <Playground>',
+    '```jsx',
+    '<Button>Old</Button>',
+    '```',
+    '</Playground> */}',
+    '',
+    '<Playground direction="column" Wrapper={BlockWrapper}>',
+    '```jsx',
+    '<Button>New</Button>',
+    '```',
+    '</Playground>',
+  ].join('\n');
+  expect(extractFirstPlayground(body)).toEqual({
+    code: '<Button>New</Button>',
+    direction: 'column',
+    wrapper: 'BlockWrapper',
   });
 });
