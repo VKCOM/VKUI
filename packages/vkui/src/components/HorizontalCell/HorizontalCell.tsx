@@ -54,7 +54,7 @@ export interface HorizontalCellProps
    */
   extraSubtitle?: React.ReactNode | undefined;
   /**
-   * Задает выравнивание типографики. По умолчанию `center` для `size=s`, иначе `start`.
+   * Задаёт выравнивание типографики. По умолчанию `center` для `size=s`, иначе `start`.
    */
   textAlign?: 'start' | 'center' | 'end' | undefined;
   /**

@@ -42,7 +42,7 @@ export interface TypographyProps
   weight?: '1' | '2' | '3' | undefined;
   /**
    * Включает акцентный тип начертания шрифта.
-   * Используются токены fontWeightAccent[1, 2, 3]
+   * Используются токены `fontWeightAccent[1, 2, 3]`.
    * Используется только вместе с `weight`.
    */
   useAccentWeight?: boolean | undefined;
@@ -55,7 +55,7 @@ export interface TypographyProps
    */
   inline?: boolean | undefined;
   /**
-   * Выравнивание текста. Не имеет эффекта при inline={true}.
+   * Выравнивание текста. Не действует при `inline={true}`.
    */
   align?: 'start' | 'center' | 'end' | undefined;
 }

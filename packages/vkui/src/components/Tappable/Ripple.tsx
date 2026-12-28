@@ -7,8 +7,8 @@ import styles from './Tappable.module.css';
 /* eslint-disable jsdoc/require-jsdoc */
 
 /**
- * Возможно нужен Ripple эффект. Данный хук нужен для отказа
- * от двойного ререндера.
+ * Хук проверяет, нужен ли эффект волны,
+ * и помогает избежать двойного рендера.
  */
 export const useMaybeNeedRipple = (
   activeMode: string,
@@ -30,7 +30,7 @@ const DELAY = 70;
 const WAVE_LIVE = 225;
 
 /**
- * Хук для создания Ripple эффектов.
+ * Хук для создания эффекта волны.
  */
 export const useRipple = (
   needRipple: boolean,
