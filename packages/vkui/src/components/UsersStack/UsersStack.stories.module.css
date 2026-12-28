@@ -1,0 +1,121 @@
+.scrollContainer {
+  inline-size: 100%;
+  overflow: auto;
+}
+
+.frame {
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- Figma annotation color. */
+  --documentation-label-color: rgb(102, 79, 221);
+
+  box-sizing: border-box;
+  inline-size: 1404px;
+  padding: 40px;
+  background-color: var(--vkui--color_background_content);
+  border-radius: 32px;
+}
+
+.table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+}
+
+.rowLabelColumn {
+  inline-size: 124px;
+}
+
+.corner,
+.groupHeader,
+.columnHeader {
+  padding: 0;
+}
+
+.groupHeader,
+.columnHeader,
+.rowHeader {
+  font-family: var(--vkui--font_family_accent);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--documentation-label-color);
+}
+
+.groupHeader,
+.columnHeader {
+  box-sizing: border-box;
+  padding-block-start: 4px;
+  vertical-align: top;
+  text-align: center;
+}
+
+.groupHeader {
+  position: relative;
+  block-size: 48px;
+}
+
+.groupHeader::after {
+  position: absolute;
+  inset-block-start: 30px;
+  inset-inline: 4px;
+  box-sizing: border-box;
+  block-size: 14px;
+  content: '';
+  border-block-start: 1px solid var(--documentation-label-color);
+  border-inline: 1px solid var(--documentation-label-color);
+  border-start-start-radius: 5px;
+  border-start-end-radius: 5px;
+}
+
+.groupHeader:nth-child(2)::after {
+  inset-inline-start: 0;
+}
+
+.groupHeader:last-child::after {
+  inset-inline-end: 0;
+}
+
+.columnHeader {
+  block-size: 34px;
+}
+
+.rowHeader {
+  padding-block: 0;
+  padding-inline: 4px 12px;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.cell {
+  box-sizing: border-box;
+  block-size: 100px;
+  padding-block: 0;
+  padding-inline: 20px;
+  vertical-align: middle;
+  border-block-end: 1px dashed var(--documentation-label-color);
+  border-inline-end: 1px dashed var(--documentation-label-color);
+}
+
+.cell:first-of-type {
+  border-inline-start: 1px dashed var(--documentation-label-color);
+}
+
+.row:first-child .cell {
+  border-block-start: 1px dashed var(--documentation-label-color);
+}
+
+.row:first-child .cell:first-of-type {
+  border-start-start-radius: 5px;
+}
+
+.row:first-child .cell:last-child {
+  border-start-end-radius: 5px;
+}
+
+.cell:not([data-has-description]) {
+  text-align: center;
+}
+
+.cell .example {
+  display: inline-flex;
+  vertical-align: middle;
+}

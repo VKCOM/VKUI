@@ -65,12 +65,7 @@ export const ModalCardPlayground = (props: ComponentPlaygroundProps) => {
           children: [
             <React.Fragment key="userstack">
               <Spacing size={20} />
-              <UsersStack
-                photos={['', '', '', '']}
-                size="l"
-                visibleCount={3}
-                avatarsPosition="block-start"
-              >
+              <UsersStack photos={['', '', '', '']} visibleCount={3}>
                 Алексей, Илья, Михаил
                 <br />и ещё 3 человека
               </UsersStack>

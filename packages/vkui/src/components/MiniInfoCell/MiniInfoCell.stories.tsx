@@ -25,10 +25,7 @@ const story: Meta<MiniInfoCellProps> = {
       iconSizes: [],
       additionalPresets: {
         UsersStack: (
-          <UsersStack
-            size="s"
-            photos={[getAvatarUrl(), getAvatarUrl(), getAvatarUrl(), getAvatarUrl()]}
-          />
+          <UsersStack photos={[getAvatarUrl(), getAvatarUrl(), getAvatarUrl(), getAvatarUrl()]} />
         ),
         Avatar: <Avatar size={24} src={getAvatarUrl()} />,
       },

@@ -1,0 +1,39 @@
+В VKUI 9 у [`UsersStack`](/components/users-stack) удалены свойства `size` и `avatarsPosition`.
+Теперь аватары всегда имеют размер 20 × 20 пикселей и располагаются перед подписью.
+
+Если вы использовали `avatarsPosition="inline-start"` или не задавали положение аватаров,
+удалите оба свойства.
+
+```diff
+- <UsersStack photos={photos} size="m" avatarsPosition="inline-start">
++ <UsersStack photos={photos}>
+    Участники чата
+  </UsersStack>
+```
+
+При `size="s"` счётчик раньше не отображался. Чтобы он остался скрытым, передайте `count={0}`.
+Без этого свойства `UsersStack` показывает число скрытых аватаров, если их от 1 до 99.
+
+```diff
+- <UsersStack photos={photos} size="s" />
++ <UsersStack photos={photos} count={0} />
+```
+
+Для других вариантов расположения вынесите подпись из `UsersStack` и используйте
+[`Flex`](/components/flex). Вместо `avatarsPosition="block-start"` расположите аватары над подписью.
+
+```jsx
+<Flex direction="column" align="center" gap={8}>
+  <UsersStack photos={photos} />
+  <Paragraph>Участники чата</Paragraph>
+</Flex>
+```
+
+Вместо `avatarsPosition="inline-end"` поставьте подпись перед аватарами.
+
+```jsx
+<Flex align="center" gap={8} noWrap>
+  <Paragraph>Участники чата</Paragraph>
+  <UsersStack photos={photos} />
+</Flex>
+```

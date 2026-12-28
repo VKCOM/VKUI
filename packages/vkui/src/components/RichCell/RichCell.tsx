@@ -51,7 +51,7 @@ export interface RichCellProps extends TappableOmitProps {
    */
   extraSubtitle?: React.ReactNode | undefined;
   /**
-   * Контейнер для содержимого под `caption`. Например, `<UsersStack size="m" />`.
+   * Контейнер для содержимого под `caption`. Например, `<UsersStack />`.
    */
   bottom?: React.ReactNode | undefined;
   /**

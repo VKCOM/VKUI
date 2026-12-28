@@ -32,7 +32,7 @@ export interface MiniInfoCellProps
 
   /**
    * Содержимое справа.<br />
-   * `<UsersStack size="s" />` или `<Avatar size={24} />`.
+   * `<UsersStack />` или `<Avatar size={24} />`.
    */
   after?: React.ReactNode | undefined;
 

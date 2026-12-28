@@ -47,10 +47,7 @@ const story: Meta<RichCellStoryProps> = {
     bottom: createFieldWithPresets({
       additionalPresets: {
         UsersStack: (
-          <UsersStack
-            size="m"
-            photos={[getAvatarUrl(), getAvatarUrl(), getAvatarUrl(), getAvatarUrl()]}
-          />
+          <UsersStack photos={[getAvatarUrl(), getAvatarUrl(), getAvatarUrl(), getAvatarUrl()]} />
         ),
       },
     }),

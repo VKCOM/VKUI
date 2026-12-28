@@ -21,25 +21,20 @@ export const UsersStackPlayground = (props: ComponentPlaygroundProps) => {
       propSets={[
         {
           children: ['Понравилось Анне и ещё XX людям'],
-          size: ['s', 'm', 'l'],
-          avatarsPosition: ['inline-start', 'block-start', 'inline-end'],
           photos: [oneImage, twoImage, threeImage, fourImage],
         },
         // при пустом children отсутствуют отступы
         {
           children: [undefined],
-          avatarsPosition: ['inline-start', 'block-start', 'inline-end'],
           photos: [threeImage],
         },
         {
           $direction: true,
           children: ['Понравилось Анне и ещё XX людям'],
-          size: ['s', 'm', 'l'],
           photos: [threeImage, fourImage],
         },
         {
           children: [undefined],
-          size: ['m', 'l'],
           photos: [threeImage],
           count: [99],
         },
