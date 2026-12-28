@@ -209,7 +209,7 @@ export const Button = ({
     >
       {loading && (
         <Spinner
-          size={size === 's' ? 's' : 'm'}
+          size={size === 's' ? 16 : 24}
           className={styles.spinner}
           disableAnimation={disableSpinnerAnimation}
           noColor

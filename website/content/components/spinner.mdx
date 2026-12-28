@@ -26,15 +26,20 @@ tags: loading
 
 ### Размеры
 
-Размер индикатора задаёт свойство `size`.
+Свойство `size` задаёт размер индикатора в пикселях. Размер по умолчанию — 24 пикселя.
 
-{/* @example-description: Сравнение размеров `Spinner`: `xl`, `l`, `m`, `s`. */}
+{/* @example-description: Все размеры индикатора `Spinner` от 12 до 56 пикселей. */}
 <Playground aria-busy={true} aria-live="polite">
   ```jsx
-  <Spinner size="xl" />
-  <Spinner size="l" />
-  <Spinner size="m" />
-  <Spinner size="s" />
+  <Spinner size={12} />
+  <Spinner size={16} />
+  <Spinner size={20} />
+  <Spinner size={24} />
+  <Spinner size={28} />
+  <Spinner size={32} />
+  <Spinner size={36} />
+  <Spinner size={48} />
+  <Spinner size={56} />
   ```
 </Playground>
 
@@ -51,7 +56,7 @@ tags: loading
 
 ### Цвет
 
-По умолчанию индикатор использует цвет `--vkui--color_icon_medium`. Чтобы унаследовать `color` родительского элемента, передайте `noColor`.
+По умолчанию индикатор использует цвет `--vkui--color_icon_primary`. Чтобы унаследовать `color` родительского элемента, передайте `noColor`.
 
 {/* @example-description: `Spinner` с пользовательским цветом контейнера и `noColor`. */}
 <Playground>
@@ -99,20 +104,6 @@ tags: loading
   <VisuallyHidden>Идёт загрузка профиля...</VisuallyHidden>
 </Spinner>
 ```
-
-## unstable_ExpressiveSpinner
-
-Нестабильный индикатор загрузки в стиле
-[M3 Expressive](https://m3.material.io/components/loading-indicator/overview).
-Принимает те же свойства, что и `Spinner`. На платформе `ios` отображается обычный `Spinner`.
-
-<Playground>
-  ```jsx
-  import { unstable_ExpressiveSpinner as ExpressiveSpinner} from "@vkontakte/vkui";
-
-  <ExpressiveSpinner size="xl" />
-  ```
-</Playground>
 
 ## Свойства и методы [#api]
 

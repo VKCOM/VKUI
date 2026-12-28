@@ -52,7 +52,7 @@ export const Playground: StoryFn<HorizontalScrollProps> = (args: HorizontalScrol
       <HorizontalScroll {...args}>
         {commonFriends.length === 0 && (
           <Spinner
-            size="m"
+            size={24}
             style={{
               height: 88,
             }}

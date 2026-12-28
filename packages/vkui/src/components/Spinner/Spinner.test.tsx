@@ -8,6 +8,14 @@ import stylesDelay from '../../styles/animationVisibilityDelay.module.css';
 describe('Spinner', () => {
   baselineComponent(Spinner);
 
+  it.each([12, 16, 20, 24, 28, 32, 36, 48, 56] as const)('renders a %i px icon', (size) => {
+    const h = render(<Spinner size={size} disableAnimation />);
+    const icon = h.getByRole('status').querySelector('svg');
+
+    expect(icon).toHaveAttribute('width', String(size));
+    expect(icon).toHaveAttribute('height', String(size));
+  });
+
   describe.each(['reduce', 'not reduce'])('animation', (prefer) => {
     const reduced = prefer === 'reduce';
     beforeAll(() => {

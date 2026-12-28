@@ -13,15 +13,15 @@ describe(compilePreview, () => {
     expect(output).not.toContain('sucrase');
   });
 
-  it('supports hooks, React namespace, multiple JSX nodes and aliased VKUI exports', () => {
+  it('supports hooks, React namespace and multiple JSX nodes', () => {
     const hooks = compilePreview(
       'const [n, setN] = useState(0); return <Button onClick={() => setN(n + 1)}>{n}</Button>',
     );
     expect(hooks).toContain("import { useState } from 'react'");
     expect(hooks).toContain('setN(n + 1)');
-    const react = compilePreview('const n = React.useRef(null); return <ExpressiveSpinner />');
+    const react = compilePreview('const n = React.useRef(null); return <Spinner size={24} />');
     expect(react).toContain("import * as React from 'react'");
-    expect(react).toContain('unstable_ExpressiveSpinner as ExpressiveSpinner');
+    expect(react).toContain("import { Spinner } from '@vkontakte/vkui'");
     expect(() => compilePreview('<Button>A</Button><Button>B</Button>')).not.toThrow();
   });
 

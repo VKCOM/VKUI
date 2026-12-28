@@ -2,13 +2,12 @@
 /* eslint-disable jsdoc/require-jsdoc */
 
 import { useReducedMotion } from '../../lib/animation';
-import type { SpinnerProps } from './Spinner';
 
 interface SpinnerAnimationProps {
-  size: SpinnerProps['size'];
+  center: number;
 }
 
-export function SpinnerAnimation({ size = 'm' }: SpinnerAnimationProps) {
+export function SpinnerAnimation({ center }: SpinnerAnimationProps) {
   const isReducedMotion = useReducedMotion();
 
   if (isReducedMotion === undefined) {
@@ -28,7 +27,6 @@ export function SpinnerAnimation({ size = 'm' }: SpinnerAnimationProps) {
     );
   }
 
-  const center = { s: 8, m: 12, l: 16, xl: 22 }[size];
   return (
     <animateTransform
       attributeType="XML"
@@ -36,7 +34,7 @@ export function SpinnerAnimation({ size = 'm' }: SpinnerAnimationProps) {
       type="rotate"
       from={`0 ${center} ${center}`}
       to={`360 ${center} ${center}`}
-      dur="0.7s"
+      dur="1s"
       repeatCount="indefinite"
     />
   );
