@@ -66,7 +66,7 @@ export interface OnboardingTooltipProps
     AllowedTooltipBaseProps,
     AllowedFloatingArrowProps {
   /**
-   * Управление поведением возврата фокуса при закрытии всплывающего окна.
+   * Управляет возвратом фокуса при закрытии всплывающего окна.
    * @default true
    */
   restoreFocus?: boolean | (() => boolean | HTMLElement) | undefined;
@@ -75,11 +75,11 @@ export interface OnboardingTooltipProps
    */
   disableArrow?: boolean | undefined;
   /**
-   * Обработчик, который вызывается при нажатии по любому месту в пределах экрана.
+   * Вызывается при нажатии в любой точке экрана.
    */
   onClose?: ((this: void) => void) | undefined;
   /**
-   * [a11y] Метка для подложки-кнопки, для описания того, что произойдёт при нажатии.
+   * [a11y] Подпись кнопки-подложки. Описывает, что произойдёт при нажатии.
    */
   overlayLabel?: string | undefined;
 }
