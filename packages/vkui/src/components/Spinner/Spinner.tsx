@@ -27,7 +27,7 @@ export interface SpinnerProps extends HTMLAttributesWithRootRef<HTMLSpanElement>
    */
   disableAnimation?: boolean | undefined;
   /**
-   * Задать цвет можно будет через свойство color родителя.
+   * Цвет можно задать через свойство `color` родительского элемента.
    */
   noColor?: boolean | undefined;
   /**

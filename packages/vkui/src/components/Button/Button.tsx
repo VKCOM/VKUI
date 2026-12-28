@@ -77,20 +77,20 @@ export interface VKUIButtonProps extends HasAlign {
    */
   stretched?: boolean | undefined;
   /**
-   * Контент, отображаемый перед основным содержимым кнопки.
+   * Элемент перед основным содержимым кнопки.
    */
   before?: React.ReactNode | undefined;
   /**
-   * Контент, отображаемый после основного содержимого кнопки.
+   * Элемент после основного содержимого кнопки.
    */
   after?: React.ReactNode | undefined;
   /**
    * Включает состояние загрузки (отображает спиннер).
    *
-   * ⚠️ **Важно для доступности**: При использовании `loading={true}` компонент автоматически
-   * устанавливает `aria-label` в значение `loadingLabel` (по умолчанию "Загрузка..."),
-   * чтобы скринридер мог объявить контекст загрузки. Вы можете переопределить это значение,
-   * передав свойство `loadingLabel`.
+   * ⚠️ **Доступность**. При `loading={true}` компонент автоматически
+   * присваивает атрибуту `aria-label` значение `loadingLabel` (по умолчанию «Загрузка...»),
+   * чтобы скринридер сообщил о загрузке. Чтобы изменить текст,
+   * передайте свойство `loadingLabel`.
    *
    * @example
    * <Button loading>Сохранить</Button>
@@ -101,8 +101,8 @@ export interface VKUIButtonProps extends HasAlign {
    */
   loading?: boolean | undefined;
   /**
-   * Текст для `aria-label` при состоянии загрузки.
-   * Подменяет переданный в компонент `aria-label` только когда `loading={true}`.
+   * Текст для `aria-label` во время загрузки.
+   * Заменяет переданный в компонент `aria-label` только при `loading={true}`.
    */
   loadingLabel?: string | undefined;
   /**
@@ -110,7 +110,7 @@ export interface VKUIButtonProps extends HasAlign {
    */
   disableSpinnerAnimation?: boolean | undefined;
   /**
-   * Добавляет скругленные углы кнопке.
+   * Скругляет углы кнопки.
    */
   rounded?: boolean | undefined;
   /**

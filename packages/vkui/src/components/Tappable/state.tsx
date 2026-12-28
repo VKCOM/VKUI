@@ -6,12 +6,14 @@ export type StateModeLiteral = LiteralUnion<StateMode, string>;
 
 export interface StateProps {
   /**
-   * Стиль подсветки active-состояния. Если передать произвольную строку, она добавится как css-класс во время active.
+   * Стиль подсветки при нажатии. Вместо `background`, `opacity` или `none`
+   * можно передать имя CSS-класса, который применяется на время нажатия.
    */
   activeMode?: StateModeLiteral | undefined;
 
   /**
-   * Стиль подсветки hover-состояния. Если передать произвольную строку, она добавится как css-класс во время hover.
+   * Стиль подсветки при наведении. Вместо `background`, `opacity` или `none`
+   * можно передать имя CSS-класса, который применяется на время наведения.
    */
   hoverMode?: StateModeLiteral | undefined;
 }

@@ -24,8 +24,7 @@ type CheckEvent = (event: EventWithType) => void;
 type IsEventLock = (event: EventWithType) => boolean;
 
 /**
- * Телефоны после touch событий могут отправлять события мыши,
- * Это может происходить при обычном нажатии.
+ * Даже при обычном нажатии телефон может отправить события мыши после событий касания.
  *
  * Нельзя использовать хук во время рендеринга.
  */
@@ -56,7 +55,7 @@ function useMouseEventLock(): [IsEventLock, CheckEvent] {
 }
 
 /**
- * Костыль для правильной работы тайпскрипта.
+ * Обход ограничения TypeScript.
  */
 type HTMLorSVGElementWithEvents = {
   /**
@@ -104,7 +103,7 @@ export interface TouchProps
     HasComponent {
   /**
    * Использовать pointer-events для hover-состояний.
-   * Работает на отключенных элементах (disabled inputs).
+   * Работает и на отключённых полях ввода.
    */
   usePointerHover?: boolean | undefined;
   /**
@@ -117,7 +116,7 @@ export interface TouchProps
    */
   slideThreshold?: number | undefined;
   /**
-   * Блокировать click-события после распознавания свайпа.
+   * Блокировать события `click` после распознавания свайпа.
    */
   noSlideClick?: boolean | undefined;
   /**
@@ -456,7 +455,7 @@ export const Touch = ({
     : undefined;
 
   /**
-   * Отменяет нативное браузерное поведение для вложенных ссылок и изображений.
+   * Отменяет стандартное поведение браузера для вложенных ссылок и изображений.
    */
   const handleDragStart = (event: React.DragEvent<HTMLElement>) => {
     const target = event.target as HTMLElement;

@@ -15,7 +15,7 @@ import stylesIconButtonGlobal from '../IconButton/IconButton.global.module.css';
 
 export interface RemovableProps {
   /**
-   * Текст кнопки удаления ячейки. Визуально скрыт везде, кроме iOS. На iOS появляется в выезжающей кнопке для удаления ячейки.
+   * Текст кнопки удаления ячейки. Только на iOS он виден на выезжающей кнопке.
    */
   removePlaceholder?: React.ReactNode | undefined;
   /**
@@ -23,15 +23,15 @@ export interface RemovableProps {
    */
   onRemove?: ((e: React.MouseEvent, rootEl?: HTMLElement | null) => void) | undefined;
   /**
-   * Передает атрибут `data-testid` для кнопки, которая активирует кнопку удаления (iOS only).
+   * Атрибут `data-testid` кнопки, которая открывает кнопку удаления. Только для iOS.
    */
   toggleButtonTestId?: string | undefined;
   /**
-   * Передает атрибут `data-testid` для кнопки удаления.
+   * Передаёт атрибут `data-testid` для кнопки удаления.
    */
   removeButtonTestId?: string | undefined;
   /**
-   * Блокировка взаимодействия с компонентом.
+   * Блокирует взаимодействие с компонентом.
    */
   disabled?: boolean | undefined;
 }
@@ -91,10 +91,10 @@ const RemovableCommon = ({
 
 export interface RemovableIosRenderProps {
   /**
-   * Показывает состояние Removable на платформе iOS при нажатии на иконку удаления.
-   * Для имитации поведения на iOS при нажатии на иконку удаления самого удаление не происходит,
-   * контент сдвигается влево и справа выезжает настоящая кнопка "Удалить".
-   * Когда контент сдвинут `isRemoving = true`.
+   * Показывает, в каком состоянии находится `Removable` на iOS после нажатия на иконку удаления.
+   * Нажатие на иконку не удаляет элемент сразу.
+   * Содержимое сдвигается влево, а справа появляется кнопка «Удалить».
+   * Пока содержимое сдвинуто, `isRemoving` равно `true`.
    */
   isRemoving: boolean;
 }
