@@ -1,0 +1,5 @@
+.blurred {
+  overflow: clip;
+  background-color: var(--vkui--color_overlay_secondary);
+  backdrop-filter: blur(4px);
+}

@@ -1,5 +1,5 @@
-import { render, screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen, within } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 import {
   IconExampleForBadgeBasedOnImageBaseSize,
   IconExampleForFallbackBasedOnImageBaseSize,
@@ -9,6 +9,7 @@ import { Avatar, type AvatarProps } from './Avatar';
 import { getInitialsFontSize } from './helpers';
 import styles from './Avatar.module.css';
 import avatarBadgeStyles from './AvatarBadge/AvatarBadge.module.css';
+import avatarOverlayStyles from './AvatarOverlay/AvatarOverlay.module.css';
 
 const TEST_LOCATORS = {
   ROOT: 'avatar',
@@ -59,27 +60,62 @@ describe(Avatar, () => {
     expect(elAvatar).toContainElement(fallbackIcon);
   });
 
-  it('should have gradient className with gradient number', () => {
-    render(<AvatarTest gradientColor={1} />);
-    const elAvatar = getAvatarRootEl();
+  it('should render a story ring and preserve image slot props without duplicating the image', () => {
+    const onLoad = vi.fn();
+    const { rerender } = render(
+      <AvatarTest
+        src="avatar.png"
+        alt="Пользователь"
+        storyRing="red"
+        slotProps={{ img: { className: 'custom-image', onLoad } }}
+      />,
+    );
+    const image = screen.getByRole('img', { name: 'Пользователь' });
+    expect(image).toHaveClass(styles.imageInset, 'custom-image');
+    expect(getAvatarRootEl().querySelectorAll('img')).toHaveLength(1);
+    expect(getAvatarRootEl().querySelector(`.${styles.storyRingRed}`)).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
+    fireEvent.load(image);
+    expect(onLoad).toHaveBeenCalledOnce();
 
-    expect(elAvatar).toHaveClass(styles.gradientRed);
-    expect(elAvatar).toHaveClass(styles.hasGradient);
+    rerender(<AvatarTest src="avatar.png" alt="Пользователь" />);
+    expect(screen.getByRole('img')).not.toHaveClass(styles.imageInset);
+    expect(getAvatarRootEl().querySelector(`.${styles.storyRing}`)).toBeNull();
   });
 
-  it('should have gradient className with gradient constant string', () => {
-    render(<AvatarTest gradientColor="red" />);
-    const elAvatar = getAvatarRootEl();
+  it('should apply a custom story ring background only in custom mode', () => {
+    const backgroundProperty = '--vkui_internal--Avatar_story_ring_custom_background';
+    const gradient = 'linear-gradient(135deg, #2688eb, #9747ff)';
+    const { rerender } = render(
+      <AvatarTest storyRing="custom" storyRingCustomBackground={gradient} />,
+    );
+    const ring = getAvatarRootEl().querySelector<HTMLElement>(`.${styles.storyRing}`)!;
 
-    expect(elAvatar).toHaveClass(styles.gradientRed);
-    expect(elAvatar).toHaveClass(styles.hasGradient);
+    expect(ring.style.getPropertyValue(backgroundProperty)).toBe(gradient);
+    expect(getAvatarRootEl()).not.toHaveAttribute('storyRingCustomBackground');
+
+    rerender(<AvatarTest storyRing="red" storyRingCustomBackground={gradient} />);
+    expect(ring.style.getPropertyValue(backgroundProperty)).toBe('');
+
+    rerender(<AvatarTest storyRing="custom" storyRingCustomBackground="#2688eb" />);
+    expect(ring.style.getPropertyValue(backgroundProperty)).toBe('#2688eb');
+
+    rerender(<AvatarTest storyRing="custom" />);
+    expect(ring.style.getPropertyValue(backgroundProperty)).toBe('');
   });
 
-  it('should not have gradient className with custom gradient', () => {
-    render(<AvatarTest gradientColor="custom" />);
-    const elAvatar = getAvatarRootEl();
+  it('should keep initials as the fallback when an image with a story ring fails', () => {
+    render(<AvatarTest src="avatar.png" alt="Пользователь" storyRing="blue" initials="ИБ" />);
+    fireEvent.error(screen.getByRole('img'));
+    expect(getAvatarRootEl()).toHaveTextContent('ИБ');
+  });
 
-    expect(elAvatar).toHaveClass(styles.hasGradient);
+  it('should allow overriding the calculated root styles', () => {
+    render(<AvatarTest size={24} style={{ borderRadius: 0 }} className="custom-avatar" />);
+    expect(getAvatarRootEl()).toHaveStyle({ borderRadius: '0' });
+    expect(getAvatarRootEl()).toHaveClass('custom-avatar');
   });
 });
 
@@ -95,12 +131,74 @@ describe(Avatar.Badge, () => {
 
     expect(getAvatarBadgeEl()).toHaveClass(avatarBadgeStyles.shifted);
   });
+
+  it.each(['top-start', 'top-end', 'bottom-start', 'bottom-end'] as const)(
+    'should render a custom badge at %s without forwarding component props to the DOM',
+    (placement) => {
+      render(
+        <AvatarTest>
+          <Avatar.Badge
+            mode="custom"
+            placement={placement}
+            src="texture.png"
+            data-testid={TEST_LOCATORS.BADGE}
+          />
+        </AvatarTest>,
+      );
+      const badge = getAvatarBadgeEl();
+      expect(badge).toHaveClass(avatarBadgeStyles.custom);
+      expect(badge.style.backgroundImage).toContain('texture.png');
+      expect(badge).not.toHaveAttribute('mode');
+      expect(badge).not.toHaveAttribute('src');
+      expect(badge).not.toHaveClass(avatarBadgeStyles.shifted);
+    },
+  );
+});
+
+describe(Avatar.Icon, () => {
+  it('should adapt to the surrounding avatar size and provide that size to its content', () => {
+    const content = vi.fn((size: number) => <span>{size}</span>);
+    const { rerender } = render(
+      <AvatarTest
+        size={96}
+        fallbackIcon={<Avatar.Icon data-testid="avatar-icon">{content}</Avatar.Icon>}
+      />,
+    );
+    expect(screen.getByTestId('avatar-icon')).toHaveStyle({ width: '36px', height: '36px' });
+    expect(content).toHaveBeenLastCalledWith(36);
+    rerender(
+      <AvatarTest
+        size={16}
+        fallbackIcon={<Avatar.Icon data-testid="avatar-icon">{content}</Avatar.Icon>}
+      />,
+    );
+    expect(screen.getByTestId('avatar-icon')).toHaveStyle({ width: '12px', height: '12px' });
+    expect(content).toHaveBeenLastCalledWith(12);
+  });
+});
+
+describe(Avatar.Overlay, () => {
+  it('should support blur without losing the interactive overlay behavior', () => {
+    const onClick = vi.fn();
+    render(
+      <AvatarTest>
+        <Avatar.Overlay blurred visibility="always" onClick={onClick} aria-label="Открыть">
+          <span />
+        </Avatar.Overlay>
+      </AvatarTest>,
+    );
+    const overlay = screen.getByRole('button', { name: 'Открыть' });
+    expect(overlay).toHaveClass(avatarOverlayStyles.blurred);
+    expect(overlay).not.toHaveAttribute('blurred');
+    fireEvent.click(overlay);
+    expect(onClick).toHaveBeenCalledOnce();
+  });
 });
 
 describe(Avatar.BadgeWithPreset, () => {
   it("should renders 'online-mobile' badge", () => {
     const { rerender } = render(
-      <AvatarTest>
+      <AvatarTest size={48}>
         <Avatar.BadgeWithPreset data-testid={TEST_LOCATORS.BADGE} preset="online-mobile" />
       </AvatarTest>,
     );
@@ -154,10 +252,13 @@ describe(getInitialsFontSize, () => {
     [48, 17],
     [49, 18],
     [55, 18],
-    [56, 21],
+    [56, 18],
+    [57, 21],
     [64, 21],
     [65, 26],
-    [88, 26],
+    [79, 26],
+    [80, 30],
+    [88, 30],
     [89, 30],
     [96, 30],
     [97, 32],

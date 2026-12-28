@@ -1,0 +1,162 @@
+.frame {
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- Figma annotation color. */
+  --documentation-label-color: rgb(102, 79, 221);
+
+  box-sizing: border-box;
+  inline-size: 2086px;
+  padding: 40px;
+  background-color: var(--vkui--color_background_content);
+}
+
+.table {
+  inline-size: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+}
+
+.groupColumn {
+  inline-size: 111px;
+}
+
+.descriptionColumn {
+  inline-size: 127px;
+}
+
+.columnLabel,
+.rowLabel {
+  padding: 0;
+  font-family: var(--vkui--font_family_accent);
+  font-size: 13px;
+  font-weight: var(--vkui--font_weight_base2);
+  line-height: 18px;
+  color: var(--documentation-label-color);
+}
+
+.columnLabel {
+  box-sizing: border-box;
+  block-size: 34px;
+  padding-block: 4px 12px;
+  text-align: center;
+}
+
+.groupLabel {
+  padding-block-end: 8px;
+  font-family: var(--vkui--font_family_accent);
+  white-space: nowrap;
+}
+
+.rowLabel {
+  padding-block-end: 8px;
+  padding-inline: 4px 12px;
+  text-align: end;
+  white-space: nowrap;
+}
+
+.cell {
+  block-size: 136px;
+  padding: 0;
+}
+
+.avatarCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.statesFrame {
+  inline-size: 2353px;
+}
+
+.pictureFrame {
+  inline-size: 4393px;
+}
+
+.storiesColumn {
+  inline-size: 102px;
+}
+
+.strokePlacementColumn {
+  inline-size: 77px;
+}
+
+.strokeColorColumn {
+  inline-size: 54px;
+}
+
+.stateGroupLabel {
+  white-space: nowrap;
+}
+
+.statesFrame .stateGroupLabel::after {
+  inset-block: 8px 0;
+}
+
+.statesFrame .stateFullGroupLabel::after {
+  inset-block: 0;
+}
+
+.scrollContainer {
+  inline-size: 100%;
+  overflow: auto;
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: clip;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.overviewGroupHeader {
+  position: relative;
+  box-sizing: border-box;
+  block-size: 48px;
+  padding-block: 4px 0;
+  padding-inline: 0;
+  font-size: 13px;
+  font-weight: var(--vkui--font_weight_base2);
+  line-height: 18px;
+  vertical-align: top;
+  color: var(--documentation-label-color);
+  text-align: center;
+}
+
+.overviewGroupHeader::after {
+  position: absolute;
+  inset-block-start: 30px;
+  inset-inline: 4px;
+  box-sizing: border-box;
+  block-size: 14px;
+  content: '';
+  border-block-start: 1px solid var(--documentation-label-color);
+  border-inline: 1px solid var(--documentation-label-color);
+  border-start-start-radius: 5px;
+  border-start-end-radius: 5px;
+}
+
+.overviewRowGroup {
+  position: relative;
+  padding-block: 0;
+  padding-inline: 4px 26px;
+  font-size: 13px;
+  font-weight: var(--vkui--font_weight_base2);
+  line-height: 18px;
+  vertical-align: middle;
+  color: var(--documentation-label-color);
+  text-align: end;
+}
+
+.overviewRowGroup::after {
+  position: absolute;
+  inset-block: 0 8px;
+  inset-inline-end: 4px;
+  box-sizing: border-box;
+  inline-size: 14px;
+  content: '';
+  border-block: 1px solid var(--documentation-label-color);
+  border-inline-start: 1px solid var(--documentation-label-color);
+  border-start-start-radius: 5px;
+  border-end-start-radius: 5px;
+}

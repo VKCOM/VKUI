@@ -1,55 +1,40 @@
 import { classNames } from '@vkontakte/vkjs';
+import { mergeStyle } from '../../helpers/mergeStyle';
 import { defineComponentDisplayNames } from '../../lib/react/defineComponentDisplayNames';
+import type { CSSCustomProperties } from '../../types';
 import { ImageBase, type ImageBaseProps } from '../ImageBase/ImageBase';
-import {
-  ImageBaseOverlay,
-  type ImageBaseOverlayProps,
-} from '../ImageBase/ImageBaseOverlay/ImageBaseOverlay';
 import { AvatarBadge, type AvatarBadgeProps } from './AvatarBadge/AvatarBadge';
 import {
   AvatarBadgeWithPreset,
   type AvatarBadgeWithPresetProps,
 } from './AvatarBadge/AvatarBadgeWithPreset';
-import { getInitialsFontSize } from './helpers';
+import { AvatarIcon, type AvatarIconProps } from './AvatarIcon/AvatarIcon';
+import { AvatarOverlay, type AvatarOverlayProps } from './AvatarOverlay/AvatarOverlay';
+import { getAvatarBorderRadius, getAvatarStoryRingSizes, getInitialsFontSize } from './helpers';
 import styles from './Avatar.module.css';
 
-export type {
-  AvatarBadgeProps,
-  AvatarBadgeWithPresetProps,
-  ImageBaseOverlayProps as AvatarOverlayProps,
-};
+export type { AvatarBadgeProps, AvatarBadgeWithPresetProps, AvatarIconProps, AvatarOverlayProps };
 
-const AVATAR_DEFAULT_SIZE = 48;
+const AVATAR_DEFAULT_SIZE = 96;
 
-const COLORS_NUMBER_TO_TEXT_MAP = {
-  1: 'red',
-  2: 'orange',
-  3: 'yellow',
-  4: 'green',
-  5: 'l-blue',
-  6: 'violet',
-} as const;
-
-/**
- * Градиенты для подбора фона по числовому идентификатору пользователя.
- * @example user.id % 6 + 1
- */
-export type InitialsAvatarNumberGradients = keyof typeof COLORS_NUMBER_TO_TEXT_MAP;
-
-export type InitialsAvatarTextGradients =
-  (typeof COLORS_NUMBER_TO_TEXT_MAP)[InitialsAvatarNumberGradients] | 'blue';
-
-const gradientStyles = {
-  'red': styles.gradientRed,
-  'orange': styles.gradientOrange,
-  'yellow': styles.gradientYellow,
-  'green': styles.gradientGreen,
-  'blue': styles.gradientBlue,
-  'l-blue': styles.gradientLBlue,
-  'violet': styles.gradientViolet,
+const storyRingStyles = {
+  red: styles.storyRingRed,
+  gray: styles.storyRingGray,
+  blue: styles.storyRingBlue,
+  green: styles.storyRingGreen,
+  custom: styles.storyRingCustom,
 };
 
 export interface AvatarProps extends Omit<ImageBaseProps, 'widthSize' | 'heightSize'> {
+  /**
+   * Цвет обводки Stories. `custom` позволяет задать фон через `storyRingCustomBackground`.
+   */
+  storyRing?: keyof typeof storyRingStyles | undefined;
+  /**
+   * CSS-фон обводки при `storyRing="custom"`, например цвет или градиент.
+   * По умолчанию используется декоративный штрихованный фон.
+   */
+  storyRingCustomBackground?: string | undefined;
   /**
    * Инициалы пользователя.
    *
@@ -58,26 +43,6 @@ export interface AvatarProps extends Omit<ImageBaseProps, 'widthSize' | 'heightS
    * > ⚠️ Инициалы имеют приоритет над `fallbackIcon`.
    */
   initials?: string | undefined;
-  /**
-   * Задаёт градиент для фона.
-   *
-   * Если передать число, компонент преобразует его в строковое название цвета по следующей схеме:
-   *
-   * 1: 'red'
-   * 2: 'orange'
-   * 3: 'yellow'
-   * 4: 'green'
-   * 5: 'l-blue'
-   * 6: 'violet'.
-   *
-   * > Чтобы задать свой градиент, выберите `"custom"` и укажите фон через
-   * > класс в `className` или через `style={{ backgroundImage: "..." }}`.
-   */
-  gradientColor?:
-    | InitialsAvatarNumberGradients
-    | InitialsAvatarTextGradients
-    | 'custom'
-    | undefined;
 }
 
 /**
@@ -86,20 +51,34 @@ export interface AvatarProps extends Omit<ImageBaseProps, 'widthSize' | 'heightS
 export const Avatar: React.FC<AvatarProps> & {
   Badge: typeof AvatarBadge;
   BadgeWithPreset: typeof AvatarBadgeWithPreset;
-  Overlay: typeof ImageBase.Overlay;
+  Icon: typeof AvatarIcon;
+  Overlay: typeof AvatarOverlay;
   getInitialsFontSize: typeof getInitialsFontSize;
 } = ({
   size = AVATAR_DEFAULT_SIZE,
   className,
-  gradientColor,
   initials,
   fallbackIcon: fallbackIconProp,
   children,
+  storyRing,
+  storyRingCustomBackground,
+  style,
+  slotProps,
   ...restProps
 }: AvatarProps) => {
-  const gradientName =
-    typeof gradientColor === 'number' ? COLORS_NUMBER_TO_TEXT_MAP[gradientColor] : gradientColor;
-  const isGradientNotCustom = gradientName && gradientName !== 'custom';
+  const borderRadius = getAvatarBorderRadius(size);
+  const ringSizes = getAvatarStoryRingSizes(size);
+  const avatarStyle: CSSCustomProperties = {
+    '--vkui_internal--Avatar_border_radius': `${borderRadius}px`,
+    '--vkui_internal--Avatar_story_ring_width': `${ringSizes.width}px`,
+    '--vkui_internal--Avatar_story_ring_gap': `${ringSizes.gap}px`,
+    '--vkui_internal--Avatar_image_inset': `${Math.max(1, ringSizes.gap - 0.8)}px`,
+    '--vkui_internal--Avatar_image_radius': `${Math.max(4, borderRadius - 5)}px`,
+  };
+  const storyRingStyle: (React.CSSProperties & CSSCustomProperties) | undefined =
+    storyRing === 'custom' && storyRingCustomBackground
+      ? { '--vkui_internal--Avatar_story_ring_custom_background': storyRingCustomBackground }
+      : undefined;
 
   const fallbackIcon = initials ? (
     <div
@@ -119,25 +98,41 @@ export const Avatar: React.FC<AvatarProps> & {
       {...restProps}
       size={size}
       fallbackIcon={fallbackIcon}
-      className={classNames(
-        styles.host,
-        gradientName && styles.hasGradient,
-        isGradientNotCustom && gradientStyles[gradientName],
-        className,
-      )}
+      style={mergeStyle(avatarStyle, style)}
+      slotProps={
+        storyRing
+          ? {
+              ...slotProps,
+              img: {
+                ...slotProps?.img,
+                className: classNames(styles.imageInset, slotProps?.img?.className),
+              },
+            }
+          : slotProps
+      }
+      className={classNames(styles.host, className)}
     >
       {children}
+      {storyRing && (
+        <span
+          aria-hidden="true"
+          className={classNames(styles.storyRing, storyRingStyles[storyRing])}
+          style={storyRingStyle}
+        />
+      )}
     </ImageBase>
   );
 };
 
 Avatar.Badge = AvatarBadge;
 Avatar.BadgeWithPreset = AvatarBadgeWithPreset;
-Avatar.Overlay = ImageBaseOverlay;
+Avatar.Icon = AvatarIcon;
+Avatar.Overlay = AvatarOverlay;
 Avatar.getInitialsFontSize = getInitialsFontSize;
 
 if (process.env.NODE_ENV !== 'production') {
   defineComponentDisplayNames(Avatar.Badge, 'Avatar.Badge');
   defineComponentDisplayNames(Avatar.BadgeWithPreset, 'Avatar.BadgeWithPreset');
+  defineComponentDisplayNames(Avatar.Icon, 'Avatar.Icon');
   defineComponentDisplayNames(Avatar.Overlay, 'Avatar.Overlay');
 }

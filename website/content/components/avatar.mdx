@@ -39,26 +39,20 @@ tags: media
 - рекомендуемая длина — не более 2 символов;
 - размер шрифта автоматически адаптируется под размер аватара.
 
-#### Градиентный фон
+### Обводка для историй
 
-В компоненте есть шесть градиентов для фона инициалов.
+Задайте цвет обводки через `storyRing`. Для своего цвета или градиента укажите `storyRing="custom"` и передайте фон в `storyRingCustomBackground`.
 
-{/* @example-description: Аватар с инициалами на градиентном фоне. */}
+{/* @example-description: Аватар с градиентной обводкой. */}
 <Playground>
   ```jsx
-  <Avatar initials="ВК" gradientColor={6} />
+  <Avatar initials="ВК" storyRing="custom" storyRingCustomBackground="linear-gradient(45deg, coral, purple)" />
   ```
 </Playground>
 
-Чтобы задать свой градиент, используйте `className` или `style`.
-
-```jsx
-<Avatar gradientColor="custom" style={{ backgroundImage: 'linear-gradient(...)' }} />
-```
-
-> Может быть полезна функция [`calcInitialsAvatarColor`](#calcinitialsavatarcolor).
-
 ## Размеры
+
+По умолчанию размер аватара — 96 пикселей.
 
 {/* @example-description: Сетка аватаров разных размеров. */}
 <Playground>
@@ -132,19 +126,6 @@ tags: media
 
 > Свойство `visibility` подкомпонента `Avatar.Overlay` по умолчанию зависит от наличия указателя на устройстве. На мобильных наложение показано всегда, на десктопах — только при наведении на аватар.
 
-## Вспомогательные функции
-
-### calcInitialsAvatarColor
-
-Используйте `calcInitialsAvatarColor`, чтобы выбрать градиент по идентификатору пользователя. Функция вычисляет номер градиента по формуле `user_id % 6 + 1`. Например, для `user_id={106}` она выберет пятый градиент (`"l-blue"`).
-
-```jsx
-import { calcInitialsAvatarColor } from '@vkontakte/vkui';
-
-// userId определён где-то выше
-<Avatar initials="ВК" gradientColor={calcInitialsAvatarColor(userId)} />;
-```
-
 ## Особенности
 
 Компонент поддерживает следующие возможности:
@@ -155,13 +136,13 @@ import { calcInitialsAvatarColor } from '@vkontakte/vkui';
 
 ## Состояние загрузки
 
-Задайте заглушке тот же размер, что и у `Avatar`, и укажите `borderRadius="50%"`.
+Задайте заглушке тот же размер, что и у `Avatar`, и укажите `borderRadius={15}`.
 
-{/* @example-description: Круглая заглушка для `Avatar` размером `48px`. */}
+{/* @example-description: Заглушка для `Avatar` размером `48px`. */}
 <Playground>
   ```jsx
   <Group layoutMode="card" separator="hide">
-    <Skeleton width={48} height={48} borderRadius="50%" aria-label="Аватар загружается" />
+    <Skeleton width={48} height={48} borderRadius={15} aria-label="Аватар загружается" />
   </Group>
   ```
 </Playground>
@@ -174,6 +155,8 @@ import { calcInitialsAvatarColor } from '@vkontakte/vkui';
 ### Avatar.Badge [#avatar-badge-api]
 
 ### Avatar.BadgeWithPreset [#avatar-badge-with-preset-api]
+
+### Avatar.Icon [#avatar-icon-api]
 
 ### Avatar.Overlay [#avatar-overlay-api]
 

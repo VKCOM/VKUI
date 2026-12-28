@@ -1,6 +1,7 @@
 import type * as React from 'react';
-import { createCartesianDecorator } from '@project-tools/storybook-addon-cartesian';
+import { withCartesian } from '@project-tools/storybook-addon-cartesian';
 import type { Meta, StoryFn } from '@storybook/react';
+import { classNames } from '@vkontakte/vkjs';
 import { CanvasFullLayout } from '../../storybook/constants';
 import {
   IconExampleForBadgeBasedOnImageBaseSize,
@@ -8,10 +9,9 @@ import {
 } from '../../testing/icons';
 import { getAvatarUrl } from '../../testing/mock';
 import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
-import { Group } from '../Group/Group';
 import { imageBaseSizes } from '../ImageBase/types';
-import { Skeleton } from '../Skeleton/Skeleton';
-import { Avatar, type AvatarProps } from './Avatar';
+import { Avatar, type AvatarBadgeProps, type AvatarProps } from './Avatar';
+import styles from './Avatar.stories.module.css';
 
 type AvatarStoryProps = AvatarProps & { badge: React.ReactNode; overlay: React.ReactNode };
 
@@ -20,6 +20,14 @@ const story: Meta<AvatarStoryProps> = {
   component: Avatar,
   parameters: createStoryParameters('Avatar', CanvasFullLayout),
   argTypes: {
+    storyRing: {
+      control: 'select',
+      options: [undefined, 'red', 'gray', 'blue', 'green', 'custom'],
+    },
+    storyRingCustomBackground: {
+      control: 'text',
+      if: { arg: 'storyRing', eq: 'custom' },
+    },
     size: {
       control: {
         type: 'select',
@@ -33,7 +41,7 @@ const story: Meta<AvatarStoryProps> = {
           summary: 'string',
         },
       },
-      options: ['None', 'BadgeOnline', 'BadgeOnlineMobile', 'Icon'],
+      options: ['None', 'BadgeOnline', 'BadgeOnlineMobile', 'BadgeIcon'],
       mapping: {
         None: null,
         BadgeOnline: <Avatar.BadgeWithPreset preset="online" />,
@@ -70,13 +78,112 @@ const story: Meta<AvatarStoryProps> = {
       control: { type: 'inline-radio' },
     },
   },
-  decorators: [createCartesianDecorator(() => story.argTypes)],
+  decorators: [withCartesian],
   tags: ['Отображение данных'],
 };
 
 export default story;
 
 type Story = StoryFn<AvatarStoryProps>;
+
+const overviewSizes = [96, 88, 80, 72, 64, 56, 48, 44, 40, 36, 32, 28, 24] as const;
+
+const overviewGroups: Array<{
+  title: string;
+  placement: NonNullable<AvatarBadgeProps['placement']>;
+  rows: string[];
+}> = [
+  { title: 'Top Left', placement: 'top-start', rows: ['Custom', 'Badge X'] },
+  {
+    title: 'Top Right',
+    placement: 'top-end',
+    rows: ['Custom', 'Badge X', 'Badge Minus', 'Badge Checkmark', 'Badge Live'],
+  },
+  { title: 'Bottom Left', placement: 'bottom-start', rows: ['Custom'] },
+  { title: 'Bottom Right', placement: 'bottom-end', rows: ['Custom', 'Badge Add', 'Badge Online'] },
+];
+
+const overviewBadgeSources = {
+  'top-start': new URL('./assets/overview-top-start.png', import.meta.url).href,
+  'top-end': new URL('./assets/overview-top-end.png', import.meta.url).href,
+  'bottom-start': new URL('./assets/overview-bottom-start.png', import.meta.url).href,
+  'bottom-end': new URL('./assets/overview-bottom-end.png', import.meta.url).href,
+};
+
+const overviewAvatarSrc = new URL('./assets/overview-avatar.png', import.meta.url).href;
+
+export const Overview: Story = () => (
+  <div className={styles.scrollContainer} role="region" aria-label="Avatar: Overview" tabIndex={0}>
+    <div className={styles.frame}>
+      <table className={styles.table}>
+        <caption className={styles.visuallyHidden}>Avatar sizes and badge placements</caption>
+        <colgroup>
+          <col className={styles.groupColumn} />
+          <col className={styles.descriptionColumn} />
+          {overviewSizes.map((size) => (
+            <col key={size} />
+          ))}
+        </colgroup>
+        <thead>
+          <tr>
+            <th colSpan={2} />
+            {overviewSizes.map((size) => (
+              <th key={size} className={styles.columnLabel} scope="col">
+                {size}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        {overviewGroups.map(({ title, placement, rows }) => (
+          <tbody key={placement}>
+            {rows.map((label, rowIndex) => (
+              <tr key={label}>
+                {rowIndex === 0 && (
+                  <th
+                    className={classNames(styles.overviewRowGroup, styles.groupLabel)}
+                    rowSpan={rows.length}
+                    scope="rowgroup"
+                  >
+                    {title}
+                  </th>
+                )}
+                <th className={styles.rowLabel} scope="row">
+                  {label}
+                </th>
+                {overviewSizes.map((size) => (
+                  <td key={size} className={styles.cell}>
+                    <div className={styles.avatarCell}>
+                      <Avatar size={size} src={overviewAvatarSrc} alt="">
+                        <Avatar.Badge
+                          mode="custom"
+                          placement={placement}
+                          src={overviewBadgeSources[placement]}
+                          aria-hidden="true"
+                        />
+                      </Avatar>
+                    </div>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        ))}
+      </table>
+    </div>
+  </div>
+);
+
+Overview.storyName = 'Overview';
+Overview.parameters = {
+  centered: false,
+  controls: { disable: true },
+  cartesian: { disable: true },
+  liveCodeEditor: { disabled: true },
+  design: {
+    type: 'figma',
+    url: 'https://www.figma.com/design/7DtLP1Fymg6UyW6FRbmU0r/Documentation-for-Devs?node-id=7-7145',
+  },
+};
 
 export const Playground: Story = (props: AvatarStoryProps) => <Avatar {...props} />;
 
@@ -111,9 +218,3 @@ WithOverlay.args = {
     </Avatar.Overlay>
   ),
 };
-
-export const SkeletonExample: StoryFn = () => (
-  <Group layoutMode="card" separator="hide">
-    <Skeleton width={48} height={48} borderRadius="50%" aria-label="Аватар загружается" />
-  </Group>
-);
