@@ -28,7 +28,7 @@ export interface TabbarItemProps
    */
   label?: React.ReactNode | undefined;
   /**
-   * Индикатор над иконкой. Принимает `<Badge mode="prominent" />` или `<Counter size="s" mode="prominent" />`.
+   * Индикатор над иконкой. Принимает `<Badge priority="high" />` или `<Counter size="s" mode="prominent" />`.
    */
   indicator?: React.ReactNode | undefined;
 }

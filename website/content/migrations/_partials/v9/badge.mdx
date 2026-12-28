@@ -1,0 +1,16 @@
+В VKUI 9 у [`Badge`](/components/badge) свойство `mode` заменили на `priority`.
+Чтобы сохранить цвет индикатора, замените `mode="prominent"` на `priority="high"`,
+а `mode="new"` — на `priority="custom"`. Значение `custom` используется по умолчанию,
+поэтому во втором случае свойство можно опустить.
+
+```diff
+- <Badge mode="prominent">Новые сообщения</Badge>
++ <Badge priority="high">Новые сообщения</Badge>
+
+- <Badge mode="new">Есть обновления</Badge>
++ <Badge>Есть обновления</Badge>
+```
+
+Если вы использовали `Badge` без `mode`, менять код не нужно.
+Чтобы задать свой цвет, передайте его в `priorityCustomColor`. Это свойство работает
+только при `priority="custom"`.

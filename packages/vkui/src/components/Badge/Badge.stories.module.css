@@ -1,0 +1,49 @@
+.frame {
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- Figma annotation color. */
+  --documentation-label-color: #664fdd;
+
+  box-sizing: border-box;
+  inline-size: min(100%, 480px);
+  padding-block: 40px;
+  padding-inline: min(40px, 10%);
+  background-color: var(--vkui--color_background_content);
+  border-radius: 32px;
+}
+
+.variants {
+  --documentation-label-height: 34px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.variants::after {
+  position: absolute;
+  inset-block: var(--documentation-label-height) 0;
+  inset-inline: 0;
+  pointer-events: none;
+  content: '';
+  border: 1px dashed var(--documentation-label-color);
+  border-start-start-radius: 5px;
+  border-start-end-radius: 5px;
+}
+
+.variant {
+  display: grid;
+  grid-template-rows: var(--documentation-label-height) 100px;
+  place-items: center;
+}
+
+.label {
+  align-self: start;
+  padding-block-start: 4px;
+  font-family: var(--vkui--font_footnote--font_family--regular);
+  font-size: 13px;
+  font-weight: var(--vkui--font_weight_base2);
+  line-height: 18px;
+  color: var(--documentation-label-color);
+}

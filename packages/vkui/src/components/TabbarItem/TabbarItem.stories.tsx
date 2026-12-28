@@ -20,7 +20,7 @@ const story: Meta<TabbarItemProps> = {
     }),
     indicator: createFieldWithPresets({
       additionalPresets: {
-        Badge: <Badge mode="prominent">Есть обновления</Badge>,
+        Badge: <Badge priority="high">Есть обновления</Badge>,
         Counter: (
           <Counter size="s" mode="primary" appearance="accent-red">
             3

@@ -7,10 +7,18 @@
   border-radius: 50%;
 }
 
-.modeNew {
-  background-color: var(--vkui--color_icon_accent);
+.priorityHigh {
+  background-color: var(--vkui--color_accent_red);
 }
 
-.modeProminent {
-  background-color: var(--vkui--color_accent_red);
+.priorityMedium {
+  background-color: var(--vkui--color_icon_primary);
+}
+
+.priorityLow {
+  background-color: var(--vkui--color_icon_secondary);
+}
+
+.priorityCustom {
+  background-color: var(--vkui--color_icon_accent);
 }

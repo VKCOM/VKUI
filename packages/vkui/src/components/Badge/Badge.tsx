@@ -5,29 +5,47 @@ import styles from './Badge.module.css';
 import panelHeaderButtonStylesGlobal from '../PanelHeaderButton/PanelHeaderButton.global.module.css';
 import tabbarStylesGlobal from '../TabbarItem/TabbarItem.global.module.css';
 
-const stylesMode = {
-  new: styles.modeNew,
-  prominent: styles.modeProminent,
+const stylesPriority = {
+  high: styles.priorityHigh,
+  medium: styles.priorityMedium,
+  low: styles.priorityLow,
+  custom: styles.priorityCustom,
 };
 
 export interface BadgeProps extends RootComponentProps<HTMLSpanElement> {
   /**
-   * Режим отображения компонента.
+   * Приоритет индикатора.
+   * @default 'custom'
    */
-  mode?: 'new' | 'prominent' | undefined;
+  priority?: 'high' | 'medium' | 'low' | 'custom' | undefined;
+  /**
+   * CSS-цвет индикатора при `priority="custom"`.
+   * @default 'var(--vkui--color_icon_accent)'
+   */
+  priorityCustomColor?: string | undefined;
 }
 
 /**
  * @see https://vkui.io/components/badge
  */
-export const Badge = ({ mode = 'new', children, ...restProps }: BadgeProps): React.ReactNode => (
+export const Badge = ({
+  priority = 'custom',
+  priorityCustomColor,
+  children,
+  ...restProps
+}: BadgeProps): React.ReactNode => (
   <RootComponent
     Component="span"
+    baseStyle={
+      priority === 'custom' && priorityCustomColor !== undefined
+        ? { backgroundColor: priorityCustomColor }
+        : undefined
+    }
     baseClassName={classNames(
       styles.host,
       tabbarStylesGlobal.tabbarItemIndicator,
       panelHeaderButtonStylesGlobal.panelHeaderButtonBadge,
-      stylesMode[mode],
+      stylesPriority[priority],
     )}
     {...restProps}
   >

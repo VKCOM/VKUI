@@ -64,7 +64,7 @@ const Scrollable = ({ disabled }: { disabled?: boolean }) => {
         <TabsItem
           onClick={noop}
           before={beforeIconByMode}
-          status={<Badge mode="prominent">Есть новые</Badge>}
+          status={<Badge priority="high">Есть новые</Badge>}
           after={<Icon16Dropdown />}
           disabled={disabled}
         >
@@ -109,8 +109,8 @@ export const TabsPlayground = (props: ComponentPlaygroundProps) => {
             <Unscrollable key="tabs">
               <TabsItem onClick={noop}>Лента</TabsItem>
             </Unscrollable>,
-            <Unscrollable key="tabs" status={<Badge mode="prominent">Есть обновления</Badge>} />,
-            <Unscrollable key="tabs" status={<Badge mode="prominent">Есть обновления</Badge>}>
+            <Unscrollable key="tabs" status={<Badge priority="high">Есть обновления</Badge>} />,
+            <Unscrollable key="tabs" status={<Badge priority="high">Есть обновления</Badge>}>
               <TabsItem onClick={noop}>Лента</TabsItem>
             </Unscrollable>,
             <Unscrollable

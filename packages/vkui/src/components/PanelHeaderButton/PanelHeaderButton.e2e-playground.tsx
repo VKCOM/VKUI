@@ -27,7 +27,7 @@ export const PanelHeaderButtonPlayground = (props: ComponentPlaygroundProps) => 
             <Counter size="s" mode="primary" appearance="accent-red" key="counter">
               33
             </Counter>,
-            <Badge mode="prominent" key="badge" />,
+            <Badge priority="high" key="badge" />,
           ],
         },
       ]}

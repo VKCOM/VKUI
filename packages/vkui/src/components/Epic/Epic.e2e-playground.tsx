@@ -55,7 +55,7 @@ const EpicTabbar = () => {
         onClick={noop}
         selected={false}
         data-story="profile"
-        indicator={<Badge mode="prominent">Есть обновления</Badge>}
+        indicator={<Badge priority="high">Есть обновления</Badge>}
         label="Профиль"
       >
         <Icon28UserCircleOutline />
