@@ -5,7 +5,7 @@ import { BlockWrapper } from '@/components/wrappers';
 {/* @example-description: Отдельный `Header` с индикатором и элементом управления справа. */}
 <Playground Wrapper={BlockWrapper}>
   ```jsx
-  <Header indicator={<Badge mode="prominent">12</Badge>} after={<Switch label="Уведомления" />}>Уведомления</Header>
+  <Header indicator={<Badge priority="high">12</Badge>} after={<Switch label="Уведомления" />}>Уведомления</Header>
   ```
 </Playground>
 
@@ -24,7 +24,7 @@ import { BlockWrapper } from '@/components/wrappers';
 - `indicator` — счётчик или статус.
 
   ```jsx
-  <Header indicator={<Badge mode="prominent">12</Badge>}>Уведомления</Header>
+  <Header indicator={<Badge priority="high">12</Badge>}>Уведомления</Header>
   ```
 
 - `after` — содержимое справа от всего заголовка.

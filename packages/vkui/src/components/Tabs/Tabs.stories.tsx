@@ -55,7 +55,7 @@ export const Playground: Story = (args: StoryTabsProps) => {
       id="recommendations"
       before={<Icon20ThumbsUpOutline />}
       after={<Icon16Dropdown />}
-      status={<Badge mode="prominent">Есть обновления</Badge>}
+      status={<Badge priority="high">Есть обновления</Badge>}
     >
       Рекомендации
     </TabsItem>,
@@ -123,7 +123,7 @@ export const WithHorizontalScroll: Story = (args: StoryTabsProps) => {
             id="recommendations"
             before={<Icon20ThumbsUpOutline />}
             after={<Icon16Dropdown />}
-            status={<Badge mode="prominent">Есть обновления</Badge>}
+            status={<Badge priority="high">Есть обновления</Badge>}
           >
             Рекомендации
           </TabsItem>

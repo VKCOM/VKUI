@@ -28,7 +28,7 @@ tags: status
 <Playground>
   ```jsx
   <Tabs selectedId="messages" layoutFillMode="shrinked">
-    <TabsItem id="dialogs" after={<Badge mode="prominent">Требуется подтверждение</Badge>}>
+    <TabsItem id="dialogs" after={<Badge priority="high">Требуется подтверждение</Badge>}>
       Настройки
     </TabsItem>
     <TabsItem id="messages" after={<Badge>Есть новые</Badge>}>
@@ -38,6 +38,16 @@ tags: status
   ```
 </Playground>
 
+## Приоритет
+
+`priority` задаёт цвет индикатора. Для `high` используется красный, для `medium` и `low` — основной и вторичный цвета иконок соответственно. По умолчанию используется `custom` с акцентным цветом иконок. Его можно переопределить через `priorityCustomColor`.
+
+```jsx
+<Badge priority="custom" priorityCustomColor="var(--vkui--color_accent_purple)">
+  Есть обновления
+</Badge>
+```
+
 ## Доступность (a11y) [#a11y]
 
 - Всегда передавайте смысловое содержимое в `children`.
@@ -45,10 +55,10 @@ tags: status
 
 ```jsx
 // ❌ Плохо: пустой значок
-<Badge mode="prominent" />
+<Badge priority="high" />
 
 // ✅ Хорошо: понятный контент
-<Badge mode="prominent">Новые сообщения</Badge>
+<Badge priority="high">Новые сообщения</Badge>
 ```
 
 ## Свойства и методы [#api]

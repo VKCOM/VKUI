@@ -71,7 +71,7 @@ export const Playground: StoryFn<TabbarProps> = (args: TabbarProps) => {
         onClick={onStoryChange}
         selected={activeStory === 'profile'}
         data-story="profile"
-        indicator={<Badge mode="prominent">Есть обновления</Badge>}
+        indicator={<Badge priority="high">Есть обновления</Badge>}
         label="Профиль"
       >
         <Icon28UserCircleOutline />

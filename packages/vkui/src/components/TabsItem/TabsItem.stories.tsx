@@ -30,7 +30,7 @@ const story: Meta<TabsItemProps> = {
     }),
     status: createFieldWithPresets({
       additionalPresets: {
-        Badge: <Badge mode="prominent">Есть обновления</Badge>,
+        Badge: <Badge priority="high">Есть обновления</Badge>,
         Counter: (
           <Counter mode="primary" appearance="accent-red" size="s">
             3
@@ -79,7 +79,7 @@ WithBadge.args = {
   children: 'Рекомендации',
   before: 'Icon20ThumbsUpOutline',
   after: 'Icon16Dropdown',
-  status: <Badge mode="prominent">Есть обновления</Badge>,
+  status: <Badge priority="high">Есть обновления</Badge>,
 };
 WithBadge.decorators = CommonDecorators;
 
