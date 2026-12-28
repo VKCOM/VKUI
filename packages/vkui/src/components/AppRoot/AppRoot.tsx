@@ -28,18 +28,18 @@ export interface AppRootProps extends React.HTMLAttributes<HTMLDivElement> {
    */
   mode?: AppRootMode | undefined;
   /**
-   * - `global` (по умолчанию) — VKUI-приложение скроллится вместе со страницей.
-   * - `contain` — VKUI-приложение живет в отдельной зоне и скроллится независимо внутри `AppRoot` (например, в модалке).
+   * - `global` (по умолчанию) — приложение VKUI прокручивается вместе со страницей.
+   * - `contain` — приложение VKUI прокручивается независимо от страницы внутри `AppRoot`, например в модальном окне.
    *
    * Полезно при использовании `mode="embedded"`.
    */
   scroll?: AppRootScroll | undefined;
   /**
-   * См. Документацию [mdn web docs | env#values](https://developer.mozilla.org/en-US/docs/Web/CSS/env#values).
+   * См. [документацию MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/env#values).
    */
   safeAreaInsets?: SafeAreaInsets | undefined;
   /**
-   * Кастомный root-элемент портала.
+   * Собственный корневой элемент портала.
    */
   portalRoot?: HTMLElement | React.RefObject<HTMLElement | null> | null | undefined;
   /**
@@ -47,10 +47,10 @@ export interface AppRootProps extends React.HTMLAttributes<HTMLDivElement> {
    */
   disablePortal?: boolean | undefined;
   /**
-   * По умолчанию, mode="embedded" переносит систему координат элементов с `position: fixed` на
-   * свой контейнер через `transform: translate3d(0, 0, 0)`.
+   * По умолчанию в режиме `mode="embedded"` контейнер задаёт систему координат для элементов
+   * с `position: fixed` с помощью `transform: translate3d(0, 0, 0)`.
    *
-   * Это поведение можно отключить с помощью этого параметра.
+   * Это свойство отключает такое поведение.
    */
   disableParentTransformForPositionFixedElements?: boolean | undefined;
   /**
@@ -63,25 +63,25 @@ export interface AppRootProps extends React.HTMLAttributes<HTMLDivElement> {
    */
   layout?: AppRootLayout | undefined;
   /**
-   * Задаёт режим выбора текста (выделения текста) для всего приложения.
-   * По умолчанию, если режим не задан, запрещает выбор текста в приложениях,
-   * запущенных в webview (по значению свойства `isWebView` из [ConfigProvider](https://vkui.io/components/config-provider)).
+   * Задаёт режим выделения текста для всего приложения.
+   * Если режим не задан, VKUI запрещает выделять текст в приложениях,
+   * запущенных в WebView. VKUI определяет их по свойству `isWebView` из [ConfigProvider](https://vkui.io/components/config-provider).
    *
-   * - `enabled-with-pointer` – разрешает выбор текста, если устройство ввода типа `pointer` (например, `мышь`), в остальных случаях запрещает;
-   * - `disabled` – запрещает выбор текста;
-   * - `enabled` – разрешает выбор текста.
+   * - `enabled-with-pointer` — разрешает выделять текст только на устройствах с указателем, например мышью.
+   * - `disabled` — запрещает выделять текст.
+   * - `enabled` — разрешает выделять текст.
    *
    * @since 6.2.0
    */
   userSelectMode?: AppRootUserSelectMode | undefined;
   /**
-   * По умолчанию в режиме `mode="full"` VKUI в рантайме выставляет:
-   * - класс .vkui на html элемент
-   * - класс .vkui__root на элемент-контейнер, в который монтируется VKUI
-   * С помощью этой опции такое поведение можно отключить.
+   * По умолчанию в режиме `mode="full"` VKUI добавляет два класса.
+   * - `.vkui` — элементу `<html>`.
+   * - `.vkui__root` — контейнеру, в который монтируется VKUI.
+   * Это свойство отключает автоматическое добавление классов.
    *
-   * Для корректной работы SSR рекоммендуется выставлять эти классы самостоятельно
-   * и отключить это поведение.
+   * При серверном рендеринге (SSR) рекомендуем задать классы самостоятельно
+   * и отключить их автоматическое добавление.
    */
   disableSettingVKUIClassesInRuntime?: boolean | undefined;
 }

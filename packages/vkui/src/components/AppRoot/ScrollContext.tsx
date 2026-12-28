@@ -36,11 +36,11 @@ export interface ScrollContextInterface {
   getScroll: (this: void, options?: GetScrollOptions) => { x: number | undefined; y: number };
   scrollTo: (this: void, x?: number | undefined, y?: number) => void;
   /**
-   * Увеличивает счетчик блокировки прокрутки.
+   * Увеличивает счётчик блокировки прокрутки.
    */
   incrementScrollLockCounter: (this: void) => void;
   /**
-   * Уменьшает счетчик блокировки прокрутки.
+   * Уменьшает счётчик блокировки прокрутки.
    */
   decrementScrollLockCounter: (this: void) => void;
   beforeScrollLockFnSetRef?: React.RefObject<Set<() => void>> | undefined;
@@ -57,8 +57,8 @@ export const ScrollContext: React.Context<ScrollContextInterface> =
 export const useScroll = (): ScrollContextInterface => React.useContext(ScrollContext);
 
 /**
- * Управляет блокировкой окна в зависимости от внутреннего счетчика.
- * Если счетчик больше нуля, требуется заблокировать прокрутку.
+ * Управляет блокировкой прокрутки окна по значению внутреннего счётчика.
+ * Если счётчик больше нуля, прокрутку нужно заблокировать.
  */
 function useScrollLockController(enableScrollLock: () => void, disableScrollLock: () => void) {
   const countRef = React.useRef(0);
@@ -364,7 +364,8 @@ export const ElementScrollController = ({
 /**
  * Блокирует прокрутку окна.
  *
- * @param enabled - Если false то не будет блокировать.
+ * @param enabled - При `false` этот вызов хука не блокирует прокрутку.
+ * Блокировки других компонентов сохраняются.
  */
 export const useScrollLock = (enabled = true): void => {
   const { incrementScrollLockCounter, decrementScrollLockCounter } = useScroll();

@@ -146,7 +146,7 @@ function calculateLoopPoints(
 }
 
 /**
- * Вычисляем "ключевые" точки, на которых должно происходить смещение слайдов.
+ * Вычисляем точки, в которых нужно смещать слайды.
  */
 export function getLoopPoints(
   slidesManager: SlidesManagerState,

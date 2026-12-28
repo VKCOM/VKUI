@@ -26,19 +26,19 @@ export interface PaginationProps extends Omit<HTMLAttributesWithRootRef<HTMLElem
    */
   currentPage?: number | undefined;
   /**
-   * Кол-во всегда видимых страниц по краям текущей страницы.
+   * Количество страниц, которые всегда видны с каждой стороны от текущей страницы.
    */
   siblingCount?: number | undefined;
   /**
-   * Кол-во всегда видимых страниц в начале и в конце.
+   * Количество страниц, которые всегда видны в начале и в конце списка.
    */
   boundaryCount?: number | undefined;
   /**
-   * Общее кол-во страниц.
+   * Общее количество страниц.
    */
   totalPages?: number | undefined;
   /**
-   * Блокировка взаимодействия с компонентом.
+   * Блокирует взаимодействие с компонентом.
    */
   disabled?: boolean | undefined;
   /**
@@ -56,9 +56,9 @@ export interface PaginationProps extends Omit<HTMLAttributesWithRootRef<HTMLElem
   /**
    * Задаёт стиль отображения кнопок навигации.
    *
-   * - `icon` – показывать только иконку;
-   * - `caption` – показывать только подпись;
-   * - `both` – показывать и иконку, и подпись.
+   * - `icon` — показывать только иконку;
+   * - `caption` — показывать только подпись;
+   * - `both` — показывать и иконку, и подпись.
    */
   navigationButtonsStyle?: PaginationNavigationButtonProps['style'] | undefined;
   /**
@@ -80,11 +80,11 @@ export interface PaginationProps extends Omit<HTMLAttributesWithRootRef<HTMLElem
   /**
    * [a11y] Функция для переопределения и/или локализации метки кнопки страницы.
    *
-   * > Note: По возможности лучше не использовать,
-   * так как компонент и так проставляет номер страницы в разметку,
-   * что достаточно для пользователей скринридеров.
-   * Дополнительная информация скорее будет избыточна,
-   * так как будет зачитываться для каждой кнопки при перемещении по списку.
+   * > По возможности не задавайте это свойство.
+   * > Компонент уже добавляет номер страницы в разметку,
+   * > и этого достаточно для пользователей скринридеров.
+   * > Дополнительный текст может оказаться избыточным,
+   * > поскольку скринридер повторит его для каждой кнопки.
    */
   getPageLabel?: ((isCurrent: boolean) => string) | undefined;
   /**
@@ -106,15 +106,15 @@ export interface PaginationProps extends Omit<HTMLAttributesWithRootRef<HTMLElem
     | ((props: CustomPaginationNavigationButton) => React.ReactNode)
     | undefined;
   /**
-   * Передает атрибут `data-testid` для кнопок страниц.
+   * Передаёт атрибут `data-testid` для кнопок страниц.
    */
   pageButtonTestId?: ((day: PaginationPageType | undefined, active: boolean) => string) | undefined;
   /**
-   * Передает атрибут `data-testid` для кнопки `prev`.
+   * Передаёт атрибут `data-testid` для кнопки `prev`.
    */
   prevButtonTestId?: string | undefined;
   /**
-   * Передает атрибут `data-testid` для кнопки `next`.
+   * Передаёт атрибут `data-testid` для кнопки `next`.
    */
   nextButtonTestId?: string | undefined;
 }

@@ -47,15 +47,15 @@ export interface ViewProps extends HTMLAttributesWithRootRef<HTMLElement>, NavId
    */
   onSwipeBackStart?: ((activePanel: string | null) => void | 'prevent') | undefined;
   /**
-   * Обработчик завершения анимации отмененного пользователем свайпа.
+   * Обработчик завершения анимации отменённого пользователем свайпа.
    */
   onSwipeBackCancel?: (() => void) | undefined;
   /**
-   * Массив из id панелей в порядке открытия.
+   * Массив идентификаторов панелей в порядке открытия.
    */
   history?: string[] | undefined;
   /**
-   * Коллекция Panel. У каждой Panel должен быть уникальный `id`.
+   * Набор компонентов `Panel`. У каждого должен быть уникальный `id`.
    */
   children: React.ReactElement | Iterable<React.ReactElement>;
 }
