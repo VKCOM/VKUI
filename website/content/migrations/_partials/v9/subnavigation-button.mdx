@@ -1,0 +1,31 @@
+Уберите у [`SubnavigationButton`](/components/subnavigation-bar#subnavigation-button) свойства
+`mode`, `appearance`, `size` и `textLevel`. Теперь кнопка всегда имеет размер `m`,
+а размер текста задаётся автоматически. Если в `SubnavigationBar fixed` длинные подписи
+перестали помещаться, сократите их или отключите `fixed`, чтобы включить горизонтальную прокрутку.
+
+Сохраните `selected`. Если вы выделяли активную кнопку через `mode` или `appearance`,
+передайте условие в `selected`. Выбранная кнопка выделяется фоном, у остальных видна обводка.
+
+Если вы передавали `Counter` в `after`, перенесите число в `counter`. Значение `0` тоже
+отображается. Чтобы скрыть счётчик, передайте `undefined`. Для иконок в `before` и `after`
+используйте размер 20 пикселей.
+
+```diff
+- import { Icon24Filter } from '@vkontakte/icons';
++ import { Icon20FilterOutline } from '@vkontakte/icons';
+
+  <SubnavigationButton
+-   mode="primary"
+-   appearance="accent"
+-   size="l"
+-   textLevel="2"
+-   before={<Icon24Filter />}
+-   after={<Counter size="s">{count}</Counter>}
++   before={<Icon20FilterOutline />}
++   counter={count}
+    selected={count > 0}
+    onClick={openFilters}
+  >
+    Фильтры
+  </SubnavigationButton>
+```

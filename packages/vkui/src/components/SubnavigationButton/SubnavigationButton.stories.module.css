@@ -1,0 +1,95 @@
+.frame {
+  padding: 40px;
+  overflow-x: auto;
+  background-color: var(--vkui--color_background_content);
+}
+
+.table {
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- Цвет подписей в макете Button. */
+  --annotation-color: rgb(102, 79, 221);
+
+  border-spacing: 0;
+}
+
+.column,
+.group,
+.label {
+  position: relative;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--annotation-color);
+  text-align: center;
+}
+
+.column {
+  min-inline-size: 140px;
+  block-size: 44px;
+  padding-block-start: 4px;
+  vertical-align: top;
+}
+
+.corner {
+  min-inline-size: 119px;
+  padding: 0;
+}
+
+.group {
+  inline-size: 36px;
+  text-align: start;
+}
+
+.label {
+  padding-inline-end: 12px;
+  text-align: end;
+}
+
+.column::after,
+.group::after {
+  position: absolute;
+  content: '';
+  border: 1px solid;
+}
+
+.column::after {
+  inset-block-end: 4px;
+  inset-inline: 4px;
+  block-size: 13px;
+  border-block-end: 0;
+  border-start-start-radius: 6px;
+  border-start-end-radius: 6px;
+}
+
+.group::after {
+  inset-block: 4px;
+  inset-inline-start: 36px;
+  inline-size: 13px;
+  border-inline-end: 0;
+  border-start-start-radius: 6px;
+  border-end-start-radius: 6px;
+}
+
+.cell {
+  block-size: 78px;
+  padding: 0;
+}
+
+.body {
+  position: relative;
+}
+
+.body::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 119px 0;
+  pointer-events: none;
+  content: '';
+  border: 1px dashed var(--annotation-color);
+  border-radius: 6px;
+}
+
+.button {
+  inline-size: fit-content;
+  margin-inline: auto;
+}

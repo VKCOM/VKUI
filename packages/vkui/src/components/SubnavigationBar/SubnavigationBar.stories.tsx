@@ -1,9 +1,8 @@
 import type { Meta, StoryFn } from '@storybook/react';
-import { Icon24FavoriteOutline } from '@vkontakte/icons';
+import { Icon20FavoriteOutline } from '@vkontakte/icons';
 import { withSinglePanel, withVKUILayout } from '../../storybook/VKUIDecorators';
 import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
 import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
-import { Counter } from '../Counter/Counter';
 import { Group } from '../Group/Group';
 import { SubnavigationButton } from '../SubnavigationButton/SubnavigationButton';
 import { SubnavigationBar, type SubnavigationBarProps } from './SubnavigationBar';
@@ -27,19 +26,15 @@ export default story;
 
 type Story = StoryFn<StorySubnavigationBarProps>;
 
-export const Playground: Story = (args: StorySubnavigationBarProps) => {
-  const selected = args.selected;
+export const Playground: Story = ({ selected, ...args }) => {
   return (
     <Group>
       <SubnavigationBar {...args}>
         <SubnavigationButton selected={selected === 'size'}>Размер</SubnavigationButton>
-        <SubnavigationButton before={<Icon24FavoriteOutline />} selected={selected === 'favorite'}>
+        <SubnavigationButton before={<Icon20FavoriteOutline />} selected={selected === 'favorite'}>
           Избранное
         </SubnavigationButton>
-        <SubnavigationButton
-          after={<Counter size="s">3</Counter>}
-          selected={selected === 'filters'}
-        >
+        <SubnavigationButton counter={3} selected={selected === 'filters'}>
           Фильтры
         </SubnavigationButton>
       </SubnavigationBar>

@@ -24,7 +24,7 @@ export interface SubnavigationBarProps
    */
   fixed?: boolean | undefined;
   /**
-   * Отключает отступы. Рекомендуется использовать с `mode="outline"` у [`SubnavigationButton`](https://vkui.io/components/subnavigation-bar/#subnavigation-button).
+   * Отключает отступы.
    */
   noPadding?: boolean | undefined;
 }
