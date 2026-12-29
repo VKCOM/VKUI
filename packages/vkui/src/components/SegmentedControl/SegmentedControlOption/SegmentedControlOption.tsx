@@ -1,10 +1,10 @@
 /* eslint-disable jsdoc/require-jsdoc */
 
 import type * as React from 'react';
-import { hasReactNode } from '@vkontakte/vkjs';
+import { classNames, hasReactNode } from '@vkontakte/vkjs';
 import type { HasChildren, HasRef, HasRootRef } from '../../../types';
 import { Clickable } from '../../Clickable/Clickable';
-import { Headline } from '../../Typography/Headline/Headline';
+import { Text } from '../../Typography/Text/Text';
 import { VisuallyHidden } from '../../VisuallyHidden/VisuallyHidden';
 import styles from './SegmentedControlOption.module.css';
 
@@ -15,6 +15,8 @@ export interface SegmentedControlOptionProps
   rootProps?: React.LabelHTMLAttributes<HTMLLabelElement> | undefined;
   inputProps?: React.InputHTMLAttributes<HTMLInputElement> | undefined;
   before?: React.ReactNode | undefined;
+  selected?: boolean | undefined;
+  contentRef?: React.Ref<HTMLSpanElement> | undefined;
 }
 
 export const SegmentedControlOption = ({
@@ -23,12 +25,14 @@ export const SegmentedControlOption = ({
   getRootRef,
   ref,
   before,
+  selected,
+  contentRef,
   rootProps,
   inputProps,
 }: SegmentedControlOptionProps): React.ReactNode => (
   <Clickable
     Component="label"
-    baseClassName={styles.host}
+    baseClassName={classNames(styles.host, selected && styles.selected)}
     hoverClassName={styles.hover}
     activeClassName={styles.hover}
     getRootRef={getRootRef}
@@ -38,9 +42,11 @@ export const SegmentedControlOption = ({
     {inputProps && (
       <VisuallyHidden {...inputProps} Component="input" getRootRef={getRef} type="radio" />
     )}
-    {hasReactNode(before) && <div className={styles.before}>{before}</div>}
-    <Headline level="2" weight="2">
-      {children}
-    </Headline>
+    <span ref={contentRef} className={styles.content}>
+      {hasReactNode(before) && <span className={styles.before}>{before}</span>}
+      <Text className={styles.label} weight="1">
+        {children}
+      </Text>
+    </span>
   </Clickable>
 );

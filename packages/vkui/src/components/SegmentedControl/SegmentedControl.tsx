@@ -14,6 +14,7 @@ import {
   SegmentedControlOption,
   type SegmentedControlOptionProps,
 } from './SegmentedControlOption/SegmentedControlOption';
+import { useSegmentedControlMotion } from './useSegmentedControlMotion';
 import styles from './SegmentedControl.module.css';
 
 const densityClassNames = {
@@ -111,6 +112,11 @@ export const SegmentedControl = <T extends SegmentedControlValue = SegmentedCont
   const { tabsRef } = useTabsNavigation(role === 'tablist', isRtl);
 
   const actualIndex = options.findIndex((option) => option.value === value);
+  const { sliderRef, thumbRef, selectedContentRef } = useSegmentedControlMotion(
+    actualIndex,
+    options.length,
+    isRtl,
+  );
 
   useIsomorphicLayoutEffect(() => {
     if (actualIndex === -1 && process.env.NODE_ENV === 'development') {
@@ -149,7 +155,13 @@ export const SegmentedControl = <T extends SegmentedControlValue = SegmentedCont
         ref={tabsRef}
         className={styles.in}
       >
-        {actualIndex > -1 && <div aria-hidden className={styles.slider} style={sliderStyle} />}
+        {actualIndex > -1 && (
+          <div aria-hidden className={styles.sliderTrack}>
+            <div ref={sliderRef} className={styles.slider} style={sliderStyle}>
+              <div ref={thumbRef} className={styles.sliderThumb} />
+            </div>
+          </div>
+        )}
         {options.map(({ label, before, ...optionProps }) => {
           const selected = value === optionProps.value;
           const onSelect = () => onChange(optionProps.value);
@@ -179,6 +191,8 @@ export const SegmentedControl = <T extends SegmentedControlValue = SegmentedCont
             <SegmentedControlOption
               key={`${optionProps.value}`}
               before={before}
+              selected={selected}
+              contentRef={selected ? selectedContentRef : undefined}
               rootProps={optionRootProps}
               inputProps={optionInputProps}
             >
