@@ -65,7 +65,7 @@ export const Playground: Story = (args: StoryTabsProps) => {
       before={<Icon20UsersOutline />}
       after={<Icon16Dropdown />}
       status={
-        <Counter mode="primary" appearance="accent-red" size="s">
+        <Counter mode="primary" priority="high" size="s">
           3
         </Counter>
       }
@@ -133,7 +133,7 @@ export const WithHorizontalScroll: Story = (args: StoryTabsProps) => {
             before={<Icon20UsersOutline />}
             after={<Icon16Dropdown />}
             status={
-              <Counter mode="primary" appearance="accent-red" size="s">
+              <Counter mode="primary" priority="high" size="s">
                 3
               </Counter>
             }

@@ -12,10 +12,10 @@ tags: status
 
 </Overview>
 
-{/* @example-description: Базовый счётчик уведомлений в режиме `primary`. */}
+{/* @example-description: Счётчик уведомлений с высоким приоритетом. */}
 <Playground>
   ```jsx
-  <Counter mode="primary">21</Counter>
+  <Counter mode="primary" priority="high">21</Counter>
   ```
 </Playground>
 
@@ -25,129 +25,62 @@ tags: status
 
 ## Режимы отображения
 
-Задаётся свойством `mode`.
+Свойство `mode` задаёт оформление фона и текста.
 
-- `"primary"` — акцентный индикатор для важных уведомлений;
-- `"contrast"` — индикатор контрастного цвета, заданного дизайн-системой (в стандартных темах — белый);
-- `"tertiary"` — индикатор без фона для уведомлений, которые не нужно выделять;
-- `"inherit"` — режим зависит от родительского компонента.
+- `"primary"` — цветной фон и контрастный текст.
+- `"contrast"` — контрастный фон и цветной текст.
+- `"tertiary"` — цветной текст без фона.
+- `"inherit"` — оформление определяется контекстом. Используется по умолчанию.
 
-## Визуальное оформление
+## Приоритет
 
-### Цвет
+Свойство `priority` задаёт цвет счётчика во всех режимах, кроме `"inherit"`.
 
-Задаётся свойством `appearance`.
+- `"high"` — красный цвет для важных уведомлений. Используется по умолчанию.
+- `"medium"` — основной цвет темы.
+- `"low"` — приглушённый цвет темы.
+- `"custom"` — пользовательский цвет.
 
-#### `"accent"`
-
-Значение задаёт индикатору акцентный цвет, который может меняться в зависимости от светлой или тёмной схемы.
-
-{/* @example-description: Цвет `accent` для всех режимов отображения `Counter`. */}
+{/* @example-description: Счётчики с высоким, средним и низким приоритетом. */}
 <Playground>
   ```jsx
-  <Counter appearance="accent" mode="primary">
-    4
-  </Counter>
-  <Counter appearance="accent" mode="contrast">
-    4
-  </Counter>
-  <Counter appearance="accent" mode="tertiary">
-    4
-  </Counter>
-  <Counter appearance="accent" mode="inherit">
-    4
-  </Counter>
-  ```
-</Playground>
-
-#### `"neutral"`
-
-Нейтральный цвет можно использовать как альтернативный акцент.
-
-{/* @example-description: Нейтральная цветовая схема `Counter` для разных `mode`. */}
-<Playground>
-  ```jsx
-  <Counter appearance="neutral" mode="primary">
-    8
-  </Counter>
-  <Counter appearance="neutral" mode="contrast">
-    8
-  </Counter>
-  <Counter appearance="neutral" mode="tertiary">
-    8
-  </Counter>
-  <Counter appearance="neutral" mode="inherit">
-    8
-  </Counter>
-  ```
-</Playground>
-
-#### `"accent-green"`
-
-Цвет для положительных уведомлений, обычно зелёный.
-
-{/* @example-description: Позитивный вариант `Counter` с `appearance="accent-green"`. */}
-<Playground>
-  ```jsx
-  <Counter appearance="accent-green" mode="primary">
-    7
-  </Counter>
-  <Counter appearance="accent-green" mode="contrast">
-    7
-  </Counter>
-  <Counter appearance="accent-green" mode="tertiary">
-    7
-  </Counter>
-  <Counter appearance="accent-green" mode="inherit">
-    7
-  </Counter>
-  ```
-</Playground>
-
-#### `"negative"`
-
-Цвет для критических уведомлений, обычно красный.
-
-{/* @example-description: Критический вариант `Counter` с `appearance="accent-red"`. */}
-<Playground>
-  ```jsx
-  <Counter appearance="accent-red" mode="primary">
+  <Counter mode="primary" priority="high">
     3
   </Counter>
-  <Counter appearance="accent-red" mode="contrast">
-    3
+  <Counter mode="primary" priority="medium">
+    4
   </Counter>
-  <Counter appearance="accent-red" mode="tertiary">
-    3
-  </Counter>
-  <Counter appearance="accent-red" mode="inherit">
-    3
+  <Counter mode="primary" priority="low">
+    8
   </Counter>
   ```
 </Playground>
 
 ## Пользовательский цвет
 
-Укажите `appearance="custom"` и передайте цвет в свойство `color`.
+Укажите `priority="custom"` и передайте нужный цвет в `priorityCustomColor`.
+В режиме `"primary"` цвет применяется к фону, а в режимах `"contrast"` и `"tertiary"` — к тексту.
+В режиме `"inherit"` цвет определяется контекстом.
 
-- В режиме `"primary"` меняется цвет фона.
-- В режимах `"contrast"` и `"tertiary"` меняется цвет текста.
-- В режиме `"inherit"`, который включён по умолчанию, настройка цвета не действует.
-
-{/* @example-description: Пользовательский цвет счётчика через `appearance="custom"` и `color`. */}
+{/* @example-description: Пользовательский цвет счётчика в режимах primary, contrast и tertiary. */}
 <Playground>
   ```jsx
-  <Counter appearance="custom" mode="primary" color="#FFA500">
+  <Counter mode="primary" priority="custom" priorityCustomColor="#FFA500">
     12
   </Counter>
-  <Counter appearance="custom" mode="contrast" color="#FFA500">
+  <Counter mode="contrast" priority="custom" priorityCustomColor="#FFA500">
     12
   </Counter>
-  <Counter appearance="custom" mode="tertiary" color="#FFA500">
+  <Counter mode="tertiary" priority="custom" priorityCustomColor="#FFA500">
     12
   </Counter>
   ```
 </Playground>
+
+## Размеры
+
+Свойство `size` принимает значения `"s"` (18 px), `"m"` (22 px) и `"l"` (24 px).
+По умолчанию используется `"m"`.
 
 ## Индикатор в кнопке
 

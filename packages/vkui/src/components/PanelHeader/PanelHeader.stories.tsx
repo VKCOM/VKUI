@@ -63,7 +63,7 @@ export const PanelHeaderWithCounter: Story = () => {
           after={
             <PanelHeaderButton
               label={
-                <Counter size="s" mode="primary" appearance="accent-red">
+                <Counter size="s" mode="primary" priority="high">
                   <VisuallyHidden>Новых: </VisuallyHidden>
                   21
                 </Counter>
@@ -95,7 +95,7 @@ export const PanelHeaderWithMultipleIcons: Story = () => (
           <React.Fragment>
             <PanelHeaderButton
               label={
-                <Counter size="s" mode="primary" appearance="accent-red">
+                <Counter size="s" mode="primary" priority="high">
                   <VisuallyHidden>Новых: </VisuallyHidden>3
                 </Counter>
               }
@@ -109,7 +109,7 @@ export const PanelHeaderWithMultipleIcons: Story = () => (
             </PanelHeaderButton>
             <PanelHeaderButton
               label={
-                <Counter size="s" mode="primary" appearance="accent-red">
+                <Counter size="s" mode="primary" priority="high">
                   2
                 </Counter>
               }

@@ -189,7 +189,7 @@ const Section = memo<{
             <Flex align="center" gap="m">
               <Title level="2">{sectionData.displayTitle}</Title>
               {showItemCount && (
-                <Counter size="m" mode="primary" appearance="accent-red">
+                <Counter size="m" mode="primary" priority="high">
                   {sectionData.items.length}
                 </Counter>
               )}

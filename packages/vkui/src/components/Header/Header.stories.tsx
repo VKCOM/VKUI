@@ -44,7 +44,7 @@ const story: Meta<HeaderProps> = {
       additionalPresets: {
         Text: '12',
         Counter: (
-          <Counter size="s" mode="primary" appearance="accent-red">
+          <Counter size="s" mode="primary" priority="high">
             3
           </Counter>
         ),

@@ -15,42 +15,42 @@ const modeClassNames = {
   inherit: styles.modeInherit,
 };
 
-const appearanceClassNames: Record<string, string> = {
-  'custom': styles.appearanceCustom,
-  'accent': styles.appearanceAccent,
-  'neutral': styles.appearanceNeutral,
-  'accent-green': styles.appearanceAccentGreen,
-  'accent-red': styles.appearanceAccentRed,
+const priorityClassNames = {
+  high: styles.priorityHigh,
+  medium: styles.priorityMedium,
+  low: styles.priorityLow,
+  custom: styles.priorityCustom,
 };
 
 const sizeClassNames = {
   s: styles.sizeS,
   m: styles.sizeM,
+  l: styles.sizeL,
 };
 
-export interface CounterProps extends HTMLAttributesWithRootRef<HTMLSpanElement> {
+export interface CounterProps extends Omit<HTMLAttributesWithRootRef<HTMLSpanElement>, 'color'> {
   /**
    * Режим отображения счётчика.
    */
   mode?: 'primary' | 'contrast' | 'tertiary' | 'inherit' | undefined;
 
   /**
-   * Внешний вид счётчика.
+   * Приоритет счётчика. В режиме `inherit` цвет задаёт родительский компонент.
    */
-  appearance?: 'accent' | 'neutral' | 'accent-green' | 'accent-red' | 'custom' | undefined;
+  priority?: 'high' | 'medium' | 'low' | 'custom' | undefined;
 
   /**
-   * Собственный цвет. Работает только при `appearance="custom"`.
+   * Собственный цвет. Работает только при `priority="custom"`.
    * - При `mode="primary"` меняет цвет фона.
    * - При `mode="contrast"` меняет цвет текста.
    * - При `mode="tertiary"` меняет цвет текста.
    * - При `mode="inherit"` игнорируется.
    */
-  color?: string | undefined;
+  priorityCustomColor?: string | undefined;
   /**
    * Размер счётчика.
    */
-  size?: 's' | 'm' | undefined;
+  size?: 's' | 'm' | 'l' | undefined;
 }
 
 /**
@@ -58,22 +58,21 @@ export interface CounterProps extends HTMLAttributesWithRootRef<HTMLSpanElement>
  */
 export const Counter = ({
   mode = 'inherit',
-  appearance: appearanceProp,
-  color,
+  priority = 'high',
+  priorityCustomColor,
   size = 'm',
   children,
   className,
   style: styleProp,
   ...restProps
 }: CounterProps): React.ReactNode => {
-  const appearance = mode === 'inherit' ? undefined : appearanceProp || 'accent';
   let style: (React.CSSProperties & CSSCustomProperties<string | undefined>) | undefined;
 
-  if (mode !== 'inherit' && appearance === 'custom' && color) {
+  if (mode !== 'inherit' && priority === 'custom' && priorityCustomColor) {
     style =
       mode === 'primary'
-        ? { '--vkui_internal--counter_background': color }
-        : { '--vkui_internal--counter_foreground': color };
+        ? { '--vkui_internal--counter_background': priorityCustomColor }
+        : { '--vkui_internal--counter_foreground': priorityCustomColor };
   }
 
   if (React.Children.count(children) === 0) {
@@ -93,7 +92,7 @@ export const Counter = ({
         panelHeaderButtonStylesGlobal.panelHeaderButtonCounter,
         styles.host,
         modeClassNames[mode],
-        !!appearance && appearanceClassNames[appearance],
+        mode !== 'inherit' && priorityClassNames[priority],
         sizeClassNames[size],
         className,
       )}

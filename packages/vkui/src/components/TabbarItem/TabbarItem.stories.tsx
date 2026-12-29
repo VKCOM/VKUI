@@ -22,7 +22,7 @@ const story: Meta<TabbarItemProps> = {
       additionalPresets: {
         Badge: <Badge mode="prominent">Есть обновления</Badge>,
         Counter: (
-          <Counter size="s" mode="primary" appearance="accent-red">
+          <Counter size="s" mode="primary" priority="high">
             3
           </Counter>
         ),
