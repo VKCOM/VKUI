@@ -3,10 +3,7 @@ import type { NavIdProps } from '../../lib/getNavId';
 import type { HTMLAttributesWithRootRef, LiteralUnion } from '../../types';
 
 export type ModalPageCloseReason =
-  | 'click-overlay'
-  | 'click-close-button'
-  | 'escape-key'
-  | 'swipe-down';
+  'click-overlay' | 'click-close-button' | 'escape-key' | 'swipe-down';
 
 type OmittedStyleAttribute = {
   /**

@@ -4,10 +4,7 @@ import type { UseBottomSheetHandlers } from '../../lib/sheet';
 import type { ModalCardBaseProps } from '../ModalCardBase/ModalCardBase';
 
 export type ModalCardCloseReason =
-  | 'click-overlay'
-  | 'click-close-button'
-  | 'escape-key'
-  | 'swipe-down';
+  'click-overlay' | 'click-close-button' | 'escape-key' | 'swipe-down';
 
 export interface ModalCardProps
   extends NavIdProps,

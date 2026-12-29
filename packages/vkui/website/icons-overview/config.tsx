@@ -3,19 +3,7 @@ import type { ComponentType, ReactNode } from 'react';
 type IconName = `Icon${number}${string}`;
 
 type IconSize =
-  | '12'
-  | '16'
-  | '20'
-  | '24'
-  | '28'
-  | '32'
-  | '36'
-  | '40'
-  | '44'
-  | '48'
-  | '56'
-  | '64'
-  | '96';
+  '12' | '16' | '20' | '24' | '28' | '32' | '36' | '40' | '44' | '48' | '56' | '64' | '96';
 
 export const ICON_SIZES: IconSize[] = [
   '12',

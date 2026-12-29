@@ -39,10 +39,7 @@ export type DrawtoCommand = DrawtoCommandAbsolute | DrawtoCommandRelative;
 export type SVGPath = DrawtoCommand[];
 
 export type DrawtoCommandSupport =
-  | ['M', CoordinatePair]
-  | ['L', CoordinatePair]
-  | ['C', CurvetoCoordinate]
-  | ['Z', []];
+  ['M', CoordinatePair] | ['L', CoordinatePair] | ['C', CurvetoCoordinate] | ['Z', []];
 
 /**
  * Поддерживаем только `M`, `L`, `C`, и `Z` команды для оптимизации размера кода
