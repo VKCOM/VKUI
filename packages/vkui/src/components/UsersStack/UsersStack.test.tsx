@@ -7,6 +7,20 @@ import { UsersStack, type UsersStackProps } from './UsersStack';
 describe('UsersStack', () => {
   baselineComponent(UsersStack);
 
+  it.each([
+    { count: undefined, expected: '+1' },
+    { count: 0, expected: '' },
+    { count: 99, expected: '+99' },
+    { count: 100, expected: '' },
+  ])('renders "$expected" for count=$count', ({ count, expected }) => {
+    const { container } = render(
+      <UsersStack count={count} photos={['first.png', 'second.png']} visibleCount={1} />,
+    );
+
+    expect(container.textContent).toBe(expected);
+    expect(container.querySelectorAll('image')).toHaveLength(1);
+  });
+
   it('should render wrapper', () => {
     const avatarsUrls = [
       getAvatarUrl('user_mm'),

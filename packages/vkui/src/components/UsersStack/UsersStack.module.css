@@ -1,34 +1,11 @@
 .host {
   display: flex;
+  gap: var(--vkui--spacing_size_l);
   align-items: center;
   color: var(--vkui--color_text_secondary);
-
-  --vkui_internal--UsersStack_item_size: 16px;
-}
-
-.sizeS {
-  --vkui_internal--UsersStack_item_size: 16px;
-}
-
-.sizeM {
-  --vkui_internal--UsersStack_item_size: 24px;
-}
-
-.sizeL {
-  --vkui_internal--UsersStack_item_size: 32px;
-}
-
-.avatarsPositionInlineEnd {
-  flex-direction: row-reverse;
-}
-
-.avatarsPositionBlockStart {
-  flex-direction: column;
-  justify-content: center;
 }
 
 .photos {
-  margin-trim: inline-start;
   display: flex;
 }
 
@@ -36,13 +13,14 @@
   fill: var(--vkui--color_image_placeholder_alpha);
 }
 
-.item {
-  min-inline-size: var(--vkui_internal--UsersStack_item_size);
-  block-size: var(--vkui_internal--UsersStack_item_size);
+.border {
+  stroke: var(--vkui--color_image_border_alpha);
+  stroke-width: 0.8px;
 }
 
-.photo {
-  max-inline-size: var(--vkui_internal--UsersStack_item_size);
+.item {
+  inline-size: 20px;
+  block-size: 20px;
 }
 
 .counter {
@@ -50,31 +28,29 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-inline: var(--vkui--spacing_size_xs);
-  color: var(--vkui--color_text_contrast_themed);
-  background: var(--vkui--color_icon_secondary);
-  border-radius: calc(var(--vkui_internal--UsersStack_item_size) / 2);
+  padding-inline: var(--vkui--spacing_size_2xs);
+  font-family: var(--vkui--font_family_base);
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 12px;
+  color: var(--vkui--color_text_primary);
+  white-space: nowrap;
+  background: var(--vkui--color_background_secondary);
+  border: 0.5px solid var(--vkui--color_image_border_alpha);
+  border-radius: 6px;
 }
 
 .photoWrapper {
   display: flex;
-  margin-inline-start: -2px;
+  flex: none;
+}
+
+.photoWrapper:not(:first-child) {
+  margin-inline-start: -8px;
 }
 
 .text {
   flex: 1;
   min-inline-size: 0;
-}
-
-.avatarsPositionBlockStart .text {
-  margin-block-start: 8px;
-  text-align: center;
-}
-
-.avatarsPositionInlineStart .text {
-  margin-inline-start: 8px;
-}
-
-.avatarsPositionInlineEnd .text {
-  margin-inline-end: 8px;
+  font-weight: var(--vkui--font_weight_accent2);
 }

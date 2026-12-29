@@ -196,9 +196,7 @@ CardWithComplexContent.args = {
           getAvatarUrl('user_arthurstam'),
           getAvatarUrl('user_xyz'),
         ]}
-        size="l"
         visibleCount={3}
-        avatarsPosition="block-start"
       >
         Алексей, Илья, Михаил
         <br />и ещё 3 человека
