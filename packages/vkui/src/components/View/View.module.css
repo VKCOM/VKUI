@@ -122,12 +122,23 @@
  * Panel transition
  */
 
-.panelNext ~ .panelPrev {
-  animation: animationViewPrevBack 0.3s var(--vkui--animation_easing_platform) forwards;
+/* Shared Axis X */
+.panelPrev,
+.panelNext {
+  --vkui_internal--view_offset: -30px;
 }
 
+.panelPrev {
+  animation: animationViewExit 0.3s var(--vkui--animation_easing_platform) forwards;
+}
+
+.panelNext {
+  animation: animationViewEnter 0.3s var(--vkui--animation_easing_platform);
+}
+
+.panelNext ~ .panelPrev,
 .panelPrev ~ .panelNext {
-  animation: animationViewNextForward 0.3s var(--vkui--animation_easing_platform);
+  --vkui_internal--view_offset: 30px;
 }
 
 .ios .panelPrev {
@@ -147,6 +158,11 @@
 }
 
 @media (--reduce-motion) {
+  .panelPrev,
+  .panelNext {
+    animation-name: none;
+  }
+
   .ios .panelPrev,
   .ios .panelNext {
     animation: none;
@@ -190,26 +206,34 @@
     opacity: 1;
   }
 }
-@keyframes animationViewPrevBack {
-  from {
+@keyframes animationViewExit {
+  0% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: none;
   }
 
-  to {
+  35% {
     opacity: 0;
-    transform: translate3d(100%, 0, 0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--vkui_internal--view_offset), 0, 0);
   }
 }
-@keyframes animationViewNextForward {
-  from {
+@keyframes animationViewEnter {
+  0% {
     opacity: 0;
-    transform: translate3d(100%, 0, 0);
+    transform: translate3d(var(--vkui_internal--view_offset), 0, 0);
   }
 
-  to {
+  35% {
+    opacity: 0;
+  }
+
+  100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: none;
   }
 }
 @keyframes animationIosNextForward {

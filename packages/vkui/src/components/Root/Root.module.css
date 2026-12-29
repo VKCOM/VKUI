@@ -46,6 +46,31 @@
   block-size: 100%;
 }
 
+/* Shared Axis Z */
+@media (prefers-reduced-motion: no-preference) {
+  .host:not(.ios) > .viewHideForward,
+  .host:not(.ios) > .viewHideBack {
+    animation: animationRootExit var(--vkui_internal--root_animation_duration)
+      var(--vkui--animation_easing_platform) forwards;
+  }
+
+  .host:not(.ios) > .viewShowForward,
+  .host:not(.ios) > .viewShowBack {
+    animation: animationRootEnter var(--vkui_internal--root_animation_duration)
+      var(--vkui--animation_easing_platform);
+  }
+
+  .host:not(.ios) > .viewHideForward,
+  .host:not(.ios) > .viewShowBack {
+    --vkui_internal--root_scale: 1.1;
+  }
+
+  .host:not(.ios) > .viewShowForward,
+  .host:not(.ios) > .viewHideBack {
+    --vkui_internal--root_scale: 0.8;
+  }
+}
+
 /**
  * iOS
  */
@@ -83,6 +108,36 @@
   }
 }
 
+@keyframes animationRootExit {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+
+  35% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(var(--vkui_internal--root_scale));
+  }
+}
+@keyframes animationRootEnter {
+  0% {
+    opacity: 0;
+    transform: scale(var(--vkui_internal--root_scale));
+  }
+
+  35% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
 @keyframes animationRootAnimationHideBack {
   from {
     opacity: 1;
