@@ -658,20 +658,20 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@biomejs/biome@npm:2.6.11, @biomejs/biome@npm:^2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/biome@npm:2.6.11"
+"@biomejs/biome@npm:2.6.12, @biomejs/biome@npm:^2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/biome@npm:2.6.12"
   dependencies:
-    "@biomejs/cli-android-arm64": "npm:2.6.11"
-    "@biomejs/cli-android-x64": "npm:2.6.11"
-    "@biomejs/cli-darwin-arm64": "npm:2.6.11"
-    "@biomejs/cli-darwin-x64": "npm:2.6.11"
-    "@biomejs/cli-linux-arm64": "npm:2.6.11"
-    "@biomejs/cli-linux-arm64-musl": "npm:2.6.11"
-    "@biomejs/cli-linux-x64": "npm:2.6.11"
-    "@biomejs/cli-linux-x64-musl": "npm:2.6.11"
-    "@biomejs/cli-win32-arm64": "npm:2.6.11"
-    "@biomejs/cli-win32-x64": "npm:2.6.11"
+    "@biomejs/cli-android-arm64": "npm:2.6.12"
+    "@biomejs/cli-android-x64": "npm:2.6.12"
+    "@biomejs/cli-darwin-arm64": "npm:2.6.12"
+    "@biomejs/cli-darwin-x64": "npm:2.6.12"
+    "@biomejs/cli-linux-arm64": "npm:2.6.12"
+    "@biomejs/cli-linux-arm64-musl": "npm:2.6.12"
+    "@biomejs/cli-linux-x64": "npm:2.6.12"
+    "@biomejs/cli-linux-x64-musl": "npm:2.6.12"
+    "@biomejs/cli-win32-arm64": "npm:2.6.12"
+    "@biomejs/cli-win32-x64": "npm:2.6.12"
   dependenciesMeta:
     "@biomejs/cli-android-arm64":
       optional: true
@@ -695,76 +695,76 @@ __metadata:
       optional: true
   bin:
     biome: bin/biome
-  checksum: 10/96d520c76dfb0c64a94f6c7924aee22d6a86186644fcef0eab88f165f39733161ab24dea027ce2b225211a897eb4a4e154670c03e611f0b29822fcbf8b05b142
+  checksum: 10/8de36a8cf807ba9c8196bf18bf1bfd51f49a69932a15d1ec3ae229be917ae5e81891c970aff86452d7520f87ade8f8fe9769b4656e932397471c701624ead10c
   languageName: node
   linkType: hard
 
-"@biomejs/cli-android-arm64@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-android-arm64@npm:2.6.11"
+"@biomejs/cli-android-arm64@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-android-arm64@npm:2.6.12"
   conditions: os=android & cpu=arm64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-android-x64@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-android-x64@npm:2.6.11"
+"@biomejs/cli-android-x64@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-android-x64@npm:2.6.12"
   conditions: os=android & cpu=x64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-darwin-arm64@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-darwin-arm64@npm:2.6.11"
+"@biomejs/cli-darwin-arm64@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-darwin-arm64@npm:2.6.12"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-darwin-x64@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-darwin-x64@npm:2.6.11"
+"@biomejs/cli-darwin-x64@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-darwin-x64@npm:2.6.12"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-linux-arm64-musl@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-linux-arm64-musl@npm:2.6.11"
+"@biomejs/cli-linux-arm64-musl@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-linux-arm64-musl@npm:2.6.12"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@biomejs/cli-linux-arm64@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-linux-arm64@npm:2.6.11"
+"@biomejs/cli-linux-arm64@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-linux-arm64@npm:2.6.12"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@biomejs/cli-linux-x64-musl@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-linux-x64-musl@npm:2.6.11"
+"@biomejs/cli-linux-x64-musl@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-linux-x64-musl@npm:2.6.12"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@biomejs/cli-linux-x64@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-linux-x64@npm:2.6.11"
+"@biomejs/cli-linux-x64@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-linux-x64@npm:2.6.12"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@biomejs/cli-win32-arm64@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-win32-arm64@npm:2.6.11"
+"@biomejs/cli-win32-arm64@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-win32-arm64@npm:2.6.12"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@biomejs/cli-win32-x64@npm:2.6.11":
-  version: 2.6.11
-  resolution: "@biomejs/cli-win32-x64@npm:2.6.11"
+"@biomejs/cli-win32-x64@npm:2.6.12":
+  version: 2.6.12
+  resolution: "@biomejs/cli-win32-x64@npm:2.6.12"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -5750,7 +5750,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@vkontakte/vkui-monorepo@workspace:."
   dependencies:
-    "@biomejs/biome": "npm:2.6.11"
+    "@biomejs/biome": "npm:2.6.12"
     "@csstools/postcss-global-data": "npm:4.0.0"
     "@eslint/compat": "npm:^2.1.1"
     "@joshwooding/vite-plugin-react-docgen-typescript": "npm:^0.7.0"
@@ -5864,7 +5864,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@vkontakte/vkui@workspace:packages/vkui"
   dependencies:
-    "@biomejs/biome": "npm:^2.6.11"
+    "@biomejs/biome": "npm:^2.6.12"
     "@storybook/icons": "npm:^2.2.0"
     "@storybook/react-vite": "npm:11.0.7"
     "@swc/helpers": "npm:^0.5.24"
