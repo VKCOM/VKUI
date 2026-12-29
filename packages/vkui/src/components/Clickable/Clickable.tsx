@@ -5,6 +5,7 @@ import { classNames, noop } from '@vkontakte/vkjs';
 import { useFocusVisible } from '../../hooks/useFocusVisible';
 import type { FocusVisibleModeProps } from '../../hooks/useFocusVisibleClassName';
 import { useFocusVisibleClassName } from '../../hooks/useFocusVisibleClassName';
+import { Keys, pressedKey, shouldTriggerClickOnEnterOrSpace } from '../../lib/accessibility';
 import { mergeCalls } from '../../lib/mergeCalls';
 import { clickByKeyboardHandler } from '../../lib/utils';
 import {
@@ -46,6 +47,34 @@ function nonClickableProps<T>({
   };
 }
 
+function useKeyboardEvents() {
+  const spacePressed = React.useRef(false);
+
+  return {
+    onKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+      if (pressedKey(event) !== Keys.SPACE) {
+        clickByKeyboardHandler(event);
+        return;
+      }
+
+      // Как у нативной кнопки, блокируем прокрутку сразу, а клик вызываем при отпускании.
+      if (shouldTriggerClickOnEnterOrSpace(event)) {
+        event.preventDefault();
+        spacePressed.current = true;
+      }
+    },
+    onKeyUp(event: React.KeyboardEvent<HTMLDivElement>) {
+      if (spacePressed.current && pressedKey(event) === Keys.SPACE) {
+        spacePressed.current = false;
+        clickByKeyboardHandler(event);
+      }
+    },
+    onBlur() {
+      spacePressed.current = false;
+    },
+  };
+}
+
 function useClickableProps<T>({
   baseClassName,
   focusVisibleMode = 'inside',
@@ -66,6 +95,7 @@ function useClickableProps<T>({
   onBlur,
   onFocus,
   onKeyDown,
+  onKeyUp,
   DefaultComponent,
   disabled,
   ...restProps
@@ -90,21 +120,18 @@ function useClickableProps<T>({
     unlockParentHover,
   });
 
-  const handlers = mergeCalls(
-    focusEvents,
-    stateEvents,
-    { onKeyDown: clickByKeyboardHandler },
-    {
-      onPointerEnter,
-      onPointerLeave,
-      onPointerDown,
-      onPointerCancel,
-      onPointerUp,
-      onBlur,
-      onFocus,
-      onKeyDown,
-    },
-  );
+  const keyboardEvents = useKeyboardEvents();
+  const handlers = mergeCalls(focusEvents, stateEvents, keyboardEvents, {
+    onPointerEnter,
+    onPointerLeave,
+    onPointerDown,
+    onPointerCancel,
+    onPointerUp,
+    onBlur,
+    onFocus,
+    onKeyDown,
+    onKeyUp,
+  });
 
   const lockStateContextValue = React.useMemo(
     () => ({
