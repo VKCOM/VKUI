@@ -120,6 +120,7 @@ export type SnackbarItem = Pick<SnackbarApi.OpenReturn, 'close' | 'update'> & {
   component: React.ComponentType<any>;
   additionalProps?: any | undefined;
   snackbarProps: SnackbarData;
+  resolveClose: VoidFunction;
 };
 
 export type CommonOnOpenPayload = Pick<SnackbarApi.OpenReturn, 'close' | 'update'> & {

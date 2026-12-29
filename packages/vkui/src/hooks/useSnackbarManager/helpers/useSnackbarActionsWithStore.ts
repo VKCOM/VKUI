@@ -85,9 +85,9 @@ export const useSnackbarActionsWithStore = ({
       const withOverflow =
         queueStrategyRef.current === 'shift' && placementSnackbars.length >= limitRef.current;
 
-      let resolvePromise: () => void;
+      let resolveClose!: VoidFunction;
       const promise = new Promise<void>((resolve) => {
-        resolvePromise = resolve;
+        resolveClose = resolve;
       });
 
       const id = item.id;
@@ -99,12 +99,13 @@ export const useSnackbarActionsWithStore = ({
       store.addSnackbar({
         ...item,
         id,
+        resolveClose,
         snackbarProps: {
           ...item.snackbarProps,
           id,
           placement: resolvedPlacement,
           onClosed: () => {
-            resolvePromise!();
+            resolveClose();
             item.snackbarProps?.onClosed?.();
           },
         },
