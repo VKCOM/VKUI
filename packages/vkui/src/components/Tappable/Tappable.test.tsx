@@ -155,6 +155,24 @@ describe(Tappable, () => {
     }),
   );
 
+  it.each([
+    { key: 'Enter', code: 'Enter' },
+    { key: ' ', code: 'Space' },
+  ])('a11y(button): $code clicks a nested Tappable only once', (event) => {
+    const handleClick = vi.fn();
+    const handleParentKeyDown = vi.fn();
+    render(
+      <Tappable onClick={noop} onKeyDown={handleParentKeyDown}>
+        <TappableTest onClick={handleClick}>Like</TappableTest>
+      </Tappable>,
+    );
+
+    fireEvent.keyDown(tappable(), event);
+
+    expect(handleClick).toHaveBeenCalledTimes(1);
+    expect(handleParentKeyDown).toHaveBeenCalledTimes(1);
+  });
+
   it(
     'a11y(link): custom link keyboard events',
     withFakeTimers(async () => {
