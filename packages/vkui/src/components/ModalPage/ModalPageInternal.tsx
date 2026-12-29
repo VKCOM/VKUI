@@ -8,7 +8,7 @@ import { useAdaptivityWithJSMediaQueries } from '../../hooks/useAdaptivityWithJS
 import { useExternRef } from '../../hooks/useExternRef';
 import { useVirtualKeyboardState } from '../../hooks/useVirtualKeyboardState';
 import { Keys, pressedKey } from '../../lib/accessibility';
-import { useCSSTransition, type UseCSSTransitionState } from '../../lib/animation';
+import type { UseCSSTransitionState } from '../../lib/animation';
 import { type SnapPoint, type SnapPointChange, useBottomSheet } from '../../lib/sheet';
 import type { CSSCustomProperties } from '../../types';
 import { useScrollLock } from '../AppRoot/ScrollContext';
@@ -19,7 +19,7 @@ import {
   ModalOverlay as ModalOverlayDefault,
   type ModalOverlayProps,
 } from '../ModalOverlay/ModalOverlay';
-import { useManagedModalPresence } from '../ModalRoot/ModalRootContext';
+import { useModalTransition } from '../ModalRoot/ModalRootContext';
 import { RootComponent } from '../RootComponent/RootComponent';
 import { ModalPageBase } from './ModalPageBase';
 import type { ModalPageProps } from './types';
@@ -85,7 +85,7 @@ export const ModalPageInternal = ({
 }: ModalPageInternalProps) => {
   const { hasCustomPanelHeaderAfter } = useConfigProvider();
   const rootRef = useExternRef(getRootRef, refProp);
-  const [transitionState, { ref, onTransitionEnd }] = useCSSTransition<HTMLDivElement>(open, {
+  const [transitionState, { ref, onTransitionEnd }] = useModalTransition(restProps.id, open, {
     enableAppear: !disableOpenAnimation,
     enableEnter: !disableOpenAnimation,
     enableExit: !disableCloseAnimation,
@@ -101,7 +101,6 @@ export const ModalPageInternal = ({
   });
   const opened = transitionState === 'appeared' || transitionState === 'entered';
   const hidden = transitionState === 'exited';
-  useManagedModalPresence(restProps.id, !hidden);
   const closable = !preventClose && opened;
 
   const { isDesktop } = useAdaptivityWithJSMediaQueries();

@@ -21,20 +21,16 @@ function ManagedModalView({
   modal: ManagedModal;
   store: ModalStore;
 }) {
-  const userOnClose = modalProps?.onClose;
-  const userOnClosed = modalProps?.onClosed;
   const onClose = React.useCallback(
     (reason: ModalPageCloseReason, event?: React.UIEvent<HTMLElement>) => {
-      close();
-      userOnClose?.(reason, event);
+      const modal = store.closeModal(id, resolveClose);
+      modal?.modalProps?.onClose?.(reason, event);
     },
-    [close, userOnClose],
+    [id, resolveClose, store],
   );
   const onClosed = React.useCallback(() => {
-    if (store.finishClosing(id, resolveClose)) {
-      userOnClosed?.();
-    }
-  }, [id, resolveClose, store, userOnClosed]);
+    store.finishClosing(id, resolveClose);
+  }, [id, resolveClose, store]);
   const managedProps = React.useMemo(
     () => ({ ...modalProps, id, onClose, onClosed }),
     [id, modalProps, onClose, onClosed],

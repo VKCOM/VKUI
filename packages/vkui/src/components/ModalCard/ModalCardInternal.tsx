@@ -8,7 +8,7 @@ import { useExternRef } from '../../hooks/useExternRef';
 import { usePlatform } from '../../hooks/usePlatform';
 import { useVirtualKeyboardState } from '../../hooks/useVirtualKeyboardState';
 import { Keys, pressedKey } from '../../lib/accessibility';
-import { useCSSTransition, type UseCSSTransitionState } from '../../lib/animation';
+import type { UseCSSTransitionState } from '../../lib/animation';
 import { useBottomSheet } from '../../lib/sheet';
 import { useScrollLock } from '../AppRoot/ScrollContext';
 import { FocusTrap } from '../FocusTrap/FocusTrap';
@@ -18,7 +18,7 @@ import {
   ModalOverlay as ModalOverlayDefault,
   type ModalOverlayProps,
 } from '../ModalOverlay/ModalOverlay';
-import { useManagedModalPresence } from '../ModalRoot/ModalRootContext';
+import { useModalTransition } from '../ModalRoot/ModalRootContext';
 import type { ModalCardProps } from './types';
 import styles from './ModalCard.module.css';
 
@@ -81,7 +81,7 @@ export const ModalCardInternal = ({
   ...restProps
 }: ModalCardInternalProps): ReactNode => {
   const platform = usePlatform();
-  const [transitionState, { ref, onTransitionEnd }] = useCSSTransition<HTMLDivElement>(open, {
+  const [transitionState, { ref, onTransitionEnd }] = useModalTransition(restProps.id, open, {
     enableAppear: !disableOpenAnimation,
     enableEnter: !disableOpenAnimation,
     enableExit: !disableCloseAnimation,
@@ -115,7 +115,6 @@ export const ModalCardInternal = ({
       },
     },
   );
-  useManagedModalPresence(restProps.id, !hidden);
   const handleRef = useExternRef<HTMLDivElement>(setSheetEl, ref, getRootRef, refProp);
   const style = keyboardOpened
     ? {

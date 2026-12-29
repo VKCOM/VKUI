@@ -21,13 +21,13 @@ export type ModalStore = {
   addModal: (modalData: PendingModal, saveHistory: boolean) => ManagedModal;
   markShown: (resolveClose: VoidFunction) => void;
   markDetached: (id: string, resolveClose: VoidFunction) => void;
-  finishClosing: (id: string, resolveClose: VoidFunction) => boolean;
+  finishClosing: (id: string, resolveClose: VoidFunction) => void;
   updateModalProps: (
     id: string,
     props: Omit<OpenModalPageProps | OpenModalCardProps, 'id'>,
     resolveClose?: VoidFunction,
   ) => void;
-  closeModal: (id: string, resolveClose?: VoidFunction) => void;
+  closeModal: (id: string, resolveClose?: VoidFunction) => ManagedModal | undefined;
   closeAll: () => void;
   setOverlayShowed: (value: boolean) => void;
 };
@@ -41,6 +41,7 @@ export const createModalStore = (): ModalStore => {
   const listeners = new Set<() => void>();
   const needCloseModals = new Set<string>();
   const shownModals = new WeakSet<VoidFunction>();
+  const deferredClosures = new WeakSet<VoidFunction>();
   const interruptedClosures: VoidFunction[] = [];
   let nextInstanceId = 0;
 
@@ -64,8 +65,16 @@ export const createModalStore = (): ModalStore => {
       );
       const remaining = new Set(modals.map(({ resolveClose }) => resolveClose));
 
-      for (const { id, resolveClose } of oldState.modals) {
+      for (const { id, resolveClose, modalProps } of oldState.modals) {
         if (!remaining.has(resolveClose)) {
+          // A removed wrapper can no longer be relied on to forward onClosed.
+          if (
+            (shownModals.has(resolveClose) || deferredClosures.has(resolveClose)) &&
+            modalProps?.onClosed
+          ) {
+            interruptedClosures.push(modalProps.onClosed);
+          }
+          deferredClosures.delete(resolveClose);
           needCloseModals.delete(id);
           shownModals.delete(resolveClose);
           resolveClose();
@@ -76,18 +85,15 @@ export const createModalStore = (): ModalStore => {
     });
   };
 
-  const matchesInstance = (id: string, resolveClose: VoidFunction) =>
-    state.modals.some((modal) => modal.id === id && modal.resolveClose === resolveClose);
+  const findInstance = (id: string, resolveClose?: VoidFunction) =>
+    state.modals.find(
+      (modal) => modal.id === id && (!resolveClose || modal.resolveClose === resolveClose),
+    );
 
-  const finishClosing = (id: string, resolveClose: VoidFunction) => {
-    shownModals.delete(resolveClose);
-    if (!matchesInstance(id, resolveClose)) {
-      return false;
-    }
-    if (needCloseModals.has(id)) {
+  const removeClosingModal = (id: string, resolveClose: VoidFunction) => {
+    if (needCloseModals.has(id) && findInstance(id, resolveClose)) {
       updateClosingState((oldState) => removeModalFromState(oldState, id));
     }
-    return true;
   };
 
   return {
@@ -106,12 +112,6 @@ export const createModalStore = (): ModalStore => {
         return existing;
       }
 
-      if (existing && shownModals.has(existing.resolveClose)) {
-        const onClosed = existing.modalProps?.onClosed;
-        if (onClosed) {
-          interruptedClosures.push(onClosed);
-        }
-      }
       const modal = { ...modalData, instanceId: nextInstanceId++ };
       updateClosingState((oldState) => {
         const nextState = existing ? removeModalFromState(oldState, existing.id) : oldState;
@@ -126,27 +126,41 @@ export const createModalStore = (): ModalStore => {
       return modal;
     },
     markShown: (resolveClose) => {
+      deferredClosures.delete(resolveClose);
       shownModals.add(resolveClose);
     },
     markDetached: (id, resolveClose) => {
-      shownModals.delete(resolveClose);
+      if (!shownModals.delete(resolveClose)) {
+        return;
+      }
+      deferredClosures.add(resolveClose);
       // The same modal can remount in this commit.
       queueMicrotask(() => {
-        if (!shownModals.has(resolveClose)) {
-          finishClosing(id, resolveClose);
+        if (deferredClosures.has(resolveClose)) {
+          removeClosingModal(id, resolveClose);
         }
       });
     },
-    finishClosing,
+    finishClosing: (id, resolveClose) => {
+      const modal = findInstance(id, resolveClose);
+      // A deferred callback from an earlier exit can arrive after the modal reopened.
+      if (!shownModals.has(resolveClose)) {
+        deferredClosures.delete(resolveClose);
+        removeClosingModal(id, resolveClose);
+      }
+      modal?.modalProps?.onClosed?.();
+    },
     updateModalProps: (id, props, resolveClose) => {
-      if (!resolveClose || matchesInstance(id, resolveClose)) {
+      if (!resolveClose || findInstance(id, resolveClose)) {
         setState((oldState) => updateModalPropsInState(oldState, id, props));
       }
     },
     closeModal: (id, resolveClose) => {
-      if (!resolveClose || matchesInstance(id, resolveClose)) {
+      const modal = findInstance(id, resolveClose);
+      if (modal) {
         updateClosingState((oldState) => setPrevActiveModal(oldState, id, needCloseModals));
       }
+      return modal;
     },
     closeAll: () => {
       updateClosingState((oldState) => closeAllModals(oldState, needCloseModals));

@@ -16,8 +16,7 @@ import type {
 import type { ModalStore } from './createModalStore';
 
 type OpenModalItem =
-  | Omit<CustomModalPageItem, 'close' | 'update'>
-  | Omit<CustomModalCardItem, 'close' | 'update'>;
+  Omit<CustomModalPageItem, 'close' | 'update'> | Omit<CustomModalCardItem, 'close' | 'update'>;
 
 const resolveProps = <
   T extends OpenModalCardProps | OpenModalPageProps,
@@ -58,12 +57,18 @@ export const useModalActions = ({ store, saveHistory }: UseModalActionsProps) =>
         resolveClose = resolve;
       });
 
-      const modal = store.addModal(
+      const {
+        close,
+        update,
+        closePromise: instanceClosePromise,
+      } = store.addModal(
         {
           ...item,
           closePromise,
           resolveClose,
-          close: () => store.closeModal(id, resolveClose),
+          close: () => {
+            store.closeModal(id, resolveClose);
+          },
           update: (props: Omit<OpenModalPageProps | OpenModalCardProps, 'id'>) =>
             store.updateModalProps(id, props, resolveClose),
         },
@@ -72,11 +77,11 @@ export const useModalActions = ({ store, saveHistory }: UseModalActionsProps) =>
 
       return {
         id,
-        close: modal.close,
+        close,
         onClose: <R>(resolve?: () => R) => {
-          return modal.closePromise.then(resolve);
+          return instanceClosePromise.then(resolve);
         },
-        update: modal.update,
+        update,
       } as any;
     },
     [store],
