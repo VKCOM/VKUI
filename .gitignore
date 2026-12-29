@@ -37,6 +37,7 @@ all-blob-reports/
 # Caches
 .cache
 tmp/
+packages/vkui/.storybook/storybook.lock
 
 # SWC
 .swc
