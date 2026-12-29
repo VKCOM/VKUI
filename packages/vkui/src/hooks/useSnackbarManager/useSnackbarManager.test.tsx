@@ -192,13 +192,47 @@ describe('useSnackbarManager', () => {
         closePromiseResolved = true;
       });
 
-      React.act(() => snackbarApi!.close());
+      await act(async () => snackbarApi!.close());
+      expect(closePromiseResolved).toBe(false);
 
       await waitCSSKeyframesAnimation(screen.getByRole('alert'), {
         runOnlyPendingTimers: true,
       });
       expect(closePromiseResolved).toBeTruthy();
     }),
+  );
+
+  it.each(['close', 'closeAll'] as const)(
+    'settles onClose for a queued snackbar removed by %s',
+    async (method) => {
+      render(<TestComponent apiRef={apiRef} limit={1} queueStrategy="queue" />);
+      const visibleSettled = vi.fn();
+      act(() => {
+        void apiRef.current!.open({ children: 'Visible snackbar' }).onClose(visibleSettled);
+      });
+
+      const onClosed = vi.fn();
+      let queued!: SnackbarApi.OpenReturn;
+      act(() => {
+        queued = apiRef.current!.open({ children: 'Queued snackbar', onClosed });
+      });
+      expect(screen.queryByText('Queued snackbar')).not.toBeInTheDocument();
+
+      const settled = vi.fn();
+      void queued.onClose(settled);
+      await act(async () => {
+        if (method === 'close') {
+          queued.close();
+        } else {
+          apiRef.current!.closeAll();
+        }
+      });
+
+      expect(settled).toHaveBeenCalledTimes(1);
+      expect(visibleSettled).not.toHaveBeenCalled();
+      expect(onClosed).not.toHaveBeenCalled();
+      expect(screen.queryByText('Queued snackbar')).not.toBeInTheDocument();
+    },
   );
 
   it('check limit with queueStrategy="queue"', async () => {
