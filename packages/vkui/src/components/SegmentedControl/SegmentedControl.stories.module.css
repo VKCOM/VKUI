@@ -1,0 +1,51 @@
+.scrollContainer {
+  inline-size: 100%;
+  overflow: auto;
+}
+
+.frame {
+  --documentation-frame-padding: 40px;
+  --documentation-label-height: 34px;
+
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- Figma annotation color. */
+  --documentation-label-color: rgb(102, 79, 221);
+
+  position: relative;
+  display: grid;
+  grid-auto-columns: 415px;
+  grid-auto-flow: column;
+  inline-size: max-content;
+  padding: var(--documentation-frame-padding);
+  background-color: var(--vkui--color_background);
+  border-radius: 32px;
+}
+
+.frame::after {
+  position: absolute;
+  inset-block: calc(var(--documentation-frame-padding) + var(--documentation-label-height))
+    var(--documentation-frame-padding);
+  inset-inline: var(--documentation-frame-padding);
+  pointer-events: none;
+  content: '';
+  border: 1px dashed var(--documentation-label-color);
+  border-start-start-radius: 5px;
+  border-start-end-radius: 5px;
+}
+
+.label {
+  box-sizing: border-box;
+  block-size: var(--documentation-label-height);
+  padding-block-start: 4px;
+  font-size: 13px;
+  font-weight: var(--vkui--font_weight_base2);
+  line-height: 18px;
+  color: var(--documentation-label-color);
+  text-align: center;
+}
+
+.example {
+  display: grid;
+  align-items: center;
+  min-block-size: 170px;
+  padding-inline: 20px;
+}

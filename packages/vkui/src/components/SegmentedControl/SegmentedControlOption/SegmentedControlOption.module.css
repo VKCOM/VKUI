@@ -5,21 +5,48 @@
   flex: 1;
   align-items: center;
   justify-content: center;
-  block-size: 100%;
-  color: var(--vkui--color_text_primary);
+  min-inline-size: 0;
+  padding-inline: 10px;
+  color: var(--vkui--color_text_secondary);
   appearance: none;
   cursor: pointer;
   user-select: none;
   background: transparent;
   border: 0;
   border-radius: inherit;
-  transition: color 100ms ease-out;
+}
+
+.selected {
+  color: var(--vkui--color_text_primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .host {
+    transition: color 0s 80ms;
+  }
+
+  .selected {
+    transition-delay: 250ms;
+  }
 }
 
 .hover {
   opacity: 0.5;
 }
 
+.content {
+  display: flex;
+  column-gap: 6px;
+  align-items: center;
+  min-inline-size: 0;
+}
+
 .before {
-  margin-inline-end: 6px;
+  flex: none;
+}
+
+.label {
+  min-inline-size: 0;
+  text-align: center;
+  overflow-wrap: break-word;
 }
