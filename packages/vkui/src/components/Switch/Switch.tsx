@@ -2,12 +2,10 @@
 
 import * as React from 'react';
 import { classNames } from '@vkontakte/vkjs';
-import { useAdaptivity } from '../../hooks/useAdaptivity';
 import { useConfigDirection } from '../../hooks/useConfigDirection';
 import { useFocusVisible } from '../../hooks/useFocusVisible';
 import { useFocusVisibleClassName } from '../../hooks/useFocusVisibleClassName';
 import { useMergeProps } from '../../hooks/useMergeProps';
-import { usePlatform } from '../../hooks/usePlatform';
 import { callMultiple } from '../../lib/callMultiple';
 import { warnOnce } from '../../lib/warnOnce';
 import { withLabelClickWrapper } from '../../lib/withLabelClickWrapper';
@@ -17,11 +15,6 @@ import { VisuallyHidden, type VisuallyHiddenProps } from '../VisuallyHidden/Visu
 import styles from './Switch.module.css';
 
 const warn = warnOnce('Switch');
-
-const densityClassNames = {
-  none: styles.densityNone,
-  compact: styles.densityCompact,
-};
 
 export interface SwitchProps
   extends Pick<
@@ -124,10 +117,7 @@ export const Switch = ({
     slotProps?.input,
   );
 
-  const direction = useConfigDirection();
-  const isRtl = direction === 'rtl';
-  const platform = usePlatform();
-  const { density = 'none' } = useAdaptivity();
+  const isRtl = useConfigDirection() === 'rtl';
   const {
     focusVisible,
     onBlur: onFocusVisibleBlur,
@@ -176,8 +166,6 @@ export const Switch = ({
       Component="label"
       baseClassName={classNames(
         styles.host,
-        density !== 'regular' && densityClassNames[density],
-        platform === 'ios' ? styles.ios : styles.default,
         inputRest.disabled && styles.disabled,
         isRtl && styles.rtl,
         focusVisibleClassNames,
@@ -186,15 +174,11 @@ export const Switch = ({
       {...rootRest}
     >
       <VisuallyHidden className={classNames(inputClassName, styles.inputNative)} {...inputProps} />
-      <span aria-hidden className={styles.inputFake}>
-        <span className={styles.track} />
-        <span
-          aria-hidden
-          className={classNames(
-            styles.handle,
-            platform !== 'ios' && !inputRest.disabled && styles.handleWithRipple,
-          )}
-        />
+      <span aria-hidden className={styles.track}>
+        <span className={styles.content}>
+          <span className={styles.surface} />
+          <span className={styles.handle} />
+        </span>
       </span>
     </RootComponent>
   );
