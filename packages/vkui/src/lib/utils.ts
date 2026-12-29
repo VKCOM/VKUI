@@ -138,7 +138,11 @@ export function getFetchPriorityProp(value: React.ImgHTMLAttributes<HTMLElement>
  * - role="button" (активация по Space и Enter)
  */
 export function clickByKeyboardHandler(event: React.KeyboardEvent<HTMLDivElement>): void {
-  if (!isHTMLElement(event.target) || !shouldTriggerClickOnEnterOrSpace(event)) {
+  if (
+    event.target !== event.currentTarget ||
+    !isHTMLElement(event.target) ||
+    !shouldTriggerClickOnEnterOrSpace(event)
+  ) {
     return;
   }
 
