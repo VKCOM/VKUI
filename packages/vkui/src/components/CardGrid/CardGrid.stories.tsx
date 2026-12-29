@@ -30,7 +30,7 @@ export const Playground: Story = ({ count, ...args }: StoryCardGridProps) => (
     {Array(count)
       .fill(null)
       .map((_, index) => (
-        <Card key={index}>
+        <Card Component="li" key={index}>
           <div
             style={{
               height: 96,
@@ -57,7 +57,7 @@ export const InsideGroup: Story = ({ count, ...args }: StoryCardGridProps) => (
       {Array(count)
         .fill(null)
         .map((_, index) => (
-          <Card key={index}>
+          <Card Component="li" key={index}>
             <div
               style={{
                 height: 96,

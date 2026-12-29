@@ -27,8 +27,3 @@ export const Playground: StoryFn<CardProps> = (props: CardProps) => (
     </div>
   </Card>
 );
-
-Playground.args = {
-  // переопределяем дефолтный `li` так как в примере нету `ul`.
-  Component: 'div',
-};

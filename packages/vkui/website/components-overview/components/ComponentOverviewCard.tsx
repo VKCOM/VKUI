@@ -94,7 +94,6 @@ export const ComponentOverviewCard: React.FC<ComponentOverviewCardProps> = ({
       Component="a"
       // @ts-expect-error: TS2322 в CardProps нет href свойства
       href={componentUrl}
-      mode="shadow"
       className={classNames(styles.card, direction === 'rtl' && styles.rtl)}
       style={style}
       aria-label={`${componentName} превью компонента`}

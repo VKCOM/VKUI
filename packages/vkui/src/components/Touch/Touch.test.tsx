@@ -475,24 +475,24 @@ describe('Touch', () => {
             <PanelHeader>CardScroll</PanelHeader>
             <Group description="Внутри Group">
               <CardScroll size="s">
-                <Card>
+                <Card Component="li">
                   <div style={{ paddingBottom: '66%' }} />
                 </Card>
-                <Card data-testid="card">
+                <Card Component="li" data-testid="card">
                   <div style={{ paddingBottom: '66%' }}>
                     <Button data-testid="button" href="#" />
                   </div>
                 </Card>
-                <Card>
+                <Card Component="li">
                   <div style={{ paddingBottom: '66%' }} />
                 </Card>
-                <Card>
+                <Card Component="li">
                   <div style={{ paddingBottom: '66%' }} />
                 </Card>
-                <Card>
+                <Card Component="li">
                   <div style={{ paddingBottom: '66%' }} />
                 </Card>
-                <Card>
+                <Card Component="li">
                   <div style={{ paddingBottom: '66%' }} />
                 </Card>
               </CardScroll>

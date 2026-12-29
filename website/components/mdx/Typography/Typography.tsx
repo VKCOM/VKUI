@@ -101,7 +101,7 @@ function TypographyCard({
   density: DensityTypeValue;
 }) {
   return (
-    <Card className={styles.card} mode="shadow">
+    <Card className={styles.card}>
       <HeadingLink Tag="h3" noMargin id={toKebabCase(title)}>
         {title}
       </HeadingLink>

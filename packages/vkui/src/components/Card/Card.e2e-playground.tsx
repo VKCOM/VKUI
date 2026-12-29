@@ -12,7 +12,7 @@ export const CardPlayground = (props: ComponentPlaygroundProps): React.ReactNode
       {...props}
       propSets={[
         {
-          mode: ['tint', 'shadow', 'outline', 'outline-tint', 'plain'],
+          borderRadius: [undefined, '2xs', 'xs', 's', 'm', 'l', 'xl', '2xl', '3xl'],
         },
       ]}
     >

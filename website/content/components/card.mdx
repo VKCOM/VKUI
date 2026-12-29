@@ -1,5 +1,5 @@
 ---
-description: Карточка для визуального выделения содержимого.
+description: Компонент для создания визуально выделенных контейнеров с содержимым.
 tags: card
 ---
 
@@ -7,19 +7,17 @@ tags: card
 
 # Card [tag:component]
 
-Карточка для визуального выделения содержимого. По умолчанию использует тег `<li>` и поддерживает разные варианты оформления.
+Карточка для визуального выделения содержимого.
 
-Связанные компоненты:
-
-- [CardGrid](/components/card-grid)
-- [CardScroll](/components/card-scroll)
+- [CardGrid](/components/card-grid) размещает карточки в сетке.
+- [CardScroll](/components/card-scroll) размещает карточки в горизонтальном списке с прокруткой.
 
 </Overview>
 
-{/* @example-description: Базовая карточка с текстом и системными отступами. */}
+{/* @example-description: Базовая карточка с текстовым содержимым. */}
 <Playground>
   ```jsx
-  <Card Component="div">
+  <Card>
     <Box padding="system">
       <Text>Содержимое карточки</Text>
     </Box>
@@ -31,50 +29,42 @@ tags: card
 
 ### Семантическая разметка
 
-Для одиночной карточки вне списка задайте подходящий тег через `Component`.
+По умолчанию карточка использует тег `<div>`. Для элемента списка укажите `Component="li"`.
 
 ```jsx
 // Карточка в списке
-<Card>
-  <Text>Элемент списка</Text>
-</Card>
+<ul>
+  <Card Component="li">
+    <Text>Элемент списка</Text>
+  </Card>
+</ul>
 
 // Одиночная карточка
-<Card Component="div">
+<Card>
   <Text>Отдельная карточка</Text>
 </Card>
 ```
 
-## Режимы отображения
+## Скругление углов
 
-Задаётся свойством `mode`.
+Свойство `borderRadius` принимает размеры от `2xs` до `3xl`. По умолчанию используется `xl`.
 
-{/* @example-description: Демонстрация всех вариантов `mode` для визуального оформления карточки. */}
+{/* @example-description: Карточки со скруглением углов `2xs`, `xl` и `3xl`. */}
 <Playground>
   ```jsx
-  <Card Component="div" mode="tint">
+  <Card borderRadius="2xs">
     <Box padding="system">
-      <Text>mode="tint"</Text>
+      <Text>2xs</Text>
     </Box>
   </Card>
-  <Card Component="div" mode="shadow">
+  <Card borderRadius="xl">
     <Box padding="system">
-      <Text>mode="shadow"</Text>
+      <Text>xl</Text>
     </Box>
   </Card>
-  <Card Component="div" mode="outline">
+  <Card borderRadius="3xl">
     <Box padding="system">
-      <Text>mode="outline"</Text>
-    </Box>
-  </Card>
-  <Card Component="div" mode="outline-tint">
-    <Box padding="system">
-      <Text>mode="outline-tint"</Text>
-    </Box>
-  </Card>
-  <Card Component="div" mode="plain">
-    <Box padding="system">
-      <Text>mode="plain"</Text>
+      <Text>3xl</Text>
     </Box>
   </Card>
   ```
