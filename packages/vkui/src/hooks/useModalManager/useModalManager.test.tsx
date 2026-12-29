@@ -7,6 +7,7 @@ import { ModalCard } from '../../components/ModalCard/ModalCard';
 import { ModalPage } from '../../components/ModalPage/ModalPage';
 import { waitCSSTransitionEndConditionally } from '../../components/ModalRoot/ModalRoot.test';
 import { useIsomorphicLayoutEffect } from '../../lib/useIsomorphicLayoutEffect';
+import { withFakeTimers } from '../../testing/utils';
 import type {
   CustomModalProps,
   ModalManagerApi,
@@ -18,13 +19,9 @@ import { useModalManager } from './useModalManager';
 
 const Fixture = ({
   setApi,
-  saveHistory = true,
-  disableCloseAnimation,
-}: { setApi: (api: ModalManagerApi) => void } & Pick<
-  UseModalManagerProps,
-  'saveHistory' | 'disableCloseAnimation'
->) => {
-  const [api, contextHolder] = useModalManager({ saveHistory, disableCloseAnimation });
+  ...managerProps
+}: { setApi: (api: ModalManagerApi) => void } & UseModalManagerProps) => {
+  const [api, contextHolder] = useModalManager(managerProps);
   useIsomorphicLayoutEffect(() => {
     setApi(api);
   }, [api, setApi]);
@@ -43,6 +40,333 @@ describe('useModalManager', () => {
   beforeEach(() => {
     api = null;
   });
+
+  const openCard = (id: string, testId = id) =>
+    getApi().openModalCard({ id, 'data-testid': testId });
+
+  it('settles and releases a modal replaced before it renders with history disabled', async () => {
+    render(
+      <Fixture setApi={setApi} saveHistory={false} disableOpenAnimation disableCloseAnimation />,
+    );
+    const firstClosed = vi.fn();
+    let second!: ReturnType<typeof openCard>;
+
+    await act(async () => {
+      void openCard('first').onClose(firstClosed);
+      second = openCard('second');
+    });
+    expect(screen.queryByTestId('first')).not.toBeInTheDocument();
+    expect(screen.getByTestId('second')).toBeInTheDocument();
+    expect(firstClosed).toHaveBeenCalledTimes(1);
+
+    await act(async () => second.close());
+    expect(screen.queryByTestId('first')).not.toBeInTheDocument();
+
+    await act(async () => {
+      openCard('first', 'reopened');
+    });
+    expect(screen.getByTestId('reopened')).toBeInTheDocument();
+  });
+
+  it.each(['same update', 'exit callback'])(
+    'releases a history entry closed in the %s',
+    async (when) => {
+      render(<Fixture setApi={setApi} disableOpenAnimation disableCloseAnimation />);
+      const firstClosed = vi.fn();
+      let first!: ReturnType<typeof openCard>;
+      let second!: ReturnType<typeof openCard>;
+
+      await act(async () => {
+        first = openCard('first');
+        void first.onClose(firstClosed);
+      });
+      await act(async () => {
+        second = getApi().openModalCard({
+          id: 'second',
+          onClosed: when === 'exit callback' ? () => first.close() : undefined,
+        });
+      });
+      expect(screen.queryByTestId('first')).not.toBeInTheDocument();
+      expect(firstClosed).not.toHaveBeenCalled();
+
+      await act(async () => {
+        second.close();
+        if (when === 'same update') {
+          first.close();
+        }
+      });
+      expect(screen.queryByTestId('first')).not.toBeInTheDocument();
+      expect(firstClosed).toHaveBeenCalledTimes(1);
+
+      await act(async () => {
+        openCard('first', 'reopened');
+      });
+      expect(screen.getByTestId('reopened')).toBeInTheDocument();
+    },
+  );
+
+  it('settles the discarded modal when closeAll is followed by reopening the same id', async () => {
+    render(<Fixture setApi={setApi} disableOpenAnimation disableCloseAnimation />);
+    const firstClosed = vi.fn();
+    const reopenedClosed = vi.fn();
+    let first!: ReturnType<typeof openCard>;
+
+    await act(async () => {
+      first = openCard('first');
+      void first.onClose(firstClosed);
+    });
+    await act(async () => {
+      first.close();
+      getApi().closeAll();
+      void openCard('first', 'reopened').onClose(reopenedClosed);
+      first.close();
+      first.update({ 'data-testid': 'stale-update' });
+    });
+    expect(screen.getByTestId('reopened')).toBeInTheDocument();
+    expect(firstClosed).toHaveBeenCalledTimes(1);
+    expect(reopenedClosed).not.toHaveBeenCalled();
+  });
+
+  it(
+    'waits for the visible modal when closeAll also closes a modal that has not rendered',
+    withFakeTimers(async () => {
+      render(<Fixture setApi={setApi} disableOpenAnimation />);
+      const visibleClosed = vi.fn();
+      const unshownClosed = vi.fn();
+      await act(async () => {
+        void openCard('visible').onClose(visibleClosed);
+      });
+
+      await act(async () => {
+        void openCard('unshown').onClose(unshownClosed);
+        getApi().closeAll();
+      });
+      expect(screen.queryByTestId('unshown')).not.toBeInTheDocument();
+      expect(unshownClosed).toHaveBeenCalledTimes(1);
+      expect(visibleClosed).not.toHaveBeenCalled();
+
+      await waitCSSTransitionEndConditionally(screen.getByTestId('visible'), 'ModalCard');
+      expect(visibleClosed).toHaveBeenCalledTimes(1);
+    }),
+  );
+
+  it('shares the close promise when opening an existing modal with the same id', async () => {
+    render(<Fixture setApi={setApi} disableOpenAnimation disableCloseAnimation />);
+    const firstClosed = vi.fn();
+    const duplicateClosed = vi.fn();
+    await act(async () => {
+      void openCard('first').onClose(firstClosed);
+      void openCard('first', 'duplicate').onClose(duplicateClosed);
+    });
+    expect(screen.getByTestId('first')).toBeInTheDocument();
+    expect(screen.queryByTestId('duplicate')).not.toBeInTheDocument();
+
+    await act(async () => getApi().close('first'));
+    expect(firstClosed).toHaveBeenCalledTimes(1);
+    expect(duplicateClosed).toHaveBeenCalledTimes(1);
+  });
+
+  it(
+    'waits for a custom modal with its own root ref to finish closing',
+    withFakeTimers(async () => {
+      render(<Fixture setApi={setApi} disableOpenAnimation />);
+      const rootRef = vi.fn();
+      const onClosed = vi.fn();
+      const settled = vi.fn();
+      const observeOnClosed = vi.fn();
+      let modal!: ReturnType<typeof openCard>;
+      await act(async () => {
+        modal = getApi().openCustomModalCard({
+          id: 'custom',
+          component: function CustomCard({ modalProps }) {
+            const { onClosed: customOnClosed } = modalProps;
+            useIsomorphicLayoutEffect(() => {
+              observeOnClosed(customOnClosed);
+            }, [customOnClosed]);
+            return <ModalCard {...modalProps} data-testid="custom" getRootRef={rootRef} />;
+          },
+          baseProps: { onClosed },
+        });
+        void modal.onClose(settled);
+      });
+      expect(rootRef).toHaveBeenCalledWith(screen.getByTestId('custom'));
+      await act(async () => modal.update({ title: 'Updated' }));
+      expect(screen.getByText('Updated')).toBeInTheDocument();
+      expect(observeOnClosed).toHaveBeenCalledTimes(1);
+
+      await act(async () => modal.close());
+      expect(settled).not.toHaveBeenCalled();
+      expect(onClosed).not.toHaveBeenCalled();
+      await waitCSSTransitionEndConditionally(screen.getByTestId('custom'), 'ModalCard');
+      expect(settled).toHaveBeenCalledTimes(1);
+      expect(onClosed).toHaveBeenCalledTimes(1);
+    }),
+  );
+
+  it('releases a custom modal that mounted hidden with keepMounted', async () => {
+    render(<Fixture setApi={setApi} disableOpenAnimation disableCloseAnimation />);
+    const settled = vi.fn();
+    let modal!: ReturnType<typeof openCard>;
+    await act(async () => {
+      modal = getApi().openCustomModalCard({
+        id: 'custom',
+        component: ({ modalProps }) => (
+          <ModalCard {...modalProps} keepMounted data-testid="hidden-custom" />
+        ),
+      });
+      void modal.onClose(settled);
+      openCard('visible');
+    });
+    expect(screen.getByTestId('hidden-custom')).toBeInTheDocument();
+
+    await act(async () => modal.close());
+    expect(screen.queryByTestId('hidden-custom')).not.toBeInTheDocument();
+    expect(settled).toHaveBeenCalledTimes(1);
+  });
+
+  const openCustomCardWithSavedCallbacks = (baseProps: OpenModalCardProps) => {
+    let saved!: OpenModalCardProps;
+    act(() => {
+      getApi().openCustomModalCard({
+        id: 'a',
+        baseProps,
+        component: function CustomCard({ modalProps }) {
+          useIsomorphicLayoutEffect(() => {
+            saved ??= modalProps;
+          }, [modalProps]);
+          return <ModalCard {...modalProps} onClosed={() => saved.onClosed?.()} />;
+        },
+      });
+    });
+    return saved;
+  };
+
+  it('ignores a deferred close request after replacing the modal with the same id', () => {
+    render(<Fixture setApi={setApi} disableOpenAnimation disableCloseAnimation />);
+    const onClose = vi.fn(() => getApi().close('a'));
+    const saved = openCustomCardWithSavedCallbacks({ onClose });
+    act(() => {
+      getApi().close('a');
+      openCard('a');
+    });
+
+    act(() => saved.onClose?.('escape-key'));
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByTestId('a')).toBeInTheDocument();
+  });
+
+  it('uses the latest callbacks when a custom modal defers a close request', () => {
+    render(<Fixture setApi={setApi} disableOpenAnimation disableCloseAnimation />);
+    const original = vi.fn();
+    const onClose = vi.fn();
+    const onClosed = vi.fn();
+    const saved = openCustomCardWithSavedCallbacks({ onClose: original, onClosed: original });
+    act(() => getApi().update('a', 'card', { onClose, onClosed }));
+
+    act(() => saved.onClose?.('escape-key'));
+    expect(original).not.toHaveBeenCalled();
+    expect(onClose).toHaveBeenCalledWith('escape-key', undefined);
+    expect(onClosed).toHaveBeenCalledOnce();
+    expect(getApi().getState().activeModal).toBeNull();
+  });
+
+  it.each(['active', 'hidden', 'both'])(
+    'forwards deferred onClosed once after closing %s custom cards',
+    withFakeTimers(async (mode) => {
+      render(<Fixture setApi={setApi} disableOpenAnimation />);
+      const callbacks: VoidFunction[] = [];
+      const onClosed = vi.fn();
+      const settled = vi.fn();
+      const open = (id: string) => {
+        act(() => {
+          const card = getApi().openCustomModalCard({
+            id,
+            baseProps: { onClosed: () => onClosed(id) },
+            component: ({ modalProps }) => (
+              <ModalCard
+                {...modalProps}
+                onClosed={() => {
+                  callbacks.push(() => modalProps.onClosed?.());
+                }}
+              />
+            ),
+          });
+          void card.onClose(settled);
+        });
+      };
+
+      open('a');
+      if (mode === 'both') {
+        open('b');
+      } else if (mode === 'hidden') {
+        act(() => {
+          openCard('b');
+        });
+        await act(async () => {
+          vi.runOnlyPendingTimers();
+        });
+      }
+      act(() => getApi().closeAll());
+      await act(async () => {
+        vi.runOnlyPendingTimers();
+      });
+      const count = mode === 'both' ? 2 : 1;
+      expect(callbacks).toHaveLength(count);
+      expect(settled).toHaveBeenCalledTimes(count);
+      // The wrapper may cancel deferred work on unmount. A late call must not notify twice.
+      expect(onClosed).toHaveBeenCalledTimes(count);
+      act(() => callbacks.forEach((callback) => callback()));
+      expect(onClosed).toHaveBeenCalledTimes(count);
+      expect(onClosed).toHaveBeenCalledWith('a');
+      if (mode === 'both') {
+        expect(onClosed).toHaveBeenCalledWith('b');
+      }
+    }),
+  );
+
+  it(
+    'keeps the restored card visible until its own transition ends after a deferred onClosed',
+    withFakeTimers(async () => {
+      render(<Fixture setApi={setApi} disableOpenAnimation />);
+      const onClosed = vi.fn();
+      const settled = vi.fn();
+      let forwardClosed!: VoidFunction;
+      act(() => {
+        const card = getApi().openCustomModalCard({
+          id: 'a',
+          baseProps: { onClosed, 'data-testid': 'a' },
+          component: ({ modalProps }) => (
+            <ModalCard
+              {...modalProps}
+              onClosed={() => {
+                forwardClosed = () => modalProps.onClosed?.();
+              }}
+            />
+          ),
+        });
+        void card.onClose(settled);
+      });
+      act(() => {
+        openCard('b');
+      });
+      await act(async () => {
+        vi.runOnlyPendingTimers();
+      });
+      act(() => getApi().close('b'));
+      act(() => forwardClosed());
+      expect(onClosed).toHaveBeenCalledOnce();
+      act(() => getApi().update('a', 'card', { title: 'Restored' }));
+      await act(async () => getApi().close('a'));
+      expect(settled).not.toHaveBeenCalled();
+      await act(async () => {
+        vi.runOnlyPendingTimers();
+      });
+      act(() => forwardClosed());
+      expect(onClosed).toHaveBeenCalledTimes(2);
+      expect(settled).toHaveBeenCalledOnce();
+    }),
+  );
+
   it('uses updated onClose when a user closes the modal', async () => {
     render(
       <ConfigProvider platform="vkcom">
@@ -155,6 +479,21 @@ describe('useModalManager', () => {
     });
     expect(onClosed).toHaveBeenCalledOnce();
     expect(manager.getState()).toEqual({ activeModal: 'a', history: ['b', 'a'] });
+  });
+  it('reopens a modal from history after disabling history', () => {
+    render(<Fixture setApi={setApi} saveHistory />);
+    const manager = getApi();
+    act(() => {
+      openCard('a');
+      openCard('b');
+    });
+    expect(manager.getState()).toEqual({ activeModal: 'b', history: ['a', 'b'] });
+
+    act(() => manager.setSaveHistory(false));
+    act(() => {
+      openCard('a');
+    });
+    expect(manager.getState()).toEqual({ activeModal: 'a', history: ['a'] });
   });
   it('replaces the active modal with the same id when history is disabled', () => {
     render(<Fixture setApi={setApi} saveHistory={false} />);
@@ -440,36 +779,43 @@ describe('useModalManager', () => {
     expect(screen.getByText('Updated title')).toBeInTheDocument();
   });
 
-  it('check working with return data', async () => {
-    render(<Fixture setApi={setApi} />);
-    let cardApi: ReturnType<ModalManagerApi['openModalCard']>;
-    act(() => {
-      cardApi = getApi().openModalCard({
-        'title': 'Title',
-        'data-testid': 'modal-card',
+  it(
+    'check working with return data',
+    withFakeTimers(async () => {
+      render(<Fixture setApi={setApi} />);
+      let cardApi: ReturnType<ModalManagerApi['openModalCard']>;
+      act(() => {
+        cardApi = getApi().openModalCard({
+          'title': 'Title',
+          'data-testid': 'modal-card',
+        });
       });
-    });
-    expect(cardApi!.id).toBeTruthy();
-    expect(getApi().getState()).toEqual({ activeModal: cardApi!.id, history: [cardApi!.id] });
-    expect(screen.getByText('Title')).toBeInTheDocument();
+      expect(cardApi!.id).toBeTruthy();
+      expect(getApi().getState()).toEqual({ activeModal: cardApi!.id, history: [cardApi!.id] });
+      expect(screen.getByText('Title')).toBeInTheDocument();
 
-    act(() =>
-      cardApi.update({
-        title: 'Updated title',
-      }),
-    );
-    expect(screen.getByText('Updated title')).toBeInTheDocument();
+      act(() =>
+        cardApi.update({
+          title: 'Updated title',
+        }),
+      );
+      expect(screen.getByText('Updated title')).toBeInTheDocument();
 
-    let closePromiseResolved = false;
-    void cardApi!.onClose().then(() => {
-      closePromiseResolved = true;
-    });
+      let closePromiseResolved = false;
+      void cardApi!.onClose().then(() => {
+        closePromiseResolved = true;
+      });
 
-    act(() => cardApi.close());
+      await act(async () => {
+        cardApi.close();
+        cardApi.close();
+      });
+      expect(closePromiseResolved).toBe(false);
 
-    await waitCSSTransitionEndConditionally(screen.getByTestId('modal-card'), 'ModalCard');
-    expect(closePromiseResolved).toBeTruthy();
-  });
+      await waitCSSTransitionEndConditionally(screen.getByTestId('modal-card'), 'ModalCard');
+      expect(closePromiseResolved).toBeTruthy();
+    }),
+  );
 
   it('should correct render custom modal card', async () => {
     const additionalAction = vi.fn();
