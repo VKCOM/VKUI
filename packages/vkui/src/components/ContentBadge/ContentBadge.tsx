@@ -1,183 +1,121 @@
 'use client';
 
-import * as React from 'react';
-import { classNames } from '@vkontakte/vkjs';
-import { getRequiredValueByKey } from '../../helpers/getValueByKey';
+import type * as React from 'react';
+import { classNames, hasReactNode } from '@vkontakte/vkjs';
 import { useAdaptivity } from '../../hooks/useAdaptivity';
-import { defineComponentDisplayNames } from '../../lib/react/defineComponentDisplayNames';
 import type { CSSCustomProperties, HTMLAttributesWithRootRef } from '../../types';
 import { Tappable } from '../Tappable/Tappable';
 import { captionClassNames } from '../Typography/Caption/helpers';
 import { footnoteClassNames } from '../Typography/Footnote/helpers';
-import { type TypographyProps, weightClassNames } from '../Typography/Typography';
-import { ContentBadgeContext } from './ContentBadgeContext';
-import { ContentBadgeIconSlot } from './ContentBadgeIconSlot';
+import { weightClassNames } from '../Typography/Typography';
 import type { ContentBadgeModeType, ContentBadgeSizeType } from './types';
 import styles from './ContentBadge.module.css';
 
-type ContentBadgePresetAppearance =
-  'accent' | 'neutral' | 'accent-green' | 'accent-red' | 'overlay';
+export type ContentBadgeAppearance = 'neutral' | 'overlay' | 'custom';
 
-type ContentBadgeCustomAppearance = `var(--${string})` | `#${string}`;
-
-export type ContentBadgeAppearance = ContentBadgePresetAppearance | ContentBadgeCustomAppearance;
-
-const modeClassNames: Record<ContentBadgeModeType, string> = {
-  primary: styles.modePrimary,
-  secondary: styles.modeSecondary,
-  outline: styles.modeOutline,
-};
-
-const appearanceClassNames: Record<
-  ContentBadgePresetAppearance,
-  Record<ContentBadgeModeType, string>
-> = {
-  'accent': {
-    primary: styles.primaryAccent,
-    secondary: styles.secondaryAccent,
-    outline: styles.outlineAccent,
-  },
-  'neutral': {
-    primary: styles.primaryNeutral,
-    secondary: styles.secondaryNeutral,
-    outline: styles.outlineNeutral,
-  },
-  'accent-green': {
-    primary: styles.primaryAccentGreen,
-    secondary: styles.secondaryAccentGreen,
-    outline: styles.outlineAccentGreen,
-  },
-  'accent-red': {
-    primary: styles.primaryAccentRed,
-    secondary: styles.secondaryAccentRed,
-    outline: styles.outlineAccentRed,
-  },
-  'overlay': {
-    primary: styles.primaryOverlay,
-    secondary: styles.secondaryOverlay,
-    outline: styles.outlineOverlay,
-  },
+const appearanceClassNames = {
+  neutral: { primary: styles.primaryNeutral, secondary: styles.secondaryNeutral },
+  overlay: { primary: styles.primaryOverlay, secondary: styles.secondaryOverlay },
+  custom: { primary: styles.primaryCustom, secondary: styles.secondaryCustom },
 };
 
 const sizeClassNames = {
   s: styles.sizeS,
   m: styles.sizeM,
-  l: styles.sizeL,
 };
 
-const isPresetAppearance = (
-  appearance: ContentBadgeAppearance,
-): appearance is ContentBadgePresetAppearance => appearance in appearanceClassNames;
+const hasContent = (node: React.ReactNode) => node !== true && hasReactNode(node);
 
-const resolveAppearance = (
-  appearance: ContentBadgeAppearance,
-  mode: ContentBadgeModeType,
-): [CSSCustomProperties | undefined, string | undefined] => {
-  if (isPresetAppearance(appearance)) {
-    return [undefined, appearanceClassNames[appearance][mode]];
-  }
-
-  return [
-    getRequiredValueByKey<CSSCustomProperties>(mode, {
-      primary: {
-        '--vkui_internal_ContentBadge--background': appearance,
-        '--vkui_internal_ContentBadge--color': 'var(--vkui--color_text_contrast)',
-        '--vkui_internal_ContentBadge--iconColor': 'var(--vkui--color_icon_contrast)',
-      },
-      secondary: {
-        '--vkui_internal_ContentBadge--color': appearance,
-        '--vkui_internal_ContentBadge--iconColor': appearance,
-        '--vkui_internal_ContentBadge--background': appearance,
-        '--vkui_internal_ContentBadge--backgroundOpacity': '0.16',
-      },
-      outline: {
-        '--vkui_internal_ContentBadge--color': appearance,
-        '--vkui_internal_ContentBadge--iconColor': appearance,
-        '--vkui_internal_ContentBadge--borderColor': appearance,
-      },
-    }),
-    undefined,
-  ];
-};
-
-export interface ContentBadgeProps
-  extends HTMLAttributesWithRootRef<HTMLDivElement>,
-    Pick<TypographyProps, 'weight'> {
+export interface ContentBadgeProps extends HTMLAttributesWithRootRef<HTMLDivElement> {
   /**
    * Вид отображения.
    */
   mode?: ContentBadgeModeType | undefined;
   /**
    * Цвет оформления.
-   *
-   * Помимо стандартных цветов можно задать свой цвет с помощью
-   * CSS-переменной (`var(--my-token)`) или HEX-кода (`#RRGGBB`).
-   *
-   * Как применяется заданный цвет в разных режимах:
-   *
-   * - `mode="primary"` — цвет фона. Для текста и иконки используются `--vkui--color_text_contrast` и `--vkui--color_icon_contrast` соответственно.
-   * - `mode="secondary"` — цвет текста и иконки. Для фона используется отдельный слой того же цвета с прозрачностью 16%.
-   * - `mode="outline"` — цвет рамки, текста и иконки.
    */
   appearance?: ContentBadgeAppearance | undefined;
   /**
-   * Включает приближение значения закругления к форме круга.
-   *
-   * > Игнорируется при `size="s"`.
+   * Пользовательский CSS-цвет для `appearance="custom"`. В режиме `primary` задаёт фон,
+   * в режиме `secondary` задаёт цвет текста, иконок и полупрозрачного фона.
+   * @default 'var(--vkui--color_accent_purple)'
    */
-  capsule?: boolean | undefined;
+  appearanceCustomColor?: string | undefined;
   /**
-   * Определяет отступы и размер текста.
-   *
-   * Соответствие размеров иконок в слоте `<ContentBadge.IconSlot />`:
-   *
-   * - `size="s"` — ⚠️ иконки не поддерживаются.
-   * - `size="m"` — 16 × 16 для одиночной иконки, в остальных случаях — 12 × 12.
-   * - `size="l"` — 20 × 20 для одиночной иконки, в остальных случаях — 16 × 16.
+   * Размер бейджа. Иконки с текстом — 12 px для `s` и 16 px для `m`.
+   * Для `onlyIcon` используйте иконки 16 px для `s` и 20 px для `m`.
    */
   size?: ContentBadgeSizeType | undefined;
+  /**
+   * Иконка перед основным текстом.
+   */
+  before?: React.ReactNode;
+  /**
+   * Иконка после основного текста и подзаголовка.
+   */
+  after?: React.ReactNode;
+  /**
+   * Плавно скрывает конец основного текста. Работает независимо от наличия подзаголовка.
+   */
+  fade?: boolean | undefined;
+  /**
+   * Дополнительный текст после основного. Отображается в текстовых бейджах размера `m`.
+   */
+  subtitle?: React.ReactNode;
+  /**
+   * Квадратный бейдж с одной иконкой в `children`.
+   * Для интерактивного бейджа с иконкой задайте доступное имя через `aria-label`.
+   */
+  onlyIcon?: boolean | undefined;
 }
 
 /**
- * Добавляет бейдж с текстом или иконкой. Обычно бейджи размещают
+ * Компонент, который позволяет добавить текстовые или иконочные бейджи. Как правило, используются
  * поверх других элементов или рядом с ними.
  *
- * Используйте `ContentBadge.IconSlot` для размещения иконок внутри `ContentBadge`.
+ * Используйте `before` и `after` для размещения иконок рядом с текстом.
  *
  * @since 6.1.0
  * @see https://vkui.io/components/content-badge
  */
-export const ContentBadge: React.FC<ContentBadgeProps> & {
-  IconSlot: typeof ContentBadgeIconSlot;
-  /**
-   * @deprecated Since 7.3.4. Используйте `IconSlot`.
-   */
-  SlotIcon: typeof ContentBadgeIconSlot;
-} = ({
-  appearance = 'accent',
+export const ContentBadge = ({
+  appearance = 'neutral',
+  appearanceCustomColor,
   mode = 'primary',
-  capsule,
   size = 'm',
-  weight = '2',
+  before,
+  after,
+  fade,
+  subtitle,
+  onlyIcon = false,
   children,
   ...restProps
-}: ContentBadgeProps) => {
+}: ContentBadgeProps): React.ReactNode => {
   const { density = 'none' } = useAdaptivity();
   const typographyClassNames =
-    size === 'l' ? footnoteClassNames(density) : captionClassNames(density);
+    size === 'm' ? footnoteClassNames(density) : captionClassNames(density);
+  const isSecondary = mode === 'secondary';
+  const appearanceClassName = (appearanceClassNames[appearance] ?? appearanceClassNames.neutral)[
+    isSecondary ? 'secondary' : 'primary'
+  ];
+  const appearanceStyles: CSSCustomProperties | undefined =
+    appearance === 'custom' && appearanceCustomColor !== undefined
+      ? { '--vkui_internal_ContentBadge--customColor': appearanceCustomColor }
+      : undefined;
 
-  const [appearanceStyles, appearanceClassName] = resolveAppearance(appearance, mode);
+  const hasTitle = hasContent(children);
+  const hasSubtitle = size === 'm' && hasContent(subtitle);
 
   return (
     <Tappable
       baseClassName={classNames(
         styles.host,
-        size !== 's' && capsule && styles.capsule,
-        modeClassNames[mode],
+        isSecondary ? styles.modeSecondary : styles.modePrimary,
         appearanceClassName,
         sizeClassNames[size],
         typographyClassNames,
-        weightClassNames(weight),
+        weightClassNames('2'),
+        onlyIcon && styles.onlyIcon,
       )}
       baseStyle={appearanceStyles}
       DefaultComponent="span"
@@ -185,19 +123,22 @@ export const ContentBadge: React.FC<ContentBadgeProps> & {
       activeMode="opacity"
       {...restProps}
     >
-      <ContentBadgeContext.Provider
-        value={{ isSingleChild: React.Children.count(children) === 1, size }}
-      >
-        {children}
-      </ContentBadgeContext.Provider>
+      {onlyIcon ? (
+        children
+      ) : (
+        <>
+          {hasContent(before) && <span className={styles.iconSlot}>{before}</span>}
+          {(hasTitle || hasSubtitle) && (
+            <span className={styles.text}>
+              {hasTitle && (
+                <span className={classNames(styles.title, fade && styles.fade)}>{children}</span>
+              )}
+              {hasSubtitle && <span className={styles.subtitle}>{subtitle}</span>}
+            </span>
+          )}
+          {hasContent(after) && <span className={styles.iconSlot}>{after}</span>}
+        </>
+      )}
     </Tappable>
   );
 };
-
-ContentBadge.IconSlot = ContentBadgeIconSlot;
-ContentBadge.SlotIcon = ContentBadgeIconSlot;
-
-if (process.env.NODE_ENV !== 'production') {
-  defineComponentDisplayNames(ContentBadge.IconSlot, 'ContentBadge.IconSlot');
-  defineComponentDisplayNames(ContentBadge.SlotIcon, 'ContentBadge.SlotIcon');
-}

@@ -1,0 +1,158 @@
+.scrollContainer {
+  inline-size: 100%;
+  overflow: auto;
+}
+
+.frame {
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- Figma annotation color. */
+  --documentation-label-color: rgb(102, 79, 221);
+
+  box-sizing: border-box;
+  inline-size: 2757px;
+  padding: 40px;
+  background-color: var(--vkui--color_background_content);
+  border-radius: 32px;
+}
+
+.examplesFrame {
+  --documentation-row-labels-width: 0;
+}
+
+.beforeFrame {
+  --documentation-header-height: 82px;
+
+  inline-size: 880px;
+}
+
+.iconFrame {
+  inline-size: 1280px;
+}
+
+.table {
+  position: relative;
+  inline-size: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  border-collapse: separate;
+}
+
+.table::after {
+  position: absolute;
+  inset-block: var(--documentation-header-height, 130px) 0;
+  inset-inline: var(--documentation-row-labels-width, 277px) 0;
+  pointer-events: none;
+  content: '';
+  border: 1px dashed var(--documentation-label-color);
+  border-radius: 5px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: clip;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.featureColumn {
+  inline-size: 130px;
+}
+
+.fadeColumn {
+  inline-size: 54px;
+}
+
+.descriptionColumn {
+  inline-size: 93px;
+}
+
+.corner {
+  padding: 0;
+}
+
+.columnGroup,
+.columnLabel,
+.rowGroup,
+.rowLabel {
+  box-sizing: border-box;
+  font-size: 13px;
+  font-weight: var(--vkui--font_weight_base2);
+  line-height: 18px;
+  color: var(--documentation-label-color);
+}
+
+.columnGroup,
+.columnLabel {
+  padding-block: 4px 0;
+  padding-inline: 0;
+  vertical-align: top;
+  text-align: center;
+}
+
+.columnGroup {
+  position: relative;
+  block-size: 48px;
+}
+
+.columnGroup::after {
+  position: absolute;
+  inset-block-start: 30px;
+  inset-inline: 4px;
+  box-sizing: border-box;
+  block-size: 14px;
+  content: '';
+  border-block-start: 1px solid var(--documentation-label-color);
+  border-inline: 1px solid var(--documentation-label-color);
+  border-start-start-radius: 5px;
+  border-start-end-radius: 5px;
+}
+
+.columnGroup:first-of-type::after {
+  inset-inline-start: 0;
+}
+
+.columnGroup:last-child::after {
+  inset-inline-end: 0;
+}
+
+.columnLabel {
+  block-size: 34px;
+}
+
+.rowGroup,
+.rowLabel {
+  padding-block: 0;
+  vertical-align: middle;
+  text-align: end;
+}
+
+.rowGroup {
+  position: relative;
+  padding-inline: 4px 26px;
+}
+
+.rowGroup::after {
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-end: 4px;
+  box-sizing: border-box;
+  inline-size: 14px;
+  content: '';
+  border-block: 1px solid var(--documentation-label-color);
+  border-inline-start: 1px solid var(--documentation-label-color);
+  border-start-start-radius: 5px;
+  border-end-start-radius: 5px;
+}
+
+.rowLabel {
+  padding-inline: 4px 12px;
+  white-space: nowrap;
+}
+
+.cell {
+  block-size: 100px;
+  padding: 0;
+  vertical-align: middle;
+  text-align: center;
+}

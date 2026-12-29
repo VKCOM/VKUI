@@ -21,40 +21,20 @@ tags: status
 
 ## Режим отображения
 
-Определяется свойством `mode`:
+Свойство `mode` определяет, как выглядит фон бейджа.
 
-- `primary` — сплошная заливка для важных статусов и меток.
-- `secondary` — фоновая подложка для второстепенных меток.
-- `outline` — контур для нейтральных состояний и подсказок.
+- `primary` — сплошная заливка для важных статусов и меток. Используется по умолчанию.
+- `secondary` — приглушённый фон для второстепенных меток.
 
 ## Визуальное оформление
 
 ### Цвет
 
-Определяется свойством `appearance`.
-
-#### `"accent"`
-
-Акцентный цвет зависит от цветовой схемы.
-
-{/* @example-description: Цветовая схема `accent` во всех режимах `ContentBadge`. */}
-<Playground>
-  ```jsx
-  <ContentBadge mode="primary" appearance="accent">
-    Новинка
-  </ContentBadge>
-  <ContentBadge mode="secondary" appearance="accent">
-    Новинка
-  </ContentBadge>
-  <ContentBadge mode="outline" appearance="accent">
-    Новинка
-  </ContentBadge>
-  ```
-</Playground>
+Определяется свойством `appearance`. По умолчанию используется `neutral`.
 
 #### `"neutral"`
 
-`neutral` задаёт нейтральный цвет. Его можно использовать как альтернативный акцент.
+Нейтральный цвет подходит для статусов и меток без цветового акцента.
 
 {/* @example-description: Нейтральная цветовая схема `ContentBadge` для разных режимов отображения. */}
 <Playground>
@@ -64,47 +44,6 @@ tags: status
   </ContentBadge>
   <ContentBadge mode="secondary" appearance="neutral">
     Нет в наличии
-  </ContentBadge>
-  <ContentBadge mode="outline" appearance="neutral">
-    Нет в наличии
-  </ContentBadge>
-  ```
-</Playground>
-
-#### `"accent-green"`
-
-Цвет для положительных статусов, обычно зелёный.
-
-{/* @example-description: Позитивная цветовая схема `accent-green` для статусных бейджей. */}
-<Playground>
-  ```jsx
-  <ContentBadge mode="primary" appearance="accent-green">
-    Активно
-  </ContentBadge>
-  <ContentBadge mode="secondary" appearance="accent-green">
-    Активно
-  </ContentBadge>
-  <ContentBadge mode="outline" appearance="accent-green">
-    Активно
-  </ContentBadge>
-  ```
-</Playground>
-
-#### `"accent-red"`
-
-Цвет для срочных статусов, обычно красный.
-
-{/* @example-description: Акцентная красная схема `accent-red` для приоритетных меток. */}
-<Playground>
-  ```jsx
-  <ContentBadge mode="primary" appearance="accent-red">
-    70%
-  </ContentBadge>
-  <ContentBadge mode="secondary" appearance="accent-red">
-    70%
-  </ContentBadge>
-  <ContentBadge mode="outline" appearance="accent-red">
-    70%
   </ContentBadge>
   ```
 </Playground>
@@ -124,113 +63,67 @@ import { OverlayButtonWrapper } from '@/components/wrappers';
   <ContentBadge mode="secondary" appearance="overlay">
     Нет в наличии
   </ContentBadge>
-  <ContentBadge mode="outline" appearance="overlay">
-    Нет в наличии
-  </ContentBadge>
   ```
 </Playground>
 
-## Пользовательские цвета
+#### `"custom"`
 
-В `appearance` можно передать HEX-код или CSS-переменную.
+Задайте CSS-цвет через `appearanceCustomColor`. В режиме `primary` он задаёт фон. В режиме
+`secondary` он задаёт цвет текста, иконок и полупрозрачного фона. По умолчанию используется
+`var(--vkui--color_accent_purple)`.
 
-### HEX-коды
-
-{/* @example-description: Пользовательский цвет `ContentBadge` через HEX-значение в `appearance`. */}
+{/* @example-description: Пользовательские цвета `ContentBadge` через HEX-код и CSS-переменную. */}
 <Playground>
   ```jsx
-  <ContentBadge mode="primary" appearance="#FF6699">
+  <ContentBadge appearance="custom" appearanceCustomColor="#FF6699">
     Новинка
   </ContentBadge>
-  <ContentBadge mode="secondary" appearance="#FF6699">
-    Новинка
-  </ContentBadge>
-  <ContentBadge mode="outline" appearance="#FF6699">
-    Новинка
-  </ContentBadge>
-  ```
-</Playground>
-
-### CSS-переменные
-
-{/* @example-description: Пользовательский цвет `ContentBadge` через CSS-переменную в `appearance`. */}
-<Playground>
-  ```jsx
-  <div style={{ '--custom-badge-color': '#7B61FF' }}>
-    <ContentBadge mode="primary" appearance="var(--custom-badge-color)">
-      Новинка
-    </ContentBadge>
-    <ContentBadge mode="secondary" appearance="var(--custom-badge-color)">
-      Новинка
-    </ContentBadge>
-    <ContentBadge mode="outline" appearance="var(--custom-badge-color)">
-      Новинка
-    </ContentBadge>
-  </div>
-  ```
-</Playground>
-
-### Скругление
-
-Свойство `capsule` сильнее скругляет края при `size="m"` и `size="l"`. Для `size="s"` свойство не действует.
-
-{/* @example-description: Скругленные бейджи с `capsule` для размеров `m` и `l`. */}
-<Playground>
-  ```jsx
-  <ContentBadge capsule size="m">
-    Новинка
-  </ContentBadge>
-  <ContentBadge capsule size="l">
-    Новинка
+  <ContentBadge
+    mode="secondary"
+    appearance="custom"
+    appearanceCustomColor="var(--vkui--color_accent_green)"
+  >
+    Активно
   </ContentBadge>
   ```
 </Playground>
 
 ## Размер
 
-Определяется свойством `size`:
+Свойство `size` принимает `s` (24 px) или `m` (28 px, по умолчанию).
 
-- `s` — компактный (только текст, без иконок);
-- `m` — стандартный с поддержкой иконок;
-- `l` — крупный с поддержкой иконок.
+## Подзаголовок и плавное затухание
 
-{/* @example-description: Сравнение размеров `s`, `m` и `l` для `ContentBadge`. */}
+`subtitle` добавляет подзаголовок справа от основного текста в размере `m`. Свойство `fade`
+плавно скрывает конец основного текста в обоих размерах. Подзаголовок и иконки сохраняют цвет.
+
+{/* @example-description: ContentBadge с подзаголовком и плавным затуханием основного текста. */}
 <Playground>
   ```jsx
-  <ContentBadge size="s">Новинка</ContentBadge>
-  <ContentBadge size="m">Новинка</ContentBadge>
-  <ContentBadge size="l">Новинка</ContentBadge>
+  <ContentBadge fade subtitle="−30%">
+    Скидка до
+  </ContentBadge>
   ```
 </Playground>
 
 ## Работа с иконками
 
-Используйте `ContentBadge.IconSlot` для вставки одиночной иконки:
+Свойства `before` и `after` размещают иконки перед основным текстом и после подзаголовка.
+Для размера `s` подходит иконка 12 px, для `m` — 16 px. Декоративным иконкам задавайте
+`aria-hidden="true"`.
 
+`onlyIcon` задаёт квадратный бейдж для одной иконки. Используйте иконку 16 px для `s` и 20 px
+для `m`. Интерактивному бейджу с иконкой задайте доступное имя через `aria-label`.
 
-- для `size="s"` — иконки не поддерживаются;
-- для `size="m"` — рекомендуемый размер `12px` при наличии текста, для одиночной иконки `16px`;
-- для `size="l"` — рекомендуемый размер `16px` при наличии текста, для одиночной иконки `20px`.
-
-{/* @example-description: Использование `ContentBadge.IconSlot` с текстом и в формате иконки без текста. */}
+{/* @example-description: ContentBadge с иконкой рядом с текстом и квадратный бейдж с одной иконкой. */}
 <Playground>
   ```jsx
-  <ContentBadge size="m" appearance="accent-green">
-    <ContentBadge.IconSlot>
-      <Icon12Tag />
-    </ContentBadge.IconSlot>
+  <ContentBadge size="s" before={<Icon12Tag aria-hidden="true" />}>
     Доступно по скидке
   </ContentBadge>
-  <ContentBadge size="l" appearance="neutral">
-    Заблокировано
-    <ContentBadge.IconSlot>
-      <Icon16LockOutline />
-    </ContentBadge.IconSlot>
-  </ContentBadge>
-  <ContentBadge size="l" appearance="accent-red">
-    <ContentBadge.IconSlot>
-      <Icon20CrownVerified />
-    </ContentBadge.IconSlot>
+  <ContentBadge after={<Icon16LockOutline aria-hidden="true" />}>Закрыто</ContentBadge>
+  <ContentBadge onlyIcon>
+    <Icon20CrownVerified />
   </ContentBadge>
   ```
 </Playground>
@@ -239,7 +132,5 @@ import { OverlayButtonWrapper } from '@/components/wrappers';
 
 <PropsTable name="ContentBadge">
 ### ContentBadge [#content-badge-api]
-
-### ContentBadge.IconSlot [#content-badge-icon-slot-api]
 
 </PropsTable>
