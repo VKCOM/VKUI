@@ -151,6 +151,8 @@ describe(Tappable, () => {
       expect(handleClick).toHaveBeenCalledTimes(1);
 
       fireEvent.keyDown(tappable(), { key: ' ', code: 'Space' });
+      expect(handleClick).toHaveBeenCalledTimes(1);
+      fireEvent.keyUp(tappable(), { key: ' ', code: 'Space' });
       expect(handleClick).toHaveBeenCalledTimes(2);
     }),
   );
@@ -192,6 +194,8 @@ describe(Tappable, () => {
       expect(handleClick).toHaveBeenCalledTimes(1);
 
       fireEvent.keyDown(tappable(), { key: ' ', code: 'Space' });
+      expect(handleClick).toHaveBeenCalledTimes(1);
+      fireEvent.keyUp(tappable(), { key: ' ', code: 'Space' });
       expect(handleClick).toHaveBeenCalledTimes(1);
     }),
   );

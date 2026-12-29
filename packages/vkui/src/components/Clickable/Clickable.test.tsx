@@ -37,6 +37,42 @@ describe('Clickable', () => {
     </Clickable>
   ));
 
+  it.each(['Enter', ' '])('leaves %j activation of a native button to the browser', (key) => {
+    const onClick = vi.fn();
+    render(<Clickable DefaultComponent="button" onClick={onClick} />);
+    const button = screen.getByRole('button');
+
+    expect(fireEvent.keyDown(button, { key })).toBe(true);
+    expect(fireEvent.keyUp(button, { key })).toBe(true);
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
+  it('prevents scrolling and clicks once when Space is released', () => {
+    const onClick = vi.fn();
+    const onKeyUp = vi.fn();
+    render(<Clickable onClick={onClick} onKeyUp={onKeyUp} />);
+    const button = screen.getByRole('button');
+
+    expect(fireEvent.keyDown(button, { key: ' ' })).toBe(false);
+    expect(fireEvent.keyDown(button, { key: ' ', repeat: true })).toBe(false);
+    expect(onClick).not.toHaveBeenCalled();
+
+    fireEvent.keyUp(button, { key: ' ' });
+    expect(onClick).toHaveBeenCalledTimes(1);
+    expect(onKeyUp).toHaveBeenCalledTimes(1);
+  });
+
+  it('cancels Space activation on blur', () => {
+    const onClick = vi.fn();
+    render(<Clickable onClick={onClick} />);
+    const button = screen.getByRole('button');
+
+    fireEvent.keyDown(button, { key: ' ' });
+    fireEvent.blur(button);
+    fireEvent.keyUp(button, { key: ' ' });
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
   it('href: should be link', () => {
     const result = render(<Clickable href="https://vk.ru" />);
     expect(result.getByRole('link')).toBeInTheDocument();
