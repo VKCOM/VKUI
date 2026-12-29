@@ -39,12 +39,7 @@ const displayClassNames = {
 };
 
 type FlexContentProps =
-  | 'start'
-  | 'end'
-  | 'center'
-  | 'space-around'
-  | 'space-between'
-  | 'space-evenly';
+  'start' | 'end' | 'center' | 'space-around' | 'space-between' | 'space-evenly';
 
 export interface FlexProps extends RootComponentProps<HTMLElement>, Omit<LayoutProps, 'margin'> {
   /**

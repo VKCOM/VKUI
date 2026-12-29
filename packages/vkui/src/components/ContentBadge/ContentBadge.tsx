@@ -16,11 +16,7 @@ import type { ContentBadgeModeType, ContentBadgeSizeType } from './types';
 import styles from './ContentBadge.module.css';
 
 type ContentBadgePresetAppearance =
-  | 'accent'
-  | 'neutral'
-  | 'accent-green'
-  | 'accent-red'
-  | 'overlay';
+  'accent' | 'neutral' | 'accent-green' | 'accent-red' | 'overlay';
 
 type ContentBadgeCustomAppearance = `var(--${string})` | `#${string}`;
 

@@ -8,8 +8,7 @@ export const ModalContext = createContext<ModalContextInterface | null>(null);
 
 /** @private */
 export type UseModalContextResult =
-  | { id: null; labelId?: undefined }
-  | { id: string; labelId: string };
+  { id: null; labelId?: undefined } | { id: string; labelId: string };
 
 /** @private */
 export const useModalContext = (): UseModalContextResult => {

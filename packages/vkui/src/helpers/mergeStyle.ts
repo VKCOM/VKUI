@@ -1,9 +1,7 @@
 import type { CSSCustomProperties } from '../types';
 
 type CSSPropertiesTypes =
-  | React.CSSProperties
-  | (React.CSSProperties & CSSCustomProperties<any>)
-  | undefined;
+  React.CSSProperties | (React.CSSProperties & CSSCustomProperties<any>) | undefined;
 
 /**
  * Мержит стили, пытаясь уменьшить кол-во копирований

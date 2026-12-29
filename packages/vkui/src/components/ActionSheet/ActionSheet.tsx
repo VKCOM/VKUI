@@ -26,11 +26,7 @@ import type { SharedDropdownProps } from './types';
 import styles from './ActionSheet.module.css';
 
 export type ActionSheetOnCloseReason =
-  | 'click-action-item'
-  | 'click-cancel-item'
-  | 'click-overlay'
-  | 'keydown-item'
-  | 'escape-key';
+  'click-action-item' | 'click-cancel-item' | 'click-overlay' | 'keydown-item' | 'escape-key';
 
 export type ActionSheetOnClosedReason = 'action-item' | 'cancel-item' | 'other';
 
