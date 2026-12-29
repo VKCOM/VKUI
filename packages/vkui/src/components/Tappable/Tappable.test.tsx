@@ -170,6 +170,7 @@ describe(Tappable, () => {
     );
 
     fireEvent.keyDown(tappable(), event);
+    fireEvent.keyUp(tappable(), event);
 
     expect(handleClick).toHaveBeenCalledTimes(1);
     expect(handleParentKeyDown).toHaveBeenCalledTimes(1);
