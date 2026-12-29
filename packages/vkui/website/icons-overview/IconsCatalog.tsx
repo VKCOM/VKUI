@@ -44,6 +44,7 @@ export const IconsCatalog = ({ config }: { config: ConfigData[] }) => {
               key={iconData.name}
               title={getIconDisplayName(iconData.name)}
               strategy="absolute"
+              usePortal={false}
             >
               <button
                 type="button"
