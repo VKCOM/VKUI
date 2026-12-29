@@ -1,18 +1,13 @@
 'use client';
 
 import * as React from 'react';
-import {
-  Icon20CheckBoxIndetermanate,
-  Icon20CheckBoxOff,
-  Icon20CheckBoxOn,
-  Icon24CheckBoxOff,
-  Icon24CheckBoxOn,
-} from '@vkontakte/icons';
+import type { Icon20CheckBoxOn } from '@vkontakte/icons';
 import { classNames } from '@vkontakte/vkjs';
 import { useAdaptivityConditionalRender } from '../../../hooks/useAdaptivityConditionalRender';
 import { useExternRef } from '../../../hooks/useExternRef';
 import { useMergeProps } from '../../../hooks/useMergeProps';
 import { usePlatform } from '../../../hooks/usePlatform';
+import { useIsomorphicLayoutEffect } from '../../../lib/useIsomorphicLayoutEffect';
 import { warnOnce } from '../../../lib/warnOnce';
 import type { HasDataAttribute, HasRootRef } from '../../../types';
 import { RootComponent } from '../../RootComponent/RootComponent';
@@ -96,6 +91,62 @@ export interface CheckboxInputProps
   IconIndeterminate?: CheckboxInputIconType | undefined;
 }
 
+interface CheckboxIndicatorProps {
+  /** Размер пользовательской иконки неопределённого состояния. */
+  indeterminateIconSize?: 20 | 24;
+  /** Класс, управляющий видимостью набора иконок в зависимости от плотности. */
+  className?: string | undefined;
+  /** Пользовательская иконка включённого состояния. */
+  IconOn?: CheckboxInputIconType | undefined;
+  /** Пользовательская иконка выключенного состояния. */
+  IconOff?: CheckboxInputIconType | undefined;
+  /** Пользовательская иконка неопределённого состояния. */
+  IconIndeterminate?: CheckboxInputIconType | undefined;
+}
+
+function CheckboxIndicator({
+  indeterminateIconSize = 24,
+  className,
+  IconOn,
+  IconOff,
+  IconIndeterminate,
+}: CheckboxIndicatorProps) {
+  return (
+    <span className={classNames(styles.indicator, className)}>
+      {!(IconOn && IconOff && IconIndeterminate) && (
+        <svg
+          aria-hidden
+          className={classNames(
+            styles.surface,
+            IconOn && styles.customOn,
+            IconOff && styles.customOff,
+            IconIndeterminate && styles.customIndeterminate,
+          )}
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          strokeWidth="3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path className={styles.check} pathLength="1" d="M7 12.44 10.53 16 17 8" />
+          <path className={styles.dash} pathLength="1" d="M7 12H17" />
+        </svg>
+      )}
+      {IconOn && <IconOn className={styles.iconOn} />}
+      {IconOff && <IconOff className={styles.iconOff} />}
+      {IconIndeterminate && (
+        <IconIndeterminate
+          className={styles.iconIndeterminate}
+          width={indeterminateIconSize}
+          height={indeterminateIconSize}
+        />
+      )}
+    </span>
+  );
+}
+
 const warn = warnOnce('Checkbox');
 
 export function CheckboxInput({
@@ -118,11 +169,11 @@ export function CheckboxInput({
   // CheckboxInputProps
   indeterminate,
   defaultIndeterminate,
-  IconOnCompact = Icon20CheckBoxOn,
-  IconOnRegular = Icon24CheckBoxOn,
-  IconOffCompact = Icon20CheckBoxOff,
-  IconOffRegular = Icon24CheckBoxOff,
-  IconIndeterminate = Icon20CheckBoxIndetermanate,
+  IconOnCompact,
+  IconOnRegular,
+  IconOffCompact,
+  IconOffRegular,
+  IconIndeterminate,
 
   slotProps,
   ...restProps
@@ -157,8 +208,10 @@ export function CheckboxInput({
 
   const platform = usePlatform();
   const { density: adaptiveDensity } = useAdaptivityConditionalRender();
+  const hasCustomIcons =
+    IconOnCompact || IconOnRegular || IconOffCompact || IconOffRegular || IconIndeterminate;
 
-  React.useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const indeterminateValue = indeterminate === undefined ? defaultIndeterminate : indeterminate;
 
     if (inputRef.current) {
@@ -213,57 +266,35 @@ export function CheckboxInput({
         className={classNames(inputClassName, styles.input)}
         {...inputRest}
       />
-      {platform === 'vkcom' ? (
-        <IconOnCompact className={styles.iconOn} />
+      {!hasCustomIcons ? (
+        <CheckboxIndicator />
+      ) : platform === 'vkcom' ? (
+        <CheckboxIndicator
+          indeterminateIconSize={20}
+          IconOn={IconOnCompact}
+          IconOff={IconOffCompact}
+          IconIndeterminate={IconIndeterminate}
+        />
       ) : (
-        <React.Fragment>
+        <>
           {adaptiveDensity.compact && (
-            <IconOnCompact
-              className={classNames(styles.iconOn, adaptiveDensity.compact.className)}
+            <CheckboxIndicator
+              indeterminateIconSize={20}
+              className={adaptiveDensity.compact.className}
+              IconOn={IconOnCompact}
+              IconOff={IconOffCompact}
+              IconIndeterminate={IconIndeterminate}
             />
           )}
           {adaptiveDensity.regular && (
-            <IconOnRegular
-              className={classNames(styles.iconOn, adaptiveDensity.regular.className)}
+            <CheckboxIndicator
+              className={adaptiveDensity.regular.className}
+              IconOn={IconOnRegular}
+              IconOff={IconOffRegular}
+              IconIndeterminate={IconIndeterminate}
             />
           )}
-        </React.Fragment>
-      )}
-      {platform === 'vkcom' ? (
-        <IconOffCompact className={styles.iconOff} />
-      ) : (
-        <React.Fragment>
-          {adaptiveDensity.compact && (
-            <IconOffCompact
-              className={classNames(styles.iconOff, adaptiveDensity.compact.className)}
-            />
-          )}
-          {adaptiveDensity.regular && (
-            <IconOffRegular
-              className={classNames(styles.iconOff, adaptiveDensity.regular.className)}
-            />
-          )}
-        </React.Fragment>
-      )}
-      {platform === 'vkcom' ? (
-        <IconIndeterminate width={20} height={20} className={styles.iconIndeterminate} />
-      ) : (
-        <React.Fragment>
-          {adaptiveDensity.compact && (
-            <IconIndeterminate
-              className={classNames(styles.iconIndeterminate, adaptiveDensity.compact.className)}
-              width={20}
-              height={20}
-            />
-          )}
-          {adaptiveDensity.regular && (
-            <IconIndeterminate
-              className={classNames(styles.iconIndeterminate, adaptiveDensity.regular.className)}
-              width={24}
-              height={24}
-            />
-          )}
-        </React.Fragment>
+        </>
       )}
     </RootComponent>
   );
