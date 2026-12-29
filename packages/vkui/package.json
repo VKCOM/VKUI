@@ -63,7 +63,7 @@
     "swc-base": "yarn run -T cross-env NODE_ENV=production swc src/ --config-file package.swcrc --extensions .tsx,.jsx,.ts,.js --strip-leading-paths",
     "swc:es6": "node --run swc-base -- -d dist -s",
     "swc:cssm": "node --run swc-base -- -d dist/cssm -s --config-file ./cssm/cssm.swcrc",
-    "tsc:es6": "yarn run -T cross-env NODE_ENV=production node ../../node_modules/@typescript/native/bin/tsc --emitDeclarationOnly --declaration -p tsconfig.dist.json",
+    "tsc:es6": "yarn run -T cross-env NODE_ENV=production node ../../node_modules/@typescript/native/bin/tsc --runExternalCode --emitDeclarationOnly --declaration -p tsconfig.dist.json",
     "test": "yarn run -T vitest run",
     "test:watch": "yarn run -T vitest",
     "test:ci": "yarn run -T vitest run --reporter=json --outputFile=../../test-results.json --coverage",
@@ -76,15 +76,13 @@
     "test:e2e-update:ci": "node --run test:e2e:ci -- --update-snapshots",
     "lint:generated-files": "yarn run -T concurrently 'yarn:lint:generated-files:*'",
     "lint:generated-files:css-custom-medias": "node --run generate:css-custom-medias && git diff --exit-code src/styles/customMedias.generated.css",
-    "lint:generated-files:css-modules": "node --run generate:css-modules",
-    "lint:types": "node ../../node_modules/@typescript/native/bin/tsc -b",
+    "lint:types": "node ../../node_modules/@typescript/native/bin/tsc -b --runExternalCode",
     "storybook": "bash -c 'source .env && yarn run -T storybook dev --open -p ${STORYBOOK_DEV_PORT:=6006}'",
     "storybook:build": "yarn run -T storybook build",
     "generate": "yarn run -T concurrently 'yarn:generate:*'",
     "lint:generated-files:layout": "node --run generate:layout && git diff --exit-code src/styles/layout.module.css src/lib/layouts/layoutClasses.generated.ts",
     "generate:layout": "node scripts/generateLayoutStyles.mjs && yarn run -T biome format --write src/styles/layout.module.css src/lib/layouts/layoutClasses.generated.ts",
-    "generate:css-custom-medias": "node scripts/generateCSSCustomMedias.mjs",
-    "generate:css-modules": "yarn run -T hcm 'src/**/*.css'"
+    "generate:css-custom-medias": "node scripts/generateCSSCustomMedias.mjs"
   },
   "peerDependencies": {
     "react": "^18.2.0 || ^19.0.0",

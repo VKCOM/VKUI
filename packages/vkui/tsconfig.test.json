@@ -17,6 +17,7 @@
     "**/__tests__",
     "**/vkui-date-fns-tz"
   ],
+  "contentMappers": [{ "package": "css-modules-content-mapper" }],
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.test.tsbuildinfo",
     "target": "esnext",
