@@ -337,6 +337,21 @@ describe('useModalManager', () => {
     expect(onClosed).toHaveBeenCalledOnce();
     expect(manager.getState()).toEqual({ activeModal: 'a', history: ['b', 'a'] });
   });
+  it('reopens a modal from history after disabling history', () => {
+    render(<Fixture setApi={setApi} saveHistory />);
+    const manager = getApi();
+    act(() => {
+      openCard('a');
+      openCard('b');
+    });
+    expect(manager.getState()).toEqual({ activeModal: 'b', history: ['a', 'b'] });
+
+    act(() => manager.setSaveHistory(false));
+    act(() => {
+      openCard('a');
+    });
+    expect(manager.getState()).toEqual({ activeModal: 'a', history: ['a'] });
+  });
   it('replaces the active modal with the same id when history is disabled', () => {
     render(<Fixture setApi={setApi} saveHistory={false} />);
     const manager = getApi();

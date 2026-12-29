@@ -102,8 +102,7 @@ export const createModalStore = (): ModalStore => {
     },
     addModal: (modalData, saveHistory) => {
       const existing = state.modals.find(({ id }) => id === modalData.id);
-      const replacesActive = !saveHistory && state.activeModal === modalData.id;
-      if (existing && !replacesActive && !needCloseModals.has(existing.id)) {
+      if (saveHistory && existing && !needCloseModals.has(existing.id)) {
         return existing;
       }
 
