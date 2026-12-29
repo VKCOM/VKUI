@@ -1,0 +1,61 @@
+В VKUI 9 у [`ContentBadge`](/components/content-badge) изменились цвет и размер по умолчанию.
+Если вы не задавали `appearance` и `size`, бейдж станет нейтральным вместо акцентного,
+а его минимальная высота увеличится с 20 до 28 px.
+
+#### Размер и иконки
+
+Размер `l` замените на `m`. Если использовали `s` или `m` и хотите сохранить компактный вид,
+выберите `s`. Проверьте, хватает ли места для бейджа в строке.
+
+| Размер в v9 | Минимальная высота | Иконка рядом с текстом | Иконка без текста |
+| --- | --- | --- | --- |
+| `s` | 24 px | 12 px | 16 px |
+| `m` | 28 px | 16 px | 20 px |
+
+Удалите обёртки `ContentBadge.IconSlot` и `ContentBadge.SlotIcon`. Иконку перед текстом
+передайте в `before`, после текста — в `after`.
+
+```diff
+- <ContentBadge size="l" appearance="neutral">
+-   <ContentBadge.IconSlot><Icon16LockOutline /></ContentBadge.IconSlot>
++ <ContentBadge size="m" appearance="neutral" before={<Icon16LockOutline />}>
+    Закрыто
+  </ContentBadge>
+```
+
+Для бейджа без текста укажите `onlyIcon` и передайте иконку в `children`.
+Если бейдж интерактивный, задайте ему доступное имя через `aria-label`.
+
+```diff
+- <ContentBadge size="m" appearance="overlay">
+-   <ContentBadge.IconSlot><Icon16LockOutline /></ContentBadge.IconSlot>
++ <ContentBadge size="s" appearance="overlay" onlyIcon>
++   <Icon16LockOutline />
+  </ContentBadge>
+```
+
+#### Цвет и оформление
+
+Значения `appearance="neutral"` и `appearance="overlay"` по-прежнему доступны.
+Для остальных цветов укажите `appearance="custom"`. Перенесите HEX-код или CSS-переменную
+из `appearance` в `appearanceCustomColor`.
+
+```diff
+- <ContentBadge appearance="#735CE6">Новинка</ContentBadge>
++ <ContentBadge appearance="custom" appearanceCustomColor="#735CE6">Новинка</ContentBadge>
+```
+
+Чтобы сохранить прежний цвет фона в режиме `primary`, передайте соответствующий токен темы.
+
+| `appearance` в v8 | `appearanceCustomColor` в v9 |
+| --- | --- |
+| `accent` или свойство не задано | `var(--vkui--color_background_accent)` |
+| `accent-green` | `var(--vkui--color_accent_green)` |
+| `accent-red` | `var(--vkui--color_accent_red)` |
+
+Вместо `mode="outline"` используйте `mode="secondary"`. У бейджа появится подложка без рамки.
+В этом режиме `appearanceCustomColor` задаёт цвет текста и иконок, а фон получает тот же цвет
+с непрозрачностью 16 %.
+
+Свойства `capsule` и `weight` удалены. Чтобы сохранить форму капсулы, задайте
+`border-radius: 48px` в CSS. Для изменения насыщенности шрифта используйте `font-weight`.

@@ -11,7 +11,7 @@ interface SearchResultsProps {
 }
 
 const ResultComponentBadge = (
-  <ContentBadge appearance="neutral" mode="outline" size="s">
+  <ContentBadge appearance="neutral" mode="secondary" size="s">
     Component
   </ContentBadge>
 );

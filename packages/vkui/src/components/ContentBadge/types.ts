@@ -1,3 +1,3 @@
-export type ContentBadgeModeType = 'primary' | 'secondary' | 'outline';
+export type ContentBadgeModeType = 'primary' | 'secondary';
 
-export type ContentBadgeSizeType = 's' | 'm' | 'l';
+export type ContentBadgeSizeType = 's' | 'm';

@@ -50,7 +50,7 @@ export function SearchField({ searchOpen, setSearchOpen }: SearchFieldProps) {
             appearance="neutral"
             mode="primary"
             aria-hidden
-            size="l"
+            size="m"
           >
             {modifierKey}+K
           </ContentBadge>

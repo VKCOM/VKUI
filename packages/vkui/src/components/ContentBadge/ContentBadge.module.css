@@ -1,69 +1,84 @@
 .host {
+  --vkui_internal_ContentBadge--backgroundOpacity: 1;
+  --vkui_internal_ContentBadge--customColor: var(--vkui--color_accent_purple);
+  --vkui_internal_ContentBadge--iconColor: var(--vkui_internal_ContentBadge--color);
+
   position: relative;
   box-sizing: border-box;
-  display: inline-grid;
-  grid-auto-flow: column;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  /**
-   * `min-width` в контексте Flexbox по умолчанию имеет значение `auto`,
-   * из-за чего элементы при переполнении будут выходить за границы контейнера.
-   *
-   * Подробности по ссылке https://stackoverflow.com/a/66689926/2903061
-   */
   min-inline-size: 0;
-  block-size: auto;
+  min-block-size: var(--vkui_internal_ContentBadge--height);
   color: var(--vkui_internal_ContentBadge--color);
   isolation: isolate;
-
-  --vkui_internal_ContentBadge--backgroundOpacity: 1;
-}
-
-.iconSlot {
-  color: var(--vkui_internal_ContentBadge--iconColor, inherit);
 }
 
 .sizeS {
-  min-block-size: 16px;
-  padding-block: 1px;
-  padding-inline: 4px;
-  border-radius: 4px;
-}
+  --vkui_internal_ContentBadge--height: 24px;
 
-.sizeM {
   column-gap: 4px;
-  min-block-size: 20px;
-  padding-block: 3px;
+  padding-block: 4px;
   padding-inline: 6px;
   border-radius: 6px;
 }
 
-.singleIconSlotSizeM {
-  padding-block: 1px;
-  margin-inline: -2px;
-}
+.sizeM {
+  --vkui_internal_ContentBadge--height: 28px;
 
-.sizeL {
   column-gap: 6px;
-  min-block-size: 28px;
   padding-block: 6px;
   padding-inline: 8px;
   border-radius: 8px;
 }
 
-.iconSlotSizeL {
-  margin-inline-start: -2px;
-  margin-inline-end: -2px;
+.onlyIcon {
+  flex-shrink: 0;
+  inline-size: var(--vkui_internal_ContentBadge--height);
+  padding: 0;
+  color: var(--vkui_internal_ContentBadge--iconColor);
 }
 
-.singleIconSlotSizeL {
-  margin-block: -2px;
-  margin-inline: -4px;
+.iconSlot {
+  display: flex;
+  flex: none;
+  color: var(--vkui_internal_ContentBadge--iconColor);
 }
 
-.capsule {
-  border-radius: 48px;
+.sizeM:not(.onlyIcon) > .iconSlot {
+  margin-inline: -2px;
+}
+
+.text {
+  display: flex;
+  column-gap: inherit;
+  align-items: baseline;
+  min-inline-size: 0;
+}
+
+.title,
+.subtitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.subtitle {
+  font-weight: var(--vkui--font_weight_base1);
+}
+
+.fade {
+  --vkui_internal_ContentBadge--fadeDirection: to right;
+
+  mask-image: linear-gradient(
+    var(--vkui_internal_ContentBadge--fadeDirection),
+    #000 max(55%, calc(100% - 12px)),
+    transparent
+  );
+}
+
+.fade:dir(rtl) {
+  --vkui_internal_ContentBadge--fadeDirection: to left;
 }
 
 /* mode="primary" */
@@ -82,40 +97,6 @@
   opacity: var(--vkui_internal_ContentBadge--backgroundOpacity, 1);
 }
 
-/* mode="outline" */
-.modeOutline::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  content: '';
-  background-color: var(--vkui_internal_ContentBadge--background);
-  border: 1px solid var(--vkui_internal_ContentBadge--borderColor);
-  border-radius: inherit;
-}
-
-.outlineOverlay::before {
-  border-width: 0;
-}
-
-/* appearance="accent" */
-.primaryAccent {
-  --vkui_internal_ContentBadge--color: var(--vkui--color_text_contrast);
-  --vkui_internal_ContentBadge--iconColor: var(--vkui--color_icon_contrast);
-  --vkui_internal_ContentBadge--background: var(--vkui--color_background_accent);
-}
-
-.secondaryAccent {
-  --vkui_internal_ContentBadge--color: var(--vkui--color_text_accent);
-  --vkui_internal_ContentBadge--iconColor: var(--vkui--color_icon_accent);
-  --vkui_internal_ContentBadge--background: var(--vkui--color_background_secondary_alpha);
-}
-
-.outlineAccent {
-  --vkui_internal_ContentBadge--color: var(--vkui--color_text_accent);
-  --vkui_internal_ContentBadge--iconColor: var(--vkui--color_icon_accent);
-  --vkui_internal_ContentBadge--borderColor: var(--vkui--color_stroke_accent);
-}
-
 /* appearance="neutral" */
 .primaryNeutral {
   --vkui_internal_ContentBadge--color: var(--vkui--color_text_contrast);
@@ -126,46 +107,6 @@
   --vkui_internal_ContentBadge--color: var(--vkui--color_text_primary);
   --vkui_internal_ContentBadge--iconColor: var(--vkui--color_icon_primary);
   --vkui_internal_ContentBadge--background: var(--vkui--color_background_secondary_alpha);
-}
-
-.outlineNeutral {
-  --vkui_internal_ContentBadge--color: var(--vkui--color_text_secondary);
-  --vkui_internal_ContentBadge--iconColor: var(--vkui--color_icon_secondary);
-  --vkui_internal_ContentBadge--borderColor: var(--vkui--color_icon_secondary);
-}
-
-/* appearance="accent-green" */
-.primaryAccentGreen {
-  --vkui_internal_ContentBadge--color: var(--vkui--color_text_contrast);
-  --vkui_internal_ContentBadge--iconColor: var(--vkui--color_icon_contrast);
-  --vkui_internal_ContentBadge--background: var(--vkui--color_accent_green);
-}
-
-.secondaryAccentGreen {
-  --vkui_internal_ContentBadge--color: var(--vkui--color_accent_green);
-  --vkui_internal_ContentBadge--background: var(--vkui--color_background_positive_tint);
-}
-
-.outlineAccentGreen {
-  --vkui_internal_ContentBadge--color: var(--vkui--color_accent_green);
-  --vkui_internal_ContentBadge--borderColor: var(--vkui--color_accent_green);
-}
-
-/* appearance="accent-red" */
-.primaryAccentRed {
-  --vkui_internal_ContentBadge--color: var(--vkui--color_text_contrast);
-  --vkui_internal_ContentBadge--iconColor: var(--vkui--color_icon_contrast);
-  --vkui_internal_ContentBadge--background: var(--vkui--color_accent_red);
-}
-
-.secondaryAccentRed {
-  --vkui_internal_ContentBadge--color: var(--vkui--color_accent_red);
-  --vkui_internal_ContentBadge--background: var(--vkui--color_background_negative_tint);
-}
-
-.outlineAccentRed {
-  --vkui_internal_ContentBadge--color: var(--vkui--color_accent_red);
-  --vkui_internal_ContentBadge--borderColor: var(--vkui--color_accent_red);
 }
 
 /* appearance="overlay" */
@@ -181,8 +122,15 @@
   --vkui_internal_ContentBadge--background: var(--vkui--color_overlay_secondary);
 }
 
-.outlineOverlay {
+/* appearance="custom" */
+.primaryCustom {
   --vkui_internal_ContentBadge--color: var(--vkui--color_text_contrast);
   --vkui_internal_ContentBadge--iconColor: var(--vkui--color_icon_contrast);
-  --vkui_internal_ContentBadge--background: var(--vkui--color_overlay_primary);
+  --vkui_internal_ContentBadge--background: var(--vkui_internal_ContentBadge--customColor);
+}
+
+.secondaryCustom {
+  --vkui_internal_ContentBadge--color: var(--vkui_internal_ContentBadge--customColor);
+  --vkui_internal_ContentBadge--background: var(--vkui_internal_ContentBadge--customColor);
+  --vkui_internal_ContentBadge--backgroundOpacity: 0.16;
 }
