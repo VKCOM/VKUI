@@ -112,6 +112,7 @@ export function shouldTriggerClickOnEnterOrSpace(
 
   const isValidKeyboardEventTarget: boolean =
     el.isContentEditable !== true &&
+    tagName !== 'BUTTON' &&
     tagName !== 'INPUT' &&
     tagName !== 'TEXTAREA' &&
     (role === 'button' || role === 'link' || role === 'menuitem');
