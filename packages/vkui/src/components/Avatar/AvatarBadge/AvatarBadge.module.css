@@ -31,3 +31,68 @@
 .presetOnlineMobile {
   border-radius: 3px;
 }
+
+.topStart,
+.topEnd,
+.bottomStart,
+.bottomEnd {
+  inset: auto;
+  transform: none;
+}
+
+.topStart {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+}
+
+.topEnd {
+  inset-block-start: 0;
+  inset-inline-end: 0;
+}
+
+.bottomStart {
+  inset-block-end: 0;
+  inset-inline-start: 0;
+}
+
+.bottomEnd {
+  inset-block-end: 0;
+  inset-inline-end: 0;
+}
+
+.custom {
+  box-sizing: border-box;
+  display: block;
+  inline-size: 10px;
+  block-size: 10px;
+  overflow: clip;
+  background-position: left top;
+  background-size: 20px 20px;
+  border: 1px solid #9747ff;
+  border-radius: 4px;
+}
+
+.custom.topStart {
+  border-start-start-radius: 2px;
+}
+
+.custom.topEnd {
+  border-start-end-radius: 2px;
+}
+
+.custom.bottomStart {
+  border-end-start-radius: 2px;
+}
+
+.custom.bottomEnd {
+  border-end-end-radius: 2px;
+}
+
+.custom::after {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  content: '';
+  background-color: #9747ff;
+  mix-blend-mode: color;
+}

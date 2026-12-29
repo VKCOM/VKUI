@@ -1,0 +1,55 @@
+#### Размер и форма
+
+В VKUI 9 размер [`Avatar`](/components/avatar) по умолчанию увеличился с 48 до 96 пикселей.
+У аватара теперь скруглённые углы. Радиус зависит от размера.
+Чтобы сохранить круглый аватар размером 48 пикселей, укажите `size` и `borderRadius` явно.
+
+```diff
+- <Avatar src={photo} alt={name} />
++ <Avatar src={photo} alt={name} size={48} style={{ borderRadius: '50%' }} />
+```
+
+Если используете [`Skeleton`](/components/skeleton) при загрузке, проверьте, что его размер и скругление
+совпадают с аватаром. Например, для `<Avatar size={48} />` радиус скругления равен 15 пикселям.
+
+#### Фон инициалов
+
+В VKUI 9 удалены свойство `gradientColor` и функция `calcInitialsAvatarColor`.
+Задайте фон и цвет инициалов через `className` или `style`.
+Если вы использовали `gradientColor="custom"`, удалите это свойство, сохраните свои стили фона
+и явно задайте цвет текста.
+
+```diff
+- <Avatar initials="ВК" gradientColor="violet" />
++ <Avatar initials="ВК" className={styles.violet} />
+```
+
+```css
+.violet {
+  color: var(--vkui--color_text_contrast);
+  background-image: linear-gradient(135deg, #d3a6ff, #8f3fe0);
+}
+```
+
+Если цвет зависел от идентификатора пользователя, удалите импорт `calcInitialsAvatarColor`
+и перенесите выбор градиента в приложение. Чтобы сохранить прежние цвета, расположите
+градиенты в том же порядке, что и в VKUI 8, и используйте остаток от деления как индекс массива.
+
+```jsx
+const gradients = [
+  'linear-gradient(135deg, #ff7583, #e52e40)',
+  'linear-gradient(135deg, #ffbf80, #e66b2e)',
+  'linear-gradient(135deg, #ffd54f, #e7a902)',
+  'linear-gradient(135deg, #6cd97e, #12b212)',
+  'linear-gradient(135deg, #7df1fa, #2bb4d6)',
+  'linear-gradient(135deg, #d3a6ff, #8f3fe0)',
+];
+
+<Avatar
+  initials="ВК"
+  style={{
+    backgroundImage: gradients[userId % gradients.length],
+    color: 'var(--vkui--color_text_contrast)',
+  }}
+/>;
+```

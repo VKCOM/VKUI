@@ -31,27 +31,24 @@ export const AvatarPlayground = (props: ComponentPlaygroundProps) => {
         },
         {
           size: [96, 16],
-          gradientColor: [1],
           initials: ['AB'],
         },
         {
-          gradientColor: [1],
-          fallbackIcon: [<IconExampleForFallbackBasedOnImageBaseSize key="icon-fallback" />],
+          size: [24, 48, 96],
+          src: [withLabel(base64Image, 'image')],
+          storyRing: ['red', 'gray', 'blue', 'green', 'custom'],
+        },
+        {
+          storyRing: ['custom'],
+          storyRingCustomBackground: ['linear-gradient(45deg, coral, purple)'],
+          fallbackIcon: [
+            <Avatar.Icon key="icon">
+              {(size) => <Icon20GiftCircleFillRed width={size} height={size} />}
+            </Avatar.Icon>,
+          ],
         },
         {
           noBorder: [undefined, true],
-        },
-        {
-          gradientColor: [1, 2, 3, 5, 6, 'blue'],
-        },
-        {
-          gradientColor: ['custom'],
-          style: [
-            withLabel(
-              { backgroundImage: 'linear-gradient(#e66465, #9198e5)' },
-              'With linear-gradient background',
-            ),
-          ],
         },
         {
           size: [96, 24],

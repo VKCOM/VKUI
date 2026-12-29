@@ -237,6 +237,7 @@ export type {
   AvatarBadgeProps,
   AvatarBadgeWithPresetProps,
   AvatarOverlayProps,
+  AvatarIconProps,
 } from './components/Avatar/Avatar';
 export { GridAvatar } from './components/GridAvatar/GridAvatar';
 export type {
@@ -542,7 +543,6 @@ export {
   type PlacementWithAuto as FloatingPlacementWithAuto,
 } from './lib/floating';
 export type { AdaptivityProps } from './components/AdaptivityProvider/AdaptivityContext';
-export { calcInitialsAvatarColor } from './helpers/avatar';
 export { CustomScrollView } from './components/CustomScrollView/CustomScrollView';
 export type { CustomScrollViewProps } from './components/CustomScrollView/CustomScrollView';
 export { Popper } from './components/Popper/Popper';
