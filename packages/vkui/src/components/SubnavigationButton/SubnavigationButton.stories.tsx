@@ -3,9 +3,10 @@ import { noop } from '@vkontakte/vkjs';
 import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
 import { createFieldWithPresets } from '../../testing/presets';
 import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
-import { Badge } from '../Badge/Badge';
-import { Counter } from '../Counter/Counter';
+import { AdaptivityProvider } from '../AdaptivityProvider/AdaptivityProvider';
+import { DocumentationStub20 } from '../Button/Button.stories-icons';
 import { SubnavigationButton, type SubnavigationButtonProps } from './SubnavigationButton';
+import styles from './SubnavigationButton.stories.module.css';
 
 const story: Meta<SubnavigationButtonProps> = {
   title: 'Navigation/SubnavigationBar/SubnavigationButton',
@@ -16,16 +17,15 @@ const story: Meta<SubnavigationButtonProps> = {
   },
   argTypes: {
     before: createFieldWithPresets({
-      iconSizes: ['24'],
-      requiredIcons: ['Icon24FavoriteOutline'],
+      iconSizes: ['20'],
+      requiredIcons: ['Icon20FavoriteOutline'],
       sizeIconsCount: 10,
     }),
     after: createFieldWithPresets({
-      additionalPresets: {
-        Counter: <Counter size="s">3</Counter>,
-        Badge: <Badge />,
-      },
+      iconSizes: ['20'],
+      sizeIconsCount: 10,
     }),
+    counter: { control: 'number' },
   },
 };
 
@@ -43,7 +43,7 @@ export const WithIcon: Story = (props: SubnavigationButtonProps) => (
   <SubnavigationButton {...props} />
 );
 WithIcon.args = {
-  before: 'Icon24FavoriteOutline',
+  before: 'Icon20FavoriteOutline',
   children: 'Избранное',
   chevron: true,
 };
@@ -53,5 +53,70 @@ export const WithCounter: Story = (props: SubnavigationButtonProps) => (
 );
 WithCounter.args = {
   children: 'Фильтры',
-  after: 'Counter',
+  counter: 3,
+};
+
+const overviewRows = [
+  { label: 'Before', props: { before: <DocumentationStub20 /> } },
+  { label: 'Counter', props: { counter: 0 } },
+  { label: 'After', props: { after: <DocumentationStub20 /> } },
+  { label: '', props: {} },
+];
+
+export const Overview: Story = () => (
+  <AdaptivityProvider density="regular" hasPointer>
+    <div className={styles.frame}>
+      <table className={styles.table} aria-label="SubnavigationButton">
+        <thead>
+          <tr>
+            <th className={styles.corner} colSpan={2} />
+            <th className={styles.column} scope="col">
+              Selected: YES
+            </th>
+            <th className={styles.column} scope="col">
+              Selected: NO
+            </th>
+          </tr>
+        </thead>
+        <tbody className={styles.body}>
+          {overviewRows.map(({ label, props }, index) => (
+            <tr key={label}>
+              {index === 0 && (
+                <th className={styles.group} rowSpan={3} scope="rowgroup">
+                  YES
+                </th>
+              )}
+              {!label && (
+                <th className={styles.group} scope="row">
+                  NO
+                </th>
+              )}
+              <th className={styles.label} scope="row">
+                {label}
+              </th>
+              {[true, false].map((selected) => (
+                <td className={styles.cell} key={String(selected)}>
+                  <div className={styles.button}>
+                    <SubnavigationButton {...props} selected={selected}>
+                      Button
+                    </SubnavigationButton>
+                  </div>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </AdaptivityProvider>
+);
+
+Overview.parameters = {
+  centered: false,
+  controls: { disable: true },
+  liveCodeEditor: { disabled: true },
+  design: {
+    type: 'figma',
+    url: 'https://www.figma.com/design/7DtLP1Fymg6UyW6FRbmU0r/Documentation-for-Devs?node-id=5532-1181',
+  },
 };

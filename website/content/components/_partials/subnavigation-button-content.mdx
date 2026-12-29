@@ -1,168 +1,36 @@
 Кнопка или ссылка внутри [`SubnavigationBar`](/components/subnavigation-bar). Используйте её, чтобы переключать подразделы, применять фильтры или открывать модальные окна.
 
-{/* @example-description: Одиночная кнопка `SubnavigationButton` с иконкой в слоте `before`. */}
+### Состояние фильтра
+
+Передайте `selected={true}`, если фильтр включён, и `selected={false}`, если выключен. Кнопка с включённым фильтром выделяется фоном.
+
+{/* @example-description: Кнопка включает и выключает фильтр «Избранное». */}
 <Playground style={{ width: 270 }}>
   ```jsx
-  <SubnavigationButton onClick={() => {}} before={<Icon24FavoriteOutline />}>
-    Избранное
-  </SubnavigationButton>
-  ```
-</Playground>
+  const [favorite, setFavorite] = React.useState(false);
 
-### Состояния
-
-Свойство `selected` выделяет кнопку текущего раздела или применённого фильтра.
-
-{/* @example-description: Пример состояния `selected` у `SubnavigationButton` внутри панели навигации. */}
-<Playground style={{ width: 270 }}>
-  ```jsx
-  <SubnavigationBar>
-    <SubnavigationButton selected onClick={() => {}}>
-      Выбран
+  return (
+    <SubnavigationButton
+      selected={favorite}
+      before={<Icon20FavoriteOutline />}
+      onClick={() => setFavorite(!favorite)}
+    >
+      Избранное
     </SubnavigationButton>
-    <SubnavigationButton onClick={() => {}}>Не выбран</SubnavigationButton>
-  </SubnavigationBar>
-  ```
-</Playground>
-
-### Режимы отображения
-
-Свойство `mode` задаёт режим отображения.
-
-- `primary` — акцентная кнопка.
-- `secondary` — кнопка с полупрозрачным фоном.
-- `outline` — кнопка с обводкой.
-- `tertiary` — кнопка без фона.
-
-### Внешний вид
-
-Свойство `appearance` задаёт цветовое оформление.
-
-#### `accent`
-
-{/* @example-description: Сравнение режимов `primary`, `secondary`, `outline` и `tertiary` в `appearance="accent"`. */}
-<Playground style={{ width: 270 }}>
-  ```jsx
-  <SubnavigationBar>
-    <SubnavigationButton mode="primary" appearance="accent" selected onClick={() => {}}>
-      primary accent selected
-    </SubnavigationButton>
-    <SubnavigationButton mode="primary" appearance="accent" onClick={() => {}}>
-      primary accent
-    </SubnavigationButton>
-  </SubnavigationBar>
-  <SubnavigationBar>
-    <SubnavigationButton mode="secondary" appearance="accent" selected onClick={() => {}}>
-      secondary accent selected
-    </SubnavigationButton>
-    <SubnavigationButton mode="secondary" appearance="accent" onClick={() => {}}>
-      secondary accent
-    </SubnavigationButton>
-  </SubnavigationBar>
-  <SubnavigationBar>
-    <SubnavigationButton mode="outline" appearance="accent" selected onClick={() => {}}>
-      outline accent selected
-    </SubnavigationButton>
-    <SubnavigationButton mode="outline" appearance="accent" onClick={() => {}}>
-      outline accent
-    </SubnavigationButton>
-  </SubnavigationBar>
-  <SubnavigationBar>
-    <SubnavigationButton mode="tertiary" appearance="accent" selected onClick={() => {}}>
-      tertiary accent selected
-    </SubnavigationButton>
-    <SubnavigationButton mode="tertiary" appearance="accent" onClick={() => {}}>
-      tertiary accent
-    </SubnavigationButton>
-  </SubnavigationBar>
-  ```
-</Playground>
-
-#### `neutral`
-
-{/* @example-description: Сравнение режимов `primary`, `secondary`, `outline` и `tertiary` в `appearance="neutral"`. */}
-<Playground style={{ width: 270 }}>
-  ```jsx
-  <SubnavigationBar>
-    <SubnavigationButton mode="primary" appearance="neutral" selected onClick={() => {}}>
-      primary neutral selected
-    </SubnavigationButton>
-    <SubnavigationButton mode="primary" appearance="neutral" onClick={() => {}}>
-      primary neutral
-    </SubnavigationButton>
-  </SubnavigationBar>
-  <SubnavigationBar>
-    <SubnavigationButton mode="secondary" appearance="neutral" selected onClick={() => {}}>
-      secondary neutral selected
-    </SubnavigationButton>
-    <SubnavigationButton mode="secondary" appearance="neutral" onClick={() => {}}>
-      secondary neutral
-    </SubnavigationButton>
-  </SubnavigationBar>
-  <SubnavigationBar>
-    <SubnavigationButton mode="outline" appearance="neutral" selected onClick={() => {}}>
-      outline neutral selected
-    </SubnavigationButton>
-    <SubnavigationButton mode="outline" appearance="neutral" onClick={() => {}}>
-      outline neutral
-    </SubnavigationButton>
-  </SubnavigationBar>
-  <SubnavigationBar>
-    <SubnavigationButton mode="tertiary" appearance="neutral" selected onClick={() => {}}>
-      tertiary neutral selected
-    </SubnavigationButton>
-    <SubnavigationButton mode="tertiary" appearance="neutral" onClick={() => {}}>
-      tertiary neutral
-    </SubnavigationButton>
-  </SubnavigationBar>
-  ```
-</Playground>
-
-### Размеры и контент
-
-Свойство `size` задаёт размер кнопки.
-
-- `s` — компактный;
-- `m` — стандартный;
-- `l` — увеличенный.
-
-Свойство `textLevel` отдельно задаёт размер текста (`1` — крупный, `3` — мелкий). Используйте его, если нужно изменить текст в режиме `fixed` у [`SubnavigationBar`](/components/subnavigation-bar).
-
-{/* @example-description: Пример размеров `SubnavigationButton` (`s`, `m`, `l`). */}
-<Playground style={{ width: 270 }}>
-  ```jsx
-  <SubnavigationButton size="s" onClick={() => {}}>
-    size="s"
-  </SubnavigationButton>
-  <SubnavigationButton size="m" onClick={() => {}}>
-    size="m"
-  </SubnavigationButton>
-  <SubnavigationButton size="l" onClick={() => {}}>
-    size="l"
-  </SubnavigationButton>
+  );
   ```
 </Playground>
 
 ### Дополнительные элементы
 
-- `before` — иконка перед текстом (рекомендуемый размер `24px`).
-- `after` — счётчик или бейдж (рекомендуется использовать только `Counter size="s"` или `Badge`).
-- `chevron` — добавляет стрелку-индикатор справа.
+- `before` и `after` добавляют иконки перед текстом и после него. Рекомендуемый размер иконок — 20 пикселей.
+- `counter` показывает счётчик между текстом и `after`, в том числе при значении `0`.
+- `chevron` добавляет стрелку в конце кнопки.
 
-{/* @example-description: Кнопка с дополнительными элементами: `before`, `after` со счётчиком и `chevron`. */}
+{/* @example-description: Кнопка со счётчиком применённых фильтров и стрелкой. */}
 <Playground style={{ width: 270 }}>
   ```jsx
-  <SubnavigationButton
-    before={<Icon24Filter />}
-    selected
-    chevron
-    after={
-      <Counter size="s">
-        <VisuallyHidden>Применено: </VisuallyHidden>3
-      </Counter>
-    }
-    onClick={() => {}}
-  >
+  <SubnavigationButton counter={3} chevron onClick={() => {}}>
     Фильтры
   </SubnavigationButton>
   ```
