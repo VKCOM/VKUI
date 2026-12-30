@@ -6,6 +6,7 @@ import { useFSRoute } from 'nextra/hooks';
 import type { Item, PageItem } from 'nextra/normalize-pages';
 import scrollIntoView from 'scroll-into-view-if-needed';
 import { useThemeConfig } from '../../../contexts';
+import { useSearchTranslation } from '../../../helpers/useSearchTranslation';
 import { Accordion, type AccordionProps } from './Accordion/Accordion';
 import { filterDirectories } from './helpers';
 import { useMenuNavigation } from './hooks';
@@ -129,8 +130,10 @@ function SearchableMenu(props: MenuProps): React.ReactElement {
   const [search, setSearch] = React.useState<string>('');
   const listboxId = React.useId();
 
-  const filteredDirectories = search
-    ? filterDirectories(props.directories, search)
+  const query = search.trim();
+  const translation = useSearchTranslation(query);
+  const filteredDirectories = query
+    ? filterDirectories(props.directories, query, translation)
     : props.directories;
 
   const navigableItems = React.useMemo(() => {
@@ -141,12 +144,14 @@ function SearchableMenu(props: MenuProps): React.ReactElement {
 
   const { selectedName, handleKeyDown, resetSelection } = useMenuNavigation({
     navigableItems,
-    search,
+    search: query,
   });
 
   const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
-    setSearch(event.currentTarget.value.trim());
-    resetSelection();
+    setSearch(event.currentTarget.value);
+    if (event.currentTarget.value.trim() !== query) {
+      resetSelection();
+    }
   };
 
   const activeDescendantId = selectedName ? `${listboxId}_${selectedName}` : undefined;
@@ -161,7 +166,7 @@ function SearchableMenu(props: MenuProps): React.ReactElement {
           input: {
             'onKeyDown': handleKeyDown,
             'role': 'combobox',
-            'aria-expanded': !!search,
+            'aria-expanded': !!query,
             'aria-haspopup': 'listbox',
             'aria-controls': listboxId,
             'aria-activedescendant': activeDescendantId,
@@ -175,7 +180,7 @@ function SearchableMenu(props: MenuProps): React.ReactElement {
         directories={filteredDirectories}
         selectedName={selectedName}
         id={listboxId}
-        label={!!search ? 'Результаты поиска' : undefined}
+        label={!!query ? 'Результаты поиска' : undefined}
       />
     </>
   );

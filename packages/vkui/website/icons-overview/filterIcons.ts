@@ -136,7 +136,11 @@ const getMaxDistance = (queryLength: number): number => {
   return queryLength <= 10 ? 2 : 3;
 };
 
-export const filterIcons = (config: ConfigData[], query: string): ConfigData[] => {
+const matchesQuery = (name: string, query: string) =>
+  name.toLocaleLowerCase().includes(query) ||
+  getIconAliases(name).some((alias) => alias.includes(query));
+
+const filterByQuery = (config: ConfigData[], query: string): ConfigData[] => {
   const normalizedQuery = query.trim().toLocaleLowerCase();
   if (!normalizedQuery) {
     return config;
@@ -145,11 +149,7 @@ export const filterIcons = (config: ConfigData[], query: string): ConfigData[] =
   const exactMatches = config
     .map(({ size, icons }) => ({
       size,
-      icons: icons.filter(
-        ({ name }) =>
-          name.toLocaleLowerCase().includes(normalizedQuery) ||
-          getIconAliases(name).some((alias) => alias.includes(normalizedQuery)),
-      ),
+      icons: icons.filter(({ name }) => matchesQuery(name, normalizedQuery)),
     }))
     .filter(({ icons }) => icons.length > 0);
   if (exactMatches.length) {
@@ -188,4 +188,23 @@ export const filterIcons = (config: ConfigData[], query: string): ConfigData[] =
     const icons = matchesBySize.get(size);
     return icons ? [{ size, icons }] : [];
   });
+};
+
+export const filterIcons = (
+  config: ConfigData[],
+  query: string,
+  translation?: string,
+): ConfigData[] => {
+  const results = filterByQuery(config, query);
+  if (!translation || results === config) {
+    return results;
+  }
+
+  const matched = new Set(results.flatMap(({ icons }) => icons));
+  return config
+    .map(({ size, icons }) => ({
+      size,
+      icons: icons.filter((icon) => matched.has(icon) || matchesQuery(icon.name, translation)),
+    }))
+    .filter(({ icons }) => icons.length > 0);
 };

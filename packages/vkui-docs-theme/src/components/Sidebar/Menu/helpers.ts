@@ -3,7 +3,11 @@ import type { Item, PageItem } from 'nextra/normalize-pages';
 const RUSSIAN_KEYBOARD_LAYOUT = 'ёйцукенгшщзхъфывапролджэячсмитьбю';
 const ENGLISH_KEYBOARD_LAYOUT = "`qwertyuiop[]asdfghjkl;'zxcvbnm,.";
 
-export function filterDirectories(directories: Array<PageItem | Item>, search: string) {
+export function filterDirectories(
+  directories: Array<PageItem | Item>,
+  search: string,
+  translation?: string,
+) {
   let lastSeparator: PageItem | Item | null = null;
   let itemsAfterSeparator = 0;
   const normalizedSearch = search.toLowerCase();
@@ -23,7 +27,8 @@ export function filterDirectories(directories: Array<PageItem | Item>, search: s
         (value) =>
           typeof value === 'string' &&
           (value.toLowerCase().includes(normalizedSearch) ||
-            value.toLowerCase().includes(searchInEnglishLayout)),
+            value.toLowerCase().includes(searchInEnglishLayout) ||
+            (translation && value.toLowerCase().includes(translation))),
       )
     ) {
       ++itemsAfterSeparator;

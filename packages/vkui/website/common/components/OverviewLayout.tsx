@@ -34,7 +34,7 @@ interface Section<T> {
 interface OverviewLayoutProps<CONFIG, ITEM> {
   title?: string | undefined;
   config: CONFIG;
-  filterConfig: (config: CONFIG, query: string) => CONFIG;
+  filterConfig: (config: CONFIG, query: string, translation?: string) => CONFIG;
   normalizeQuery?: ((query: string) => string) | undefined;
   remapConfigToSections: (config: CONFIG) => Array<Section<ITEM>>;
   ItemsContainer: React.ComponentType<HasChildren>;
@@ -99,6 +99,7 @@ export const OverviewLayout = <CONFIG, ITEM>({
     sectionsContainerRef,
     scrollable ? scrollContainerRef : undefined,
     initialSectionsCount,
+    scrollable ? query : undefined,
   );
 
   const onSectionRef = useCallback((element: HTMLElement | null, id: string) => {
