@@ -2,7 +2,7 @@
   position: relative;
   box-sizing: border-box;
   display: inline-block;
-  min-inline-size: var(--vkui--size_button_minimum_width--regular);
+  min-inline-size: 0;
   max-inline-size: 100%;
   min-block-size: var(
     --vkui--size_button_small_height--compact,
@@ -19,6 +19,55 @@
 
 .rounded {
   border-radius: var(--vkui--size_border_radius_rounded--regular);
+}
+
+.sizeS {
+  --vkui_internal--button_icon_size: 16px;
+
+  min-inline-size: var(--vkui--size_button_small_height--regular);
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  pointer-events: none;
+  border: 0.5px solid var(--vkui--color_background_contrast_secondary_alpha);
+  border-radius: inherit;
+}
+
+.background::before {
+  position: absolute;
+  inset-block: -50% 50%;
+  inset-inline: 0;
+  content: '';
+  background-color: rgb(255, 255, 255, 0.15);
+  filter: blur(8px);
+}
+
+.dark .background {
+  border-color: rgb(255, 255, 255, 0.8);
+  border-width: 1px;
+  backdrop-filter: blur(6px);
+}
+
+.dark .background::before {
+  inset: -66.67%;
+  background: url('./assets/neutral-primary-dark.svg') center / 100% 100%;
+  filter: none;
+}
+
+@media (forced-colors: active) {
+  .modePrimary.appearanceNeutral {
+    outline: 1px solid ButtonText;
+    outline-offset: -1px;
+  }
+
+  .background,
+  .modeSecondary.appearanceCustom::before {
+    display: none;
+  }
 }
 
 .loading:not(.disabled) {
@@ -52,6 +101,7 @@
 }
 
 .in {
+  position: relative;
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -71,33 +121,103 @@
   text-align: end;
 }
 
+.indicator {
+  inline-size: fit-content;
+  margin-inline: auto;
+}
+
+.alignLeft .indicator {
+  margin-inline-start: 0;
+}
+
+.alignRight .indicator {
+  margin-inline-end: 0;
+}
+
+.sizeL .indicator {
+  --vkui_internal--button_indicator_offset: 2px;
+}
+
+.indicator::after {
+  position: absolute;
+  inset-block-start: calc(
+    50% -
+    var(--vkui_internal--button_icon_size) /
+    2 -
+    3px -
+    var(--vkui_internal--button_indicator_offset, 0px)
+  );
+  inset-inline-start: calc(
+    50% +
+    var(--vkui_internal--button_icon_size) /
+    2 -
+    3px +
+    var(--vkui_internal--button_indicator_offset, 0px)
+  );
+  inline-size: 6px;
+  block-size: 6px;
+  pointer-events: none;
+  content: '';
+  background-color: var(--vkui--color_accent_red);
+  border-radius: var(--vkui--size_border_radius_rounded--regular);
+}
+
 .disabled {
   opacity: var(--vkui--opacity_disable);
 }
 
-.modePrimary.disabled:not(.appearanceOverlay):not(.appearanceNegative):not(.appearancePositive),
+.modePrimary.disabled:not(.appearanceOverlay),
 .modeSecondary.disabled:not(.appearanceOverlay),
-.modeTertiary.disabled:not(.appearanceOverlay),
 .modeOutline.disabled:not(.appearanceOverlay) {
   opacity: 0.64;
 }
 
 .content {
+  --vkui_internal--button_fade_direction: to right;
+
   overflow: hidden;
-  text-overflow: ellipsis;
+  text-overflow: clip;
   font-weight: var(--vkui--font_weight_accent2);
   white-space: nowrap;
+  /* Keep the fade inside the text area, excluding horizontal padding. */
+  mask-repeat: no-repeat;
+  mask-clip: content-box;
+  mask-origin: content-box;
+  /*
+   * Fade support (including unprefixed masks and RTL): Chrome/Edge 120+, Safari/iOS 26+,
+   * Firefox 159+. Scroll timelines alone are supported in Chrome/Edge 115+.
+   * The timeline is inactive when the label fits, so short text stays unmasked.
+   */
+  animation: animationButtonContentFade linear both;
+  animation-timeline: scroll(self inline);
 }
 
-.sizeS .content:first-child {
-  padding-inline-start: var(--vkui--size_button_base_small_padding_horizontal--regular);
+.content:dir(rtl) {
+  --vkui_internal--button_fade_direction: to left;
+}
+
+@keyframes animationButtonContentFade {
+  from,
+  to {
+    mask-image: linear-gradient(
+      var(--vkui_internal--button_fade_direction),
+      #000 calc(100% - 32px),
+      transparent
+    );
+  }
+}
+
+.sizeS .content:first-child,
+.sizeS .counter:first-child {
+  padding-inline-start: var(--vkui--size_button_padding_horizontal--regular);
 }
 
 .sizeS .content:last-child {
-  padding-inline-end: var(--vkui--size_button_base_small_padding_horizontal--regular);
+  padding-inline-end: var(--vkui--size_button_padding_horizontal--regular);
 }
 
-.sizeM .content:first-child {
+.sizeM .content:first-child,
+.sizeM .counter:first-child {
   padding-inline-start: var(--vkui--size_button_base_medium_padding_horizontal--regular);
 }
 
@@ -105,7 +225,8 @@
   padding-inline-end: var(--vkui--size_button_base_medium_padding_horizontal--regular);
 }
 
-.sizeL .content:first-child {
+.sizeL .content:first-child,
+.sizeL .counter:first-child {
   padding-inline-start: var(--vkui--size_button_base_large_padding_horizontal--regular);
 }
 
@@ -125,70 +246,24 @@
   padding-inline-start: var(--vkui--size_button_base_large_padding_horizontal_icon--regular);
 }
 
-.sizeS .after {
+.sizeS .after,
+.sizeS .counter:last-child {
   padding-inline-end: var(--vkui--size_button_base_small_padding_horizontal_icon--regular);
 }
 
-.sizeM .after {
+.sizeM .after,
+.sizeM .counter:last-child {
   padding-inline-end: var(--vkui--size_button_base_medium_padding_horizontal_icon--regular);
 }
 
-.sizeL .after {
+.sizeL .after,
+.sizeL .counter:last-child {
   padding-inline-end: var(--vkui--size_button_base_large_padding_horizontal_icon--regular);
 }
 
-.modeTertiary.sizeS .content:first-child {
-  padding-inline-start: var(--vkui--size_button_tertiary_small_padding_horizontal--regular);
-}
-
-.modeTertiary.sizeS .content:last-child {
-  padding-inline-end: var(--vkui--size_button_tertiary_small_padding_horizontal--regular);
-}
-
-.modeTertiary.sizeM .content:first-child {
-  padding-inline-start: var(--vkui--size_button_tertiary_medium_padding_horizontal--regular);
-}
-
-.modeTertiary.sizeM .content:last-child {
-  padding-inline-end: var(--vkui--size_button_tertiary_medium_padding_horizontal--regular);
-}
-
-.modeTertiary.sizeL .content:first-child {
-  padding-inline-start: var(--vkui--size_button_tertiary_large_padding_horizontal--regular);
-}
-
-.modeTertiary.sizeL .content:last-child {
-  padding-inline-end: var(--vkui--size_button_tertiary_large_padding_horizontal--regular);
-}
-
-.modeTertiary.sizeS .before {
-  padding-inline-start: var(--vkui--size_button_tertiary_small_padding_horizontal_icon--regular);
-}
-
-.modeTertiary.sizeM .before {
-  padding-inline-start: var(--vkui--size_button_tertiary_medium_padding_horizontal_icon--regular);
-}
-
-.modeTertiary.sizeL .before {
-  padding-inline-start: var(--vkui--size_button_tertiary_large_padding_horizontal_icon--regular);
-}
-
-.modeTertiary.sizeS .after {
-  padding-inline-end: var(--vkui--size_button_tertiary_small_padding_horizontal_icon--regular);
-}
-
-.modeTertiary.sizeM .after {
-  padding-inline-end: var(--vkui--size_button_tertiary_medium_padding_horizontal_icon--regular);
-}
-
-.modeTertiary.sizeL .after {
-  padding-inline-end: var(--vkui--size_button_tertiary_large_padding_horizontal_icon--regular);
-}
-
+.singleIcon .in .content,
 .singleIcon .after,
-.singleIcon .before,
-.modeTertiary.singleIcon .after,
-.modeTertiary.singleIcon .before {
+.singleIcon .before {
   padding-inline: 0;
   margin-inline: auto;
 }
@@ -200,10 +275,12 @@
 
 .modeLink .after,
 .modeLink .before,
+.modeLink .counter,
 .modeLink .content:first-child,
 .modeLink .content:last-child,
 .stretched .after:only-child,
-.stretched .before:only-child {
+.stretched .before:only-child,
+.stretched .counter:only-child {
   padding-inline: 0;
 }
 
@@ -212,75 +289,261 @@
   inset: 0;
 }
 
-.spinner + .in {
+.loading > .in {
   visibility: hidden;
+}
+
+.loading > .indicator::after,
+.loader {
+  display: none;
+}
+
+/* stylelint-disable declaration-property-value-disallowed-list -- цвета анимации из ButtonLoaderView в VKUIKit */
+@media (prefers-reduced-motion: no-preference) {
+  .in {
+    transition: filter 165ms cubic-bezier(0.3, 0, 0.7, 1);
+  }
+
+  .animatedLoading > .in {
+    visibility: visible;
+    filter: blur(2.6px);
+    clip-path: inset(0 round var(--vkui_internal--button_loader_radius));
+  }
+
+  .animatedLoading > .spinner {
+    display: none;
+  }
+
+  .animatedLoading {
+    --vkui_internal--button_loader_radius: var(--vkui--size_border_radius--regular);
+    --vkui_internal--button_loader_blur: 4.5px;
+    --vkui_internal--button_loader_fill: transparent;
+    --vkui_internal--button_loader_pulse: rgb(255, 255, 255, 0.6);
+  }
+
+  .animatedLoading.rounded {
+    --vkui_internal--button_loader_radius: var(--vkui--size_border_radius_rounded--regular);
+  }
+
+  .animatedLoading.sizeM {
+    --vkui_internal--button_loader_blur: 5.25px;
+  }
+
+  .animatedLoading.sizeL {
+    --vkui_internal--button_loader_blur: 9px;
+  }
+
+  .animatedLoading.appearanceOverlay,
+  .animatedLoading.dark.modePrimary.appearanceNeutral,
+  .animatedLoading.modeSecondary.appearanceNeutral:not(.dark),
+  .animatedLoading.modeSecondary.appearanceCustom:not(.dark) {
+    --vkui_internal--button_loader_fill: #c5c5c5;
+    --vkui_internal--button_loader_pulse: #fff;
+  }
+
+  /* stylelint-disable color-function-notation -- относительные цвета требуют современного синтаксиса */
+  @supports (color: rgb(from #fff r g b)) {
+    .animatedLoading.appearanceCustom:is(.modePrimary, .modeSecondary) {
+      --vkui_internal--button_loader_canvas: 255;
+      --vkui_internal--button_loader_tint: 1;
+      /* Match the iOS cutoff after compositing the fill onto the theme canvas. */
+      --vkui_internal--button_loader_fill: rgb(
+        from var(--vkui_internal--button_custom_color) 197 197 197 /
+        clamp(
+          0,
+          calc(
+            (
+              (min(r, g, b) - var(--vkui_internal--button_loader_canvas)) *
+              alpha *
+              var(--vkui_internal--button_loader_tint) +
+              var(--vkui_internal--button_loader_canvas) -
+              197
+            ) *
+            1000
+          ),
+          1
+        )
+      );
+      --vkui_internal--button_loader_pulse: rgb(
+        from var(--vkui_internal--button_loader_fill) 255 255 255 /
+        calc(0.6 + alpha * 0.4)
+      );
+    }
+
+    .animatedLoading.dark.appearanceCustom {
+      --vkui_internal--button_loader_canvas: 0;
+    }
+
+    .animatedLoading.modeSecondary.appearanceCustom {
+      --vkui_internal--button_loader_tint: 0.2;
+    }
+  }
+  /* stylelint-enable color-function-notation */
+
+  .animatedLoading > .loader {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+    border-radius: inherit;
+  }
+
+  .loader::before,
+  .loaderPulse,
+  .loaderPulse::before {
+    position: absolute;
+    inset: 0;
+  }
+
+  .loader::before,
+  .loaderPulse::before {
+    content: '';
+  }
+
+  .loader::before {
+    background-color: var(--vkui_internal--button_loader_fill);
+    animation: animationButtonLoaderFill 200ms linear both;
+  }
+
+  .loaderPulse {
+    filter: blur(var(--vkui_internal--button_loader_blur));
+  }
+
+  .loaderPulse::before {
+    background-color: var(--vkui_internal--button_loader_pulse);
+    border-radius: 50%;
+    animation:
+      animationButtonLoaderSize 965ms cubic-bezier(0.79, 0.34, 0.46, 1) 200ms infinite both,
+      animationButtonLoaderOpacity 965ms 200ms infinite both;
+  }
+
+  .animatedLoading.dark > .background,
+  .animatedLoading.modeSecondary.appearanceNeutral::before,
+  .animatedLoading.modeSecondary.appearanceOverlay::before {
+    z-index: 1;
+  }
+
+  .animatedLoading.dark > .background {
+    backdrop-filter: none;
+  }
+
+  .animatedLoading.dark > .background::before {
+    animation: animationButtonLoaderPhoton 200ms linear both;
+  }
+
+  .animatedLoading.modeOutline.appearanceOverlay > .loader {
+    outline: 1px solid var(--vkui--color_stroke_contrast);
+    outline-offset: -1px;
+  }
+}
+/* stylelint-enable declaration-property-value-disallowed-list */
+
+@media (forced-colors: active) {
+  .animatedLoading > .loader {
+    display: none;
+  }
+
+  .animatedLoading > .spinner {
+    display: flex;
+  }
+
+  .animatedLoading > .in {
+    visibility: hidden;
+  }
+}
+
+@keyframes animationButtonLoaderFill {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes animationButtonLoaderPhoton {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes animationButtonLoaderSize {
+  from {
+    transform: scale(0.6667);
+  }
+
+  to {
+    transform: scale(1.3333, 0.5);
+  }
+}
+@keyframes animationButtonLoaderOpacity {
+  0% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.34, 0, 0.84, 1);
+  }
+
+  /* 200 ms into the 965 ms cycle. */
+  20.7254% {
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 1);
+  }
+
+  100% {
+    opacity: 0;
+  }
 }
 
 /* Button's backgrounds */
 /* Mode  = Primary */
-.modePrimary.appearanceAccent {
-  background-color: var(--vkui--color_background_accent_themed);
-}
-
-.modePrimary.appearanceAccent.hover {
-  background-color: var(--vkui--color_background_accent_themed--hover);
-}
-
-.modePrimary.appearanceAccent.active {
-  background-color: var(--vkui--color_background_accent_themed--active);
-}
-
-.modePrimary.appearancePositive {
-  background-color: var(--vkui--color_background_positive);
-}
-
-.modePrimary.appearancePositive.hover {
-  background-color: var(--vkui--color_background_positive--hover);
-}
-
-.modePrimary.appearancePositive.active {
-  background-color: var(--vkui--color_background_positive--active);
-}
-
-.modePrimary.appearanceNegative {
-  background-color: var(--vkui--color_background_negative);
-}
-
-.modePrimary.appearanceNegative.hover {
-  background-color: var(--vkui--color_background_negative--hover);
-}
-
-.modePrimary.appearanceNegative.active {
-  background-color: var(--vkui--color_background_negative--active);
-}
-
 .modePrimary.appearanceNeutral {
-  background-color: var(--vkui--color_background_content_inverse);
+  background-color: #313131;
 }
 
 .modePrimary.appearanceNeutral.hover {
-  background-color: var(--vkui--color_background_content_inverse--hover);
+  background-color: #3b3b3b;
 }
 
 .modePrimary.appearanceNeutral.active {
+  background-color: #292929;
+}
+
+.modePrimary.appearanceCustom {
+  background-color: var(--vkui_internal--button_custom_color);
+}
+
+.modePrimary.appearanceCustom.hover {
+  opacity: 0.8;
+}
+
+.modePrimary.appearanceCustom.active {
+  opacity: 0.72;
+}
+
+.modePrimary.appearanceNeutral.dark {
+  background-color: #e6e6e6;
+}
+
+.modePrimary.appearanceNeutral.dark.hover {
+  background-color: var(--vkui--color_background_content_inverse--hover);
+}
+
+.modePrimary.appearanceNeutral.dark.active {
   background-color: var(--vkui--color_background_content_inverse--active);
-}
-
-.modePrimary.appearanceAccentInvariable {
-  background-color: var(--vkui--color_background_accent);
-}
-
-.modePrimary.appearanceAccentInvariable.hover {
-  background-color: var(--vkui--color_background_accent--hover);
-}
-
-.modePrimary.appearanceAccentInvariable.active {
-  background-color: var(--vkui--color_background_accent--active);
 }
 
 /* Mode = Secondary */
 .modeSecondary {
   background-color: var(--vkui--color_background_secondary_alpha);
+}
+
+.modeSecondary.appearanceCustom {
+  background-color: transparent;
+}
+
+.modeSecondary.appearanceCustom::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  background-color: var(--vkui_internal--button_custom_color);
+  border-radius: inherit;
+  opacity: 0.2;
 }
 
 .modeSecondary.hover {
@@ -291,18 +554,41 @@
   background-color: var(--vkui--color_background_secondary_alpha--active);
 }
 
-/* Mode = Tertiary */
-.modeTertiary,
+.modeSecondary.appearanceNeutral {
+  background-color: var(--vkui--color_background_secondary);
+}
+
+.sizeS.modeSecondary.appearanceNeutral {
+  --vkui--size_border_radius--regular: var(--vkui--radius_s);
+  --vkui--font_footnote_bold--font_weight--regular: 700;
+}
+
+.modeSecondary.appearanceNeutral::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  border: 1px solid var(--vkui--color_field_border_alpha);
+  border-radius: inherit;
+}
+
+.modeSecondary.appearanceNeutral.hover {
+  background-color: var(--vkui--color_background_secondary--hover);
+}
+
+.modeSecondary.appearanceNeutral.active {
+  background-color: var(--vkui--color_background_secondary--active);
+}
+
+/* Mode = Outline */
 .modeOutline {
   background-color: var(--vkui--color_transparent);
 }
 
-.modeTertiary.hover,
 .modeOutline.hover {
   background-color: var(--vkui--color_transparent--hover);
 }
 
-.modeTertiary.active,
 .modeOutline.active {
   background-color: var(--vkui--color_transparent--active);
 }
@@ -310,18 +596,6 @@
 /*
   Buttons text colors
 */
-.appearanceAccent {
-  color: var(--vkui--color_text_accent_themed);
-}
-
-.appearancePositive {
-  color: var(--vkui--color_text_positive);
-}
-
-.appearanceNegative {
-  color: var(--vkui--color_text_negative);
-}
-
 .appearanceNeutral {
   color: var(--vkui--color_text_primary);
 }
@@ -330,17 +604,15 @@
   color: var(--vkui--color_text_contrast_themed);
 }
 
-.appearanceAccentInvariable {
-  color: var(--vkui--color_text_accent);
+.appearanceCustom {
+  --vkui_internal--button_custom_color: var(--vkui--color_accent_purple);
+  --vkui_internal--outline: var(--vkui_internal--outline_width, 2px) solid
+    var(--vkui_internal--button_custom_color);
+
+  color: var(--vkui_internal--button_custom_color);
 }
 
-.modePrimary.appearanceAccent {
-  color: var(--vkui--color_text_contrast_themed);
-}
-
-.modePrimary.appearanceNegative,
-.modePrimary.appearancePositive,
-.modePrimary.appearanceAccentInvariable {
+.modePrimary.appearanceCustom {
   color: var(--vkui--color_text_contrast);
 }
 
@@ -355,36 +627,6 @@
 /*
   Outline buttons borders
 */
-.modeOutline.appearanceAccent,
-.modeOutline.appearanceAccent.hover,
-.modeOutline.appearanceAccent.active {
-  box-shadow: inset 0 0 0 1px var(--vkui--color_stroke_accent_themed);
-}
-
-.modeOutline.appearancePositive {
-  box-shadow: inset 0 0 0 1px var(--vkui--color_stroke_positive);
-}
-
-.modeOutline.appearancePositive.hover {
-  box-shadow: inset 0 0 0 1px var(--vkui--color_stroke_positive--hover);
-}
-
-.modeOutline.appearancePositive.active {
-  box-shadow: inset 0 0 0 1px var(--vkui--color_stroke_positive--active);
-}
-
-.modeOutline.appearanceNegative {
-  box-shadow: inset 0 0 0 1px var(--vkui--color_stroke_negative);
-}
-
-.modeOutline.appearanceNegative.hover {
-  box-shadow: inset 0 0 0 1px var(--vkui--color_stroke_negative--hover);
-}
-
-.modeOutline.appearanceNegative.active {
-  box-shadow: inset 0 0 0 1px var(--vkui--color_stroke_negative--active);
-}
-
 .modeOutline.appearanceNeutral {
   box-shadow: inset 0 0 0 1px var(--vkui--color_field_border_alpha);
 }
@@ -399,8 +641,8 @@
   box-shadow: unset;
 }
 
-.modeOutline.appearanceAccentInvariable {
-  box-shadow: inset 0 0 0 1px var(--vkui--color_stroke_accent);
+.modeOutline.appearanceCustom {
+  box-shadow: inset 0 0 0 1px var(--vkui_internal--button_custom_color);
 }
 
 /*
@@ -420,23 +662,35 @@
 }
 
 .modeSecondary.appearanceOverlay {
-  background-color: var(--vkui--color_overlay_primary);
+  background-color: var(--vkui--color_overlay_secondary);
+  backdrop-filter: blur(8px);
+}
+
+.sizeS.modeSecondary.appearanceOverlay {
+  --vkui--size_border_radius--regular: var(--vkui--radius_s);
+}
+
+.modeSecondary.appearanceOverlay::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: '';
+  border: 0.8px solid var(--vkui--color_stroke_contrast_secondary_alpha);
+  border-radius: inherit;
 }
 
 .modeSecondary.appearanceOverlay.hover {
-  background-color: var(--vkui--color_overlay_primary--hover);
+  background-color: var(--vkui--color_overlay_secondary--hover);
 }
 
 .modeSecondary.appearanceOverlay.active {
-  background-color: var(--vkui--color_overlay_primary--active);
+  background-color: var(--vkui--color_overlay_secondary--active);
 }
 
-.modeTertiary.appearanceOverlay.hover,
 .modeOutline.appearanceOverlay.hover {
   background-color: var(--vkui--color_background_contrast_secondary_alpha--hover);
 }
 
-.modeTertiary.appearanceOverlay.active,
 .modeOutline.appearanceOverlay.active {
   background-color: var(--vkui--color_background_contrast_secondary_alpha--active);
 }
@@ -455,7 +709,6 @@
 }
 
 .modeSecondary.appearanceOverlay,
-.modeTertiary.appearanceOverlay,
 .modeOutline.appearanceOverlay,
 .modeLink.appearanceOverlay {
   color: var(--vkui--color_text_contrast);
@@ -478,6 +731,7 @@
   margin-inline-start: 6px;
 }
 
+.counter:not(:first-child),
 .after:not(:first-child) {
   margin-inline-start: 6px;
 }
@@ -490,25 +744,57 @@
   margin-inline-start: 8px;
 }
 
+.sizeL .counter + .after {
+  margin-inline-start: 6px;
+}
+
+.counter {
+  flex: none;
+  font-family: var(--vkui--font_footnote--font_family--regular);
+  font-size: var(--vkui--font_footnote_bold--font_size--regular);
+  font-variation-settings:
+    'wdth' 100,
+    'opsz' 23;
+  font-weight: var(--vkui--font_footnote_bold--font_weight--regular);
+  line-height: var(--vkui--font_footnote_bold--line_height--regular);
+  color: var(--vkui--color_text_secondary);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.appearanceCustom .counter,
+.appearanceOverlay:not(.modePrimary) .counter {
+  color: var(--vkui--color_text_contrast);
+}
+
+.sizeM .counter {
+  font-family: var(--vkui--font_paragraph--font_family--regular);
+  font-size: var(--vkui--font_paragraph--font_size--regular);
+  font-weight: var(--vkui--font_paragraph--font_weight--regular);
+  line-height: var(--vkui--font_paragraph--line_height--regular);
+}
+
+.sizeL .counter {
+  padding-block-start: 2px;
+  font-family: var(--vkui--font_text--font_family--regular);
+  font-size: var(--vkui--font_text_bold--font_size--regular);
+  font-variation-settings:
+    'wdth' 100,
+    'opsz' 24;
+  font-weight: var(--vkui--font_text_bold--font_weight--regular);
+  line-height: var(--vkui--font_text_bold--line_height--regular);
+}
+
 /* Fonts sizes  */
 .sizeS .content {
-  font-family: var(--vkui--font_subhead--font_family--regular);
-  font-size: var(--vkui--font_subhead--font_size--compact);
-  line-height: var(--vkui--font_subhead--line_height--compact);
-}
-
-.densityRegular.sizeS .content {
-  font-family: var(--vkui--font_subhead--font_family--regular);
-  font-size: var(--vkui--font_subhead--font_size--regular);
-  line-height: var(--vkui--font_subhead--line_height--regular);
-}
-
-@media (--density-regular) {
-  .densityNone.sizeS .content {
-    font-family: var(--vkui--font_subhead--font_family--regular);
-    font-size: var(--vkui--font_subhead--font_size--regular);
-    line-height: var(--vkui--font_subhead--line_height--regular);
-  }
+  font-family: var(--vkui--font_footnote--font_family--regular);
+  font-size: var(--vkui--font_footnote--font_size--regular);
+  font-variation-settings:
+    'wdth' 100,
+    'opsz' var(--vkui--font_footnote--font_variation_settings--optical_size--regular, 23);
+  font-weight: var(--vkui--font_footnote--font_weight--regular);
+  line-height: var(--vkui--font_footnote--line_height--regular);
+  letter-spacing: 0;
 }
 
 .sizeM .content {
@@ -551,22 +837,14 @@
   }
 }
 
-.densityRegular.sizeL.ios .content {
-  font-family: var(--vkui--font_title3--font_family--regular);
-  font-size: var(--vkui--font_title3--font_size--regular);
-  line-height: var(--vkui--font_title3--line_height--regular);
-}
-
-@media (--density-regular) {
-  .densityNone.sizeL.ios .content {
-    font-family: var(--vkui--font_title3--font_family--regular);
-    font-size: var(--vkui--font_title3--font_size--regular);
-    line-height: var(--vkui--font_title3--line_height--regular);
-  }
-}
-
 /* Sizes */
 .sizeM {
+  --vkui--size_border_radius--regular: var(--vkui--size_border_radius_paper--regular);
+  --vkui--size_button_base_medium_padding_horizontal--regular: 14px;
+  --vkui--size_button_base_medium_padding_horizontal_icon--regular: 14px;
+  --vkui--font_weight_accent2: var(--vkui--font_weight_base2);
+  --vkui_internal--button_icon_size: 20px;
+
   min-block-size: var(
     --vkui--size_button_medium_height--compact,
     var(--vkui--size_button_medium_height--regular)
@@ -601,10 +879,20 @@
 }
 
 .sizeL {
+  --vkui--size_border_radius--regular: var(--vkui--radius_l);
+  --vkui--size_button_base_large_padding_horizontal--regular: 16px;
+  --vkui--font_headline1--font_size--regular: 18px;
+  --vkui--font_headline1--line_height--regular: 21px;
+  --vkui--font_weight_accent2: var(--vkui--font_weight_accent1);
+  --vkui_internal--button_icon_size: 24px;
+
   min-block-size: var(
     --vkui--size_button_large_height--compact,
     var(--vkui--size_button_large_height--regular)
   );
+  font-variation-settings:
+    'wdth' 100,
+    'opsz' 26;
 }
 
 .densityRegular.sizeL {
@@ -644,68 +932,8 @@
   }
 }
 
-/**
- * Impact:
- * Counter
- */
-.modePrimary.appearanceAccent {
-  --vkui_internal--counter_inherit_background: var(--vkui--color_background_content);
-  --vkui_internal--counter_inherit_color: var(--vkui--color_text_accent_themed);
-}
-
-.modeSecondary.appearanceAccent,
-.modeTertiary.appearanceAccent,
-.modeOutline.appearanceAccent {
-  --vkui_internal--counter_inherit_background: var(--vkui--color_background_accent_themed);
-  --vkui_internal--counter_inherit_color: var(--vkui--color_text_contrast_themed);
-}
-
-.modePrimary.appearancePositive {
-  --vkui_internal--counter_inherit_background: var(--vkui--color_background_contrast);
-  --vkui_internal--counter_inherit_color: var(--vkui--color_text_positive);
-}
-
-.modeSecondary.appearancePositive,
-.modeTertiary.appearancePositive,
-.modeOutline.appearancePositive {
-  --vkui_internal--counter_inherit_background: var(--vkui--color_background_positive);
-  --vkui_internal--counter_inherit_color: var(--vkui--color_text_contrast);
-}
-
-.modePrimary.appearanceNegative {
-  --vkui_internal--counter_inherit_background: var(--vkui--color_background_contrast);
-  --vkui_internal--counter_inherit_color: var(--vkui--color_text_negative);
-}
-
-.modeSecondary.appearanceNegative,
-.modeTertiary.appearanceNegative,
-.modeOutline.appearanceNegative {
-  --vkui_internal--counter_inherit_background: var(--vkui--color_background_negative);
-  --vkui_internal--counter_inherit_color: var(--vkui--color_text_contrast);
-}
-
-.modePrimary.appearanceNeutral {
-  --vkui_internal--counter_inherit_background: var(--vkui--color_text_contrast_themed);
-  --vkui_internal--counter_inherit_color: var(--vkui--color_background_content_inverse);
-}
-
-.modeSecondary.appearanceNeutral,
-.modeTertiary.appearanceNeutral,
-.modeOutline.appearanceNeutral {
-  --vkui_internal--counter_inherit_background: var(--vkui--color_background_accent);
-  --vkui_internal--counter_inherit_color: var(--vkui--color_text_contrast);
-}
-
-.modePrimary.appearanceOverlay {
-  --vkui_internal--counter_inherit_background: var(--vkui--color_icon_primary_invariably);
-  --vkui_internal--counter_inherit_color: var(--vkui--color_text_contrast);
-}
-
-.modeSecondary.appearanceOverlay,
-.modeTertiary.appearanceOverlay,
-.modeOutline.appearanceOverlay {
-  --vkui_internal--counter_inherit_background: var(--vkui--color_background_contrast);
-  --vkui_internal--counter_inherit_color: var(--vkui--color_text_primary_invariably);
+.host.modeLink.singleIcon {
+  inline-size: var(--vkui_internal--button_icon_size);
 }
 
 .elevation1 {

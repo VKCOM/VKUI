@@ -37,7 +37,7 @@ const AlertActionIos = ({ mode, ...restProps }: AlertActionProps) => {
 };
 
 const AlertActionBase = ({ mode, ...restProps }: AlertActionProps) => {
-  return <Button mode="tertiary" size="m" {...restProps} />;
+  return <Button mode="link" size="m" {...restProps} />;
 };
 
 export const AlertAction = (props: AlertActionProps): React.ReactNode => {

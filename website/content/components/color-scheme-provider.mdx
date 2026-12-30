@@ -30,7 +30,7 @@ tags: provider
 > function BadComponent({ children }) {
 >   return (
 >     <Box padding="system">
->       <Button mode="primary" appearance="accent">
+>       <Button mode="primary" appearance="custom" appearanceCustomColor="var(--vkui--color_background_accent)">
 >         Акцентная кнопка светлой схемы 😔
 >       </Button>
 >     </Box>
@@ -39,7 +39,7 @@ tags: provider
 > function GoodComponent({ className, children }) {
 >   return (
 >     <Box padding="system" className={className}>
->       <Button mode="primary" appearance="accent">
+>       <Button mode="primary" appearance="custom" appearanceCustomColor="var(--vkui--color_background_accent)">
 >         Акцентная кнопка тёмной схемы 😎
 >       </Button>
 >     </Box>

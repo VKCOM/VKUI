@@ -39,17 +39,17 @@ tags: buttons
 <Playground>
   ```jsx
   <ButtonGroup mode="vertical" gap="m">
-    <Button size="l" appearance="accent" stretched>
+    <Button size="l" appearance="custom" appearanceCustomColor="var(--vkui--color_background_accent)" stretched>
       Разрешить
     </Button>
-    <Button size="l" appearance="accent" stretched>
+    <Button size="l" appearance="custom" appearanceCustomColor="var(--vkui--color_background_accent)" stretched>
       Завершить
     </Button>
     <ButtonGroup mode="horizontal" gap="s" stretched>
-      <Button size="l" appearance="negative" stretched>
+      <Button size="l" appearance="custom" appearanceCustomColor="var(--vkui--color_background_negative)" stretched>
         Не сейчас
       </Button>
-      <Button size="l" appearance="positive" stretched>
+      <Button size="l" appearance="custom" appearanceCustomColor="var(--vkui--color_background_positive)" stretched>
         Продолжить
       </Button>
     </ButtonGroup>
@@ -65,8 +65,8 @@ tags: buttons
 <Playground>
   ```jsx
   <ButtonGroup gap="s" stretched align="right">
-    <Button before={<Icon12Add />} aria-label="Добавить" />
-    <Button before={<Icon12Favorite />} aria-label="В Избранное" />
+    <Button onlyIcon before={<Icon12Add />} aria-label="Добавить" />
+    <Button onlyIcon before={<Icon12Favorite />} aria-label="В Избранное" />
   </ButtonGroup>
   ```
 </Playground>

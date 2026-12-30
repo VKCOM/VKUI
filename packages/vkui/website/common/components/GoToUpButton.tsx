@@ -27,9 +27,11 @@ export const GoToUpButton = () => {
   return (
     <div className={classNames(styles.upButton, !visible && styles.hidden)}>
       <Button
-        borderRadiusMode="inherit"
+        onlyIcon
+        rounded
         size="l"
         after={<Icon24ArrowUpOutline />}
+        aria-label="Прокрутить вверх"
         onMouseDown={() => scrollTo(0, 0)}
       />
     </div>

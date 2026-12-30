@@ -95,10 +95,10 @@ export const Playground: StoryFn<UseSnackbar.Props> = (props: UseSnackbar.Props)
         <Checkbox checked={autoHide} onChange={() => setAutoHide((v) => !v)}>
           Автоскрытие
         </Checkbox>
-        <Button appearance="negative" stretched onClick={snackbarApi.closeAll}>
+        <Button stretched onClick={snackbarApi.closeAll}>
           Закрыть все
         </Button>
-        <Button appearance="negative" stretched onClick={_onUpdate}>
+        <Button stretched onClick={_onUpdate}>
           Обновить все
         </Button>
       </Flex>

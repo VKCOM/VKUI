@@ -132,6 +132,7 @@ export function MobileSidebar() {
             <div className={classNames(styles.extra)}>
               {themeConfig.versions}
               <Button
+                onlyIcon
                 mode="secondary"
                 appearance="neutral"
                 size="l"

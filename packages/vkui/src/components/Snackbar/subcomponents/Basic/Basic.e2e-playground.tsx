@@ -15,7 +15,7 @@ export const BasicPlayground = (props: ComponentPlaygroundProps) => {
           children: ['Text message'],
           subtitle: ['Subtitle'],
           after: [
-            <Button key="button" mode="link" appearance="accent" size="s">
+            <Button key="button" mode="link" size="s">
               Button
             </Button>,
           ],
@@ -40,7 +40,7 @@ export const BasicPlayground = (props: ComponentPlaygroundProps) => {
           ],
           children: ['Text message'],
           action: [
-            <Button key="button" mode="link" appearance="accent" size="s">
+            <Button key="button" mode="link" size="s">
               Action Button
             </Button>,
           ],
@@ -52,12 +52,12 @@ export const BasicPlayground = (props: ComponentPlaygroundProps) => {
           ],
           children: ['Text message'],
           action: [
-            <Button key="button" mode="link" appearance="accent" size="s">
+            <Button key="button" mode="link" size="s">
               Action Button
             </Button>,
           ],
           after: [
-            <Button key="button" mode="link" appearance="accent" size="s">
+            <Button key="button" mode="link" size="s">
               Button
             </Button>,
           ],

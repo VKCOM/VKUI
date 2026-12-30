@@ -37,28 +37,16 @@ type Story = StoryFn<ButtonGroupProps>;
 
 export const Playground: Story = (props: ButtonGroupProps) => (
   <ButtonGroup {...props}>
-    <Button size="l" appearance="accent">
-      {ButtonText}
-    </Button>
-    <Button size="l" appearance="accent" stretched>
+    <Button size="l">{ButtonText}</Button>
+    <Button size="l" stretched>
       {StretchedButtonText}
     </Button>
-    <Button size="m" appearance="accent" before={<Icon24Add />} aria-label={ButtonWithIconLabel} />
-    <Button
-      size="m"
-      appearance="accent"
-      before={<Icon24Add />}
-      aria-label={ButtonWithIconLabel}
-      stretched
-    />
-    <Button size="s" appearance="accent" before={<Icon16Add />} aria-label={ButtonWithIconLabel} />
-    <Button
-      size="s"
-      appearance="accent"
-      before={<Icon16Add />}
-      aria-label={ButtonWithIconLabel}
-      stretched
-    />
+    <Button size="m" onlyIcon before={<Icon24Add />} aria-label={ButtonWithIconLabel} />
+    <Button size="m" onlyIcon before={<Icon24Add />} aria-label={ButtonWithIconLabel} stretched />
+    <Button size="s" onlyIcon aria-label={ButtonWithIconLabel}>
+      <Icon16Add />
+    </Button>
+    <Button size="s" onlyIcon before={<Icon16Add />} aria-label={ButtonWithIconLabel} stretched />
   </ButtonGroup>
 );
 
@@ -66,72 +54,44 @@ export const NestedButtonGroup: Story = (props: ButtonGroupProps) => {
   return (
     <ButtonGroup {...props}>
       <ButtonGroup mode="horizontal" gap="m" stretched style={ButtonGroupHighlightStyles}>
-        <Button size="l" appearance="accent" stretched>
+        <Button size="l" stretched>
           {StretchedButtonText}
         </Button>
-        <Button
-          size="l"
-          appearance="accent"
-          before={<Icon24Add />}
-          aria-label={ButtonWithIconLabel}
-        />
+        <Button size="l" onlyIcon before={<Icon24Add />} aria-label={ButtonWithIconLabel} />
       </ButtonGroup>
 
       <ButtonGroup mode="horizontal" gap="m" stretched style={ButtonGroupHighlightStyles}>
-        <Button size="l" appearance="accent">
-          {ButtonText}
-        </Button>
-        <Button
-          size="l"
-          appearance="accent"
-          before={<Icon24Add />}
-          aria-label={ButtonWithIconLabel}
-        />
+        <Button size="l">{ButtonText}</Button>
+        <Button size="l" onlyIcon before={<Icon24Add />} aria-label={ButtonWithIconLabel} />
       </ButtonGroup>
 
       <ButtonGroup mode="horizontal" gap="m" stretched={false} style={ButtonGroupHighlightStyles}>
-        <Button size="l" appearance="accent">
-          {ButtonText}
-        </Button>
-        <Button
-          size="l"
-          appearance="accent"
-          before={<Icon24Add />}
-          aria-label={ButtonWithIconLabel}
-        />
+        <Button size="l">{ButtonText}</Button>
+        <Button size="l" onlyIcon before={<Icon24Add />} aria-label={ButtonWithIconLabel} />
       </ButtonGroup>
 
       <ButtonGroup mode="horizontal" gap="m" stretched style={ButtonGroupHighlightStyles}>
-        <Button size="l" appearance="accent">
-          {ButtonText}
-        </Button>
-        <Button size="l" appearance="accent" stretched>
+        <Button size="l">{ButtonText}</Button>
+        <Button size="l" stretched>
           {StretchedButtonText}
         </Button>
-        <Button size="l" appearance="accent">
-          {ButtonText}
-        </Button>
+        <Button size="l">{ButtonText}</Button>
       </ButtonGroup>
 
       <ButtonGroup mode="vertical" gap="m" stretched={false} style={ButtonGroupHighlightStyles}>
-        <Button size="l" appearance="accent" stretched>
+        <Button size="l" stretched>
           {StretchedButtonText}
         </Button>
         <Button
           size="l"
-          appearance="accent"
+          onlyIcon
           before={<Icon24Add />}
           aria-label={ButtonWithIconLabel}
           stretched
         />
         <ButtonGroup mode="horizontal" stretched style={ButtonGroupHighlightStyles}>
-          <Button
-            size="l"
-            appearance="accent"
-            before={<Icon24Add />}
-            aria-label={ButtonWithIconLabel}
-          />
-          <Button size="l" appearance="accent" stretched>
+          <Button size="l" onlyIcon before={<Icon24Add />} aria-label={ButtonWithIconLabel} />
+          <Button size="l" stretched>
             {StretchedButtonText}
           </Button>
         </ButtonGroup>

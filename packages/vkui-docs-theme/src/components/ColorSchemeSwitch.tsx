@@ -138,6 +138,7 @@ export function ColorSchemeSwitch() {
 
   return (
     <Button
+      onlyIcon
       size="l"
       before={<Icon />}
       mode="secondary"
