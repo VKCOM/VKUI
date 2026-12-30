@@ -3,24 +3,18 @@
 import * as React from 'react';
 import { classNames } from '@vkontakte/vkjs';
 import { useConfigDirection } from '../../hooks/useConfigDirection';
-import { usePlatform } from '../../hooks/usePlatform';
 import { useTabsNavigation } from '../../hooks/useTabsNavigation';
 import type { HTMLAttributesWithRootRef } from '../../types';
 import { RootComponent } from '../RootComponent/RootComponent';
+import { TabsContext } from './TabsContext';
 import { useTabsController } from './TabsController';
 import { TabsControllerContext } from './TabsControllerContext';
-import { TabsModeContext } from './TabsModeContext';
 import stylesGlobal from './Tabs.global.module.css';
 import styles from './Tabs.module.css';
 import fixedLayoutStylesGlobal from '../FixedLayout/FixedLayout.global.module.css';
-import groupStylesGlobal from '../Group/Group.global.module.css';
 import panelHeaderStylesGlobal from '../PanelHeader/PanelHeader.global.module.css';
 
 export interface TabsProps extends HTMLAttributesWithRootRef<HTMLDivElement> {
-  /**
-   * Режим отображения компонента.
-   */
-  mode?: 'default' | 'accent' | 'secondary' | undefined;
   /**
    * Включает прокрутку контейнера до активной (`selected`) вкладки.
    * @since 5.10.0
@@ -33,11 +27,8 @@ export interface TabsProps extends HTMLAttributesWithRootRef<HTMLDivElement> {
    */
   scrollBehaviorToSelectedTab?: ScrollIntoViewOptions['inline'] | undefined;
   /**
-   * При `auto` вкладки равномерно занимают всю доступную ширину в двух случаях:
-   *  - внутри `HorizontalScroll`,
-   *  - при `mode="default"` и `platform !== 'VKCOM'`.
-   * При `stretched` вкладки равномерно занимают всю ширину,
-   * а при `shrinked` ширина каждой вкладки зависит от её содержимого.
+   * При `auto` вкладки выравниваются по содержимому и растягиваются внутри `HorizontalScroll`.
+   * При `stretched` вкладки занимают всю доступную ширину, при `shrinked` сохраняют ширину по содержимому.
    */
   layoutFillMode?: 'auto' | 'stretched' | 'shrinked' | undefined;
   /**
@@ -59,7 +50,6 @@ export interface TabsProps extends HTMLAttributesWithRootRef<HTMLDivElement> {
  */
 export const Tabs = ({
   children,
-  mode = 'default',
   role = 'tablist',
   withScrollToSelectedTab,
   scrollBehaviorToSelectedTab = 'nearest',
@@ -74,44 +64,36 @@ export const Tabs = ({
     defaultSelectedId,
     onSelectedIdChange,
   });
-  const platform = usePlatform();
   const direction = useConfigDirection();
   const isTabFlow = role === 'tablist';
-  const withGaps = mode === 'accent' || mode === 'secondary';
 
   const { tabsRef } = useTabsNavigation(isTabFlow, direction === 'rtl');
 
-  const tabsModeContext = React.useMemo(
+  const tabsContext = React.useMemo(
     () => ({
-      mode,
-      withGaps,
       layoutFillMode,
       withScrollToSelectedTab,
       scrollBehaviorToSelectedTab,
     }),
-    [mode, withGaps, layoutFillMode, withScrollToSelectedTab, scrollBehaviorToSelectedTab],
+    [layoutFillMode, withScrollToSelectedTab, scrollBehaviorToSelectedTab],
   );
 
   return (
     <RootComponent
       {...restProps}
       baseClassName={classNames(
-        groupStylesGlobal.groupTabsHost,
-        mode === 'default' && groupStylesGlobal.groupTabsModeDefault,
         panelHeaderStylesGlobal.panelHeaderTabsContent,
         fixedLayoutStylesGlobal.tabsHost,
         stylesGlobal.vkuiInternalTabs,
-        platform === 'vkcom' && stylesGlobal.vkuiInternalTabsVkcom,
-        withGaps && classNames(styles.withGaps, stylesGlobal.vkuiInternalTabsWithGaps),
       )}
       role={role}
     >
       <div className={classNames(styles.in, fixedLayoutStylesGlobal.tabsIn)} ref={tabsRef}>
-        <TabsModeContext.Provider value={tabsModeContext}>
+        <TabsContext.Provider value={tabsContext}>
           <TabsControllerContext.Provider value={controller}>
             {children}
           </TabsControllerContext.Provider>
-        </TabsModeContext.Provider>
+        </TabsContext.Provider>
       </div>
     </RootComponent>
   );

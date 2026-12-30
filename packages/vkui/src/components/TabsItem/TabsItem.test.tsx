@@ -2,12 +2,10 @@ import * as React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { noop } from '@vkontakte/vkjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { baselineComponent, setNodeEnv } from '../../testing/utils';
+import { baselineComponent, matchMediaMock, setNodeEnv } from '../../testing/utils';
 import { Tabs } from '../Tabs/Tabs';
 import { TabsItem } from './TabsItem';
 import styles from './TabsItem.module.css';
-import subheadStyles from '../Typography/Subhead/Subhead.module.css';
-import typographyStyles from '../Typography/Typography.module.css';
 import visuallyHiddenStyles from '../VisuallyHidden/VisuallyHidden.module.css';
 
 const TestTabs = () => {
@@ -51,20 +49,39 @@ describe('TabsItem', () => {
     },
   });
 
-  it.each(['99+', 'New', 0, 5])('renders primitive status %s with Subhead styling', (status) => {
+  it.each(['99+', 'New', 0, 5])('renders primitive status %s with count styling', (status) => {
     render(<TabsItem status={status}>Tab</TabsItem>);
 
     const statusElement = screen.getByText(String(status));
     expect(statusElement.tagName).toBe('SPAN');
-    expect(statusElement).toHaveClass(
-      styles.status,
-      styles.statusCount,
-      subheadStyles.host,
-      typographyStyles.weight2,
-    );
+    expect(statusElement).toHaveClass(styles.status, styles.statusCount);
     expect(statusElement.firstElementChild).toHaveClass(visuallyHiddenStyles.host);
     expect(statusElement.firstElementChild?.textContent).toBe('\u00a0');
     expect(screen.getByRole('tab')).toHaveAccessibleName(`Tab ${status}`);
+  });
+
+  it('hides a numeric status without a label', () => {
+    render(<TabsItem status={3} before={<span>Icon</span>} />);
+    expect(screen.queryByText('3')).toBeNull();
+  });
+
+  it('animates selection once and clears the animation on finish', async () => {
+    matchMediaMock();
+    render(<TestTabs />);
+    const tab = screen.getByTestId('second');
+    const inner = tab.querySelector(`.${styles.inner}`)!;
+    const { promise: finished, resolve } = Promise.withResolvers<void>();
+    const animate = vi.fn(() => ({ finished, cancel: noop }));
+    Object.defineProperty(inner, 'animate', { value: animate });
+
+    fireEvent.click(tab);
+    expect(tab).toHaveAttribute('aria-selected', 'true');
+    expect(tab).toHaveClass(styles.pressAnimating);
+    fireEvent.click(tab);
+    expect(animate).toHaveBeenCalledTimes(1);
+
+    await React.act(async () => resolve());
+    expect(tab).not.toHaveClass(styles.pressAnimating);
   });
 
   it('renders custom status in an ordinary span', () => {
@@ -74,7 +91,6 @@ describe('TabsItem', () => {
     expect(statusElement?.tagName).toBe('SPAN');
     expect(statusElement).toHaveClass(styles.status);
     expect(statusElement).not.toHaveClass(styles.statusCount);
-    expect(statusElement).not.toHaveClass(subheadStyles.host);
     expect(statusElement?.firstElementChild).toHaveClass(visuallyHiddenStyles.host);
     expect(statusElement?.firstElementChild?.textContent).toBe('\u00a0');
     expect(screen.getByRole('tab')).toHaveAccessibleName('Tab New');

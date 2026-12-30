@@ -1,16 +1,11 @@
 import { act, type ComponentProps, useState } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { classNames, noop } from '@vkontakte/vkjs';
+import { noop } from '@vkontakte/vkjs';
 import { describe, expect, it } from 'vitest';
-import { Platform, type PlatformType } from '../../lib/platform';
 import { baselineComponent } from '../../testing/utils';
-import { ConfigProvider } from '../ConfigProvider/ConfigProvider';
 import { Group } from '../Group/Group';
 import { TabsItem } from '../TabsItem/TabsItem';
-import { Tabs, type TabsProps } from './Tabs';
-import stylesGlobal from './Tabs.global.module.css';
-import styles from './Tabs.module.css';
-import groupStylesGlobal from '../Group/Group.global.module.css';
+import { Tabs } from './Tabs';
 
 function TestTabs(props: { disabledKeys?: string[] | undefined; role?: string | undefined }) {
   const [currentTab, setCurrentTab] = useState('first');
@@ -176,44 +171,6 @@ function pressKey(key: string) {
 
 describe(Tabs, () => {
   baselineComponent(Tabs);
-
-  describe('classNames checks', () => {
-    it.each<{ props: Partial<TabsProps>; platform: PlatformType; className: string }>([
-      {
-        props: {
-          mode: 'accent',
-        },
-        platform: Platform.ANDROID,
-        className: classNames(styles.withGaps, stylesGlobal.vkuiInternalTabsWithGaps),
-      },
-      {
-        props: {
-          mode: 'secondary',
-        },
-        platform: Platform.ANDROID,
-        className: classNames(styles.withGaps, stylesGlobal.vkuiInternalTabsWithGaps),
-      },
-      {
-        props: {
-          mode: 'default',
-        },
-        platform: Platform.ANDROID,
-        className: groupStylesGlobal.groupTabsModeDefault,
-      },
-      {
-        props: {},
-        platform: Platform.VKCOM,
-        className: stylesGlobal.vkuiInternalTabsVkcom,
-      },
-    ])('should have className $className', ({ props, platform, className }) => {
-      render(
-        <ConfigProvider platform={platform}>
-          <Tabs {...props}></Tabs>
-        </ConfigProvider>,
-      );
-      expect(screen.getByRole('tablist')).toHaveClass(className);
-    });
-  });
 
   describe.each([false, true])(
     'Mouse handlers with global controlling %s',

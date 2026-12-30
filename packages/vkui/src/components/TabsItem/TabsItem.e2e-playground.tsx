@@ -10,16 +10,9 @@ import { TabsItem } from './TabsItem';
 
 export const TabsItemWithStatePlayground = (props: ComponentPlaygroundProps) => {
   return (
-    <ComponentPlayground
-      {...props}
-      propSets={[
-        {
-          mode: ['default', 'accent', 'secondary'],
-        },
-      ]}
-    >
-      {(props: TabsProps) => (
-        <Tabs {...props}>
+    <ComponentPlayground {...props}>
+      {() => (
+        <Tabs>
           <TabsItem href="#">Кнопка</TabsItem>
           <TabsItem href="#" hovered>
             Кнопка

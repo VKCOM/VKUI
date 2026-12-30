@@ -20,12 +20,7 @@ export function PackageManagersClient({ packageManagers }: PackageManagersClient
       <Pre
         data-copy=""
         header={
-          <Tabs
-            selectedId={activeTab}
-            onSelectedIdChange={setActiveTab}
-            mode="secondary"
-            layoutFillMode="shrinked"
-          >
+          <Tabs selectedId={activeTab} onSelectedIdChange={setActiveTab} layoutFillMode="shrinked">
             {packageManagers.map((manager) => (
               <TabsItem
                 key={manager.id}

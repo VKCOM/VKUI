@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { Icon16Dropdown, Icon20PictureOutline, Icon24PictureOutline } from '@vkontakte/icons';
+import { Icon16Dropdown, Icon20PictureOutline } from '@vkontakte/icons';
 import { noop } from '@vkontakte/vkjs';
 import { ComponentPlayground, type ComponentPlaygroundProps } from '@vkui-e2e/playground-helpers';
 import type { HasChildren } from '../../types';
@@ -8,33 +8,29 @@ import { Counter } from '../Counter/Counter';
 import { HorizontalScroll } from '../HorizontalScroll/HorizontalScroll';
 import { TabsItem, type TabsItemProps } from '../TabsItem/TabsItem';
 import { Tabs, type TabsProps } from './Tabs';
-import { TabsModeContext } from './TabsModeContext';
-
-function useIconByMode() {
-  const { mode } = React.useContext(TabsModeContext);
-  return mode === 'default' ? <Icon24PictureOutline /> : <Icon20PictureOutline />;
-}
-
 const Unscrollable = ({
   status,
   children,
 }: HasChildren & {
   status?: TabsItemProps['status'] | undefined;
 }) => {
-  const beforeIconByMode = useIconByMode();
-
   return (
     <React.Fragment>
       <TabsItem
         onClick={noop}
-        before={beforeIconByMode}
+        before={<Icon20PictureOutline />}
         status={status}
         after={<Icon16Dropdown />}
         selected
       >
         Новости
       </TabsItem>
-      <TabsItem onClick={noop} before={beforeIconByMode} status={status} after={<Icon16Dropdown />}>
+      <TabsItem
+        onClick={noop}
+        before={<Icon20PictureOutline />}
+        status={status}
+        after={<Icon16Dropdown />}
+      >
         Интересное
       </TabsItem>
       {children}
@@ -42,10 +38,7 @@ const Unscrollable = ({
   );
 };
 
-// TODO: Удалить HorizontalScroll вместе с маркером Tabs для отступов
 const Scrollable = ({ disabled }: { disabled?: boolean }) => {
-  const beforeIconByMode = useIconByMode();
-
   return (
     <React.Fragment>
       <HorizontalScroll arrowSize="m">
@@ -54,7 +47,7 @@ const Scrollable = ({ disabled }: { disabled?: boolean }) => {
         </TabsItem>
         <TabsItem
           onClick={noop}
-          before={beforeIconByMode}
+          before={<Icon20PictureOutline />}
           after={<Icon16Dropdown />}
           selected
           disabled={disabled}
@@ -63,7 +56,7 @@ const Scrollable = ({ disabled }: { disabled?: boolean }) => {
         </TabsItem>
         <TabsItem
           onClick={noop}
-          before={beforeIconByMode}
+          before={<Icon20PictureOutline />}
           status={<Badge mode="prominent">Есть новые</Badge>}
           after={<Icon16Dropdown />}
           disabled={disabled}
@@ -72,7 +65,7 @@ const Scrollable = ({ disabled }: { disabled?: boolean }) => {
         </TabsItem>
         <TabsItem
           onClick={noop}
-          before={beforeIconByMode}
+          before={<Icon20PictureOutline />}
           status={
             <Counter mode="primary" appearance="accent-red" size="s">
               3
@@ -85,7 +78,7 @@ const Scrollable = ({ disabled }: { disabled?: boolean }) => {
         </TabsItem>
         <TabsItem
           onClick={noop}
-          before={beforeIconByMode}
+          before={<Icon20PictureOutline />}
           status={23}
           after={<Icon16Dropdown />}
           disabled={disabled}
@@ -103,7 +96,6 @@ export const TabsPlayground = (props: ComponentPlaygroundProps) => {
       {...props}
       propSets={[
         {
-          mode: ['default', 'accent', 'secondary'],
           children: [
             <Unscrollable key="tabs" />,
             <Unscrollable key="tabs">
@@ -152,7 +144,6 @@ export const TabsItemsFlexModePlayground = (props: ComponentPlaygroundProps) => 
       {...props}
       propSets={[
         {
-          mode: ['default', 'accent', 'secondary'],
           layoutFillMode: ['auto', 'shrinked', 'stretched'],
         },
       ]}
@@ -165,7 +156,7 @@ export const TabsItemsFlexModePlayground = (props: ComponentPlaygroundProps) => 
               Unscrollable
             </TabsItem>
           </Tabs>
-          <HorizontalScroll key="scrolled" arrowSize="m" withPadding={props.mode !== 'default'}>
+          <HorizontalScroll key="scrolled" arrowSize="m">
             <Tabs {...props}>
               <TabsItem onClick={noop} key="groups">
                 Scrollable

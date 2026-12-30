@@ -1,11 +1,16 @@
 import type { Meta, StoryFn } from '@storybook/react';
+import { Icon16DropdownOutline } from '@vkontakte/icons';
 import { noop } from '@vkontakte/vkjs';
 import { CanvasFullLayout, DisableCartesianParam } from '../../storybook/constants';
 import { createFieldWithPresets } from '../../testing/presets';
 import { createStoryParameters } from '../../testing/storybook/createStoryParameters';
+import { DocumentationStub } from '../../testing/storybook/stubs/DocumentationStub';
 import { Badge } from '../Badge/Badge';
 import { Counter } from '../Counter/Counter';
+import { Tabs } from '../Tabs/Tabs';
+import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden';
 import { TabsItem, type TabsItemProps } from './TabsItem';
+import styles from './TabsItem.stories.module.css';
 
 const story: Meta<TabsItemProps> = {
   title: 'Navigation/Tabs/TabsItem',
@@ -66,41 +71,103 @@ Playground.args = {
 };
 Playground.decorators = CommonDecorators;
 
-export const WithBeforeAfter: Story = (props: TabsItemProps) => <TabsItem {...props} />;
-WithBeforeAfter.args = {
-  children: 'Лента',
-  before: 'Icon20NewsfeedOutline',
-  after: 'Icon16Dropdown',
-};
-WithBeforeAfter.decorators = CommonDecorators;
+const overviewStates = [
+  { title: 'Active', selected: true },
+  { title: 'Inactive', selected: false },
+];
 
-export const WithBadge: Story = (props: TabsItemProps) => <TabsItem {...props} />;
-WithBadge.args = {
-  children: 'Рекомендации',
-  before: 'Icon20ThumbsUpOutline',
-  after: 'Icon16Dropdown',
-  status: <Badge mode="prominent">Есть обновления</Badge>,
-};
-WithBadge.decorators = CommonDecorators;
+const overviewColumns = [
+  { title: 'Icon: YES', icon: true, label: false },
+  { title: 'Label: YES', icon: false, label: true },
+  { title: 'Icon + Label: YES', icon: true, label: true },
+];
 
-export const WithCounter: Story = (props: TabsItemProps) => <TabsItem {...props} />;
-WithCounter.args = {
-  children: 'Друзья',
-  before: 'Icon20UsersOutline',
-  after: 'Icon16Dropdown',
-  status: (
-    <Counter mode="primary" appearance="accent-red" size="s">
-      3
-    </Counter>
-  ),
-};
-WithCounter.decorators = CommonDecorators;
+const overviewRows = [
+  { title: 'Dropdown: YES', dropdown: true, counter: false },
+  { title: 'Counter + Dropdown: YES', dropdown: true, counter: true },
+  { title: 'Counter: YES', dropdown: false, counter: true },
+  { title: 'Counter + Dropdown: NO', dropdown: false, counter: false },
+];
 
-export const WithNumberStatus: Story = (props: TabsItemProps) => <TabsItem {...props} />;
-WithNumberStatus.args = {
-  children: 'Фотографии',
-  before: 'Icon20PictureOutline',
-  after: 'Icon16Dropdown',
-  status: 23,
+export const Overview: Story = () => (
+  <div className={styles.scrollContainer} role="region" aria-label="TabsItem Overview" tabIndex={0}>
+    <div className={styles.frame}>
+      <table className={styles.table}>
+        <VisuallyHidden Component="caption">
+          TabsItem states and content combinations
+        </VisuallyHidden>
+        <colgroup>
+          <col className={styles.descriptionColumn} />
+        </colgroup>
+        {overviewStates.map(({ title }) => (
+          <colgroup key={title} span={overviewColumns.length} />
+        ))}
+        <thead>
+          <tr>
+            <td rowSpan={2} />
+            {overviewStates.map(({ title }) => (
+              <th
+                key={title}
+                className={styles.groupHeader}
+                colSpan={overviewColumns.length}
+                scope="colgroup"
+              >
+                {title}
+              </th>
+            ))}
+          </tr>
+          <tr>
+            {overviewStates.flatMap(({ title: state }) =>
+              overviewColumns.map(({ title }) => (
+                <th key={`${state}-${title}`} className={styles.columnHeader} scope="col">
+                  {title}
+                </th>
+              )),
+            )}
+          </tr>
+        </thead>
+        <tbody className={styles.examples}>
+          {overviewRows.map(({ title, counter, dropdown }) => (
+            <tr key={title}>
+              <th className={styles.rowHeader} scope="row">
+                {title}
+              </th>
+              {overviewStates.flatMap(({ title: state, selected }) =>
+                overviewColumns.map(({ title: column, icon, label }) => (
+                  <td key={`${state}-${column}`} className={styles.cell}>
+                    <Tabs className={styles.example} role="presentation">
+                      <TabsItem
+                        Component="div"
+                        role="presentation"
+                        aria-selected={undefined}
+                        selected={selected}
+                        hasHover={false}
+                        before={icon ? <DocumentationStub size={20} /> : undefined}
+                        after={
+                          dropdown ? <Icon16DropdownOutline height={16} aria-hidden /> : undefined
+                        }
+                        status={counter ? 0 : undefined}
+                      >
+                        {label ? 'Tab' : undefined}
+                      </TabsItem>
+                    </Tabs>
+                  </td>
+                )),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+);
+
+Overview.parameters = {
+  centered: false,
+  controls: { disable: true },
+  liveCodeEditor: { disabled: true },
+  design: {
+    type: 'figma',
+    url: 'https://www.figma.com/design/7DtLP1Fymg6UyW6FRbmU0r/%F0%9F%93%81-Documentation-for-Devs?node-id=619-35784&m=dev',
+  },
 };
-WithNumberStatus.decorators = CommonDecorators;

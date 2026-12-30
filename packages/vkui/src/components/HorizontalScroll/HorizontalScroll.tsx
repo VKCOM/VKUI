@@ -492,11 +492,7 @@ export const HorizontalScroll = ({
         {...focusEvents}
       >
         <ContentWrapperComponent
-          className={classNames(
-            styles.inWrapper,
-            contentWrapperClassName,
-            stylesTabsGlobal.horizontalScrollInWrapper,
-          )}
+          className={classNames(styles.inWrapper, contentWrapperClassName)}
           ref={contentWrapperRef}
         >
           {children}

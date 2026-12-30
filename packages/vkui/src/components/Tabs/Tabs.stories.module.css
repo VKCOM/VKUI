@@ -1,0 +1,160 @@
+.scrollContainer {
+  inline-size: 100%;
+  overflow: auto;
+}
+
+.frame {
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- Figma annotation color. */
+  --documentation-label-color: rgb(102, 79, 221);
+
+  box-sizing: border-box;
+  inline-size: 1940px;
+  padding: 40px;
+  background-color: var(--vkui--color_background);
+  border-radius: 32px;
+}
+
+.table {
+  inline-size: 100%;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--documentation-label-color);
+  table-layout: fixed;
+  border-spacing: 0;
+  border-collapse: separate;
+}
+
+.rowHeaderColumn {
+  inline-size: 128px;
+}
+
+.groupHeader,
+.columnHeader,
+.rowHeader {
+  box-sizing: border-box;
+  font-weight: var(--vkui--font_weight_base2);
+}
+
+.groupHeader,
+.columnHeader {
+  padding-block: 4px 0;
+  padding-inline: 0;
+  vertical-align: top;
+  text-align: center;
+}
+
+.groupHeader {
+  position: relative;
+  block-size: 48px;
+}
+
+.groupHeader::after {
+  position: absolute;
+  inset-block-start: 30px;
+  inset-inline: 4px;
+  box-sizing: border-box;
+  block-size: 14px;
+  content: '';
+  border-block-start: 1px solid var(--documentation-label-color);
+  border-inline: 1px solid var(--documentation-label-color);
+  border-start-start-radius: 5px;
+  border-start-end-radius: 5px;
+}
+
+.groupHeader:first-of-type::after {
+  inset-inline-start: 0;
+}
+
+.groupHeader:last-of-type::after {
+  inset-inline-end: 0;
+}
+
+.columnHeader {
+  block-size: 34px;
+}
+
+.rowHeader {
+  position: relative;
+  padding-block: 0;
+  padding-inline: 0 12px;
+  text-align: end;
+}
+
+.rowHeader::after {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 44px;
+  box-sizing: border-box;
+  inline-size: 14px;
+  content: '';
+  border-block: 1px solid var(--documentation-label-color);
+  border-inline-start: 1px solid var(--documentation-label-color);
+  border-start-start-radius: 5px;
+  border-end-start-radius: 5px;
+}
+
+.examples > :last-child .rowHeader::after {
+  inset-block-start: 8px;
+}
+
+.rowLabel {
+  position: absolute;
+  inset-inline-start: 4px;
+}
+
+.cell {
+  box-sizing: border-box;
+  block-size: 76px;
+  padding-block: 0;
+  padding-inline: 20px;
+  vertical-align: middle;
+}
+
+.examples > :first-child .cell {
+  border-block-start: 1px dashed var(--documentation-label-color);
+}
+
+.examples > :last-child .cell {
+  border-block-end: 1px dashed var(--documentation-label-color);
+}
+
+.cell:nth-child(2) {
+  border-inline-start: 1px dashed var(--documentation-label-color);
+}
+
+.cell:last-child {
+  border-inline-end: 1px dashed var(--documentation-label-color);
+}
+
+.examples > :first-child .cell:nth-child(2) {
+  border-start-start-radius: 5px;
+}
+
+.examples > :first-child .cell:last-child {
+  border-start-end-radius: 5px;
+}
+
+.example,
+.items {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  min-inline-size: 0;
+}
+
+.example {
+  inline-size: 100%;
+  padding-inline: 10px;
+}
+
+.items {
+  flex: 1;
+}
+
+.faded {
+  mask-image: linear-gradient(to right, transparent, #000 24px);
+}
+
+.faded:dir(rtl) {
+  mask-image: linear-gradient(to left, transparent, #000 24px);
+}

@@ -1,36 +1,28 @@
 .host {
+  --vkui_internal--TabsItem_accessory_color: var(--vkui--color_text_secondary);
+
   box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
   min-inline-size: 0;
   max-inline-size: 100%;
-  min-block-size: 32px;
-  padding-block: 4px;
-  padding-inline: 8px;
+  min-block-size: 36px;
+  padding-block: 8px;
+  padding-inline: 6px;
+  font-family: var(--vkui--font_family_base);
+  font-weight: var(--vkui--font_label1--font_weight--regular, 700);
   text-decoration: none;
   border-radius: var(--vkui--size_border_radius--regular);
   transition: background-color 150ms ease-out;
 }
 
-.withGaps {
-  margin-block: 8px;
+.selected {
+  --vkui_internal--TabsItem_accessory_color: var(--vkui--color_text_primary);
 }
 
-.withGaps:not(:first-child) {
-  margin-inline-start: 6px;
-}
-
-.densityCompact {
-  min-block-size: 28px;
-  padding-block: 2px;
-}
-
-@media (--density-compact) {
-  .densityNone {
-    min-block-size: 28px;
-    padding-block: 2px;
-  }
+.afterOnly {
+  padding-inline: 8px 3px;
 }
 
 .host[disabled],
@@ -38,152 +30,65 @@
   opacity: var(--vkui--opacity_disable);
 }
 
-/* mode="default" */
-.modeDefault {
-  position: relative;
-  flex-grow: 1;
-  flex-shrink: 0;
-  flex-basis: 0;
-  min-block-size: 48px;
-  padding-block: 12px;
-  padding-inline: 16px;
-}
-
-.densityCompact.modeDefault {
-  min-block-size: 44px;
-  padding-block: 10px;
-}
-
-@media (--density-compact) {
-  .densityNone.modeDefault {
-    min-block-size: 44px;
-    padding-block: 10px;
-  }
-}
-
-.hover.modeDefault {
+.hover {
   background-color: var(--vkui--color_transparent--hover);
 }
 
-/* mode="accent" */
-.modeAccent {
-  transition:
-    background-color 150ms ease-out,
-    box-shadow 150ms ease-out;
+.active {
+  background-color: var(--vkui--color_transparent--active);
 }
 
-.selected.modeAccent {
-  background-color: var(--vkui--color_background_contrast_themed);
-  box-shadow: var(--vkui--elevation2);
+.inner {
+  display: flex;
+  column-gap: 6px;
+  align-items: center;
+  min-inline-size: 0;
 }
 
-.hover.modeAccent {
-  background-color: var(--vkui--color_background_contrast_themed--hover);
+.before,
+.after,
+.status {
+  flex: none;
+  color: var(--vkui_internal--TabsItem_accessory_color);
 }
 
-.modeAccent::before {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  content: '';
-  border: var(--vkui--size_border--regular) solid transparent;
-  border-radius: inherit;
-}
-
-.selected.modeAccent::before {
-  border-color: var(--vkui--color_separator_primary);
-}
-
-/* mode="secondary" */
-.selected.modeSecondary {
-  background-color: var(--vkui--color_background_secondary_alpha);
-}
-
-.hover.modeSecondary {
-  background-color: var(--vkui--color_background_secondary_alpha--hover);
-}
-
-/* Элемент */
-.before {
-  margin-inline-end: 6px;
-  color: var(--vkui--color_icon_medium);
+.before,
+.label {
   transition: color 150ms ease-out;
 }
 
-.selected .before {
-  color: var(--vkui--color_icon_primary);
+.content {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+  min-inline-size: 0;
 }
 
-.selected.modeAccent .before {
-  color: var(--vkui--color_icon_accent_themed);
-}
-/* Элемент */
 .label {
   min-inline-size: 0;
-  max-inline-size: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
-  color: var(--vkui--color_text_secondary);
+  font-size: var(--vkui--font_label1--font_size--regular, 19px);
+  line-height: var(--vkui--font_label1--line_height--regular, 20px);
+  color: var(--vkui--color_text_tertiary_alpha, var(--vkui--color_text_secondary));
+  letter-spacing: var(--vkui--font_label1--letter_spacing--regular, 0);
   white-space: nowrap;
-  transition: color 150ms ease-out;
 }
 
 .selected .label {
   color: var(--vkui--color_text_primary);
 }
 
-.selected.modeAccent .label {
-  color: var(--vkui--color_text_accent_themed);
-}
-
-/* Элемент */
-.status {
-  margin-inline-start: 6px;
+.pressAnimating .before,
+.pressAnimating .after,
+.pressAnimating .label,
+.pressAnimating .status {
+  transition: color 0s 165ms;
 }
 
 .statusCount {
-  color: var(--vkui--color_text_tertiary);
-}
-
-/* Элемент */
-.after {
-  margin-inline-start: 6px;
-  color: var(--vkui--color_icon_medium);
-}
-
-.selected .after {
-  color: var(--vkui--color_icon_primary);
-}
-
-.modeAccent.selected .after {
-  color: var(--vkui--color_icon_accent_themed);
-}
-
-/* Элемент */
-.underline {
-  position: absolute;
-  inset-block-end: 5px;
-  inset-inline: 16px;
-  block-size: 2px;
-  pointer-events: none;
-  background-color: var(--vkui--color_background_accent);
-  border-radius: 2px;
-  opacity: 0;
-  transition: opacity 150ms ease-out;
-}
-
-.densityCompact .underline {
-  inset-block-end: 3px;
-}
-
-@media (--density-compact) {
-  .densityNone .underline {
-    inset-block-end: 3px;
-  }
-}
-
-.underline[data-selected='true'] {
-  opacity: 1;
+  font-size: var(--vkui--font_text--font_size--regular);
+  line-height: var(--vkui--font_text--line_height--regular);
 }
 
 .host.stretched {
@@ -191,6 +96,6 @@
 }
 
 .host.shrinked {
-  flex-grow: 0;
+  flex: none;
   min-inline-size: auto;
 }
