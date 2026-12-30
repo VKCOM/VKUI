@@ -25,6 +25,7 @@ VKUI — монорепозиторий на Yarn Workspaces. Код библи�
 | Изменение адаптивных стилей или разметки компонента                               | [Адаптивность](.agents/skills/vkui-implement-adaptivity/SKILL.md)    |
 | Описание API и интерактивных примеров на странице компонента                      | [Документация](.agents/skills/vkui-document-component/SKILL.md)      |
 | Разработка трансформации для переноса кода на новый API VKUI                      | [Разработка кодмода](.agents/skills/vkui-author-codemod/SKILL.md)    |
+| Подготовка и создание PR в VKCOM/VKUI                                            | [Создание PR](.agents/skills/vkui-create-pr/SKILL.md)                |
 | Проверка готовности релиза и выбор параметров публикации                          | [Подготовка релиза](.agents/skills/vkui-prepare-release/SKILL.md)    |
 
 Требования к компонентам собраны в [гайде контрибьютора](docs/CONTRIBUTING.md). По необходимости обратись к гайдам по [CSS](docs/CSS_GUIDE.md), [адаптивности](docs/ADAPTIVITY_GUIDE.md), [тестированию](docs/TESTING.md) и [сопровождению релизов и PR](docs/MAINTAINERS.md).
