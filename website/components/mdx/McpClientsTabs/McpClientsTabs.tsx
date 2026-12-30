@@ -70,7 +70,6 @@ export function McpClientsTabs({ children }: McpClientsTabsProps) {
         className={styles.tabs}
         selectedId={activeTab}
         onSelectedIdChange={setActiveTab}
-        mode="secondary"
         layoutFillMode="shrinked"
       >
         {tabs.map((tab) => (
