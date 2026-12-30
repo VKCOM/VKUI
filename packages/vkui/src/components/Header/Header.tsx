@@ -2,11 +2,9 @@ import type * as React from 'react';
 import { classNames, hasReactNode, isPrimitiveReactNode } from '@vkontakte/vkjs';
 import type { HasComponent, HasRender, HTMLAttributesWithRootRef } from '../../types';
 import { RootComponent } from '../RootComponent/RootComponent';
-import { Caption } from '../Typography/Caption/Caption';
 import { Footnote } from '../Typography/Footnote/Footnote';
 import { Headline } from '../Typography/Headline/Headline';
 import { Paragraph } from '../Typography/Paragraph/Paragraph';
-import { Subhead } from '../Typography/Subhead/Subhead';
 import { Title } from '../Typography/Title/Title';
 import styles from './Header.module.css';
 import groupStylesGlobal from '../Group/Group.global.module.css';
@@ -18,7 +16,12 @@ export interface HeaderProps
   /**
    * Размер компонента.
    */
-  size?: 's' | 'm' | 'l' | 'xl' | undefined;
+  size?: 's' | 'm' | undefined;
+  /**
+   * Цвет заголовка. `primary` использует вторичный цвет текста, `neutral` — основной.
+   * По умолчанию для размера `s` используется `primary`, для размера `m` — `neutral`.
+   */
+  appearance?: 'primary' | 'neutral' | undefined;
   /**
    * Подпись под основным текстом.
    */
@@ -39,6 +42,11 @@ export interface HeaderProps
    * Разрешает перенос текста на несколько строк.
    */
   multiline?: boolean | undefined;
+  /**
+   * Плавно скрывает конец заголовка при переполнении. В многострочном режиме заголовок
+   * занимает до двух строк.
+   */
+  fade?: boolean | undefined;
   /**
    * Иконка слева (рекомендуется использовать размер 28 px).
    */
@@ -61,49 +69,17 @@ export interface HeaderProps
   afterSubtitle?: React.ReactNode | undefined;
 }
 
-const sizeClassNames: Record<Exclude<HeaderProps['size'], undefined>, string> = {
-  s: styles.sizeS,
-  m: styles.sizeM,
-  l: styles.sizeL,
-  xl: styles.sizeXl,
-};
-
 type HeaderContentProps = Pick<HeaderProps, 'children' | 'size' | 'className'> & HasComponent;
 
-const HeaderContent = ({ size, ...restProps }: HeaderContentProps) => {
-  switch (size) {
-    case 'xl':
-      return <Title level="2" weight="1" {...restProps} />;
-    case 'l':
-      return <Title level="3" weight="1" {...restProps} />;
-    case 'm':
-      return <Headline {...restProps} />;
-    case 's':
-      return <Footnote caps weight="1" {...restProps} />;
-  }
-
-  return null;
-};
-
-const Subtitle: React.FC<
-  Pick<HeaderProps, 'multiline' | 'subtitleComponent' | 'size'> & { children: React.ReactNode }
-> = ({ subtitleComponent, children, multiline, size }) => {
-  const SubtitleElement = size === 'm' || size === 's' ? Caption : Subhead;
-  return (
-    <SubtitleElement
-      className={classNames(styles.subtitle, multiline && styles.contentMultiline)}
-      Component={subtitleComponent}
-    >
-      {children}
-    </SubtitleElement>
-  );
-};
+const HeaderContent = ({ size, ...restProps }: HeaderContentProps) =>
+  size === 's' ? <Headline {...restProps} /> : <Title level="3" {...restProps} />;
 
 /**
  * @see https://vkui.io/components/group#header
  */
 export const Header = ({
   size = 'm',
+  appearance = size === 's' ? 'primary' : 'neutral',
   Component = 'h2',
   children,
   subtitle,
@@ -111,6 +87,7 @@ export const Header = ({
   indicator,
   after,
   multiline,
+  fade,
   before,
   beforeTitle,
   afterTitle,
@@ -118,31 +95,37 @@ export const Header = ({
   afterSubtitle,
   ...restProps
 }: HeaderProps): React.ReactNode => {
+  const isTextIndicator = isPrimitiveReactNode(indicator);
+
   return (
     <RootComponent
       {...restProps}
       baseClassName={classNames(
         styles.host,
         groupStylesGlobal.groupNestedHeader,
-        (size === 'm' || size === undefined) && groupStylesGlobal.groupNestedHeaderSizeM,
-        sizeClassNames[size],
-        isPrimitiveReactNode(indicator) && styles.pi,
+        size !== 's' && groupStylesGlobal.groupNestedHeaderSizeM,
+        appearance === 'primary' && styles.appearancePrimary,
       )}
     >
-      {before && (
-        <div className={classNames(styles.before, subtitle && styles.beforeWithSubtitle)}>
-          {before}
-        </div>
-      )}
+      {before && <div className={styles.before}>{before}</div>}
       <div className={styles.main}>
         <HeaderContent className={styles.content} Component={Component} size={size}>
-          {beforeTitle && <div className={styles.contentBefore}>{beforeTitle}</div>}
-          <span className={classNames(styles.contentIn, multiline && styles.contentMultiline)}>
+          {beforeTitle && <span className={styles.contentBefore}>{beforeTitle}</span>}
+          <span
+            className={classNames(
+              styles.contentIn,
+              multiline && styles.contentMultiline,
+              fade && styles.fade,
+            )}
+          >
             {children}
           </span>
-          {afterTitle && <div className={styles.contentAfter}>{afterTitle}</div>}
+          {afterTitle && <span className={styles.contentAfter}>{afterTitle}</span>}
           {hasReactNode(indicator) && (
-            <Footnote className={styles.indicator} weight="2">
+            <Footnote
+              className={classNames(styles.indicator, isTextIndicator && styles.indicatorText)}
+              weight={isTextIndicator ? undefined : '2'}
+            >
               {indicator}
             </Footnote>
           )}
@@ -150,9 +133,12 @@ export const Header = ({
         {hasReactNode(subtitle) && (
           <div className={styles.subtitleWrapper}>
             {beforeSubtitle && <div className={styles.subtitleBefore}>{beforeSubtitle}</div>}
-            <Subtitle multiline={multiline} subtitleComponent={subtitleComponent} size={size}>
+            <Paragraph
+              className={classNames(styles.subtitle, multiline && styles.contentMultiline)}
+              Component={subtitleComponent}
+            >
               {subtitle}
-            </Subtitle>
+            </Paragraph>
             {afterSubtitle && <div className={styles.subtitleAfter}>{afterSubtitle}</div>}
           </div>
         )}

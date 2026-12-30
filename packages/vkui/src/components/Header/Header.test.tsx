@@ -15,14 +15,10 @@ describe('Header', () => {
       <ConfigProvider platform="android">
         <Header size="s">Русский</Header>
         <Header size="m">English</Header>
-        <Header size="l">Espanõl</Header>
-        <Header size="xl">Français</Header>
       </ConfigProvider>,
     );
     expect(screen.getByText('Русский').parentElement?.tagName.toLowerCase()).toMatch('h2');
     expect(screen.getByText('English').parentElement?.tagName.toLowerCase()).toMatch('h2');
-    expect(screen.getByText('Espanõl').parentElement?.tagName.toLowerCase()).toMatch('h2');
-    expect(screen.getByText('Français').parentElement?.tagName.toLowerCase()).toMatch('h2');
   });
 
   it('[typography] HeaderContent is h2 on IOS regardless of size', () => {
@@ -30,14 +26,10 @@ describe('Header', () => {
       <ConfigProvider platform="ios">
         <Header size="s">Русский</Header>
         <Header size="m">English</Header>
-        <Header size="l">Espanõl</Header>
-        <Header size="xl">Français</Header>
       </ConfigProvider>,
     );
     expect(screen.getByText('Русский').parentElement?.tagName.toLowerCase()).toMatch('h2');
     expect(screen.getByText('English').parentElement?.tagName.toLowerCase()).toMatch('h2');
-    expect(screen.getByText('Espanõl').parentElement?.tagName.toLowerCase()).toMatch('h2');
-    expect(screen.getByText('Français').parentElement?.tagName.toLowerCase()).toMatch('h2');
   });
 
   it('[typography] HeaderContent is h2 on VKCOM regardless of size', () => {
@@ -45,14 +37,10 @@ describe('Header', () => {
       <ConfigProvider platform="vkcom">
         <Header size="s">Русский</Header>
         <Header size="m">English</Header>
-        <Header size="l">Espanõl</Header>
-        <Header size="xl">Français</Header>
       </ConfigProvider>,
     );
     expect(screen.getByText('Русский').parentElement?.tagName.toLowerCase()).toMatch('h2');
     expect(screen.getByText('English').parentElement?.tagName.toLowerCase()).toMatch('h2');
-    expect(screen.getByText('Espanõl').parentElement?.tagName.toLowerCase()).toMatch('h2');
-    expect(screen.getByText('Français').parentElement?.tagName.toLowerCase()).toMatch('h2');
   });
 
   it('[typography] HeaderSubtitle is span by default regardless of size', () => {
@@ -60,27 +48,21 @@ describe('Header', () => {
       <Fragment>
         <Header size="s" subtitle="Русский" />
         <Header size="m" subtitle="English" />
-        <Header size="l" subtitle="Espanõl" />
-        <Header size="xl" subtitle="Français" />
       </Fragment>,
     );
     expect(getTypographyTagNameByText('Русский')).toMatch('span');
     expect(getTypographyTagNameByText('English')).toMatch('span');
-    expect(getTypographyTagNameByText('Espanõl')).toMatch('span');
-    expect(getTypographyTagNameByText('Français')).toMatch('span');
   });
 
   it('[typography] HeaderSubtitle is h3 with subtitleComponent prop regardless of size', () => {
     render(
       <Fragment>
         <Header size="s" subtitle="Русский" subtitleComponent="h3" />
-        <Header size="s" subtitle="English" subtitleComponent="h3" />
-        <Header size="s" subtitle="Espanõl" subtitleComponent="h3" />
+        <Header size="m" subtitle="English" subtitleComponent="h3" />
       </Fragment>,
     );
     expect(getTypographyTagNameByText('Русский')).toMatch('h3');
     expect(getTypographyTagNameByText('English')).toMatch('h3');
-    expect(getTypographyTagNameByText('Espanõl')).toMatch('h3');
   });
 
   it('[typography] HeaderAside is span regardless of platform', () => {

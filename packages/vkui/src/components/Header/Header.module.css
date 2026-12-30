@@ -1,7 +1,7 @@
 .host {
   display: flex;
   align-items: flex-start;
-  padding: 0;
+  padding-block: calc(10px + var(--vkui--spacing_size_s)) var(--vkui--spacing_size_m);
   padding-inline: var(--vkui--size_base_padding_horizontal--regular);
   font-family: var(--vkui--font_family_base);
 }
@@ -21,13 +21,10 @@
   margin-inline-end: var(--vkui--spacing_size_m);
 }
 
-.beforeWithSubtitle {
-  margin-block-start: var(--vkui--spacing_size_2xs);
-}
-
 .subtitleWrapper {
   display: flex;
   align-items: center;
+  margin-block-start: var(--vkui--spacing_size_2xs);
 }
 
 .subtitleBefore {
@@ -70,12 +67,57 @@
   white-space: initial;
 }
 
+.fade.contentMultiline {
+  /* stylelint-disable-next-line value-no-vendor-prefix -- The prefixed line clamp requires this display value. */
+  display: -webkit-box;
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Required for multi-line truncation without line-clamp support. */
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+@supports (animation-timeline: scroll(self inline)) and
+  (mask-image: linear-gradient(#000, transparent)) {
+  .fade {
+    --vkui_internal--header_fade_direction: to right;
+
+    text-overflow: clip;
+    animation: animationHeaderTitleFade linear both;
+    animation-timeline: scroll(self inline);
+  }
+
+  .fade:dir(rtl) {
+    --vkui_internal--header_fade_direction: to left;
+  }
+
+  .fade.contentMultiline {
+    box-sizing: content-box;
+    display: block;
+    max-block-size: 2lh;
+    /* Leave room for glyphs that extend below the line box without activating the fade. */
+    padding-block-end: 1px;
+    line-clamp: none;
+    animation-timeline: scroll(self block);
+  }
+}
+
+@keyframes animationHeaderTitleFade {
+  from,
+  to {
+    mask-image: linear-gradient(
+      var(--vkui_internal--header_fade_direction),
+      #000 calc(100% - 16px),
+      transparent
+    );
+  }
+}
+
 .subtitle {
   display: block;
   color: var(--vkui--color_text_secondary);
 }
 
-.sizeS .contentIn {
+.appearancePrimary .contentIn {
   color: var(--vkui--color_text_secondary);
 }
 
@@ -85,93 +127,24 @@
   color: var(--vkui--color_text_secondary);
 }
 
-.host:not(.pi) .indicator {
-  align-self: center;
+.indicatorText {
+  font-size: var(--vkui--font_text--font_size--regular);
+  font-weight: var(--vkui--font_text--font_weight--regular);
+  line-height: var(--vkui--font_text--line_height--regular);
 }
 
 .after {
+  --vkui_internal--link-color: var(--vkui--color_text_accent);
+
   display: flex;
+  flex-shrink: 0;
+  align-self: center;
+  margin-inline-start: var(--vkui--spacing_size_xs);
   white-space: nowrap;
-}
-
-/* stylelint-disable selector-max-universal */
-.after.after > * {
-  margin-block: 12px 8px;
-  margin-inline-start: 12px;
-}
-
-.sizeS .after.after > * {
-  margin-block-start: 12px;
-}
-
-.sizeM .after.after > * {
-  margin-block-start: 13px;
-}
-
-.sizeL .after.after > * {
-  margin-block-start: 14px;
-}
-
-.sizeXl .after.after > * {
-  margin-block-start: 15px;
 }
 
 /* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
 .after > :global(.vkuiIcon) {
   position: relative;
   color: var(--vkui--color_icon_secondary);
-}
-
-/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
-.sizeS .after > :global(.vkuiIcon--24) {
-  margin-block: 9px 5px;
-}
-/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
-.sizeM .after > :global(.vkuiIcon--24) {
-  margin-block: 10px 5px;
-}
-/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
-.sizeL .after > :global(.vkuiIcon--24) {
-  margin-block: 11px 5px;
-}
-/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
-.sizeXl .after > :global(.vkuiIcon--24) {
-  margin-block: 12px 5px;
-}
-
-/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
-.sizeS .after > :global(.vkuiIcon--16) {
-  margin-block: 13px 9px;
-}
-/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
-.sizeM .after > :global(.vkuiIcon--16) {
-  margin-block: 14px 9px;
-}
-/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
-.sizeL .after > :global(.vkuiIcon--16) {
-  margin-block: 15px 9px;
-}
-/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
-.sizeXl .after > :global(.vkuiIcon--16) {
-  margin-block: 16px 9px;
-}
-
-.content {
-  margin-block-start: 12px;
-}
-
-.content:last-child {
-  margin-block-end: 8px;
-}
-
-.subtitleWrapper {
-  margin-block-end: 7px;
-}
-
-/**
- * Impact:
- * Link
- */
-.after {
-  --vkui_internal--link-color: var(--vkui--color_text_accent);
 }
