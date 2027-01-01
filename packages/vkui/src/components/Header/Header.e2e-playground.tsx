@@ -17,7 +17,7 @@ export const HeaderPlayground = (props: ComponentPlaygroundProps) => {
       {...props}
       propSets={[
         {
-          size: ['s', 'm', 'l', 'xl'],
+          size: ['s', 'm'],
           children: ['Кто может оставлять записи на моей странице'],
           multiline: [undefined, true],
         },
@@ -26,7 +26,7 @@ export const HeaderPlayground = (props: ComponentPlaygroundProps) => {
           after: [<Link key="link">Показать все</Link>],
         },
         {
-          size: ['s', 'm', 'l', 'xl'],
+          size: ['s', 'm'],
           subtitle: ['SOHN — Conrad'],
         },
         {
@@ -45,13 +45,11 @@ export const HeaderPlayground = (props: ComponentPlaygroundProps) => {
           indicator: [12],
         },
         {
-          size: ['m'],
-          indicator: [
-            12,
-            <Counter key="counter" size="s" mode="primary" appearance="accent-red">
-              3
-            </Counter>,
-          ],
+          size: ['s'],
+          appearance: ['neutral'],
+          fade: [true],
+          multiline: [false, true],
+          children: [withLabel('Very long title '.repeat(8), 'Very long title')],
         },
         {
           size: ['m'],
@@ -81,7 +79,7 @@ export const HeaderPlayground = (props: ComponentPlaygroundProps) => {
           afterSubtitle: [<Icon12Fire key="afterSubtitle" />],
         },
         {
-          size: ['s', 'm', 'l', 'xl'],
+          size: ['s', 'm'],
           children: ['Кто может оставлять записи на моей странице'],
           before: [<Icon28UserCircleFillBlue key="user" />],
           beforeTitle: [<Icon16LockOutline key="beforeTitle" />],

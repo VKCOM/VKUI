@@ -1,0 +1,206 @@
+.scrollContainer {
+  inline-size: 100%;
+  overflow: auto;
+}
+
+.frame {
+  --documentation-label-width: 244px;
+  --documentation-action-group-width: 114px;
+  --documentation-group-header-height: 45px;
+  --documentation-column-header-height: 35px;
+
+  /* stylelint-disable-next-line declaration-property-value-disallowed-list -- Figma annotation color. */
+  --documentation-label-color: rgb(102, 79, 221);
+
+  box-sizing: border-box;
+  inline-size: 2922px;
+  padding: 40px;
+  background-color: var(--vkui--color_background_content);
+}
+
+.table {
+  position: relative;
+  inline-size: 100%;
+  font-family: var(--vkui--font_family_base);
+  text-align: start;
+  table-layout: fixed;
+  border-spacing: 0;
+}
+
+.table::after {
+  position: absolute;
+  inset-block: calc(
+      2 *
+      var(--documentation-group-header-height) +
+      var(--documentation-column-header-height)
+    )
+    0;
+  inset-inline: var(--documentation-label-width) 0;
+  pointer-events: none;
+  content: '';
+  border: 1px dashed var(--documentation-label-color);
+  border-radius: 6px;
+}
+
+.labelColumn {
+  inline-size: var(--documentation-label-width);
+}
+
+.actionGroupColumn {
+  inline-size: var(--documentation-action-group-width);
+}
+
+.actionLabelColumn {
+  inline-size: calc(var(--documentation-label-width) - var(--documentation-action-group-width));
+}
+
+.visuallyHidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: clip;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.groupHeader,
+.columnLabel,
+.rowLabel,
+.actionGroupLabel,
+.actionLabel {
+  box-sizing: border-box;
+  padding: 0;
+  font-size: 13px;
+  font-weight: var(--vkui--font_weight_base2);
+  line-height: 15px;
+  color: var(--documentation-label-color);
+}
+
+.groupHeader,
+.columnLabel {
+  padding-block-start: 4px;
+  vertical-align: top;
+  text-align: center;
+}
+
+.groupHeader {
+  position: relative;
+  block-size: var(--documentation-group-header-height);
+}
+
+.groupHeader::after {
+  position: absolute;
+  inset-block-start: 27px;
+  inset-inline: 4px;
+  box-sizing: border-box;
+  block-size: 14px;
+  content: '';
+  border-block-start: 1px solid currentcolor;
+  border-inline: 1px solid currentcolor;
+  border-start-start-radius: 6px;
+  border-start-end-radius: 6px;
+}
+
+.columnLabel {
+  block-size: var(--documentation-column-header-height);
+}
+
+.rowLabel {
+  padding-inline-end: 147px;
+  text-align: end;
+}
+
+.cell {
+  box-sizing: border-box;
+  block-size: 120px;
+  padding-block: 0;
+  padding-inline: 20px;
+  vertical-align: middle;
+}
+
+.row:last-child .cell {
+  padding-block-start: 26px;
+  vertical-align: top;
+}
+
+.subtitleIcon {
+  display: block;
+  color: var(--vkui--color_icon_tertiary);
+}
+
+.secondaryTitle {
+  display: inline-flex;
+  gap: var(--vkui--spacing_size_xs);
+  white-space: nowrap;
+}
+
+.secondaryTitle > :last-child {
+  color: var(--vkui--color_text_tertiary_alpha);
+}
+
+.actionGroupLabel {
+  position: relative;
+  padding-inline: 28px 26px;
+  vertical-align: middle;
+  text-align: end;
+  white-space: pre-line;
+}
+
+.actionGroupLabel::after {
+  position: absolute;
+  inset-block: 0 8px;
+  inset-inline-end: 4px;
+  box-sizing: border-box;
+  inline-size: 14px;
+  content: '';
+  border-block: 1px solid currentcolor;
+  border-inline-start: 1px solid currentcolor;
+  border-start-start-radius: 6px;
+  border-end-start-radius: 6px;
+}
+
+.actionGroup:last-of-type .actionGroupLabel {
+  text-align: center;
+}
+
+.actionGroup:last-of-type .actionGroupLabel::after {
+  inset-block-end: 0;
+}
+
+.actionLabel {
+  padding-inline-end: 12px;
+  vertical-align: middle;
+  text-align: end;
+}
+
+.afterRow .cell {
+  block-size: calc(1080px / 7);
+  padding-block-end: 32px;
+}
+
+.afterRow .cell:last-child {
+  padding-block-start: 20px;
+}
+
+.actionGroup:last-of-type .afterRow .cell {
+  block-size: 120px;
+  padding-block-end: 16px;
+}
+
+.afterIcon,
+.afterActions {
+  color: var(--vkui--color_icon_secondary);
+}
+
+.afterActions {
+  display: inline-flex;
+  gap: var(--vkui--spacing_size_2xl);
+  align-items: center;
+}
+
+.afterDetail {
+  font-size: var(--vkui--font_text--font_size--regular);
+  font-weight: var(--vkui--font_text--font_weight--regular);
+  line-height: var(--vkui--font_text--line_height--regular);
+  color: var(--vkui--color_text_secondary);
+}
