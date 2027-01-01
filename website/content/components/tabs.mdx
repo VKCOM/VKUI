@@ -16,48 +16,10 @@ keywords:
 <Playground>
   ```jsx
   <Tabs defaultSelectedId="news" layoutFillMode="shrinked">
-    <TabsItem before={<Icon24ThumbsUpOutline />} id="recommendations">
+    <TabsItem before={<Icon20ThumbsUpOutline />} id="recommendations">
       Рекомендации
     </TabsItem>
-    <TabsItem id="news" before={<Icon24NewsfeedOutline />}>
-      Лента
-    </TabsItem>
-  </Tabs>
-  ```
-</Playground>
-
-## Режимы отображения
-
-Режим отображения задаёт свойство `mode`.
-
-- `default` — стандартное отображение вкладок;
-- `accent` — акцентный вариант, выделяет активную вкладку;
-- `secondary` — более сдержанный стиль для второстепенных разделов.
-
-{/* @example-description: Сравнение режимов отображения `Tabs`: `default`, `accent` и `secondary`. */}
-<Playground direction="column">
-  ```jsx
-  <Tabs defaultSelectedId="news" layoutFillMode="shrinked">
-    <TabsItem before={<Icon24UsersOutline />} id="friends">
-      Друзья
-    </TabsItem>
-    <TabsItem id="news" before={<Icon24NewsfeedOutline />}>
-      Лента
-    </TabsItem>
-  </Tabs>
-  <Tabs mode="accent" defaultSelectedId="news" layoutFillMode="shrinked">
-    <TabsItem before={<Icon24UsersOutline />} id="friends">
-      Друзья
-    </TabsItem>
-    <TabsItem id="news" before={<Icon24NewsfeedOutline />}>
-      Лента
-    </TabsItem>
-  </Tabs>
-  <Tabs mode="secondary" defaultSelectedId="news" layoutFillMode="shrinked">
-    <TabsItem before={<Icon24UsersOutline />} id="friends">
-      Друзья
-    </TabsItem>
-    <TabsItem id="news" before={<Icon24NewsfeedOutline />}>
+    <TabsItem id="news" before={<Icon20NewsfeedOutline />}>
       Лента
     </TabsItem>
   </Tabs>
@@ -70,7 +32,7 @@ keywords:
 
 - `auto` — автоматическое распределение (по умолчанию):
   - равномерно занимают всю ширину при использовании внутри `HorizontalScroll`;
-   - в режиме `default` равномерно занимают всю ширину на всех платформах, кроме VKCOM.
+  - в остальных случаях ширина зависит от содержимого вкладки.
 - `stretched` — вкладки растягиваются на всю доступную ширину;
 - `shrinked` — ширина вкладок зависит от их содержимого.
 

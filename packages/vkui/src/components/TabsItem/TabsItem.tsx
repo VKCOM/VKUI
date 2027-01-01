@@ -2,56 +2,44 @@
 
 import * as React from 'react';
 import { classNames, hasReactNode } from '@vkontakte/vkjs';
-import { useAdaptivity } from '../../hooks/useAdaptivity';
 import { useExternRef } from '../../hooks/useExternRef';
+import { useReducedMotion } from '../../lib/animation/useReducedMotion';
 import { getWindow, isHTMLElement } from '../../lib/dom';
 import { getOverflowAncestors } from '../../lib/floating';
 import { warnOnce } from '../../lib/warnOnce';
 import type { AnchorHTMLAttributesOnly, HTMLAttributesWithRootRef } from '../../types';
+import { checkClickable, Clickable, type ClickableProps } from '../Clickable/Clickable';
+import { TabsContext } from '../Tabs/TabsContext';
 import { TabsControllerContext } from '../Tabs/TabsControllerContext';
-import { TabsModeContext } from '../Tabs/TabsModeContext';
-import { Tappable, type TappableOmitProps } from '../Tappable/Tappable';
-import { Headline } from '../Typography/Headline/Headline';
-import { Subhead } from '../Typography/Subhead/Subhead';
+import {
+  activeClass,
+  hoverClass,
+  type StateProps as InteractionModeProps,
+} from '../Tappable/state';
 import { VisuallyHidden } from '../VisuallyHidden/VisuallyHidden';
 import styles from './TabsItem.module.css';
+import groupStylesGlobal from '../Group/Group.global.module.css';
 import stylesTabsGlobal from '../Tabs/Tabs.global.module.css';
-
-const densityClassNames = {
-  none: styles.densityNone,
-  compact: styles.densityCompact,
-};
-
-const stylesMode = {
-  default: styles.modeDefault,
-  accent: styles.modeAccent,
-  secondary: styles.modeSecondary,
-};
 
 const fillModeClassNames = {
   stretched: styles.stretched,
   shrinked: styles.shrinked,
 };
 
+// Размытие VKUIKit достигает пика за 165 мс и исчезает за следующие 165 мс.
+const pressDuration = 330;
+const pressEasing = 'cubic-bezier(0.3, 0, 0.7, 1)';
+
 export interface TabsItemProps
   extends HTMLAttributesWithRootRef<HTMLElement>,
     AnchorHTMLAttributesOnly,
+    InteractionModeProps,
     Pick<
-      TappableOmitProps,
-      | 'Component'
-      | 'activeMode'
-      | 'hoverMode'
-      | 'hovered'
-      | 'activated'
-      | 'hasActive'
-      | 'hasHover'
-      | 'focusVisibleMode'
+      ClickableProps,
+      'Component' | 'hovered' | 'activated' | 'hasActive' | 'hasHover' | 'focusVisibleMode'
     > {
   /**
-   * Добавляет иконку слева.
-   *
-   * - Для `mode="default"` используйте иконки размером 24.
-   * - Для всех остальных `mode` используйте иконки размером 20.
+   * Добавляет иконку размером 20 пикселей перед подписью.
    */
   before?: React.ReactNode | undefined;
   /**
@@ -59,7 +47,7 @@ export interface TabsItemProps
    *
    * - `React.ReactElement` — [`Badge`](https://vkui.io/components/badge) с `mode="prominent"`
    *   или [`Counter`](https://vkui.io/components/counter) с `mode="prominent" size="s"`.
-   * - `string | number` — для показа текстового блока с переданной строкой или числом.
+   * - `string | number` — текст рядом с подписью. Число отображается только при наличии подписи.
    */
   status?: React.ReactElement | string | number | undefined;
   /**
@@ -84,6 +72,7 @@ const warn = warnOnce('TabsItem');
  * @see https://vkui.io/components/tabs#tabs-item
  */
 export const TabsItem = ({
+  Component,
   before,
   children,
   status,
@@ -94,41 +83,24 @@ export const TabsItem = ({
   getRootRef,
   ref: refProp,
   hoverMode = styles.hover,
-  activeMode = '',
-  hasActive = false,
+  activeMode,
+  hasActive = true,
   focusVisibleMode = 'inside',
   id,
   onClick,
   ...restProps
 }: TabsItemProps): React.ReactNode => {
-  const { density = 'none' } = useAdaptivity();
-  const { mode, withGaps, layoutFillMode, scrollBehaviorToSelectedTab, withScrollToSelectedTab } =
-    React.useContext(TabsModeContext);
+  const { layoutFillMode, scrollBehaviorToSelectedTab, withScrollToSelectedTab } =
+    React.useContext(TabsContext);
   const controller = React.useContext(TabsControllerContext);
-  let statusComponent = null;
 
   const isTabFlow = role === 'tab';
+  const hasLabel = hasReactNode(children);
+  const isNumberStatus = typeof status === 'number';
+  const showStatus = isNumberStatus ? hasLabel : hasReactNode(status);
+  const hasOnlyAfter = !hasLabel && !showStatus && !hasReactNode(before) && hasReactNode(after);
 
   const selected = selectedProp || (!!id && controller?.selectedTab === id);
-
-  if (hasReactNode(status)) {
-    statusComponent =
-      typeof status === 'string' || typeof status === 'number' ? (
-        <Subhead
-          Component="span"
-          className={classNames(styles.status, styles.statusCount)}
-          weight="2"
-        >
-          <VisuallyHidden>&nbsp;</VisuallyHidden>
-          {status}
-        </Subhead>
-      ) : (
-        <span className={styles.status}>
-          <VisuallyHidden>&nbsp;</VisuallyHidden>
-          {status}
-        </span>
-      );
-  }
 
   if (process.env.NODE_ENV === 'development' && isTabFlow) {
     if (!restProps['aria-controls']) {
@@ -147,6 +119,25 @@ export const TabsItem = ({
   }
 
   const rootRef = useExternRef(getRootRef, refProp);
+  const innerRef = React.useRef<HTMLSpanElement>(null);
+  const pressAnimationRef = React.useRef<Animation | null>(null);
+  const [pressAnimating, setPressAnimating] = React.useState(false);
+  const reducedMotion = useReducedMotion();
+
+  React.useEffect(() => {
+    if (reducedMotion) {
+      pressAnimationRef.current?.cancel();
+    }
+  }, [reducedMotion]);
+
+  React.useEffect(
+    () => () => {
+      const animation = pressAnimationRef.current;
+      pressAnimationRef.current = null;
+      animation?.cancel();
+    },
+    [],
+  );
 
   React.useEffect(
     function scrollToSelectedItem() {
@@ -226,55 +217,91 @@ export const TabsItem = ({
 
   const _onClick: React.MouseEventHandler<HTMLElement> = React.useCallback(
     (e) => {
+      const inner = innerRef.current;
+      if (hasActive && activeMode === undefined && !selected && inner?.animate && !reducedMotion) {
+        pressAnimationRef.current?.cancel();
+        const animation = inner.animate(
+          [
+            { filter: 'blur(0)', easing: pressEasing },
+            { filter: 'blur(2.6px)', easing: pressEasing },
+            { filter: 'blur(0)' },
+          ],
+          pressDuration,
+        );
+        pressAnimationRef.current = animation;
+        setPressAnimating(true);
+        const clearAnimation = () => {
+          if (pressAnimationRef.current === animation) {
+            pressAnimationRef.current = null;
+            setPressAnimating(false);
+          }
+        };
+        void animation.finished.then(clearAnimation, clearAnimation);
+      }
+
       onClick?.(e);
       if (id) {
         controller?.onChange(id);
       }
     },
-    [id, onClick, controller],
+    [hasActive, activeMode, selected, reducedMotion, onClick, id, controller],
   );
 
+  const isClickable = checkClickable({
+    Component,
+    href: restProps.href,
+    onClick,
+    onClickCapture: restProps.onClickCapture,
+    disabled: restProps.disabled,
+  });
+
   return (
-    <Tappable
+    <Clickable
+      Component={Component}
+      type={Component === 'button' ? 'button' : undefined}
       getRootRef={rootRef}
-      hoverMode={hoverMode}
-      activeMode={activeMode}
-      hasActive={hasActive}
+      hoverClassName={hoverMode === 'background' ? styles.hover : hoverClass(hoverMode)}
+      activeClassName={
+        activeMode === 'background' ? styles.active : activeMode && activeClass(activeMode)
+      }
+      hasActive={hasActive && activeMode !== undefined}
       focusVisibleMode={focusVisibleMode}
       role={role}
       aria-selected={selected}
       tabIndex={tabIndex}
       baseClassName={classNames(
         styles.host,
+        groupStylesGlobal.groupNestedTappable,
         stylesTabsGlobal.tabsItemHost,
-        mode && stylesMode[mode],
+        hasOnlyAfter && styles.afterOnly,
+        pressAnimating && styles.pressAnimating,
         selected && styles.selected,
-        density !== 'regular' && densityClassNames[density],
-        withGaps && styles.withGaps,
         layoutFillMode !== 'auto' && fillModeClassNames[layoutFillMode],
       )}
-      onClick={controller ? _onClick : onClick}
+      onClick={controller || isClickable ? _onClick : onClick}
       id={id}
       {...restProps}
     >
-      {before && <div className={styles.before}>{before}</div>}
-      <Headline
-        Component="span"
-        className={styles.label}
-        level={mode === 'default' ? '1' : '2'}
-        weight="2"
-      >
-        {children}
-      </Headline>
-      {statusComponent}
-      {after && <div className={styles.after}>{after}</div>}
-      {mode === 'default' && (
-        <div
-          className={classNames(styles.underline, stylesTabsGlobal.tabsItemUnderline)}
-          aria-hidden
-          data-selected={selected}
-        />
-      )}
-    </Tappable>
+      <span ref={innerRef} className={styles.inner}>
+        {before && <span className={styles.before}>{before}</span>}
+        {(hasLabel || showStatus) && (
+          <span className={styles.content}>
+            {hasLabel && <span className={styles.label}>{children}</span>}
+            {showStatus && (
+              <span
+                className={classNames(
+                  styles.status,
+                  (isNumberStatus || typeof status === 'string') && styles.statusCount,
+                )}
+              >
+                <VisuallyHidden>&nbsp;</VisuallyHidden>
+                {status}
+              </span>
+            )}
+          </span>
+        )}
+        {after && <span className={styles.after}>{after}</span>}
+      </span>
+    </Clickable>
   );
 };

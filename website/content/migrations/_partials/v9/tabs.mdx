@@ -1,0 +1,29 @@
+Удалите свойство `mode` у [`Tabs`](/components/tabs). В VKUI 9 у вкладок один стиль
+вместо `default`, `accent` и `secondary`. Выбранную вкладку выделяет цвет текста и иконок.
+
+Проверьте ширину вкладок, даже если вы не задавали `mode`. По умолчанию
+(`layoutFillMode="auto"`) вкладки занимают всю доступную ширину только внутри
+`HorizontalScroll`. В остальных случаях ширина каждой вкладки зависит от содержимого.
+Чтобы растянуть вкладки на всю ширину без прокрутки, задайте `layoutFillMode="stretched"`.
+
+В свойстве `before` у `TabsItem` замените иконки размером 24 пикселя на иконки размером 20 пикселей.
+
+```diff
+- import { Icon24NewsfeedOutline, Icon24UsersOutline } from '@vkontakte/icons';
++ import { Icon20NewsfeedOutline, Icon20UsersOutline } from '@vkontakte/icons';
+
+- <Tabs mode="default" defaultSelectedId="news">
+-   <TabsItem id="news" before={<Icon24NewsfeedOutline />}>Лента</TabsItem>
+-   <TabsItem id="friends" before={<Icon24UsersOutline />}>Друзья</TabsItem>
++ <Tabs layoutFillMode="stretched" defaultSelectedId="news">
++   <TabsItem id="news" before={<Icon20NewsfeedOutline />}>Лента</TabsItem>
++   <TabsItem id="friends" before={<Icon20UsersOutline />}>Друзья</TabsItem>
+  </Tabs>
+```
+
+Если у вкладки нет подписи, число в `status` больше не отображается. Добавьте подпись
+или передайте в `status` компонент [`Counter`](/components/counter) с `size="s"`.
+
+При выборе вкладки её содержимое ненадолго размывается. Чтобы отключить этот эффект,
+задайте `hasActive={false}` у `TabsItem`. Чтобы заменить размытие подсветкой фона,
+используйте `activeMode="background"`.
