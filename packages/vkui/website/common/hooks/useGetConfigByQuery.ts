@@ -1,5 +1,6 @@
 import { type ChangeEvent, useCallback, useMemo, useState } from 'react';
 import { throttle } from '@vkontakte/vkjs';
+import { useSearchTranslation } from '../../../../vkui-docs-theme/src/helpers/useSearchTranslation';
 
 function convertCyrillicToLatin(input: string): string {
   // Проверяем, содержит ли строка кириллические символы
@@ -54,7 +55,7 @@ const normalizeComponentQuery = (value: string) =>
 
 export const useGetConfigByQuery = <CONFIG>(
   config: CONFIG,
-  filterConfig: (config: CONFIG, query: string) => CONFIG,
+  filterConfig: (config: CONFIG, query: string, translation?: string) => CONFIG,
   normalizeQuery = normalizeComponentQuery,
 ) => {
   const [query, setQuery] = useState('');
@@ -67,7 +68,11 @@ export const useGetConfigByQuery = <CONFIG>(
     }, 200);
   }, [normalizeQuery]);
 
-  const filteredConfig = useMemo(() => filterConfig(config, query), [config, filterConfig, query]);
+  const translation = useSearchTranslation(query);
+  const filteredConfig = useMemo(
+    () => filterConfig(config, query, translation),
+    [config, filterConfig, query, translation],
+  );
 
   const onUpdateQuery = useCallback(
     (e: ChangeEvent<HTMLInputElement>) => {

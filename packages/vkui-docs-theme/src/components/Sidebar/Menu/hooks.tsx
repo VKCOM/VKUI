@@ -18,12 +18,12 @@ export function useMenuNavigation({
   search,
 }: UseMenuNavigationProps): UseMenuNavigationReturn {
   const router = useRouter();
-  const [selectedIndex, setSelectedIndex] = React.useState<number>(-1);
+  const [selectedName, setSelectedName] = React.useState<string | null>(null);
 
   const itemsCount = navigableItems.length;
   const isEmpty = itemsCount === 0;
 
-  const selectedName = selectedIndex >= 0 ? (navigableItems[selectedIndex]?.name ?? null) : null;
+  const selectedIndex = navigableItems.findIndex((item) => item.name === selectedName);
 
   const handleKeyDown = React.useCallback(
     (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -34,12 +34,14 @@ export function useMenuNavigation({
       switch (event.key) {
         case 'ArrowDown': {
           event.preventDefault();
-          setSelectedIndex((prevIndex) => (prevIndex + 1) % itemsCount);
+          setSelectedName(navigableItems[(selectedIndex + 1) % itemsCount].name);
           break;
         }
         case 'ArrowUp': {
           event.preventDefault();
-          setSelectedIndex((prevIndex) => (prevIndex <= 0 ? itemsCount - 1 : prevIndex - 1));
+          setSelectedName(
+            navigableItems[selectedIndex <= 0 ? itemsCount - 1 : selectedIndex - 1].name,
+          );
           break;
         }
         case 'Enter': {
@@ -59,19 +61,14 @@ export function useMenuNavigation({
     [isEmpty, itemsCount, navigableItems, selectedIndex],
   );
 
-  const resetSelection = React.useCallback(() => setSelectedIndex(-1), []);
+  const resetSelection = React.useCallback(() => setSelectedName(null), []);
 
+  const firstName = navigableItems[0]?.name;
   React.useEffect(() => {
-    setSelectedIndex((prevIndex) => {
-      if (!search || isEmpty) {
-        return -1;
-      }
-      if (prevIndex < 0 || prevIndex >= itemsCount) {
-        return 0;
-      }
-      return prevIndex;
-    });
-  }, [search, isEmpty, itemsCount]);
+    if (selectedIndex < 0) {
+      setSelectedName(search && firstName ? firstName : null);
+    }
+  }, [search, firstName, selectedIndex]);
 
   return {
     selectedName,

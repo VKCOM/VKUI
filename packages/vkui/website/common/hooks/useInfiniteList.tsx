@@ -46,6 +46,7 @@ export const useInfiniteList = <Section extends { id: string }>(
   contentRef: RefObject<HTMLElement | null>,
   scrollContainerRef?: RefObject<HTMLElement | null>,
   initialSectionsCount = 1,
+  query?: string,
 ): UseInfiniteListResult<Section> => {
   const { window, document } = useDOM();
   const getScrollContainer = () => scrollContainerRef?.current ?? document?.documentElement;
@@ -149,12 +150,23 @@ export const useInfiniteList = <Section extends { id: string }>(
     showMoreVisible();
   });
 
+  const previousQuery = useRef<string | undefined>(undefined);
   useIsomorphicLayoutEffect(() => {
+    if (query !== undefined && previousQuery.current === query) {
+      // Перевод может добавить группы перед уже открытой группой иконок.
+      setData(({ mountedSections }) => {
+        const lastId = mountedSections[mountedSections.length - 1];
+        const lastIndex = sections.findIndex(({ id }) => id === lastId);
+        return getInitialData(sections, Math.max(initialSectionsCount, lastIndex + 1));
+      });
+      return;
+    }
+    previousQuery.current = query;
     if (scrollContainerRef?.current) {
       scrollContainerRef.current.scrollTop = 0;
     }
     setData(getInitialData(sections, initialSectionsCount));
-  }, [sections, scrollContainerRef, initialSectionsCount]);
+  }, [sections, scrollContainerRef, initialSectionsCount, query]);
 
   useEffect(recalculateSectionsBounds, [sections, sectionsRefs, recalculateSectionsBounds]);
 

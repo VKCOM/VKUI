@@ -50,6 +50,29 @@ describe('useInfiniteList', () => {
     expect(result.current.remappedSections).toEqual(sections);
   });
 
+  it('keeps mounted sections and scroll when translation expands the same query', () => {
+    const container = document.createElement('div');
+    const scrollContainerRef = { current: container };
+    mockDimensions(container);
+    const { result, rerender } = renderHook(
+      ({ items, query }) =>
+        useInfiniteList(items, {}, { current: null }, scrollContainerRef, 1, query),
+      { initialProps: { items: sections, query: 'стрелка' } },
+    );
+    container.scrollTop = 300;
+    fireEvent.scroll(container);
+
+    const expanded = [{ id: '8' }, ...sections, { id: '28' }];
+    rerender({ items: expanded, query: 'стрелка' });
+    expect(container.scrollTop).toBe(300);
+    expect(result.current.remappedSections).toEqual(expanded.slice(0, 3));
+    expect(result.current.hasMoreSections).toBe(true);
+
+    rerender({ items: sections, query: 'сердце' });
+    expect(container.scrollTop).toBe(0);
+    expect(result.current.remappedSections).toEqual([sections[0]]);
+  });
+
   it('uses the local scroll container and resets it when sections change', () => {
     const container = document.createElement('div');
     const scrollContainerRef = { current: container };
